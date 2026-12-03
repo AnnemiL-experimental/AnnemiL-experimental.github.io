@@ -1266,6 +1266,9 @@ html.lb-open { overflow: hidden; }
 .t:nth-child(4n+3) { --r: -1deg; --pop: var(--acid); }
 .t:nth-child(4n)   { --r: 2.5deg; --pop: var(--hot); }
 .t:hover { background: var(--pop); color: #0E0E10; transform: rotate(calc(var(--r) * -3)) scale(1.12); }
+/* Band tags that link out to Spotify or NetEase Cloud Music */
+a.t { text-decoration: none; cursor: pointer; }
+a.t:focus-visible { outline: 2.5px solid var(--ink); outline-offset: 3px; background: var(--pop); color: #0E0E10; }
 
 .misc-panels {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
