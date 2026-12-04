@@ -1100,7 +1100,7 @@ a.status.shaped:active .btn-shape .plate { transform: none; }
 
 .reel-frame { flex: 0 0 auto; width: 400px; scroll-snap-align: center; counter-increment: frame; }
 .reel-more { margin-top: 1.2rem; }
-.films-back { max-width: var(--wide); margin: 0 auto; padding: 0 2rem 4rem; }
+.archive-note.films-back { margin-top: 1.2rem; padding-top: 0; border-top: 0; }
 .reel-frame:nth-child(3n+1) { --print: var(--hot); }
 .reel-frame:nth-child(3n+2) { --print: var(--cyan); }
 .reel-frame:nth-child(3n)   { --print: var(--acid); }
