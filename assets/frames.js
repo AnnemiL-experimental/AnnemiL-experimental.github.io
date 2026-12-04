@@ -488,6 +488,11 @@
   initReveal();
   initLightbox();
 
+  // The colour pixels on the nav motto are positioned for Jacquard 24; show them only once it has loaded.
+  document.fonts?.load("1em 'Jacquard 24'", 'n\u00e1').then((f) => {
+    if (f.length) document.documentElement.classList.add('logo-font-ready');
+  }).catch(() => {});
+
   document.querySelector('.theme-toggle')?.addEventListener('click', () => {
     const next = root.dataset.theme === 'paper' ? 'ink' : 'paper';
     store.set('theme', next);

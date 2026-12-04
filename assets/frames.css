@@ -326,7 +326,26 @@ nav .logo {
   color: var(--ink); text-decoration: none;
   letter-spacing: 0.08em; font-style: italic;
   white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 0.65rem;
 }
+nav .logo-mark { width: 28px; height: 28px; flex: 0 0 auto; }
+/* the motto: Old English, set in a pixel blackletter (same grid language as the seahorse).
+   .logo-px holds a few colour pixels laid exactly over corner pixels of the strokes. */
+nav .logo-word {
+  position: relative; display: inline-block;
+  font-family: 'Jacquard 24', var(--serif); font-style: normal; font-weight: 400;
+  font-size: 2.25rem; line-height: 1; letter-spacing: 0;
+  margin-block: -0.12em;   /* keep the bar the height it was */
+}
+nav .logo-px { position: absolute; inset: 0; pointer-events: none; display: none; }
+.logo-font-ready nav .logo-px { display: block; }
+/* each <i> covers a 4-pixel block that is already ink, so the letterforms do not change
+   (Jacquard 24 sits on a 1/43 em grid; positions are in em and were measured from the font) */
+nav .logo-px i { position: absolute; background: var(--hot); }
+nav .logo-px i.c { background: var(--cyan); }
+nav .logo-px i.y { background: #FF7A1A; }
+:root[data-theme="ink"] nav .logo-px i.y { background: var(--acid); }
+@media (max-width: 720px) { nav .logo-word { font-size: 1.45rem; } nav .logo-mark { width: 24px; height: 24px; } nav .logo { gap: 0.5rem; } }
 nav .logo:hover { animation: rgb-text calc(var(--frame) * 3) steps(1, end); }
 
 .nav-right { display: flex; align-items: center; gap: 2rem; min-width: 0; }
