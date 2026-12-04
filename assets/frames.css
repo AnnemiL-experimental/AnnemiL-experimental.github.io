@@ -1091,6 +1091,40 @@ a.status.shaped:active .btn-shape .plate { transform: none; }
   .series-item img { filter: grayscale(30%); }
 }
 
+/* ═══ Education: the path ═══════════════════════════════════════
+   A Möbius-strip timeline of 2014–2026 that you can turn, drawn by assets/path.js. */
+/* wider than the chapter's text column, centred on it */
+.path-fig { --pw: min(var(--wide), 100vw - 4rem); width: var(--pw); margin: 4rem calc((100% - var(--pw)) / 2) 0; }
+@media (max-width: 720px) { .path-fig { width: auto; margin-inline: 0; } }
+.path-fig { --path-med: #FF7A1A; }
+.path-scroll:focus-visible { outline: 3px solid var(--hot); outline-offset: 6px; }
+#path { position: relative; }
+.path-dust { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+:root[data-theme="ink"] .path-dust { mix-blend-mode: screen; }
+@media (max-width: 720px) { .path-dust { -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); } }
+.path-svg { position: relative; display: block; width: 100%; height: auto; overflow: visible; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.path-svg.is-dragging { cursor: grabbing; }
+.path-svg text { pointer-events: none; }
+.path-tick { fill: none; stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 4; opacity: 0.45; }
+.path-wave { fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.path-wave.is-thin { stroke-width: 1.6; }
+.path-wave.is-quiet { stroke-width: 1.3; opacity: 0.85; }
+.path-jump { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; }
+.path-stop { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
+.path-lead { stroke: var(--ink); stroke-width: 1; }
+.path-year { font-family: var(--label); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; fill: var(--ink); }
+.path-age { fill: var(--hot); }
+.path-note { font-family: var(--label); font-size: 11.5px; letter-spacing: 0.04em; fill: var(--ink); }
+.path-svg.is-narrow .path-year, .path-svg.is-narrow .path-note { font-size: 15px; }
+.path-svg.is-narrow .path-fft { display: none; }
+.path-svg.is-narrow { overflow: hidden; }
+.path-fft-label { font-family: var(--label); font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--ink); opacity: 0.75; }
+.path-key { display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: center; margin-top: 1rem; font-family: var(--label); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.path-key span[style]::before { content: ""; display: inline-block; width: 1.6rem; height: 3px; margin-right: 0.6rem; vertical-align: middle; background: var(--c); }
+.path-key-age b { color: var(--hot); }
+.path-key-hint { margin-left: auto; opacity: 0.6; }
+.path-cap { margin-top: 1.6rem; }
+
 /* ═══ Films: a 35mm strip ══════════════════════════════════════
    One scrolling length of film. Each frame is a still; the edge print
    underneath carries the title and where/when it was seen. */
