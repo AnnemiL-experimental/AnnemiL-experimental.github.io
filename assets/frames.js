@@ -316,15 +316,19 @@
       targets.forEach((el) => el.classList.add('visible'));
       return;
     }
-    const obs = new IntersectionObserver((entries) => {
+    const reveal = (entries, o) => {
       entries.forEach((e) => {
         if (!e.isIntersecting) return;
         e.target.classList.add('visible');
-        obs.unobserve(e.target);
+        o.unobserve(e.target);
         if (e.target.classList.contains('ra-panel')) setTimeout(() => e.target.classList.add('is-settled'), 1200);
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    targets.forEach((el) => obs.observe(el));
+    };
+    const obs = new IntersectionObserver(reveal, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    // A block much taller than the screen (the Films contact sheet on a phone) can never be
+    // 12% in view at once, so it would stay hidden for ever: reveal those as soon as they enter.
+    const tall = new IntersectionObserver(reveal, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
+    targets.forEach((el) => (el.offsetHeight * 0.12 > window.innerHeight * 0.5 ? tall : obs).observe(el));
 
     // Quiet the background once the reader leaves the cover; mark the current chapter in nav.
     const hero = document.getElementById('hero');
