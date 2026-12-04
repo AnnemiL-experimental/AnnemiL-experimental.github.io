@@ -348,9 +348,9 @@ nav ul li a::before {
   transition: transform var(--t-hover) steps(3, end);
 }
 nav ul li a:hover { animation: rgb-text calc(var(--frame) * 3) steps(1, end); color: #0E0E10; }
-nav ul li a:hover::before, nav ul li a[aria-current="true"]::before { transform: scaleX(1) skewX(-12deg); }
-nav ul li a[aria-current="true"] { color: #0E0E10; }
-:root[data-theme="ink"] nav ul li a[aria-current="true"]::before { background: var(--cyan); box-shadow: var(--glow-cyan); }
+nav ul li a:hover::before, nav ul li a[aria-current]::before { transform: scaleX(1) skewX(-12deg); }
+nav ul li a[aria-current] { color: #0E0E10; }
+:root[data-theme="ink"] nav ul li a[aria-current]::before { background: var(--cyan); box-shadow: var(--glow-cyan); }
 
 .theme-toggle {
   font-family: var(--label); font-weight: 700; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase;
@@ -370,7 +370,7 @@ section {
   padding: 7rem 2.5rem;
   max-width: var(--measure); margin: 0 auto;
 }
-#research, #gallery { max-width: var(--wide); }
+#research, #gallery, #films { max-width: var(--wide); }
 
 .section-head { margin-bottom: 3.4rem; position: relative; isolation: isolate; }
 
@@ -1071,6 +1071,244 @@ a.status.shaped:active .btn-shape .plate { transform: none; }
   .series-item .s-overlay { transform: none; }
   .series-item img { filter: grayscale(30%); }
 }
+
+/* ═══ Films: a 35mm strip ══════════════════════════════════════
+   One scrolling length of film. Each frame is a still; the edge print
+   underneath carries the title and where/when it was seen. */
+:root, :root[data-theme="paper"] { --strip: #0E0E10; --strip-hole: var(--paper); --edge-print: #FFB000; }
+:root[data-theme="ink"] { --strip: #1B1B28; --strip-hole: #07070D; --edge-print: var(--acid); }
+
+.reel {
+  padding: 0; gap: 0; scroll-snap-type: x proximity;
+  background: var(--strip);
+  border: var(--edge) solid var(--ink);
+  box-shadow: 10px 10px 0 var(--hot);
+}
+:root[data-theme="ink"] .reel { box-shadow: 10px 10px 0 var(--cyan), var(--glow-cyan); }
+.reel:focus-visible { outline: 3px solid var(--hot); outline-offset: 4px; }
+.reel-wrap .series-hint { margin-top: 1.2rem; }
+
+.reel-track {
+  display: flex; gap: 14px; list-style: none; margin: 0;
+  min-width: max-content; padding: 36px 22px 34px;
+  counter-reset: frame;
+  /* sprocket holes, top and bottom, travel with the film */
+  background:
+    linear-gradient(90deg, transparent 11px, var(--strip-hole) 11px 25px, transparent 25px) 0 10px / 36px 14px repeat-x,
+    linear-gradient(90deg, transparent 11px, var(--strip-hole) 11px 25px, transparent 25px) 0 calc(100% - 10px) / 36px 14px repeat-x;
+}
+
+.reel-frame { flex: 0 0 auto; width: 400px; scroll-snap-align: center; counter-increment: frame; }
+.reel-more { margin-top: 1.2rem; }
+.films-back { max-width: var(--wide); margin: 0 auto; padding: 0 2rem 4rem; }
+.reel-frame:nth-child(3n+1) { --print: var(--hot); }
+.reel-frame:nth-child(3n+2) { --print: var(--cyan); }
+.reel-frame:nth-child(3n)   { --print: var(--acid); }
+
+.reel-still {
+  display: block; position: relative; overflow: hidden;
+  aspect-ratio: 16 / 9; border-radius: 4px;
+  background: var(--print); color: #0E0E10; text-decoration: none;
+}
+.reel-still:focus-visible { outline: 3px solid var(--edge-print); outline-offset: 3px; }
+/* Title card: sits under the still and shows if there is no image */
+.reel-card {
+  position: absolute; inset: 0; display: grid; place-content: center; text-align: center;
+  padding: 1rem; font-family: var(--display); font-size: 1.7rem; line-height: 1.05;
+  letter-spacing: 0.04em; text-transform: uppercase;
+}
+.reel-still img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: grayscale(100%) contrast(1.1);
+  transition: filter 0.4s steps(4, end), transform 0.5s ease;
+}
+.reel-still:hover img, .reel-still:focus-visible img { filter: none; transform: scale(1.04); }
+
+.reel-info {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
+  background: var(--acid); color: #0E0E10; border-top: 3px solid #0E0E10;
+  padding: 0.5rem 0.75rem;
+  transform: translateY(105%);
+  transition: transform var(--t-hover) steps(3, end);
+}
+.reel-still:hover .reel-info, .reel-still:focus-visible .reel-info { transform: none; }
+.reel-dir { font-family: var(--label); font-weight: 700; font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.1em; }
+.reel-say { font-family: var(--serif); font-size: 0.8rem; line-height: 1.5; margin-top: 0.2rem; }
+
+.reel-edge { display: flex; flex-direction: column; gap: 0.2rem; margin-top: 9px; }
+.reel-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: var(--serif); font-size: 0.86rem; font-weight: 600; letter-spacing: 0.04em; color: #F3F1EA; }
+.reel-title::before {
+  content: counter(frame, decimal-leading-zero) "A ▸ ";
+  font-family: var(--label); font-size: 0.6rem; font-weight: 700; color: var(--edge-print); letter-spacing: 0.08em;
+}
+.reel-title .yr { font-family: var(--label); font-size: 0.6rem; font-weight: 400; color: #BDB9CF; margin-left: 0.4em; }
+.reel-seen {
+  flex: 0 0 auto; font-family: var(--label); font-size: 0.56rem; font-weight: 700;
+  color: var(--edge-print); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
+}
+.reel-note { margin-top: 1.4rem; }
+
+@media (hover: none) {
+  .reel-still .reel-info { transform: none; }
+  .reel-still img { filter: grayscale(30%); }
+}
+@media (max-width: 720px) {
+  .reel-frame { width: min(78vw, 400px); }
+  .reel-track { padding-inline: 14px; gap: 10px; }
+  .reel-card { font-size: 1.3rem; }
+}
+
+/* ─── Films page: view switch ─── */
+.view-switch { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2.6rem; }
+.view-switch button {
+  font-family: var(--label); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 0.55rem 0.9rem; cursor: pointer;
+  color: var(--ink); background: transparent;
+  border: var(--edge) solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+}
+.view-switch button[aria-pressed="true"] { background: var(--acid); color: #0E0E10; box-shadow: 4px 4px 0 var(--hot); }
+.view-switch button:focus-visible { outline: 3px solid var(--hot); outline-offset: 3px; }
+.sheet[hidden], .stub-wall[hidden] { display: none; }
+
+/* ─── Films page: contact sheet ───
+   One strip per month. Every frame carries its own length of film (sprocket
+   holes included), so a month that wraps reads as a second cut strip. */
+.sheet { counter-reset: frame; }
+.sheet-row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0 1.6rem; margin-bottom: 1.6rem; }
+.sheet-month { position: sticky; top: 6rem; align-self: start; padding-top: 0.4rem; }
+.sheet-mon { font-family: var(--display); font-size: 3.2rem; line-height: 0.9; letter-spacing: 0.03em; color: var(--ink); margin: 0; }
+.sheet-count { font-family: var(--label); font-size: 0.58rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--hot); margin-top: 0.5rem; }
+.sheet-track {
+  list-style: none; margin: 0; padding: 0 10px 0 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+.sheet-track .reel-frame { width: auto; display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+.strip-piece {
+  padding: 30px 8px 30px;
+  background:
+    linear-gradient(90deg, transparent 30%, var(--strip-hole) 30% 70%, transparent 70%) 0 9px / 12.5% 12px repeat-x,
+    linear-gradient(90deg, transparent 30%, var(--strip-hole) 30% 70%, transparent 70%) 0 calc(100% - 9px) / 12.5% 12px repeat-x,
+    var(--strip);
+  box-shadow: 8px 8px 0 var(--hot);
+}
+:root[data-theme="ink"] .strip-piece { box-shadow: 8px 8px 0 var(--cyan); }
+.sheet .reel-title { white-space: normal; line-height: 1.45; }
+/* my note, grease-pencilled under the frame */
+.sheet-say {
+  font-family: var(--serif); font-size: 0.86rem; line-height: 1.55; font-weight: 600;
+  color: var(--hot); margin: 0; padding: 1.1rem 1rem 2.2rem 0.5rem;
+  transform: rotate(-0.8deg); transform-origin: left top;
+}
+.sheet-track .reel-frame:nth-child(even) .sheet-say { transform: rotate(0.6deg); }
+:root[data-theme="ink"] .sheet-say { color: var(--acid); }
+
+/* ─── Films page: ticket stubs ─── */
+.stub-wall { list-style: none; margin: 0; padding: 0.6rem 0 1rem; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 2.4rem 1.6rem; }
+.stub {
+  --tk: var(--hot);
+  width: 244px; position: relative;
+  background: #F6EFD9; color: #0E0E10;
+  border: 2px solid #0E0E10; box-shadow: 6px 6px 0 rgba(14, 14, 16, 0.85);
+  transition: transform var(--t-hover) steps(3, end);
+}
+:root[data-theme="ink"] .stub { box-shadow: 6px 6px 0 var(--tk); }
+.stub:nth-child(5n+1) { transform: rotate(-2deg); }
+.stub:nth-child(5n+2) { transform: rotate(1.5deg) translateY(8px); }
+.stub:nth-child(5n+3) { transform: rotate(-0.6deg); }
+.stub:nth-child(5n+4) { transform: rotate(2.2deg) translateY(-6px); }
+.stub:nth-child(5n)   { transform: rotate(-1.3deg) translateY(10px); }
+.stub:hover, .stub:focus-within { transform: rotate(0) scale(1.04); z-index: 2; }
+.stub-band { background: var(--tk); border-bottom: 2px solid #0E0E10; padding: 0.7rem 0.9rem 0.6rem; }
+.stub-house { display: block; font-family: var(--display); font-size: 1.45rem; line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; }
+.stub-admit { display: block; margin-top: 0.35rem; font-family: var(--label); font-size: 0.52rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; }
+.stub-main { padding: 0.8rem 0.9rem 0.9rem; }
+.stub-title { display: block; font-family: var(--serif); font-size: 1.05rem; font-weight: 600; line-height: 1.35; color: inherit; text-decoration: none; }
+a.stub-title:hover, a.stub-title:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.stub-sub { font-family: var(--label); font-size: 0.56rem; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.6; margin: 0.35rem 0 0; color: #4A4658; }
+.stub-say { font-family: var(--serif); font-size: 0.84rem; font-weight: 600; line-height: 1.5; color: #D4005F; margin: 0.7rem 0 0; transform: rotate(-1deg); }
+.stub-tear {
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
+  border-top: 2px dashed #0E0E10; padding: 0.6rem 0.9rem 0.65rem;
+}
+/* punched notches at either end of the perforation */
+.stub-tear::before, .stub-tear::after {
+  content: ""; position: absolute; top: -9px; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--paper); border: 2px solid #0E0E10;
+}
+.stub-tear::before { left: -10px; clip-path: inset(0 0 0 50%); }
+.stub-tear::after { right: -10px; clip-path: inset(0 50% 0 0); }
+.stub-when { display: flex; align-items: baseline; gap: 0.35rem; }
+.stub-day { font-family: var(--display); font-size: 1.7rem; line-height: 1; }
+.stub-my { font-family: var(--label); font-size: 0.56rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.stub-bar { flex: 1 1 auto; height: 22px; max-width: 70px; background: repeating-linear-gradient(90deg, #0E0E10 0 2px, transparent 2px 3px, #0E0E10 3px 4px, transparent 4px 7px, #0E0E10 7px 10px, transparent 10px 12px); }
+.stub-no { font-family: var(--label); font-size: 0.56rem; font-weight: 700; letter-spacing: 0.08em; }
+
+@media (max-width: 720px) {
+  .sheet-row { grid-template-columns: 1fr; }
+  .sheet-month { position: static; display: flex; align-items: baseline; gap: 0.8rem; margin-bottom: 0.9rem; }
+  .sheet-mon { font-size: 2.4rem; }
+  .stub-wall { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .stub { transition: none; } }
+
+/* A film I had a ticket for and never saw */
+.reel-missed, .stub-unused {
+  position: absolute; z-index: 2; font-family: var(--display); text-transform: uppercase; letter-spacing: 0.12em;
+  color: #FF2E88; border: 4px solid currentColor; border-radius: 6px; padding: 0.1em 0.45em 0.05em;
+  pointer-events: none; mix-blend-mode: normal;
+}
+.reel-missed { left: 50%; top: 50%; font-size: 2.2rem; transform: translate(-50%, -50%) rotate(-12deg); background: rgba(14, 14, 16, 0.55); }
+.is-missed .reel-still img { filter: grayscale(100%) contrast(0.9) brightness(0.6); }
+.stub-unused { right: 0.5rem; top: 0.45rem; font-size: 1.05rem; border-width: 3px; color: #0E0E10; transform: rotate(8deg); background: #F6EFD9; }
+.stub.is-unused .stub-tear { border-top-style: solid; border-top-width: 1px; }   /* never torn */
+.stub.is-unused .stub-tear::before, .stub.is-unused .stub-tear::after { display: none; }
+
+/* ─── Gallery: poster collage ───
+   Posters wheat-pasted over one another: uneven sizes, crooked, overlapping. */
+.poster-wall {
+  list-style: none; margin: 1.6rem 0 2.2rem; padding: 1.4rem 1rem 1.8rem;
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+}
+.poster { --w: 158px; --tilt: -3deg; --dy: 0px; width: var(--w); margin: -12px -9px; position: relative; transform: translateY(var(--dy)) rotate(var(--tilt)); transition: transform var(--t-hover) steps(3, end); }
+.poster:nth-child(7n+1) { --w: 176px; --tilt: -4deg; --dy: 6px; }
+.poster:nth-child(7n+2) { --w: 138px; --tilt: 3deg;  --dy: -14px; z-index: 1; }
+.poster:nth-child(7n+3) { --w: 164px; --tilt: -1.5deg; --dy: 12px; }
+.poster:nth-child(7n+4) { --w: 150px; --tilt: 5deg;  --dy: -6px; z-index: 1; }
+.poster:nth-child(7n+5) { --w: 186px; --tilt: -2.5deg; --dy: 2px; }
+.poster:nth-child(7n+6) { --w: 132px; --tilt: 2deg;  --dy: 16px; z-index: 1; }
+.poster:nth-child(7n)   { --w: 160px; --tilt: -5deg; --dy: -10px; }
+.poster:hover, .poster:focus-within { transform: translateY(var(--dy)) rotate(0deg) scale(1.12); z-index: 5; }
+.poster-sheet {
+  display: block; position: relative; overflow: hidden; aspect-ratio: 2 / 3;
+  background: var(--acid); color: #0E0E10; text-decoration: none;
+  border: 2px solid #0E0E10; box-shadow: 4px 5px 0 rgba(14, 14, 16, 0.8);
+}
+.poster:nth-child(3n+1) .poster-sheet { background: var(--hot); }
+.poster:nth-child(3n+2) .poster-sheet { background: var(--cyan); }
+:root[data-theme="ink"] .poster-sheet { border-color: #07070D; box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.9); }
+.poster-sheet:focus-visible { outline: 3px solid var(--hot); outline-offset: 3px; }
+.poster-card { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 0.6rem; font-family: var(--display); font-size: 1.2rem; line-height: 1.1; text-transform: uppercase; }
+.poster-sheet img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+/* a strip of tape across the top edge */
+.poster::before {
+  content: ""; position: absolute; z-index: 2; top: -9px; left: 50%; width: 46px; height: 17px;
+  background: rgba(255, 230, 0, 0.72); border: 1px solid rgba(14, 14, 16, 0.25);
+  transform: translateX(-50%) rotate(calc(var(--tilt) * -2));
+}
+.poster-tag {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
+  background: var(--acid); color: #0E0E10; border-top: 2px solid #0E0E10; padding: 0.3rem 0.4rem;
+  font-family: var(--label); font-size: 0.5rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.4;
+  transform: translateY(105%); transition: transform var(--t-hover) steps(3, end);
+}
+.poster:hover .poster-tag, .poster-sheet:focus-visible .poster-tag { transform: none; }
+.poster .reel-missed { font-size: 1.15rem; border-width: 3px; }
+.poster.is-missed img, .poster-sheet:has(.reel-missed) img { filter: grayscale(100%) brightness(0.6); }
+@media (max-width: 720px) {
+  .poster-wall { padding-inline: 0.4rem; }
+  .poster { width: calc(var(--w) * 0.68); margin: -8px -6px; }
+}
+@media (prefers-reduced-motion: reduce) { .poster, .poster-tag { transition: none; } }
 
 /* ═══ Archive: Ruguo Youth ═════════════════════════════════════
    The comic provides the frame; the photographs stay untouched —

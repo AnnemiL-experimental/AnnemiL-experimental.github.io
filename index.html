@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=Noto+Serif+SC:wght@200;300;400;600&display=swap">
-<link rel="stylesheet" href="assets/frames.css?v=20261203">
+<link rel="stylesheet" href="assets/frames.css?v=20261203h">
 </head>
 <body>
 
@@ -335,6 +335,17 @@
   </div>
 
   <div class="gallery-grid fade-in">
+    <!-- Films — a pasted-up wall of posters; the contact sheet and ticket stubs live on films.html -->
+    <div class="gallery-series" id="films">
+      <div class="series-header">
+        <h3 class="series-title">影 · Films</h3>
+        <p class="series-desc">What I watched, where, and when — a wall of posters</p>
+      </div>
+      <ol class="poster-wall" id="posters" data-href="films.html" aria-label="Posters of films watched, newest first"></ol>
+      <a class="print-btn reel-more" href="films.html">→ Contact sheet &amp; ticket stubs</a>
+      <p class="archive-note reel-note">Posters via <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>; not endorsed or certified by TMDB.</p>
+    </div>
+
     <!-- Research Posters -->
     <div class="gallery-series">
       <div class="series-header">
@@ -587,7 +598,8 @@
 </footer>
 
 <script src="assets/ripple.js?v=20261105"></script>
-<script src="assets/frames.js?v=20261106d"></script>
+<script src="assets/films.js?v=20261203h"></script>
+<script src="assets/frames.js?v=20261203"></script>
 
 </body>
 </html>

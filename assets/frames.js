@@ -328,9 +328,10 @@
 
     // Quiet the background once the reader leaves the cover; mark the current chapter in nav.
     const hero = document.getElementById('hero');
-    new IntersectionObserver(([e]) => {
+    if (hero) new IntersectionObserver(([e]) => {
       document.body.classList.toggle('is-reading', !e.isIntersecting);
     }, { threshold: 0.25 }).observe(hero);
+    else document.body.classList.add('is-reading'); // pages without a cover
 
     const links = new Map();
     document.querySelectorAll('nav ul a[href^="#"]').forEach((a) => links.set(a.getAttribute('href').slice(1), a));
@@ -341,7 +342,7 @@
         links.get(e.target.id)?.setAttribute('aria-current', 'true');
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    spy.observe(hero); // on the cover, no chapter is current
+    if (hero) spy.observe(hero); // on the cover, no chapter is current
     links.forEach((a, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
 
     // Arriving via nav replays the chapter title's registration.

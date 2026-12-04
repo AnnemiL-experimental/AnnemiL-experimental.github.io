@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Films — Annemi Li</title>
+<meta name="description" content="Annemi Li — a reel of the films I watched, where, and when.">
+<script>
+  // Before first paint: enable JS-only reveals, restore theme and motion preference.
+  (function () {
+    var d = document.documentElement, t = null;
+    d.classList.add('js');
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    d.dataset.theme = t || 'paper';
+    d.dataset.motion = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduce' : 'full';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=Noto+Serif+SC:wght@200;300;400;600&display=swap">
+<link rel="stylesheet" href="assets/frames.css?v=20261203h">
+</head>
+<body>
+
+<a class="skip-link" href="#films">Skip to content</a>
+
+<!-- Ripple background canvas (decorative) -->
+<canvas id="rippleCanvas" aria-hidden="true"></canvas>
+
+<nav aria-label="Primary">
+  <a href="./" class="logo">And ne forhtedon ná</a>
+  <div class="nav-right">
+    <ul>
+      <li><a href="./#about">About</a></li>
+      <li><a href="./#philosophy">Philosophy</a></li>
+      <li><a href="./#research">Research</a></li>
+      <li><a href="./#education">Education</a></li>
+      <li><a href="./#gallery" aria-current="true">Gallery</a></li>
+      <li><a href="./#interests">Misc</a></li>
+    </ul>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark Night City theme">Night City</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ─── Films ─── -->
+<section id="films" class="films-page">
+  <div class="section-head fade-in" data-word="FILMS">
+    <p class="section-label">Gallery · 影</p>
+    <h1 class="section-title"><span data-chroma="static">Films</span></h1>
+    <p class="gallery-desc">what I watched, where, and when · 印样与票根</p>
+  </div>
+
+  <!-- Everything below is rendered from assets/films.js — add a film by adding one entry there. -->
+  <div class="films-body fade-in">
+    <div class="view-switch" role="group" aria-label="View">
+      <button type="button" data-films-view="sheet" aria-pressed="true">印样 · Contact sheet</button>
+      <button type="button" data-films-view="stubs" aria-pressed="false">票根 · Ticket stubs</button>
+    </div>
+
+    <div class="sheet" id="sheet"></div>
+    <ol class="stub-wall" id="stubs" hidden></ol>
+
+    <p class="archive-note reel-note">
+      Stills and film data via <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>.
+      This page uses TMDB images but is not endorsed or certified by TMDB.
+      Each frame links to the film's TMDB page.
+    </p>
+  </div>
+</section>
+
+<p class="archive-note films-back"><a href="./#films">← back to the Gallery</a></p>
+
+</main>
+
+<!-- ─── Footer ─── -->
+<footer>
+  <p class="copy">© 2026 Annemi Li</p>
+</footer>
+
+<script src="assets/ripple.js?v=20261105"></script>
+<script src="assets/films.js?v=20261203h"></script>
+<script src="assets/frames.js?v=20261203"></script>
+
+</body>
+</html>
