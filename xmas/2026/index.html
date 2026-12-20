@@ -1,0 +1,2412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Christmas Card 2026 · EEG Tree</title>
+  <meta name="claude:search" content="An interactive single-page Christmas card. Drag the cover upward or tap it to flip it open; inside, flat rings rise from the ground, wake into evoked-potential waveforms and stack tier by tier into a slowly spinning line-art Christmas tree with drifting lights and snow, drawn in phosphor green like an oscilloscope screen. Tap the open card to send a pulse of light up the tree, drag sideways to spin it. A holiday e-card, greeting card, brainwave tree animation." />
+
+  <!-- Fancy script font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --cardW:min(720px, 92vw);
+      --cardH:min(460px, 62vh);
+      /* colours below are the oscilloscope look; applyTheme() in the script sets them from cardConfig */
+      --bg1:#010904;
+      --bg2:#010904;
+      --bgGlow:#010904;
+      --sceneGlow:rgba(60,220,140,.05);
+      --ink:#d9f5e4;
+      --line:#7dffb0;
+      --accent:#ffcf70;
+      --edgeRgb:125,255,176;
+      --shadeRgb:0,0,0;
+      --textGlow:rgba(125,255,176,.28);
+      --grid:transparent;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      background: radial-gradient(1200px 800px at 50% 25%, var(--bgGlow) 0%, var(--bg2) 35%, var(--bg1) 100%);
+      transition: color .4s ease;
+      overflow:hidden;
+      overscroll-behavior:none;                    /* no rubber-band scrolling while dragging the cover */
+      -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
+      touch-action: manipulation;                  /* no double-tap zoom */
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+    }
+
+    /* Stage */
+    .stage{
+      position:relative;
+      width:100%;
+      height:100%;
+      display:grid;
+      place-items:center;
+    }
+
+    /* Subtle stars */
+    .stars{
+      position:absolute; inset:0;
+      background-image:
+        radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,.35) 40%, transparent 45%),
+        radial-gradient(1px 1px at 70% 25%, rgba(255,255,255,.25) 45%, transparent 55%),
+        radial-gradient(1px 1px at 45% 65%, rgba(255,255,255,.22) 45%, transparent 55%),
+        radial-gradient(2px 2px at 85% 70%, rgba(255,255,255,.18) 40%, transparent 45%),
+        radial-gradient(1px 1px at 12% 78%, rgba(255,255,255,.20) 45%, transparent 55%);
+      opacity:.7;
+      filter: blur(.2px);
+      pointer-events:none;
+    }
+
+    /* Card container */
+    .cardWrap{
+      width: var(--cardW);
+      height: var(--cardH);
+      position:relative;
+      perspective: 1400px;
+      user-select:none;
+      -webkit-user-select:none;
+      -webkit-touch-callout:none;
+      touch-action:none;
+      cursor:pointer;
+    }
+
+    /* Inside scene (a 2D canvas is inserted here by the script) */
+    #scene{
+      position:absolute;
+      inset:0;
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow:
+        0 30px 80px rgba(0,0,0,.55),
+        0 0 60px rgba(120,170,255,.12);
+      display:block;         /* always laid out so the canvas gets a real size */
+      opacity:0;             /* transparent while the card is closed */
+      pointer-events:none;
+      z-index:0;
+      background: radial-gradient(900px 600px at 50% 35%, var(--sceneGlow), rgba(0,0,0,0));
+    }
+    #scene canvas{
+      position:absolute;
+      left:0; top:0;
+      width:100%;            /* the bitmap is larger on high-density screens; CSS keeps it the size of the card */
+      height:100%;
+      display:block;
+    }
+
+    /* Greeting line, bottom of the inside page */
+    #greeting{
+      position:absolute;
+      left:0; right:0;
+      bottom:15px;
+      padding:0 18px;
+      text-align:center;
+      font-family:"Great Vibes","Songti SC","STSong","Noto Serif CJK SC","SimSun",cursive;
+      font-size: clamp(24px, 3.8vw, 32px);
+      line-height:1.1;
+      letter-spacing:.5px;
+      color: var(--ink);
+      text-shadow: 0 0 16px var(--textGlow);
+      opacity:0;
+      transform: translateY(6px);
+      transition: opacity 1.1s ease, transform 1.1s ease;
+    }
+    #greeting.show{ opacity:.96; transform:none; }
+    #greeting .signature{
+      display:block;
+      margin-top:4px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size:12px;
+      letter-spacing:1px;
+      opacity:.75;
+    }
+    #greeting .signature:empty{ display:none; }
+
+    /* The note that appears when a gift under the tree is opened */
+    #giftNote{
+      position:absolute;
+      left:50%; top:42%;
+      width:min(80%, 380px);
+      max-height:74%;
+      overflow:hidden;
+      box-sizing:border-box;
+      padding:16px 18px 17px;
+      border:1px solid rgba(var(--edgeRgb), .55);
+      border-radius:10px;
+      background: rgba(1, 9, 4, .92);                                   /* for browsers without color-mix */
+      background: color-mix(in srgb, var(--bg2) 92%, transparent);
+      box-shadow: 0 0 26px rgba(var(--edgeRgb), .18), inset 0 0 18px rgba(var(--edgeRgb), .06);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      font-size: clamp(14px, 2.3vw, 17px);
+      line-height:1.65;
+      text-align:center;
+      white-space:pre-wrap;
+      overflow-wrap:anywhere;
+      opacity:0;
+      transform: translate(-50%, -46%) scale(.9);
+      transition: opacity .32s ease, transform .38s cubic-bezier(.2,1.2,.4,1);
+      pointer-events:none;
+      z-index:3;
+    }
+    #giftNote.show{ opacity:1; transform: translate(-50%, -50%) scale(1); }
+    #giftNoteTag{
+      display:block;
+      margin-bottom:6px;
+      font-size:.78em;
+      letter-spacing:1.5px;
+      color: var(--accent);
+    }
+    #giftNoteTag:empty{ display:none; }
+
+    /* Gift wall controls: the round "leave a gift" button and the pager, bottom right of the open card */
+    #giftControls{
+      position:absolute;
+      right:12px; bottom:12px;
+      display:flex; gap:8px; align-items:center;
+      z-index:6;
+      opacity:0;
+      pointer-events:none;
+      transition: opacity .45s ease;
+    }
+    #cardWrap.isOpen #giftControls{ opacity:1; pointer-events:auto; }
+    #giftControls button{
+      min-width:40px; height:40px;
+      padding:0;
+      border-radius:20px;
+      border:1px solid rgba(var(--edgeRgb), .45);
+      background: rgba(var(--shadeRgb), .35);
+      color: var(--ink);
+      font: 600 12px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      display:grid; place-items:center;
+      cursor:pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #giftControls button:hover{ border-color: rgba(var(--edgeRgb), .8); }
+    #giftPager{ padding:0 11px; letter-spacing:.5px; }
+    #giftPager[hidden]{ display:none; }
+    #giftWrite svg{ width:21px; height:21px; display:block; }
+
+    /* The form where a visitor writes a message before it is wrapped */
+    #giftCompose{
+      position:absolute;
+      left:50%; top:45%;
+      width:min(86%, 380px);
+      box-sizing:border-box;
+      margin:0;
+      padding:14px;
+      display:flex; flex-direction:column; gap:9px;
+      border:1px solid rgba(var(--edgeRgb), .55);
+      border-radius:12px;
+      background: rgba(1, 9, 4, .95);                                   /* for browsers without color-mix */
+      background: color-mix(in srgb, var(--bg2) 95%, transparent);
+      box-shadow: 0 0 30px rgba(var(--edgeRgb), .20);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      opacity:0;
+      pointer-events:none;
+      transform: translate(-50%, -46%) scale(.94);
+      transition: opacity .28s ease, transform .32s cubic-bezier(.2,1.2,.4,1);
+      z-index:7;
+      cursor:default;
+    }
+    #giftCompose.show{ opacity:1; pointer-events:auto; transform: translate(-50%, -50%) scale(1); }
+    #giftCompose.nudge{ animation: giftNudge .3s ease; }
+    @keyframes giftNudge{
+      0%,100%{ margin-left:0; } 25%{ margin-left:-7px; } 75%{ margin-left:7px; }
+    }
+    #giftCompose textarea, #giftCompose input{
+      width:100%;
+      box-sizing:border-box;
+      padding:9px 10px;
+      border:1px solid rgba(var(--edgeRgb), .35);
+      border-radius:8px;
+      background: rgba(var(--edgeRgb), .05);
+      color: var(--ink);
+      font-family: inherit;
+      font-size:16px;                  /* 16px keeps phones from zooming in on focus */
+      line-height:1.5;
+      resize:none;
+      outline:none;
+      user-select:text; -webkit-user-select:text;
+      touch-action:auto;
+      cursor:text;
+    }
+    #giftCompose textarea:focus, #giftCompose input:focus{ border-color: rgba(var(--edgeRgb), .85); }
+    #giftCompose ::placeholder{ color: rgba(var(--edgeRgb), .45); }
+    .giftComposeRow{ display:flex; gap:8px; align-items:center; }
+    #giftComposeHint{ flex:1; font-size:11.5px; line-height:1.3; opacity:.62; text-align:left; }
+    #giftComposeCount{ font-size:11.5px; opacity:.62; font-variant-numeric: tabular-nums; }
+    #giftCompose button{
+      padding:8px 14px;
+      border-radius:999px;
+      border:1px solid rgba(var(--edgeRgb), .45);
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size:13px;
+      font-weight:600;
+      line-height:1;
+      cursor:pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #giftCompose button[type="submit"]{ background: rgba(var(--edgeRgb), .18); border-color: rgba(var(--edgeRgb), .8); }
+
+    /* Card "book" */
+    .card{
+      position:absolute;
+      inset:0;
+      border-radius:18px;
+      transform-style:preserve-3d;
+      box-shadow:
+        0 30px 80px rgba(0,0,0,.55),
+        0 0 60px rgba(255,220,120,.08);
+    }
+
+    .cardBase{
+      position:absolute; inset:0;
+      border-radius:18px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.06), rgba(0,0,0,0)),
+        radial-gradient(1200px 500px at 50% 115%, rgba(255,215,120,.10), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.03), rgba(var(--shadeRgb),.25));
+      border: 1px solid rgba(var(--edgeRgb),.25);
+      transform: translateZ(-2px);
+    }
+
+    .cover{
+      position:absolute;
+      inset:0;
+      border-radius:18px;
+      overflow:hidden;
+      border: 1px solid rgba(var(--edgeRgb),.35);
+      background:
+        radial-gradient(800px 480px at 30% 30%, rgba(255,255,255,.08), rgba(0,0,0,0)),
+        linear-gradient(145deg, rgba(255,255,255,.05), rgba(var(--shadeRgb),.28)),
+        linear-gradient(0deg, rgba(255,210,120,.05), rgba(0,0,0,0));
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,.25);
+      transform-style:preserve-3d;
+      backface-visibility:hidden;
+    }
+
+    /* Back page stays still */
+    .backPage{
+      transform: translateZ(1px);
+    }
+
+    /* Single cover, hinged along its bottom edge */
+    .frontCover{
+      transform-origin: 50% 100%;
+      transform: rotateX(0deg);
+      z-index: 2;
+    }
+    /* graticule on the cover, like a scope screen (transparent in looks without a grid) */
+    .frontCover::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      border-radius:inherit;
+      pointer-events:none;
+      background-image:
+        repeating-linear-gradient(0deg, var(--grid) 0 1px, transparent 1px 46px),
+        repeating-linear-gradient(90deg, var(--grid) 0 1px, transparent 1px 46px);
+      background-position: 50% 50%;
+    }
+
+    .frontDesign{
+      position:absolute; inset:0;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap: 12px;
+      padding: 22px;
+      transform: translateZ(2px);
+      text-align:center;
+    }
+
+    /* Penguin badge */
+    .penguinBadge{
+      width:min(160px, 32vw, 26vh);
+      aspect-ratio: 1/1;
+      border-radius:50%;
+      background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.22), rgba(0,0,0,0) 55%),
+                  linear-gradient(180deg, rgba(255,255,255,.08), rgba(var(--shadeRgb),.25));
+      border: 1px solid rgba(var(--edgeRgb),.42);
+      box-shadow: 0 0 30px rgba(255,220,140,.10);
+      display:grid;
+      place-items:center;
+    }
+
+    .penguinBadge svg{
+      width: 72%;
+      height: 72%;
+      overflow:visible;
+      filter: drop-shadow(0 0 10px rgba(255,220,120,.10));
+    }
+
+    .merry{
+      font-family:"Great Vibes", cursive;
+      font-size: clamp(34px, 4.6vw, 56px);
+      letter-spacing:.5px;
+      margin-top: 2px;
+      text-shadow: 0 0 18px var(--textGlow);
+    }
+
+    /* Teaser trace on the cover: a flat line with one evoked blip */
+    .coverTrace{
+      width:min(300px, 62%);
+      height:26px;
+      margin-top:-6px;
+      overflow:visible;
+    }
+    .coverTrace path{
+      fill:none;
+      stroke: var(--line);
+      stroke-width:1.6;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+      opacity:.8;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: coverSweep 4.2s cubic-bezier(.45,.05,.55,.95) infinite;
+    }
+    @keyframes coverSweep{
+      0%{ stroke-dashoffset:1; opacity:.8; }
+      70%{ stroke-dashoffset:0; opacity:.8; }
+      90%{ stroke-dashoffset:0; opacity:.8; }
+      100%{ stroke-dashoffset:0; opacity:0; }
+    }
+
+    .hint{
+      font-size: 13px;
+      opacity:.78;
+      text-align:center;
+      line-height:1.5;
+    }
+
+    .hint kbd{
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(var(--edgeRgb),.45);
+      background: rgba(var(--shadeRgb),.18);
+    }
+
+    /* Colour picker under the card: three swatches, one per look */
+    #themePicker{
+      position:absolute;
+      left:50%;
+      bottom:max(14px, 4vh);
+      transform: translateX(-50%);
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-size:12px;
+      opacity:.8;
+    }
+    #themePicker[hidden]{ display:none; }
+    #themePicker button{
+      width:22px; height:22px;
+      padding:0;
+      border-radius:50%;
+      border:2px solid currentColor;
+      cursor:pointer;
+      opacity:.55;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    #themePicker button.current{ opacity:1; transform: scale(1.18); }
+
+    /* Music on/off, top-right corner of the page */
+    #soundToggle{
+      position:absolute;
+      top:max(12px, 2vh);
+      right:14px;
+      width:40px; height:40px;
+      padding:0;
+      border-radius:50%;
+      border:1px solid rgba(var(--edgeRgb),.45);
+      background: rgba(var(--shadeRgb),.25);
+      color: var(--ink);
+      font-size:19px;
+      line-height:1;
+      cursor:pointer;
+      z-index:5;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #soundToggle[hidden]{ display:none; }
+    #soundToggle.muted{ opacity:.5; }
+    #soundToggle.muted::after{       /* a slash through the note */
+      content:"";
+      position:absolute;
+      left:50%; top:50%;
+      width:26px; height:1.5px;
+      background: currentColor;
+      transform: translate(-50%, -50%) rotate(-45deg);
+    }
+
+    /* Small transient message (e.g. camera unavailable) */
+    #toast{
+      position:absolute;
+      left:50%;
+      top:18px;
+      transform: translateX(-50%) translateY(-8px);
+      max-width:86vw;
+      font-size:12.5px;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.45);
+      opacity:0;
+      pointer-events:none;
+      transition: opacity .3s ease, transform .3s ease;
+    }
+    #toast.show{ opacity:.95; transform: translateX(-50%); }
+
+    /* Webcam preview (tiny) */
+    #camWrap{
+      position:absolute;
+      right: 18px;
+      bottom: 18px;
+      width: 220px;
+      height: 140px;
+      border-radius: 14px;
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.2);
+      box-shadow: 0 14px 40px rgba(0,0,0,.35);
+      display:none;
+    }
+    #camWrap video, #camWrap canvas{
+      width:100%; height:100%;
+      object-fit: cover;
+      display:block;
+    }
+
+    @media (max-width: 520px){
+      #camWrap{ width: 180px; height: 115px; }
+      #greeting{ bottom:12px; font-size:26px; }
+    }
+
+    /* Phone held upright: the card turns portrait so the tree can use the full width */
+    @media (max-width: 600px) and (orientation: portrait){
+      :root{
+        --cardW: 90vw;
+        --cardH: min(74vh, 132vw);
+      }
+      .frontDesign{ gap: 16px; }
+      .penguinBadge{ width: min(150px, 40vw); }
+      .merry{ font-size: clamp(34px, 10.5vw, 46px); }
+      .hint{ font-size: 13.5px; line-height: 1.7; }
+      #greeting{ bottom: 5%; font-size:30px; }
+    }
+    @supports (height: 100svh){
+      @media (max-width: 600px) and (orientation: portrait){
+        :root{ --cardH: min(74svh, 132vw); }
+      }
+    }
+    /* Phone on its side: very little height, so the cover content tightens up */
+    @media (max-height: 430px) and (orientation: landscape){
+      :root{ --cardH: 84vh; --cardW: min(720px, 80vw); }
+      .frontDesign{ gap: 4px; padding: 12px; }
+      .penguinBadge{ width: min(96px, 30vh); }
+      .merry{ font-size: 30px; margin-top:0; }
+      .hint{ font-size: 12px; line-height:1.35; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="stars"></div>
+
+    <div class="cardWrap" id="cardWrap">
+
+      <!-- Inside page: a 2D canvas is inserted here by the script -->
+      <div id="scene">
+        <div id="greeting"><span class="line"></span><span class="signature"></span></div>
+        <div id="giftNote" role="status" aria-live="polite"><span id="giftNoteTag"></span><span id="giftNoteText"></span></div>
+      </div>
+
+      <!-- Card -->
+      <div class="card" id="card">
+        <div class="cardBase"></div>
+
+        <!-- Back page (static) -->
+        <div class="cover backPage" id="backPage"></div>
+
+        <!-- Front cover (flips up) -->
+        <div class="cover frontCover" id="frontCover">
+          <div class="frontDesign">
+            <div class="penguinBadge" aria-label="penguin avatar">
+              <!-- Same penguin as last year, now wearing three EEG electrodes -->
+              <svg viewBox="0 0 200 200" role="img" aria-hidden="true">
+                <!-- body -->
+                <ellipse cx="105" cy="108" rx="62" ry="74" fill="#0b0f14"/>
+                <!-- belly -->
+                <ellipse cx="115" cy="122" rx="40" ry="52" fill="#f2f3f4" opacity="0.95"/>
+                <!-- head highlight -->
+                <ellipse cx="85" cy="75" rx="22" ry="18" fill="#ffffff" opacity="0.08"/>
+                <!-- electrode leads gathering into one cable -->
+                <g fill="none" stroke="#e9c873" stroke-width="1.5" stroke-linecap="round" opacity="0.85">
+                  <path d="M80 52 C92 36, 118 26, 142 22"/>
+                  <path d="M105 43 C114 32, 128 26, 142 22"/>
+                  <path d="M130 53 C134 40, 138 30, 142 22"/>
+                  <path d="M142 22 C152 16, 164 20, 168 32"/>
+                </g>
+                <!-- electrodes -->
+                <g fill="#ffd36a" stroke="#fff2c8" stroke-width="0.8">
+                  <circle cx="80" cy="52" r="4"/>
+                  <circle cx="105" cy="43" r="4"/>
+                  <circle cx="130" cy="53" r="4"/>
+                </g>
+                <!-- beak -->
+                <path d="M82 92 C96 86, 118 86, 130 94 C118 104, 96 106, 82 100 Z"
+                      fill="#f39a2d"/>
+                <!-- eyes -->
+                <circle cx="90" cy="75" r="8" fill="#ffffff"/>
+                <circle cx="125" cy="78" r="8" fill="#ffffff"/>
+                <circle cx="92" cy="76" r="4" fill="#1a1f2a"/>
+                <circle cx="127" cy="79" r="4" fill="#1a1f2a"/>
+                <!-- blush -->
+                <circle cx="78" cy="90" r="7" fill="#ff7aa2" opacity="0.16"/>
+                <circle cx="138" cy="92" r="7" fill="#ff7aa2" opacity="0.16"/>
+                <!-- flippers -->
+                <ellipse cx="55" cy="118" rx="18" ry="34" fill="#0b0f14" transform="rotate(-18 55 118)"/>
+                <ellipse cx="155" cy="124" rx="18" ry="34" fill="#0b0f14" transform="rotate(16 155 124)"/>
+                <!-- feet -->
+                <ellipse cx="90" cy="176" rx="18" ry="10" fill="#f39a2d" opacity="0.9"/>
+                <ellipse cx="130" cy="178" rx="18" ry="10" fill="#f39a2d" opacity="0.9"/>
+              </svg>
+            </div>
+            <div class="merry">Merry Xmas.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Camera -->
+      <!-- Gift wall: the button that opens the form, the pager, and the form itself -->
+      <div id="giftControls">
+        <button id="giftPager" type="button" hidden aria-label="Show other gifts" title="Other gifts"></button>
+        <button id="giftWrite" type="button" aria-label="Leave a gift" title="Leave a gift">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4.5" y="10.5" width="15" height="9.5" rx="1"/>
+            <rect x="3.5" y="7" width="17" height="3.5" rx="1"/>
+            <path d="M12 7v13"/>
+            <path d="M12 7c-1.2-3.4-5-3.6-5-1.4C7 7 10 7 12 7zM12 7c1.2-3.4 5-3.6 5-1.4C17 7 14 7 12 7z"/>
+          </svg>
+        </button>
+      </div>
+      <form id="giftCompose" autocomplete="off">
+        <textarea id="giftComposeText" rows="3" placeholder="Write a wish…" aria-label="Your message"></textarea>
+        <div class="giftComposeRow">
+          <input id="giftComposeName" type="text" placeholder="Your name (optional)" aria-label="Your name">
+          <span id="giftComposeCount"></span>
+        </div>
+        <div class="giftComposeRow">
+          <span id="giftComposeHint"></span>
+          <button type="button" id="giftComposeCancel">Cancel</button>
+          <button type="submit" id="giftComposeSend">Wrap it</button>
+        </div>
+      </form>
+
+      <div id="camWrap">
+        <video id="video" playsinline muted></video>
+        <canvas id="overlay"></canvas>
+      </div>
+    </div>
+
+    <button id="soundToggle" type="button" aria-label="Music on or off" aria-pressed="true" title="Music">&#9834;</button>
+    <div id="themePicker" hidden><span>Look</span></div>
+    <div id="toast"></div>
+  </div>
+
+  <script>
+    /**********************
+     * 0) Things you may want to change
+     **********************/
+    const cardConfig = {
+      // The one written line inside the card. Change it freely, or set it to "" to show none.
+      greetingText: "",
+      // Optional second line, e.g. "Annemi · 2026". Empty string hides it.
+      signatureText: "",
+      tierCount: 8,          // tiers of the tree, one per DBS contact
+      treeSpinSpeed: 0.22,   // rad/s
+      heartbeatSeconds: 4.6, // a wave of light climbs the finished tree this often
+      snowCount: 70,
+      particleCount: 90,     // small lights spiralling up around the tree
+      fireworkEverySeconds: 2.2,  // average gap between fireworks once the tree stands; 0 turns them off
+      // Gifts under the tree. Visitors add them with the gift button (see giftWall below); each one opens to
+      // show its message. Entries listed here are always under the tree as well, for example a note of your own:
+      //   { tag: "Annemi", message: "Merry Xmas!" }      ("\n" in a message starts a new line)
+      gifts: [],
+      // The shared gift wall. With the two Supabase values filled in, every visitor's gift is saved online and
+      // shows up under everybody's tree. While they are empty, a gift stays on the device it was written on.
+      giftWall: {
+        supabaseUrl: "https://odhaetduojkqzsiigpzg.supabase.co",   // the project's address
+        supabaseKey: "sb_publishable_CivomPVP3yMbcMnYBOgQ3w_SjjydycH",   // the PUBLISHABLE key. Never the secret / service_role key.
+        table: "gifts",
+        maxMessageLength: 140,     // keep in step with the check in the table's SQL
+        maxNameLength: 20,
+        boxesOnScreen: 15,         // newest ones show first; the pager button walks through older ones
+        refreshSeconds: 20,        // how often the open card looks for new gifts
+        secondsBetweenGifts: 15    // one visitor cannot wrap gifts faster than this
+      },
+      // Background music: Jingle Bells (J. L. Pierpont, 1857, public domain) on a synthesized marimba.
+      music: {
+        enabled: true,
+        beatsPerMinute: 184,
+        volume: 0.30,
+        // melody as "note:beats", bar by bar; R is a rest
+        melody: [
+          // verse
+          "G4:1 E5:1 D5:1 C5:1", "G4:3 G4:.5 G4:.5", "G4:1 E5:1 D5:1 C5:1", "A4:4",
+          "A4:1 F5:1 E5:1 D5:1", "B4:4", "G5:1 G5:1 F5:1 D5:1", "E5:4",
+          "G4:1 E5:1 D5:1 C5:1", "G4:4", "G4:1 E5:1 D5:1 C5:1", "A4:3 A4:1",
+          "A4:1 F5:1 E5:1 D5:1", "G5:1 G5:1 G5:1 G5:1", "A5:1 G5:1 F5:1 D5:1", "C5:2 G5:2",
+          // chorus
+          "E5:1 E5:1 E5:2", "E5:1 E5:1 E5:2", "E5:1 G5:1 C5:1.5 D5:.5", "E5:4",
+          "F5:1 F5:1 F5:1.5 F5:.5", "F5:1 E5:1 E5:1 E5:.5 E5:.5", "E5:1 D5:1 D5:1 E5:1", "D5:2 G5:2",
+          "E5:1 E5:1 E5:2", "E5:1 E5:1 E5:2", "E5:1 G5:1 C5:1.5 D5:.5", "E5:4",
+          "F5:1 F5:1 F5:1.5 F5:.5", "F5:1 E5:1 E5:1 E5:.5 E5:.5", "G5:1 G5:1 F5:1 D5:1", "C5:4"
+        ],
+        // one chord root per bar for the low marimba (root on beat 1, fifth on beat 3)
+        bass: ["C","C","C","F", "F","G","G","C", "C","C","C","F", "F","C","G","C",
+               "C","C","C","C", "F","C","D","G", "C","C","C","C", "F","C","G","C"]
+      },
+      // Which look the card opens in: "goldNavy", "scope" or "ink". T or the swatches under the card switch it.
+      theme: "scope",
+      showThemePicker: false,  // true shows the three swatches under the card and lets T switch looks
+      // Each look is one warm-or-dark line colour plus one accent; "page" recolours the card itself.
+      themes: {
+        goldNavy: {
+          label: "Gold on navy",
+          line: "#ffe4ae",                    // every trace and every tier
+          lineClear: "rgba(255,228,174,0)",   // same colour, fully transparent (for fades)
+          star: "#fff6dc",                    // star, trace head, tip lights
+          starGlow: "rgba(255,226,160,0.55)",
+          stim: "#a9d8ff",                    // accent colour
+          fireworks: ["#ffe4ae", "#a9d8ff", "#fff6dc", "#ffb8a0"],
+          snow: "#cfe6ff",
+          glow: "rgba(110,150,255,0.9)",      // pool of light under the tree
+          grid: "",                           // faint graticule colour; empty = none
+          page: { bg1: "#050814", bg2: "#0b1230", bgGlow: "#1a2a66", sceneGlow: "rgba(90,140,255,.18)",
+                  ink: "#f7f2e2", edgeRgb: "233,217,166", shadeRgb: "0,0,0", textGlow: "rgba(255,220,120,.30)" }
+        },
+        scope: {
+          label: "Oscilloscope",
+          line: "#7dffb0",
+          lineClear: "rgba(125,255,176,0)",
+          star: "#eafff2",
+          starGlow: "rgba(125,255,176,0.50)",
+          stim: "#ffcf70",
+          fireworks: ["#7dffb0", "#ffcf70", "#eafff2", "#8fe9ff"],
+          snow: "#a6e6c2",
+          glow: "rgba(40,200,120,0.75)",
+          grid: "",                           // was a faint scope graticule; removed on request
+          page: { bg1: "#010904", bg2: "#010904", bgGlow: "#010904", sceneGlow: "rgba(60,220,140,.05)",
+                  ink: "#d9f5e4", edgeRgb: "125,255,176", shadeRgb: "0,0,0", textGlow: "rgba(125,255,176,.28)" }
+        },
+        ink: {
+          label: "Ink on paper",
+          line: "#1d2742",
+          lineClear: "rgba(29,39,66,0)",
+          star: "#c8463a",
+          starGlow: "rgba(200,70,58,0.22)",
+          stim: "#c8463a",
+          fireworks: ["#1d2742", "#c8463a", "#3f6b8f", "#b5842a"],
+          snow: "#8f9bb3",
+          glow: "rgba(29,39,66,0.35)",
+          grid: "",
+          page: { bg1: "#ded6c2", bg2: "#ece5d3", bgGlow: "#f8f4ea", sceneGlow: "rgba(255,255,255,.35)",
+                  ink: "#232a3b", edgeRgb: "70,62,48", shadeRgb: "120,105,75", textGlow: "rgba(29,39,66,0)" }
+        }
+      }
+    };
+    let palette = cardConfig.themes[cardConfig.theme] || cardConfig.themes.goldNavy;
+
+    // Recolour the page and the scene. The canvas reads `palette` every frame, the page reads CSS variables.
+    function applyTheme(name){
+      const theme = cardConfig.themes[name];
+      if(!theme) return;
+      cardConfig.theme = name;
+      palette = theme;
+      const rootStyle = document.documentElement.style;
+      rootStyle.setProperty('--bg1', theme.page.bg1);
+      rootStyle.setProperty('--bg2', theme.page.bg2);
+      rootStyle.setProperty('--bgGlow', theme.page.bgGlow);
+      rootStyle.setProperty('--sceneGlow', theme.page.sceneGlow);
+      rootStyle.setProperty('--ink', theme.page.ink);
+      rootStyle.setProperty('--edgeRgb', theme.page.edgeRgb);
+      rootStyle.setProperty('--shadeRgb', theme.page.shadeRgb);
+      rootStyle.setProperty('--textGlow', theme.page.textGlow);
+      rootStyle.setProperty('--line', theme.line);
+      rootStyle.setProperty('--accent', theme.stim);
+      rootStyle.setProperty('--grid', theme.grid || 'transparent');
+      for(const button of themeButtons) button.classList.toggle('current', button.dataset.theme === name);
+    }
+
+    const themeButtons = [];
+    (function buildThemePicker(){
+      const picker = document.getElementById('themePicker');
+      picker.hidden = !cardConfig.showThemePicker;
+      for(const name of Object.keys(cardConfig.themes)){
+        const theme = cardConfig.themes[name];
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.title = theme.label;
+        button.setAttribute('aria-label', theme.label);
+        button.dataset.theme = name;
+        button.style.background = theme.page.bg2;
+        button.style.color = theme.line;
+        button.addEventListener('click', ()=> applyTheme(name));
+        picker.appendChild(button);
+        themeButtons.push(button);
+      }
+    })();
+    applyTheme(cardConfig.theme);
+
+
+    /**********************
+     * 1) Card open by drag
+     **********************/
+    const cardWrap = document.getElementById('cardWrap');
+    const frontCover = document.getElementById('frontCover');
+    const sceneDiv = document.getElementById('scene');
+    const greetingEl = document.getElementById('greeting');
+    const toastEl = document.getElementById('toast');
+    const giftNoteEl = document.getElementById('giftNote');
+    const giftNoteTagEl = document.getElementById('giftNoteTag');
+    const giftNoteTextEl = document.getElementById('giftNoteText');
+    const giftPagerEl = document.getElementById('giftPager');
+    const giftWriteEl = document.getElementById('giftWrite');
+    const giftComposeEl = document.getElementById('giftCompose');
+    const giftComposeTextEl = document.getElementById('giftComposeText');
+    const giftComposeNameEl = document.getElementById('giftComposeName');
+    const giftComposeCountEl = document.getElementById('giftComposeCount');
+    const giftComposeHintEl = document.getElementById('giftComposeHint');
+    const giftComposeCancelEl = document.getElementById('giftComposeCancel');
+
+    greetingEl.querySelector('.line').textContent = cardConfig.greetingText;
+    greetingEl.querySelector('.signature').textContent = cardConfig.signatureText;
+
+    let openAmount = 0; // 0 closed -> 1 open
+    let isDragging = false;
+    let openAtDragStart = 0;
+    let dragStartY = 0;
+    let dragStartX = 0;
+    let dragStartTime = 0;
+    let dragMoved = 0;
+    let lastTapTime = 0;
+    let dragMode = 'open';      // 'open' = lift/close the cover, 'spin' = turn the tree, 'undecided' = wait for a direction
+    let isSpinning = false;
+    let spinLastX = 0;
+    let spinLastTime = 0;
+
+    const clamp01 = (v)=> Math.max(0, Math.min(1, v));
+    const nowSec = ()=> performance.now() / 1000;
+
+    function applyOpen(amount){
+      openAmount = clamp01(amount);
+
+      const maxDeg = 165;                 // how far the cover flips
+      const deg = openAmount * maxDeg;
+      cardWrap.classList.toggle('isOpen', openAmount > 0.9);    // shows the gift button on the open card
+
+      // flip upward around the X axis
+      frontCover.style.transform = `rotateX(${-deg}deg)`;
+
+      // inside scene fades in as the cover lifts
+      sceneDiv.style.opacity = (openAmount > 0.08)
+        ? clamp01((openAmount - 0.08) / 0.25)
+        : 0;
+
+      // the story inside starts once the card is mostly open and rewinds when it closes
+      if(openAmount >= 0.6 && !story.running) startStory();
+      if(openAmount <= 0.03 && story.running) resetStory();
+    }
+
+    function pointXY(e){
+      const p = e.touches ? e.touches[0] : e;
+      return { x: p.clientX, y: p.clientY };
+    }
+
+    function pointerDown(e){
+      // the gift button, the pager and the writing form handle their own taps
+      if(e.target && e.target.closest && e.target.closest('#giftControls, #giftCompose')) return;
+      const p = pointXY(e);
+      isDragging = true;
+      dragStartY = p.y;
+      dragStartX = p.x;
+      dragStartTime = performance.now();
+      dragMoved = 0;
+      openAtDragStart = openAmount;
+      // on the open card the first few pixels decide: sideways turns the tree, up/down moves the cover
+      dragMode = openAmount > 0.9 ? 'undecided' : 'open';
+      isSpinning = false;
+      if(e.pointerId !== undefined){
+        try{ cardWrap.setPointerCapture(e.pointerId); }catch(err){}
+      }
+    }
+
+    function pointerMove(e){
+      if(!isDragging) return;
+      const p = pointXY(e);
+      const dy = dragStartY - p.y;               // drag up => dy positive => open
+      dragMoved = Math.max(dragMoved, Math.hypot(p.x - dragStartX, p.y - dragStartY));
+
+      if(dragMode === 'undecided'){
+        if(dragMoved < 8) return;
+        if(Math.abs(p.x - dragStartX) > Math.abs(p.y - dragStartY)){
+          dragMode = 'spin';
+          isSpinning = true;
+          spinLastX = p.x;
+          spinLastTime = performance.now();
+          story.spinVelocity = 0;
+        }else{
+          dragMode = 'open';
+          dragStartY = p.y;            // start the cover from where the finger is now, so it does not jump
+        }
+      }
+      if(dragMode === 'spin'){
+        const now = performance.now();
+        spinTreeBy(p.x - spinLastX, (now - spinLastTime) / 1000);
+        if(p.x !== spinLastX){ spinLastX = p.x; spinLastTime = now; }
+        return;
+      }
+
+      const h = cardWrap.getBoundingClientRect().height;
+      const delta = dy / (h * 0.55);
+      applyOpen(openAtDragStart + delta);
+    }
+
+    function pointerUp(){
+      if(!isDragging) return;
+      isDragging = false;
+      unlockAudio();
+      if(dragMode === 'spin'){
+        isSpinning = false;            // the tree keeps turning a moment on its own
+        if(performance.now() - spinLastTime > 120) story.spinVelocity = 0;   // finger rested before lifting
+        return;
+      }
+
+      // a short press without movement on the open card = one manual stim pulse
+      const now = performance.now();
+      const isTap = dragMoved < 7 && (now - dragStartTime) < 350;
+      if(isTap && (now - lastTapTime) > 300){
+        lastTapTime = now;
+        if(openAmount > 0.9){ manualStim(dragStartX, dragStartY); return; }
+        if(openAmount < 0.1){ smoothTo(1, 520); return; }   // a tap on the closed card opens it
+      }
+
+      // snap open or closed
+      const target = (openAmount > 0.5) ? 1 : 0;
+      smoothTo(target, 240);
+    }
+
+    function smoothTo(target, ms=220){
+      const start = openAmount;
+      const t0 = performance.now();
+      function step(t){
+        const k = clamp01((t - t0)/ms);
+        const eased = 1 - Math.pow(1-k, 3);   // easeOutCubic
+        applyOpen(start + (target - start)*eased);
+        if(k < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    cardWrap.addEventListener('pointerdown', pointerDown);
+    window.addEventListener('pointermove', pointerMove, {passive:true});
+    window.addEventListener('pointerup', pointerUp);
+    window.addEventListener('pointercancel', pointerUp);
+
+    // Touch fallback (iOS Safari sometimes prefers touch events)
+    cardWrap.addEventListener('touchstart', pointerDown, {passive:true});
+    window.addEventListener('touchmove', pointerMove, {passive:true});
+    window.addEventListener('touchend', pointerUp, {passive:true});
+
+    function showToast(text, ms=3200){
+      toastEl.textContent = text;
+      toastEl.classList.add('show');
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(()=> toastEl.classList.remove('show'), ms);
+    }
+
+    /**********************
+     * 2) The story inside, drawn on a plain 2D canvas:
+     *    flat rings rise from the foot of the tree, wake into evoked-response waveforms and stack into tiers
+     **********************/
+
+    // One epoch of a stim-evoked response, u in [0, 1):
+    // a sharp stim artifact at u = 0.08, then a damped oscillation that settles back to baseline.
+    function evokedWave(u, artifactWidth){
+      const a = (u - 0.08) / artifactWidth;
+      const b = (u - 0.08 - artifactWidth * 2.1) / (artifactWidth * 1.3);
+      const artifact = Math.exp(-a*a) - 0.30 * Math.exp(-b*b);
+      const v = u - 0.16;
+      const evoked = v > 0
+        ? 0.9 * Math.exp(-v*5.2) * Math.sin(2*Math.PI*2.3*v) * (1 - Math.exp(-v*40))
+        : 0;
+      return artifact + evoked;
+    }
+
+    const lerp = (a, b, k)=> a + (b - a) * k;
+    const smoothstep = (e0, e1, x)=>{
+      const k = clamp01((x - e0) / (e1 - e0));
+      return k*k*(3 - 2*k);
+    };
+    const easeInOutCubic = (k)=> k < 0.5 ? 4*k*k*k : 1 - Math.pow(-2*k + 2, 3) / 2;
+    const easeOutCubic = (k)=> 1 - Math.pow(1 - k, 3);
+    const easeOutBack = (k)=> 1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2);
+    // soft brightness bump after a pulse: quick rise, slow fall
+    const pulseBump = (s)=> s < 0 ? 0 : Math.exp(-s*2.4) * (1 - Math.exp(-s*16));
+
+    const story = {
+      running: false,
+      startTime: 0,        // when the card was opened
+      pulses: [],          // times of taps: each one sends a wave of light up the tree
+      spinOffset: 0,       // rotation added by dragging sideways (radians)
+      spinVelocity: 0,     // rad/s; keeps the tree turning a moment after the finger lifts
+      lastFrameTime: 0,
+      landed: [],          // which tiers have already thrown their landing sparks
+      starLit: false,
+      nextFireworkTime: 0  // when the next unprompted firework goes up
+    };
+
+    const fireworks = [];  // rockets and their bursts, in screen pixels: {x, y, launch, rise, color, coreColor, shards}
+
+    const sparks = [];     // short-lived burst particles: {x, y, z, vx, vy, vz, born, life, size}
+
+    function startStory(){
+      story.running = true;
+      story.startTime = nowSec();
+      story.pulses = [];
+      story.landed = [];
+      story.starLit = false;
+      story.spinOffset = 0;
+      story.spinVelocity = 0;
+      story.nextFireworkTime = 0;
+      sparks.length = 0;
+      fireworks.length = 0;
+      startMusic();
+    }
+
+    function resetStory(){
+      story.running = false;
+      greetingEl.classList.remove('show');
+      hideGiftNote();
+      closeCompose();
+      stopMusic();
+    }
+
+    // called by the drag handler while a finger moves sideways over the open card
+    function spinTreeBy(deltaPixels, deltaSeconds){
+      const delta = -deltaPixels * 0.011;     // dragging right brings the near side of the tree to the right
+      story.spinOffset += delta;
+      if(deltaSeconds > 0.004){
+        story.spinVelocity = 0.7 * story.spinVelocity + 0.3 * (delta / deltaSeconds);
+      }
+    }
+
+    // ----- scene layout (world units; the tree's axis is x = 0, z = 0) -----
+    const tierCount = Math.max(3, cardConfig.tierCount | 0);
+    const groundY = -0.50;           // foot of the trunk
+    const treeBaseY = 0.08;
+    const treeTopY = 1.84;
+    const starY = 2.18;
+    const cameraY = 1.80;
+    const cameraTargetY = 0.90;
+    const fovHalfTan = Math.tan(22.5 * Math.PI / 180);
+    const coneRadius = (h)=> 1.62 * (1 - h) + 0.14;   // rough outline of the tree, h = 0 foot .. 1 star
+
+    // ----- timeline (seconds after opening) -----
+    const firstLaunch = 0.45;
+    const launchGap = 0.36;
+    const launchTime = (i)=> firstLaunch + i * launchGap;   // tier i leaves the foot of the tree
+    const flightSeconds = 1.4;
+    const starTime = launchTime(tierCount - 1) + flightSeconds - 0.30;
+    const greetingTime = starTime + 0.8;
+    const heartbeatPeriod = cardConfig.heartbeatSeconds;    // a wave of light climbs the finished tree this often
+
+    // ----- tiers: each one is a ring-shaped trace that repeats the evoked response around the tree -----
+    const tiers = [];
+    for(let i=0;i<tierCount;i++){
+      const k = i / (tierCount - 1);
+      const radius = 1.50 * (1 - k) + 0.20 * k;
+      const epochs = Math.max(2, Math.round(2 * Math.PI * radius / 1.75));
+      const count = epochs * 110;
+      const wave = new Float32Array(count + 1);
+      for(let j=0;j<=count;j++) wave[j] = evokedWave((epochs * j / count) % 1, 0.02);
+      tiers.push({
+        radius,
+        epochs,
+        count,
+        wave,
+        amp: 0.25 * (0.55 + 0.45 * (1 - k)),
+        y: treeBaseY + k * (treeTopY - treeBaseY),
+        angle0: i * 0.38,          // each tier lags the one below, so the peaks spiral up the tree
+        sx: new Float32Array(count + 1),
+        sy: new Float32Array(count + 1),
+        alpha: new Float32Array(count + 1)
+      });
+    }
+
+    // ----- snow: a few soft flakes, slow, in two depth layers -----
+    const flakes = [];
+    for(let i=0;i<cardConfig.snowCount;i++){
+      flakes.push({
+        x: Math.random(),
+        y: Math.random(),
+        speed: 0.018 + Math.random() * 0.035,
+        size: 0.7 + Math.random() * 1.7,
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.25 + Math.random() * 0.55,
+        front: Math.random() < 0.22
+      });
+    }
+
+    // ----- motes: small lights that spiral slowly up around the tree -----
+    const motes = [];
+    for(let i=0;i<cardConfig.particleCount;i++){
+      motes.push({
+        height: Math.random(),                    // 0 foot .. 1 star, at time 0
+        rise: 0.035 + Math.random() * 0.05,       // heights per second
+        angle: Math.random() * Math.PI * 2,
+        turn: 0.25 + Math.random() * 0.75,        // rad/s around the tree
+        reach: 0.86 + Math.random() * 0.42,       // how far out from the outline it rides
+        size: 1.0 + Math.random() * 1.3,
+        twinkle: Math.random() * Math.PI * 2,
+        bright: Math.random() < 0.35
+      });
+    }
+
+    // ----- canvas + camera -----
+    const sceneCanvas = document.createElement('canvas');
+    sceneDiv.insertBefore(sceneCanvas, sceneDiv.firstChild);
+    const ctx = sceneCanvas.getContext('2d');
+
+    const view = {
+      width: 1, height: 1, pixelRatio: 1,
+      focal: 1, cameraZ: 6, cameraX: 0,
+      pitchSin: 0, pitchCos: 1,
+      lineScale: 1
+    };
+
+    function fitCanvas(){
+      view.width = Math.max(1, sceneDiv.clientWidth);
+      view.height = Math.max(1, sceneDiv.clientHeight);
+      view.pixelRatio = Math.min(self.devicePixelRatio || 1, 2);
+      sceneCanvas.width = Math.round(view.width * view.pixelRatio);
+      sceneCanvas.height = Math.round(view.height * view.pixelRatio);
+      const aspect = view.width / view.height;
+      view.cameraZ = 4.9 * Math.max(1, 0.90 / aspect);   // step back on narrow (phone) cards so the tree fits
+      view.focal = (view.height / 2) / fovHalfTan;
+      const len = Math.hypot(cameraY - cameraTargetY, view.cameraZ);
+      view.pitchSin = (cameraY - cameraTargetY) / len;
+      view.pitchCos = view.cameraZ / len;
+      view.lineScale = Math.max(0.8, Math.min(1.25, view.height / 460));
+    }
+    window.addEventListener('resize', fitCanvas);
+    window.addEventListener('orientationchange', ()=> setTimeout(fitCanvas, 250));
+    if(typeof ResizeObserver !== 'undefined') new ResizeObserver(fitCanvas).observe(sceneDiv);
+    fitCanvas();
+
+    // world -> screen; writes into `projected`
+    const projected = { x: 0, y: 0, depth: 1 };
+    function project(x, y, z){
+      const dx = x - view.cameraX, dy = y - cameraY, dz = z - view.cameraZ;
+      const depth = -dy * view.pitchSin - dz * view.pitchCos;
+      const up = dy * view.pitchCos - dz * view.pitchSin;
+      projected.x = view.width / 2 + dx / depth * view.focal;
+      projected.y = view.height / 2 - up / depth * view.focal;
+      projected.depth = depth;
+    }
+
+    // Stroke a polyline whose opacity varies along its length (near side bright, far side faint).
+    // Points are grouped into runs of similar opacity so the joins stay smooth.
+    const alphaLevels = 6;
+    function strokeFading(xs, ys, alphas, count, lineWidth, glowWidth, glowAlpha, boost){
+      ctx.strokeStyle = palette.line;
+      let runStart = 0;
+      let level = Math.round(alphas[0] * alphaLevels);
+      for(let j=1;j<=count;j++){
+        const next = j < count ? Math.round(alphas[j] * alphaLevels) : -1;
+        if(next === level) continue;
+        const end = Math.min(count - 1, j);       // overlap one point into the next run
+        if(level > 0){
+          const a = level / alphaLevels;
+          ctx.beginPath();
+          ctx.moveTo(xs[runStart], ys[runStart]);
+          for(let q=runStart+1;q<=end;q++) ctx.lineTo(xs[q], ys[q]);
+          if(glowAlpha > 0){
+            ctx.globalAlpha = Math.min(1, a * glowAlpha);
+            ctx.lineWidth = glowWidth;
+            ctx.stroke();
+          }
+          ctx.globalAlpha = Math.min(1, a * boost);
+          ctx.lineWidth = lineWidth;
+          ctx.stroke();
+        }
+        runStart = Math.max(0, j - 1);
+        level = next;
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function softDot(x, y, radius, color, alpha){
+      ctx.fillStyle = color;
+      ctx.globalAlpha = alpha * 0.22;
+      ctx.beginPath(); ctx.arc(x, y, radius * 2.6, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = alpha;
+      ctx.beginPath(); ctx.arc(x, y, radius, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+
+    function drawSnow(t, frontLayer){
+      for(const flake of flakes){
+        if(flake.front !== frontLayer) continue;
+        const fall = (flake.y + t * flake.speed) % 1.08 - 0.04;
+        const drift = Math.sin(t * 0.5 + flake.phase) * 0.012;
+        const size = flake.size * view.lineScale * (frontLayer ? 1.7 : 1);
+        ctx.fillStyle = palette.snow;
+        ctx.globalAlpha = flake.alpha * (frontLayer ? 0.35 : 0.6);
+        ctx.beginPath();
+        ctx.arc((flake.x + drift) * view.width, fall * view.height, size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    // a pool of light at the foot of the tree
+    function drawGroundGlow(strength){
+      project(0, groundY, 0);
+      const cx = projected.x, cy = projected.y;
+      const rx = view.focal / view.cameraZ * 2.1;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(1, 0.16);
+      const g = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+      g.addColorStop(0, palette.glow);
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.globalAlpha = 0.06 + 0.24 * strength;
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(0, 0, rx, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+      ctx.globalAlpha = 1;
+    }
+
+    // motes on the far side are drawn before the tree, the near ones after it
+    function drawMotes(ts, spin, grown, nearSide){
+      for(const mote of motes){
+        const h = (mote.height + ts * mote.rise) % 1;
+        const theta = mote.angle + ts * mote.turn + spin;
+        const sinT = Math.sin(theta);
+        if((sinT >= 0) !== nearSide) continue;
+        const r = coneRadius(h) * mote.reach;
+        project(r * Math.cos(theta), lerp(groundY + 0.15, starY, h), r * sinT);
+        const edgeFade = Math.pow(Math.sin(Math.PI * h), 0.6);            // fades in at the foot, out at the star
+        const grownFade = clamp01((grown - h) / 0.12);                    // only where the tree already stands
+        const twinkle = 0.55 + 0.45 * Math.sin(ts * 2.6 + mote.twinkle);
+        const alpha = edgeFade * grownFade * twinkle * (nearSide ? 0.95 : 0.40);
+        if(alpha < 0.03) continue;
+        softDot(projected.x, projected.y, mote.size * view.lineScale * (nearSide ? 1 : 0.8),
+                mote.bright ? palette.star : palette.line, alpha);
+      }
+    }
+
+    // ----- sparks: short bursts when a tier lands, when the star lights, and on every tap -----
+    function emitRingSparks(tier, spin, t){
+      for(let n=0;n<7;n++){
+        const theta = Math.random() * Math.PI * 2;
+        sparks.push({
+          x: tier.radius * Math.cos(theta), y: tier.y, z: tier.radius * Math.sin(theta),
+          vx: Math.cos(theta) * 0.30, vy: 0.22 + Math.random() * 0.30, vz: Math.sin(theta) * 0.30,
+          born: t, life: 0.8 + Math.random() * 0.5, size: 0.9 + Math.random() * 0.8
+        });
+      }
+    }
+    function emitStarSparks(t, count){
+      for(let n=0;n<count;n++){
+        const theta = Math.random() * Math.PI * 2;
+        const lift = Math.random() * 1.6 - 0.5;
+        const speed = 0.45 + Math.random() * 0.75;
+        const flat = Math.sqrt(Math.max(0, 1 - Math.min(1, lift * lift * 0.4)));
+        sparks.push({
+          x: 0, y: starY, z: 0,
+          vx: Math.cos(theta) * flat * speed, vy: lift * speed * 0.7 + 0.25, vz: Math.sin(theta) * flat * speed,
+          born: t, life: 1.0 + Math.random() * 0.8, size: 0.9 + Math.random() * 1.0
+        });
+      }
+    }
+    function drawSparks(t){
+      for(let n=sparks.length-1;n>=0;n--){
+        const s = sparks[n];
+        const age = t - s.born;
+        if(age < 0) continue;                    // scheduled a moment ahead (a gift's lid is still coming off)
+        if(age >= s.life){ sparks.splice(n, 1); continue; }
+        const fade = Math.pow(1 - age / s.life, 1.5);
+        project(s.x + s.vx * age, s.y + s.vy * age - 0.45 * age * age, s.z + s.vz * age);   // gentle gravity
+        softDot(projected.x, projected.y, s.size * view.lineScale, palette.star, fade);
+      }
+    }
+
+    // ----- fireworks: a rocket climbs, then bursts into three rings of bright falling streaks with glitter at the tips -----
+    function launchFirework(launchAt, x, y, sizeScale){
+      if(fireworks.length >= 8) fireworks.shift();
+      const colors = palette.fireworks;
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      let coreColor = colors[Math.floor(Math.random() * colors.length)];
+      if(coreColor === color) coreColor = colors[(colors.indexOf(color) + 1) % colors.length];
+      const shards = [];
+      const outer = 54, middle = 30, inner = 16;
+      const turn = Math.random() * Math.PI * 2;
+      for(let n=0;n<outer;n++){
+        shards.push({ angle: turn + n / outer * Math.PI * 2 + (Math.random() - 0.5) * 0.10,
+                      speed: 0.88 + Math.random() * 0.24, life: 1.30 + Math.random() * 0.50, core: false,
+                      twinkle: Math.random() * Math.PI * 2 });
+      }
+      for(let n=0;n<middle;n++){
+        shards.push({ angle: turn + n / middle * Math.PI * 2 + (Math.random() - 0.5) * 0.16,
+                      speed: 0.58 + Math.random() * 0.16, life: 1.15 + Math.random() * 0.40, core: n % 2 === 0,
+                      twinkle: Math.random() * Math.PI * 2 });
+      }
+      for(let n=0;n<inner;n++){
+        shards.push({ angle: turn + n / inner * Math.PI * 2 + (Math.random() - 0.5) * 0.2,
+                      speed: 0.30 + Math.random() * 0.12, life: 0.95 + Math.random() * 0.35, core: true,
+                      twinkle: Math.random() * Math.PI * 2 });
+      }
+      fireworks.push({ x, y, launch: launchAt, rise: 0.55 + Math.random() * 0.25, color, coreColor, shards,
+                       size: (sizeScale || 1) * (0.88 + Math.random() * 0.22) });
+    }
+
+    function launchRandomFirework(launchAt, sizeScale, wantedSide){
+      // to the sides of the tree and above it, away from the greeting
+      const side = wantedSide || (Math.random() < 0.5 ? -1 : 1);
+      const x = view.width * (0.5 + side * (0.14 + Math.random() * 0.26));
+      const y = view.height * (0.14 + Math.random() * 0.30);
+      launchFirework(launchAt, x, y, sizeScale);
+    }
+
+    function drawFireworks(t){
+      // sizes follow the card: its height on a wide card, its width on a tall phone card
+      const unit = Math.min(view.height, view.width);
+      const drag = 2.1;
+      const trailSeconds = 0.17;
+      ctx.lineCap = 'round';
+      for(let n=fireworks.length-1;n>=0;n--){
+        const fw = fireworks[n];
+        const sinceLaunch = t - fw.launch;
+        if(sinceLaunch < 0) continue;
+        if(sinceLaunch < fw.rise){
+          // rocket: a bright streak easing up to the burst point
+          const k = easeOutCubic(sinceLaunch / fw.rise);
+          const y = lerp(view.height + 8, fw.y, k);
+          const tail = Math.min(0.10 * unit, (view.height - y) * 0.6) * (1 - k * 0.6);
+          ctx.strokeStyle = fw.color;
+          ctx.globalAlpha = 0.28;
+          ctx.lineWidth = 5.5 * view.lineScale;
+          ctx.beginPath(); ctx.moveTo(fw.x, y + tail); ctx.lineTo(fw.x, y); ctx.stroke();
+          ctx.globalAlpha = 0.95;
+          ctx.lineWidth = 2.2 * view.lineScale;
+          ctx.beginPath(); ctx.moveTo(fw.x, y + tail); ctx.lineTo(fw.x, y); ctx.stroke();
+          continue;
+        }
+        const age = sinceLaunch - fw.rise;
+        if(age > 1.9){ fireworks.splice(n, 1); continue; }
+        const reachScale = 0.64 * unit * fw.size;
+        // flash at the burst point, then a soft halo that follows the ring outward
+        if(age < 0.30){
+          const flash = 1 - age / 0.30;
+          const radius = (0.10 + 0.10 * (age / 0.30)) * unit * fw.size;
+          const g = ctx.createRadialGradient(fw.x, fw.y, 0, fw.x, fw.y, radius);
+          g.addColorStop(0, '#ffffff');
+          g.addColorStop(0.35, fw.coreColor);
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.globalAlpha = 0.85 * flash;
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(fw.x, fw.y, radius, 0, Math.PI * 2); ctx.fill();
+        }
+        const reachNow = (1 - Math.exp(-drag * age)) / drag;
+        const before = Math.max(0, age - trailSeconds);
+        const reachBefore = (1 - Math.exp(-drag * before)) / drag;
+        const fallNow = 0.075 * unit * fw.size * age * age;
+        const fallBefore = 0.075 * unit * fw.size * before * before;
+        // two passes: a wide dim stroke for the glow, then the bright streak on top
+        for(let pass=0;pass<2;pass++){
+          for(const shard of fw.shards){
+            if(age >= shard.life) continue;
+            const fade = Math.pow(1 - age / shard.life, 1.05);
+            const speed = shard.speed * reachScale;
+            const cosA = Math.cos(shard.angle), sinA = Math.sin(shard.angle);
+            const headX = fw.x + cosA * speed * reachNow;
+            const headY = fw.y + sinA * speed * reachNow + fallNow;
+            ctx.strokeStyle = shard.core ? fw.coreColor : fw.color;
+            if(pass === 0){
+              ctx.globalAlpha = 0.16 * fade;
+              ctx.lineWidth = (shard.core ? 4.6 : 6.0) * view.lineScale;
+            }else{
+              ctx.globalAlpha = Math.min(1, fade * 1.25);
+              ctx.lineWidth = (shard.core ? 1.8 : 2.4) * view.lineScale;
+            }
+            ctx.beginPath();
+            ctx.moveTo(fw.x + cosA * speed * reachBefore, fw.y + sinA * speed * reachBefore + fallBefore);
+            ctx.lineTo(headX, headY);
+            ctx.stroke();
+            if(pass === 1 && age > 0.35){
+              // glitter: the tip of each streak flickers as it falls
+              const flicker = 0.5 + 0.5 * Math.sin(t * 26 + shard.twinkle);
+              if(flicker > 0.55){
+                ctx.globalAlpha = Math.min(1, fade * 1.3) * flicker;
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath(); ctx.arc(headX, headY, 1.5 * view.lineScale, 0, Math.PI * 2); ctx.fill();
+              }
+            }
+          }
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    // ----- gifts under the tree: line-drawn boxes on the ground in front of the trunk; a tap opens one -----
+    // Each box is one message. They come from three places: the list in cardConfig.gifts, the shared wall
+    // online (when it is set up), and gifts written on this device that are not on the wall.
+    const wall = cardConfig.giftWall || {};
+    const maxMessageLength = Math.max(1, wall.maxMessageLength || 140);
+    const maxNameLength = Math.max(0, wall.maxNameLength || 20);
+    const boxesOnScreen = Math.max(1, Math.min(18, wall.boxesOnScreen || 15));
+    const wallOnline = !!(wall.supabaseUrl && wall.supabaseKey && typeof fetch === 'function');
+    const localGiftsKey = 'xmasCard2026.gifts';
+
+    const cleanText = (value, limit)=> (typeof value === 'string' ? value : '').replace(/\r/g, '').trim().slice(0, limit);
+    const giftStore = {
+      seeds: (cardConfig.gifts || []).map((entry, n)=> ({
+        id: 'seed' + n, text: cleanText(entry && entry.message, 2000), name: cleanText(entry && entry.tag, 60)
+      })).filter((item)=> item.text),
+      cloud: [],             // gifts on the shared wall, oldest first
+      local: [],             // gifts written here that are not on the wall
+      page: 0,               // 0 shows the newest boxes
+      posting: 0, loading: false,
+      nextRefresh: 0,        // when the open card next asks the wall for news
+      lastWrapTime: -1e9
+    };
+    try{
+      const saved = JSON.parse(self.localStorage.getItem(localGiftsKey) || '[]');
+      if(Array.isArray(saved)){
+        saved.slice(-40).forEach((entry, n)=>{
+          const text = cleanText(entry && entry.text, maxMessageLength);
+          if(text) giftStore.local.push({ id: 'old' + n, text, name: cleanText(entry && entry.name, maxNameLength) });
+        });
+      }
+    }catch(err){}
+    function saveLocalGifts(){
+      try{
+        self.localStorage.setItem(localGiftsKey, JSON.stringify(giftStore.local.slice(-40).map((item)=> ({ text: item.text, name: item.name }))));
+      }catch(err){}     // private windows and embedded pages may have no storage: the gift then lasts until the page closes
+    }
+
+    const gifts = [];                  // the boxes under the tree right now (one page of the list)
+    const giftById = new Map();
+    const openedGiftIds = new Set();
+    let giftDrawOrder = [];            // indices into gifts, far ones first
+    let giftLayoutAspect = -1;
+    let giftLastDrawTime = 0;
+    const giftTime = (gift)=> starTime + 1.3 + gift.landRank * (gifts.length > 8 ? 0.09 : 0.16);   // they land one after another
+
+    function hashOf(text){
+      let hash = 2166136261;
+      for(let n=0;n<text.length;n++){ hash ^= text.charCodeAt(n); hash = Math.imul(hash, 16777619); }
+      return hash >>> 0;
+    }
+    // a box keeps the same size, turn and colours for as long as its message exists
+    function makeGift(item){
+      const hash = hashOf(item.id + '|' + item.text);
+      const size = 0.25 + 0.02 * (hash % 3);
+      return {
+        id: item.id, tag: item.name, message: item.text,
+        x: 0, z: 0, targetX: 0, targetZ: 0, row: 0, placed: false,
+        width: size, depth: size * (0.82 + 0.09 * ((hash >>> 3) % 3)), height: size * (0.78 + 0.08 * ((hash >>> 6) % 4)),
+        yaw: ((hash >>> 9) % 90) / 100 - 0.45,
+        colorIndex: (hash >>> 16) % 4, hopSeed: ((hash >>> 20) % 100) / 100,
+        opened: openedGiftIds.has(item.id), openedAt: -1e9,
+        bornAt: -1,            // set when the box is dropped in while the card is open
+        landed: true,
+        landRank: 0, appear: 0, screenX: 0, screenY: 0, hitRadius: 0
+      };
+    }
+
+    const allGiftItems = ()=> giftStore.seeds.concat(giftStore.cloud, giftStore.local);
+    const giftPageCount = ()=> Math.max(1, Math.ceil(allGiftItems().length / boxesOnScreen));
+
+    // bring the boxes under the tree in line with the list: new messages get a box, vanished ones lose theirs
+    function syncPile(){
+      const all = allGiftItems();
+      giftStore.page = Math.max(0, Math.min(giftStore.page, giftPageCount() - 1));
+      const end = all.length - giftStore.page * boxesOnScreen;
+      const visible = all.slice(Math.max(0, end - boxesOnScreen), end);
+      const wanted = new Set(visible.map((item)=> item.id));
+      for(const id of Array.from(giftById.keys())) if(!wanted.has(id)) giftById.delete(id);
+      const fresh = [];
+      gifts.length = 0;
+      for(const item of visible){
+        let gift = giftById.get(item.id);
+        if(!gift){ gift = makeGift(item); giftById.set(item.id, gift); fresh.push(gift); }
+        gifts.push(gift);
+      }
+      layoutGifts();
+      // boxes that arrive while the card is open drop in from above, one after another
+      if(story.running){
+        const now = nowSec();
+        fresh.sort((a, b)=> a.landRank - b.landRank).forEach((gift, n)=>{ gift.bornAt = now + n * 0.07; gift.landed = false; });
+      }
+      if(giftNote.visible && gifts.indexOf(giftNote.gift) < 0) hideGiftNote();
+      const pages = giftPageCount();
+      giftPagerEl.hidden = pages <= 1;
+      giftPagerEl.textContent = (giftStore.page + 1) + '/' + pages;
+    }
+
+    // The pile: up to three rows across the front of the tree, the back row nearest the trunk. Each row is
+    // centred, and a longer row in front of a shorter one staggers them so every box can be seen and tapped.
+    // A tall phone card has more room below the tree, so the rows spread further apart there.
+    function layoutGifts(){
+      giftLayoutAspect = view.width / view.height;
+      const count = gifts.length;
+      const rowCount = count <= 4 ? 1 : count <= 9 ? 2 : 3;
+      const sizes = [];
+      for(let r=0;r<rowCount;r++) sizes.push(Math.floor(count / rowCount) + (r < count % rowCount ? 1 : 0));
+      if(rowCount > 1 && sizes[0] === sizes[rowCount - 1] && sizes[rowCount - 1] > 1){ sizes[0]++; sizes[rowCount - 1]--; }
+      const tallCard = giftLayoutAspect < 0.9;
+      const frontZ = tallCard ? 1.50 : 1.15;
+      const rowGap = tallCard ? 0.62 : 0.50;
+      let index = 0;
+      for(let r=0;r<rowCount;r++){
+        const step = Math.min((tallCard ? 0.46 : 0.50) + 0.06 * r, 2.7 / Math.max(1, sizes[r] - 1));   // narrower on a phone so the ends stay on the card
+        for(let n=0;n<sizes[r];n++){
+          const gift = gifts[index++];
+          gift.row = r;
+          gift.targetX = (n - (sizes[r] - 1) / 2) * step + 0.03 * Math.sin(index * 2.4);
+          gift.targetZ = frontZ - r * rowGap + 0.04 * Math.cos(index * 1.7);
+          if(!gift.placed){ gift.x = gift.targetX; gift.z = gift.targetZ; gift.placed = true; }
+        }
+      }
+      giftDrawOrder = gifts.map((gift, n)=> n).sort((a, b)=> gifts[a].targetZ - gifts[b].targetZ);
+      giftDrawOrder.forEach((giftIndex, rank)=>{ gifts[giftIndex].landRank = rank; });
+    }
+
+    // ----- the shared wall (Supabase's REST interface, called with plain fetch) -----
+    const wallEndpoint = ()=> String(wall.supabaseUrl).replace(/\/+$/, '') + '/rest/v1/' + encodeURIComponent(wall.table || 'gifts');
+    function wallHeaders(extra){
+      const headers = Object.assign({ apikey: wall.supabaseKey }, extra);
+      if(/^eyJ/.test(wall.supabaseKey)) headers.Authorization = 'Bearer ' + wall.supabaseKey;   // legacy anon keys go on both
+      return headers;
+    }
+    function wallItem(row){
+      if(!row || (typeof row.id !== 'number' && typeof row.id !== 'string')) return null;
+      const text = cleanText(row.message, maxMessageLength);
+      return text ? { id: 'wall' + row.id, text, name: cleanText(row.sender, maxNameLength) } : null;
+    }
+    function refreshWall(){
+      if(!wallOnline || giftStore.loading || giftStore.posting > 0) return;
+      giftStore.loading = true;
+      fetch(wallEndpoint() + '?select=id,message,sender&order=id.desc&limit=200', { headers: wallHeaders() })
+        .then((response)=> response.ok ? response.json() : Promise.reject(new Error('HTTP ' + response.status)))
+        .then((rows)=>{
+          if(giftStore.posting > 0 || !Array.isArray(rows)) return;      // a gift is on its way up: take the next round
+          giftStore.cloud = rows.map(wallItem).filter(Boolean).reverse();
+          syncPile();
+        })
+        .catch((err)=>{ console.warn('gift wall: could not read', err); })
+        .then(()=>{ giftStore.loading = false; });
+    }
+
+    // wrap a message: the box appears at once; with the wall set up it is then saved there for everyone
+    function addGift(text, name){
+      const item = { id: 'mine' + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36), text, name };
+      giftStore.local.push(item);
+      saveLocalGifts();
+      giftStore.page = 0;
+      syncPile();
+      if(!wallOnline) return item;
+      giftStore.posting++;
+      fetch(wallEndpoint(), {
+        method: 'POST',
+        headers: wallHeaders({ 'Content-Type': 'application/json', Prefer: 'return=representation' }),
+        body: JSON.stringify({ message: text, sender: name || null })
+      })
+        .then((response)=> response.ok ? response.json() : Promise.reject(new Error('HTTP ' + response.status)))
+        .then((rows)=>{
+          const saved = wallItem(Array.isArray(rows) ? rows[0] : rows);
+          if(!saved) throw new Error('unexpected answer');
+          // the box under the tree now stands for the saved row
+          giftStore.local = giftStore.local.filter((entry)=> entry !== item);
+          saveLocalGifts();
+          giftStore.cloud.push(saved);
+          const gift = giftById.get(item.id);
+          if(gift){ giftById.delete(item.id); gift.id = saved.id; giftById.set(saved.id, gift); }
+          if(openedGiftIds.has(item.id)) openedGiftIds.add(saved.id);
+          syncPile();
+        })
+        .catch((err)=>{
+          console.warn('gift wall: could not save', err);
+          showToast('Could not reach the gift wall. This gift stays on your device.', 4200);
+        })
+        .then(()=>{ giftStore.posting--; giftStore.nextRefresh = nowSec() + 5; });
+      return item;
+    }
+
+    // ----- the writing form -----
+    const compose = { open: false };
+    function updateComposeCount(){
+      const length = (giftComposeTextEl.value || '').length;
+      giftComposeCountEl.textContent = length + '/' + maxMessageLength;
+    }
+    function openCompose(){
+      if(!story.running) return;
+      hideGiftNote();
+      compose.open = true;
+      giftComposeEl.classList.add('show');
+      updateComposeCount();
+      try{ giftComposeTextEl.focus({ preventScroll: true }); }catch(err){}
+    }
+    function closeCompose(){
+      if(!compose.open) return;
+      compose.open = false;
+      giftComposeEl.classList.remove('show');
+      try{ giftComposeTextEl.blur(); giftComposeNameEl.blur(); }catch(err){}
+    }
+    function submitCompose(){
+      const text = cleanText(giftComposeTextEl.value, maxMessageLength);
+      const name = cleanText(giftComposeNameEl.value, maxNameLength).replace(/\n/g, ' ');
+      if(!text){
+        giftComposeEl.classList.remove('nudge');
+        void giftComposeEl.offsetWidth;                  // restart the little shake
+        giftComposeEl.classList.add('nudge');
+        return;
+      }
+      const wait = (wall.secondsBetweenGifts || 0) - (nowSec() - giftStore.lastWrapTime);
+      if(wait > 0){ showToast('One at a time: ' + Math.ceil(wait) + ' s until the next gift.', 2400); return; }
+      giftStore.lastWrapTime = nowSec();
+      addGift(text, name);
+      giftComposeTextEl.value = '';
+      closeCompose();
+    }
+    giftComposeTextEl.maxLength = maxMessageLength;
+    giftComposeNameEl.maxLength = maxNameLength;
+    giftComposeHintEl.textContent = wallOnline ? 'Everyone who opens this card can read it.' : 'Stays on this device.';
+    giftWriteEl.addEventListener('click', ()=>{ unlockAudio(); if(compose.open) closeCompose(); else openCompose(); });
+    giftPagerEl.addEventListener('click', ()=>{
+      hideGiftNote();
+      giftStore.page = (giftStore.page + 1) % giftPageCount();
+      syncPile();
+    });
+    giftComposeCancelEl.addEventListener('click', closeCompose);
+    giftComposeTextEl.addEventListener('input', updateComposeCount);
+    giftComposeEl.addEventListener('submit', (e)=>{ e.preventDefault(); submitCompose(); });
+
+    const giftNote = { visible: false, showAt: -1, gift: null };
+    const giftCorners = [];                      // 8 projected corners: {x, y, depth}
+    for(let n=0;n<8;n++) giftCorners.push({ x: 0, y: 0, depth: 1 });
+    const giftLid = [{ x: 0, y: 0 }, { x: 0, y: 0 }, { x: 0, y: 0 }, { x: 0, y: 0 }];
+
+    function showGiftNote(gift){
+      giftNote.gift = gift;
+      giftNoteTagEl.textContent = gift.tag;
+      giftNoteTextEl.textContent = gift.message;
+      giftNoteEl.classList.add('show');
+      giftNote.visible = true;
+      giftNote.showAt = -1;
+    }
+    function hideGiftNote(){
+      giftNoteEl.classList.remove('show');
+      giftNote.visible = false;
+      giftNote.showAt = -1;
+    }
+
+    // which gift is under this point of the card (null for none); the closest centre wins where two overlap
+    function giftAt(x, y){
+      let found = null, best = Infinity;
+      for(const gift of gifts){
+        if(gift.appear < 0.6) continue;
+        const distance = Math.hypot(x - gift.screenX, y - gift.screenY);
+        if(distance <= gift.hitRadius && distance < best){ best = distance; found = gift; }
+      }
+      return found;
+    }
+
+    function giftSparks(gift, t, count){
+      for(let n=0;n<count;n++){
+        const theta = Math.random() * Math.PI * 2;
+        const speed = 0.15 + Math.random() * 0.35;
+        sparks.push({
+          x: gift.x, y: groundY + gift.height * (1 + 0.16 * gift.row), z: gift.z,
+          vx: Math.cos(theta) * speed, vy: 0.55 + Math.random() * 0.55, vz: Math.sin(theta) * speed,
+          born: t, life: 0.8 + Math.random() * 0.6, size: 1.0 + Math.random() * 1.0
+        });
+      }
+    }
+
+    function openGift(gift, t){
+      giftNote.gift = gift;
+      if(gift.opened && t - gift.openedAt > 0.6){ showGiftNote(gift); return; }     // already unwrapped: just read it again
+      if(gift.opened) return;
+      gift.opened = true;
+      gift.openedAt = t;
+      openedGiftIds.add(gift.id);
+      giftNote.showAt = t + 0.5;                          // the note follows once the lid is off
+      giftSparks(gift, t + 0.12, 18);
+    }
+
+    function openNextGift(){
+      if(!story.running) return;
+      if(giftNote.visible){ hideGiftNote(); return; }
+      const gift = gifts.find((candidate)=> !candidate.opened && candidate.appear >= 0.6);
+      if(gift) openGift(gift, nowSec());
+    }
+
+    syncPile();        // boxes for the listed gifts and the ones kept on this device
+
+    function strokeQuad(a, b, c, d, fillStyle, fillAlpha, strokeStyle, strokeAlpha, lineWidth){
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.lineTo(c.x, c.y); ctx.lineTo(d.x, d.y); ctx.closePath();
+      if(fillAlpha > 0){ ctx.globalAlpha = fillAlpha; ctx.fillStyle = fillStyle; ctx.fill(); }
+      ctx.globalAlpha = strokeAlpha; ctx.strokeStyle = strokeStyle; ctx.lineWidth = lineWidth; ctx.stroke();
+    }
+    function ribbonLine(a, b, c, d, color, alpha, lineWidth){
+      // from the middle of edge a-b to the middle of edge c-d
+      ctx.globalAlpha = alpha; ctx.strokeStyle = color; ctx.lineWidth = lineWidth;
+      ctx.beginPath();
+      ctx.moveTo((a.x + b.x) / 2, (a.y + b.y) / 2);
+      ctx.lineTo((c.x + d.x) / 2, (c.y + d.y) / 2);
+      ctx.stroke();
+    }
+
+    function drawGifts(t, ts){
+      if(wallOnline && t >= giftStore.nextRefresh){
+        giftStore.nextRefresh = t + Math.max(5, wall.refreshSeconds || 20);
+        refreshWall();
+      }
+      const slide = Math.min(1, Math.max(0, t - giftLastDrawTime) * 7);     // boxes glide to a new place in the pile
+      giftLastDrawTime = t;
+      if(!gifts.length) return;
+      if(Math.abs(view.width / view.height - giftLayoutAspect) > 0.001) layoutGifts();
+      if(giftNote.showAt >= 0 && t >= giftNote.showAt){
+        if(gifts.indexOf(giftNote.gift) >= 0) showGiftNote(giftNote.gift); else giftNote.showAt = -1;
+      }
+      const pageFill = cardConfig.themes[cardConfig.theme].page.bg2;
+      const colors = palette.fireworks;
+      for(const index of giftDrawOrder){
+        const gift = gifts[index];
+        gift.x += (gift.targetX - gift.x) * slide;
+        gift.z += (gift.targetZ - gift.z) * slide;
+        // listed boxes land with the story; one wrapped or received while the card is open drops in when it arrives
+        const dropped = gift.bornAt >= 0;
+        const arriveK = dropped ? (t - gift.bornAt) / 0.55 : 1;
+        gift.appear = clamp01(Math.min((ts - giftTime(gift)) / 0.5, arriveK));
+        if(gift.appear <= 0) continue;
+        if(!gift.landed && gift.appear >= 1){ gift.landed = true; giftSparks(gift, t, 12); }
+        const scale = dropped ? 0.6 + 0.4 * easeOutBack(gift.appear) : easeOutBack(gift.appear);
+        const color = colors[gift.colorIndex % colors.length];
+        const ribbon = colors[(gift.colorIndex + 1) % colors.length];
+        const openAge = gift.opened ? t - gift.openedAt : -1;
+
+        // unopened gifts give a small hop now and then; an opening one shakes first
+        let hop = Math.pow(1 - gift.appear, 2) * (dropped ? 1.5 : 0.35);
+        let yaw = gift.yaw;
+        if(!gift.opened){
+          const phase = (t * 0.2 + gift.hopSeed) % 1;
+          if(phase < 0.10){
+            hop += Math.sin(phase / 0.10 * Math.PI) * 0.07;
+            yaw += Math.sin(phase / 0.10 * Math.PI * 2) * 0.10;
+          }
+        }else if(openAge < 0.2){
+          yaw += Math.sin(openAge * 70) * 0.10 * (1 - openAge / 0.2);
+        }
+
+        const halfW = gift.width * scale / 2, halfD = gift.depth * scale / 2;
+        const tall = gift.height * (1 + 0.16 * gift.row) * scale;       // rows further back stand a little taller
+        const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+        for(let n=0;n<8;n++){
+          const localX = (n & 1 ? halfW : -halfW), localZ = (n & 2 ? halfD : -halfD);
+          project(gift.x + localX * cosY + localZ * sinY, groundY + hop + (n & 4 ? tall : 0), gift.z - localX * sinY + localZ * cosY);
+          giftCorners[n].x = projected.x; giftCorners[n].y = projected.y; giftCorners[n].depth = projected.depth;
+        }
+        const c = giftCorners;
+        const bodyAlpha = gift.opened ? lerp(1, 0.62, clamp01(openAge / 0.8)) : 1;
+        const edge = 1.4 * view.lineScale;
+
+        // remember where it is on the card, for taps
+        project(gift.x, groundY + hop + tall / 2, gift.z);
+        gift.screenX = projected.x; gift.screenY = projected.y;
+        gift.hitRadius = Math.max(22, view.focal / projected.depth * gift.width * 0.85);
+
+        // the four walls, far ones first (corner numbering: bit 0 = x side, bit 1 = z side, bit 2 = top)
+        const walls = [[0, 1, 5, 4], [1, 3, 7, 5], [3, 2, 6, 7], [2, 0, 4, 6]];
+        walls.sort((p, q)=> (c[q[0]].depth + c[q[1]].depth) - (c[p[0]].depth + c[p[1]].depth));
+        const lidOff = gift.opened && openAge > 0.12;
+        for(let w=0;w<4;w++){
+          if(w === 2 && lidOff){
+            // light spilling out of the open box, between the far walls and the near ones
+            const glow = 0.55 + 0.20 * Math.sin(t * 2.4 + index);
+            softDot((c[4].x + c[7].x) / 2, (c[4].y + c[7].y) / 2, 5.0 * view.lineScale, ribbon, glow * clamp01((openAge - 0.12) / 0.3));
+          }
+          const wall = walls[w];
+          strokeQuad(c[wall[0]], c[wall[1]], c[wall[2]], c[wall[3]], pageFill, 0.94, color, bodyAlpha, edge);
+          ctx.globalAlpha = 0.10 * bodyAlpha; ctx.fillStyle = color; ctx.fill();
+          ribbonLine(c[wall[0]], c[wall[1]], c[wall[2]], c[wall[3]], ribbon, bodyAlpha, edge * 1.25);
+        }
+
+        // the lid: sits on top until the gift is opened, then pops up, tips over and fades
+        const lidK = lidOff ? clamp01((openAge - 0.12) / 0.7) : 0;
+        if(lidK < 1){
+          const rise = easeOutCubic(lidK) * 0.62;
+          const tip = lidK * 0.9;
+          const order = [4, 5, 7, 6];
+          for(let n=0;n<4;n++){
+            const corner = order[n];
+            const localX = (corner & 1 ? halfW : -halfW) * 1.08, localZ = (corner & 2 ? halfD : -halfD) * 1.08;
+            project(gift.x + localX * cosY + localZ * sinY,
+                    groundY + hop + tall + rise + localX * Math.sin(tip) * 0.6,
+                    gift.z - localX * sinY + localZ * cosY);
+            giftLid[n].x = projected.x; giftLid[n].y = projected.y;
+          }
+          const lidAlpha = 1 - lidK;
+          strokeQuad(giftLid[0], giftLid[1], giftLid[2], giftLid[3], pageFill, 0.94 * lidAlpha, color, lidAlpha, edge);
+          ctx.globalAlpha = 0.14 * lidAlpha; ctx.fillStyle = color; ctx.fill();
+          ribbonLine(giftLid[0], giftLid[1], giftLid[2], giftLid[3], ribbon, lidAlpha, edge * 1.25);
+          ribbonLine(giftLid[1], giftLid[2], giftLid[3], giftLid[0], ribbon, lidAlpha, edge * 1.25);
+          // bow: two small loops and a knot at the middle of the lid
+          const bowX = (giftLid[0].x + giftLid[2].x) / 2, bowY = (giftLid[0].y + giftLid[2].y) / 2;
+          const loop = Math.max(4, Math.hypot(giftLid[1].x - giftLid[0].x, giftLid[1].y - giftLid[0].y) * 0.26);
+          ctx.globalAlpha = lidAlpha; ctx.strokeStyle = ribbon; ctx.lineWidth = edge * 1.1;
+          for(const side of [-1, 1]){
+            ctx.beginPath();
+            ctx.ellipse(bowX + side * loop * 0.62, bowY - loop * 0.55, loop * 0.62, loop * 0.34, side * 0.55, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          softDot(bowX, bowY - loop * 0.2, 1.6 * view.lineScale, ribbon, lidAlpha);
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    // ----- tree topper: a solid five-point star (two shallow pyramids back to back), lit and turning in 3D -----
+    const starPoints = [];                       // unit star: 10 rim points, then the front and back peaks
+    for(let index=0;index<10;index++){
+      const radius = index % 2 === 0 ? 1 : 0.44;
+      starPoints.push([Math.sin(index * Math.PI / 5) * radius, Math.cos(index * Math.PI / 5) * radius, 0]);
+    }
+    starPoints.push([0, 0, 0.40], [0, 0, -0.40]);
+    const starFaces = [];                        // 10 faces on the front, 10 on the back
+    for(let index=0;index<10;index++){
+      starFaces.push([10, index, (index + 1) % 10]);
+      starFaces.push([11, (index + 1) % 10, index]);
+    }
+    const starWorld = starPoints.map(()=> [0, 0, 0]);
+    const starScreen = starPoints.map(()=> [0, 0, 0]);
+    const starLight = (()=>{ const v = [-0.45, 0.65, 0.62]; const len = Math.hypot(v[0], v[1], v[2]); return v.map(c => c / len); })();
+
+    // off-screen bitmap the star is painted into (sized on first use)
+    const starBitmap = { canvas: document.createElement('canvas'), context: null, image: null, depth: null, dim: 0 };
+    starBitmap.context = starBitmap.canvas.getContext('2d');
+
+    const rgbCache = {};
+    function rgbOf(hex){
+      if(!rgbCache[hex]){
+        const n = parseInt(hex.slice(1), 16);
+        rgbCache[hex] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+      }
+      return rgbCache[hex];
+    }
+
+    function drawStar(t, appear, glow, spin){
+      const centerY = starY + 0.05;
+      project(0, centerY, 0);
+      const cx = projected.x, cy = projected.y;
+      const worldSize = 0.23 * easeOutBack(appear) * (1 + 0.03 * Math.sin(t * 2.1) + 0.12 * glow);
+      const size = view.focal / view.cameraZ * worldSize;     // size on screen, for the halo and rays
+      if(size <= 0.2) return;
+
+      // halo
+      const halo = ctx.createRadialGradient(cx, cy, 0, cx, cy, size * 2.8);
+      halo.addColorStop(0, palette.starGlow);
+      halo.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.globalAlpha = appear * (0.50 + 0.35 * glow);
+      ctx.fillStyle = halo;
+      ctx.beginPath(); ctx.arc(cx, cy, size * 2.8, 0, Math.PI * 2); ctx.fill();
+
+      // turn the solid about its vertical axis the same way round as the tree (the tree's own angle plus a slow
+      // extra drift, so a drag moves both together), lean it slightly, then project
+      const turn = spin + t * 0.33;
+      const lean = 0.20 + 0.06 * Math.sin(t * 0.9);
+      const cosT = Math.cos(turn), sinT = Math.sin(turn);
+      const cosL = Math.cos(lean), sinL = Math.sin(lean);
+      for(let n=0;n<starPoints.length;n++){
+        const p = starPoints[n];
+        const x1 = p[0] * cosT - p[2] * sinT;     // same sense as the tiers: x = r*cos(theta), z = r*sin(theta)
+        const z1 = p[0] * sinT + p[2] * cosT;
+        const y2 = p[1] * cosL - z1 * sinL;
+        const z2 = p[1] * sinL + z1 * cosL;
+        const w = starWorld[n];
+        w[0] = x1 * worldSize; w[1] = centerY + y2 * worldSize; w[2] = z2 * worldSize;
+        project(w[0], w[1], w[2]);
+        const sc = starScreen[n];
+        sc[0] = projected.x; sc[1] = projected.y; sc[2] = projected.depth;
+      }
+
+      // Light every face that is turned toward the camera and paint it into a small off-screen bitmap
+      // with a per-pixel depth test, so near faces always cover far ones, at every angle.
+      const dark = rgbOf(palette.line), bright = rgbOf(palette.star);
+      const sampling = view.pixelRatio * 2;                       // 2x2 samples per screen pixel smooths the edges
+      const half = Math.min(200, Math.ceil(size * 1.12 * sampling) + 3);
+      const dim = half * 2;
+      if(starBitmap.dim !== dim){
+        starBitmap.dim = dim;
+        starBitmap.canvas.width = dim;
+        starBitmap.canvas.height = dim;
+        starBitmap.image = starBitmap.context.createImageData(dim, dim);
+        starBitmap.depth = new Float32Array(dim * dim);
+      }
+      const pixels = starBitmap.image.data;
+      pixels.fill(0);
+      starBitmap.depth.fill(Infinity);
+      for(const face of starFaces){
+        const a = starWorld[face[0]], b = starWorld[face[1]], c = starWorld[face[2]];
+        let nx = (b[1]-a[1])*(c[2]-a[2]) - (b[2]-a[2])*(c[1]-a[1]);
+        let ny = (b[2]-a[2])*(c[0]-a[0]) - (b[0]-a[0])*(c[2]-a[2]);
+        let nz = (b[0]-a[0])*(c[1]-a[1]) - (b[1]-a[1])*(c[0]-a[0]);
+        const len = Math.hypot(nx, ny, nz) || 1;
+        nx /= len; ny /= len; nz /= len;
+        const mx = (a[0]+b[0]+c[0]) / 3, my = (a[1]+b[1]+c[1]) / 3, mz = (a[2]+b[2]+c[2]) / 3;
+        if(nx * mx + ny * (my - centerY) + nz * mz < 0){ nx = -nx; ny = -ny; nz = -nz; }   // make the normal point outward
+        const toCamera = nx * (view.cameraX - mx) + ny * (cameraY - my) + nz * (view.cameraZ - mz);
+        if(toCamera <= 0) continue;
+        const lit = Math.max(0, nx * starLight[0] + ny * starLight[1] + nz * starLight[2]);
+        const k = Math.min(1, 0.22 + 0.78 * Math.pow(lit, 0.8) + 0.25 * glow);
+        const dimShade = 0.30;      // unlit faces keep a little of the line colour
+        const red = Math.round(lerp(dark[0] * dimShade, bright[0], k));
+        const green = Math.round(lerp(dark[1] * dimShade, bright[1], k));
+        const blue = Math.round(lerp(dark[2] * dimShade, bright[2], k));
+
+        // triangle corners in bitmap pixels
+        const p0 = starScreen[face[0]], p1 = starScreen[face[1]], p2 = starScreen[face[2]];
+        const x0 = (p0[0] - cx) * sampling + half, y0 = (p0[1] - cy) * sampling + half;
+        const x1 = (p1[0] - cx) * sampling + half, y1 = (p1[1] - cy) * sampling + half;
+        const x2 = (p2[0] - cx) * sampling + half, y2 = (p2[1] - cy) * sampling + half;
+        const area = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0);
+        if(Math.abs(area) < 1e-6) continue;
+        const minX = Math.max(0, Math.floor(Math.min(x0, x1, x2)));
+        const maxX = Math.min(dim - 1, Math.ceil(Math.max(x0, x1, x2)));
+        const minY = Math.max(0, Math.floor(Math.min(y0, y1, y2)));
+        const maxY = Math.min(dim - 1, Math.ceil(Math.max(y0, y1, y2)));
+        for(let py=minY;py<=maxY;py++){
+          const sy = py + 0.5;
+          for(let px=minX;px<=maxX;px++){
+            const sx = px + 0.5;
+            const w0 = ((x1 - sx) * (y2 - sy) - (x2 - sx) * (y1 - sy)) / area;
+            const w1 = ((x2 - sx) * (y0 - sy) - (x0 - sx) * (y2 - sy)) / area;
+            const w2 = 1 - w0 - w1;
+            if(w0 < -0.002 || w1 < -0.002 || w2 < -0.002) continue;    // tiny tolerance closes hairline gaps
+            const depth = w0 * p0[2] + w1 * p1[2] + w2 * p2[2];
+            const at = py * dim + px;
+            if(depth >= starBitmap.depth[at]) continue;
+            starBitmap.depth[at] = depth;
+            const o = at * 4;
+            pixels[o] = red; pixels[o+1] = green; pixels[o+2] = blue; pixels[o+3] = 255;
+          }
+        }
+      }
+      starBitmap.context.putImageData(starBitmap.image, 0, 0);
+      ctx.globalAlpha = appear;
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(starBitmap.canvas, cx - half / sampling, cy - half / sampling, dim / sampling, dim / sampling);
+      ctx.globalAlpha = 1;
+    }
+
+    function drawScene(t){
+      ctx.setTransform(view.pixelRatio, 0, 0, view.pixelRatio, 0, 0);
+      ctx.clearRect(0, 0, view.width, view.height);
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+
+      const dt = Math.min(0.1, Math.max(0, t - story.lastFrameTime));
+      story.lastFrameTime = t;
+
+      // gentle camera sway
+      view.cameraX = Math.sin(t * 0.3) * 0.10;
+
+      // oscilloscope graticule (only in looks that define a grid colour)
+      if(palette.grid){
+        const step = view.height / 8;
+        ctx.strokeStyle = palette.grid;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for(let gx = view.width / 2 % step; gx < view.width; gx += step){ ctx.moveTo(gx, 0); ctx.lineTo(gx, view.height); }
+        for(let gy = step; gy < view.height; gy += step){ ctx.moveTo(0, gy); ctx.lineTo(view.width, gy); }
+        ctx.stroke();
+      }
+
+      const ts = story.running ? t - story.startTime : -1;   // seconds since the card opened
+      const grown = ts >= 0 ? clamp01((ts - firstLaunch) / (starTime - firstLaunch)) : 0;
+
+      drawGroundGlow(grown);
+      drawSnow(t, false);
+
+      if(ts < 0){
+        drawSnow(t, true);
+        return;
+      }
+
+      // rotation: slow steady spin, plus whatever the finger added (with a little inertia after release)
+      if(!isSpinning){
+        story.spinOffset += story.spinVelocity * dt;
+        story.spinVelocity *= Math.exp(-dt * 2.6);
+      }
+      const spin = cardConfig.treeSpinSpeed * ts + story.spinOffset;
+
+      // --- fireworks (behind the tree): five when the star lights, then one every couple of seconds
+      if(cardConfig.fireworkEverySeconds > 0 && ts > starTime + 0.2){
+        if(story.nextFireworkTime === 0){
+          const firstSide = Math.random() < 0.5 ? -1 : 1;     // the finale alternates sides so bursts do not pile up
+          launchRandomFirework(t, 1.2, firstSide);
+          launchRandomFirework(t + 0.45, 1.0, -firstSide);
+          launchRandomFirework(t + 0.95, 1.2, firstSide);
+          launchRandomFirework(t + 1.5, 0.95, -firstSide);
+          launchRandomFirework(t + 2.1, 1.15, firstSide);
+          story.nextFireworkTime = t + 3.6;
+        }else if(t >= story.nextFireworkTime){
+          launchRandomFirework(t);
+          story.nextFireworkTime = t + cardConfig.fireworkEverySeconds * (0.7 + Math.random() * 0.6);
+        }
+      }
+      drawFireworks(t);
+
+      drawMotes(ts, spin, grown, false);
+
+      // --- trunk: grows as the tiers arrive
+      const trunkK = easeInOutCubic(grown);
+      if(trunkK > 0){
+        project(0, groundY, 0); const x0 = projected.x, y0 = projected.y;
+        project(0, lerp(groundY, starY - 0.16, trunkK), 0);
+        ctx.strokeStyle = palette.line;
+        ctx.globalAlpha = 0.38;
+        ctx.lineWidth = 1.1 * view.lineScale;
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(projected.x, projected.y); ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+
+      // --- gifts sit under the lowest ring, so they are drawn before the tiers
+      drawGifts(t, ts);
+
+      // --- tiers
+      const beatAge = ts > starTime ? (ts - starTime) % heartbeatPeriod : -1;
+      for(let i=0;i<tierCount;i++){
+        const tier = tiers[i];
+        const flight = (ts - launchTime(i)) / flightSeconds;
+        if(flight <= 0) continue;
+        const k = easeInOutCubic(clamp01(flight));          // 0 = a small flat ring at the foot, 1 = a full tier
+        const rise = easeOutCubic(clamp01(flight));
+        const landed = flight >= 1;
+        if(landed && !story.landed[i]){
+          story.landed[i] = true;
+          emitRingSparks(tier, spin, t);
+        }
+
+        // light that climbs the tree: a slow heartbeat, plus one wave for every tap
+        let glow = 0;
+        if(landed){
+          if(beatAge >= 0) glow += 0.8 * pulseBump(beatAge - 0.08 * i);
+          for(const tapTime of story.pulses) glow += pulseBump(t - tapTime - 0.07 * i);
+          glow = Math.min(1, glow);
+        }
+
+        const flare = 0.40;
+        const n = tier.count;
+        const widen = lerp(0.04, 1, k);
+        const baseY = lerp(groundY + 0.06, tier.y, rise);
+        for(let j=0;j<=n;j++){
+          const theta = tier.angle0 + spin + j / n * Math.PI * 2;
+          const sinT = Math.sin(theta);
+          const lift = tier.amp * tier.wave[j] * k;          // the waveform wakes up as the ring rises
+          const ringR = tier.radius * widen + flare * lift;
+          project(ringR * Math.cos(theta), baseY + lift, ringR * sinT);
+          tier.sx[j] = projected.x;
+          tier.sy[j] = projected.y;
+          const depthAlpha = 0.10 + 0.90 * smoothstep(-0.25, 0.45, sinT);   // near side bright, far side faint
+          tier.alpha[j] = landed ? depthAlpha : lerp(1, depthAlpha, k * k);
+        }
+        strokeFading(
+          tier.sx, tier.sy, tier.alpha, n + 1,
+          (1.6 + 0.5 * glow) * view.lineScale,
+          5.5 * view.lineScale,
+          0.10 + 0.22 * glow,
+          0.92 + 0.08 * glow
+        );
+
+        // a small light on the tip of every stim artifact
+        if(k > 0.6){
+          const tipAlpha = clamp01((k - 0.6) / 0.4);
+          for(let e=0;e<tier.epochs;e++){
+            const j = Math.round((e + 0.08) / tier.epochs * n);
+            const a = tier.alpha[j] * tipAlpha;
+            if(a > 0.35) softDot(tier.sx[j], tier.sy[j] - 1.5 * view.lineScale, (1.5 + 0.5 * glow) * view.lineScale, palette.star, a);
+          }
+        }
+      }
+
+      // --- star
+      const starAppear = clamp01((ts - starTime) / 0.7);
+      if(starAppear > 0){
+        if(!story.starLit){
+          story.starLit = true;
+          emitStarSparks(t, 22);
+        }
+        let starGlow = beatAge >= 0 ? 0.6 * pulseBump(beatAge - 0.08 * tierCount) : 0;
+        for(const tapTime of story.pulses) starGlow += pulseBump(t - tapTime - 0.07 * tierCount);
+        drawStar(t, starAppear, Math.min(1, starGlow), spin);
+      }
+
+      drawMotes(ts, spin, grown, true);
+      drawSparks(t);
+      drawSnow(t, true);
+
+      if(ts > greetingTime && cardConfig.greetingText) greetingEl.classList.add('show');
+    }
+
+    // a tap on the open card: a firework where the finger landed, and a wave of light up the tree
+    function manualStim(clientX, clientY){
+      if(!story.running) return;
+      const t = nowSec();
+      if(compose.open){ closeCompose(); return; }            // a tap outside the form puts it away (the text is kept)
+      const noteWasOpen = giftNote.visible;
+      const noteGift = giftNote.gift;
+      if(noteWasOpen) hideGiftNote();                        // a tap anywhere puts the open note away
+      if(clientX === undefined){
+        if(noteWasOpen) return;
+        launchRandomFirework(t);
+      }else{
+        const rect = cardWrap.getBoundingClientRect();
+        const gift = giftAt(clientX - rect.left, clientY - rect.top);
+        if(gift && !(noteWasOpen && gift === noteGift)){
+          openGift(gift, t);                                 // a tap on a gift opens it instead of a firework
+          return;
+        }
+        if(noteWasOpen) return;
+        launchFirework(t, clientX - rect.left, clientY - rect.top);
+      }
+      if(t - story.startTime < starTime) return;   // the wave of light needs a standing tree
+      story.pulses.push(t);
+      if(story.pulses.length > 8) story.pulses.shift();
+    }
+
+    function animate(){
+      requestAnimationFrame(animate);
+      if(openAmount < 0.02) return;   // closed: nothing to draw
+      drawScene(nowSec());
+    }
+
+
+    /**********************
+     * 2b) Music: a small marimba synthesizer (Web Audio, no audio files)
+     *     Browsers only allow sound after a tap, click or key press, so it starts with the first one.
+     **********************/
+    const soundToggle = document.getElementById('soundToggle');
+    const music = {
+      context: null,
+      bus: null,          // master volume
+      wanted: cardConfig.music.enabled,   // false once the listener mutes it
+      playing: false,
+      events: [],         // {beat, frequency, velocity}, sorted by beat
+      loopBeats: 0,
+      loopStart: 0,       // audio-clock time when the current pass through the tune began
+      nextEvent: 0,
+      timer: 0
+    };
+
+    function noteFrequency(name){
+      const match = /^([A-G])([#b]?)(\d)$/.exec(name);
+      if(!match) return 0;
+      const semitone = { C:0, D:2, E:4, F:5, G:7, A:9, B:11 }[match[1]] + (match[2] === '#' ? 1 : match[2] === 'b' ? -1 : 0);
+      const midi = 12 * (Number(match[3]) + 1) + semitone;
+      return 440 * Math.pow(2, (midi - 69) / 12);
+    }
+
+    (function buildTune(){
+      let beat = 0;
+      cardConfig.music.melody.forEach((bar, barIndex)=>{
+        const barStart = beat;
+        for(const token of bar.split(/\s+/)){
+          const [name, length] = token.split(':');
+          if(name !== 'R') music.events.push({ beat, frequency: noteFrequency(name), velocity: 0.50 });
+          beat += Number(length);
+        }
+        beat = barStart + 4;      // every bar is four beats
+        const root = cardConfig.music.bass[barIndex];
+        if(root){
+          const rootFrequency = noteFrequency(root + '3');
+          music.events.push({ beat: barStart, frequency: rootFrequency, velocity: 0.34 });
+          music.events.push({ beat: barStart + 2, frequency: rootFrequency * 1.5, velocity: 0.24 });   // the fifth above
+        }
+      });
+      music.loopBeats = beat;
+      music.events.sort((p, q)=> p.beat - q.beat);
+    })();
+
+    // One marimba strike: the bar's fundamental, its tuned overtone four times higher (two octaves up),
+    // and a very short high partial for the knock of the mallet. Each dies away on its own.
+    function strikeMarimba(when, frequency, velocity){
+      const audio = music.context;
+      const ring = Math.max(0.45, Math.min(1.8, 1.15 * Math.sqrt(330 / frequency)));   // low bars ring longer
+      const partials = [[1, 1.0, ring], [4, 0.22, ring * 0.22], [10, 0.05, 0.05]];
+      for(const [ratio, level, seconds] of partials){
+        const pitch = frequency * ratio;
+        if(pitch > 9000) continue;
+        const oscillator = audio.createOscillator();
+        const gain = audio.createGain();
+        oscillator.type = 'sine';
+        oscillator.frequency.value = pitch;
+        gain.gain.setValueAtTime(0.0001, when);
+        gain.gain.exponentialRampToValueAtTime(level * velocity, when + 0.004);
+        gain.gain.exponentialRampToValueAtTime(0.0001, when + 0.004 + seconds);
+        oscillator.connect(gain);
+        gain.connect(music.bus);
+        oscillator.start(when);
+        oscillator.stop(when + seconds + 0.06);
+      }
+    }
+
+    // schedule everything that falls in the next third of a second, then come back for more
+    function scheduleMusic(){
+      if(!music.playing) return;
+      const audio = music.context;
+      const secondsPerBeat = 60 / cardConfig.music.beatsPerMinute;
+      const horizon = audio.currentTime + 0.35;
+      for(let guard=0;guard<64;guard++){
+        const event = music.events[music.nextEvent];
+        const when = music.loopStart + event.beat * secondsPerBeat;
+        if(when > horizon) break;
+        if(when >= audio.currentTime - 0.05) strikeMarimba(Math.max(when, audio.currentTime), event.frequency, event.velocity);
+        music.nextEvent++;
+        if(music.nextEvent >= music.events.length){
+          music.nextEvent = 0;
+          music.loopStart += music.loopBeats * secondsPerBeat;
+        }
+      }
+    }
+
+    // called from taps, clicks and key presses: the first one creates and unlocks the audio output
+    function unlockAudio(){
+      if(!cardConfig.music.enabled) return;
+      try{
+        if(!music.context){
+          const AudioContextClass = self.AudioContext || self.webkitAudioContext;
+          if(!AudioContextClass) return;
+          music.context = new AudioContextClass();
+          music.bus = music.context.createGain();
+          music.bus.gain.value = cardConfig.music.volume;
+          music.bus.connect(music.context.destination);
+        }
+        if(music.context.state === 'suspended') music.context.resume();
+      }catch(err){
+        console.warn(err);
+        return;
+      }
+      if(story.running) startMusic();
+    }
+
+    // the tune plays from the top whenever the card is open, and stops when it closes
+    function startMusic(){
+      if(!music.context || !music.wanted || music.playing) return;
+      music.playing = true;
+      music.loopStart = music.context.currentTime + 0.25;
+      music.nextEvent = 0;
+      scheduleMusic();
+      music.timer = setInterval(scheduleMusic, 90);
+    }
+
+    function stopMusic(){
+      if(!music.playing) return;
+      music.playing = false;
+      clearInterval(music.timer);     // notes already struck simply ring out
+    }
+
+    function setMusicWanted(wanted){
+      music.wanted = wanted;
+      soundToggle.classList.toggle('muted', !wanted);
+      soundToggle.setAttribute('aria-pressed', wanted ? 'true' : 'false');
+      if(wanted){ unlockAudio(); }else{ stopMusic(); }
+    }
+    soundToggle.hidden = !cardConfig.music.enabled;
+    soundToggle.addEventListener('click', ()=> setMusicWanted(!music.wanted));
+
+    // init
+    applyOpen(0);
+    animate();
+
+    /**********************
+     * 3) MediaPipe Hands (optional, loaded only when H is pressed)
+     *    Pinch (thumb+index) to open/close
+     **********************/
+    const camWrap = document.getElementById('camWrap');
+    const videoEl = document.getElementById('video');
+    const overlay = document.getElementById('overlay');
+    const octx = overlay.getContext('2d');
+
+    let handsEnabled = false;
+    let mpHands = null;
+    let mpCamera = null;
+    let mediaPipeLoading = null;
+
+    // the gesture needs a camera; hide its hint where the page is not allowed to use one
+    function cameraLikelyAvailable(){
+      if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return false;
+      try{
+        const policy = document.permissionsPolicy || document.featurePolicy;
+        if(policy && policy.allowsFeature && !policy.allowsFeature('camera')) return false;
+      }catch(err){}
+      return true;
+    }
+    const gestureAvailable = cameraLikelyAvailable();
+    const handHintEl = document.getElementById('handHint');   // the cover no longer carries hint text
+    if(handHintEl) handHintEl.hidden = !gestureAvailable;
+
+    function loadScript(src){
+      return new Promise((resolve, reject)=>{
+        const s = document.createElement('script');
+        s.src = src;
+        s.onload = resolve;
+        s.onerror = ()=> reject(new Error('could not load ' + src));
+        document.head.appendChild(s);
+      });
+    }
+
+    function loadMediaPipe(){
+      if(!mediaPipeLoading){
+        mediaPipeLoading = (async ()=>{
+          await loadScript('https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js');
+          await loadScript('https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js');
+          await loadScript('https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js');
+        })();
+        mediaPipeLoading.catch(()=>{ mediaPipeLoading = null; });
+      }
+      return mediaPipeLoading;
+    }
+
+    function dist2(a,b){
+      const dx = a.x-b.x, dy=a.y-b.y;
+      return Math.sqrt(dx*dx+dy*dy);
+    }
+
+    function toggleHands(){
+      if(!gestureAvailable){
+        showToast('No camera here, so no pinch gesture. Drag, tap, or press O / C.');
+        return;
+      }
+      handsEnabled = !handsEnabled;
+      if(handsEnabled){
+        startHands().catch(err=>{
+          console.warn(err);
+          handsEnabled = false;
+          stopHands();
+          showToast('The camera did not start. Drag, tap, or press O / C instead.');
+        });
+      }else{
+        stopHands();
+      }
+    }
+
+    async function startHands(){
+      await loadMediaPipe();
+      camWrap.style.display = 'block';
+
+      // size overlay to match
+      const rect = camWrap.getBoundingClientRect();
+      overlay.width = rect.width;
+      overlay.height = rect.height;
+
+      mpHands = new Hands({
+        locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`
+      });
+      mpHands.setOptions({
+        maxNumHands: 1,
+        modelComplexity: 1,
+        minDetectionConfidence: 0.6,
+        minTrackingConfidence: 0.6
+      });
+
+      mpHands.onResults((results)=>{
+        octx.clearRect(0,0,overlay.width, overlay.height);
+
+        if(results.image){
+          octx.drawImage(results.image, 0,0, overlay.width, overlay.height);
+        }
+
+        if(results.multiHandLandmarks && results.multiHandLandmarks.length){
+          const lm = results.multiHandLandmarks[0];
+
+          // draw
+          drawConnectors(octx, lm, HAND_CONNECTIONS, {color:'#8ac7ff', lineWidth:2});
+          drawLandmarks(octx, lm, {color:'#ffeaa3', lineWidth:1, radius:2});
+
+          // pinch measure: thumb tip (4) + index tip (8)
+          const pinch = dist2(lm[4], lm[8]); // normalized 0..1-ish
+          // map pinch to open amount (smaller pinch => more open)
+          const closedPinch = 0.20;
+          const openPinch = 0.05;
+          let amt = (closedPinch - pinch) / (closedPinch - openPinch);
+          amt = clamp01(amt);
+
+          // smooth a bit
+          const alpha = 0.12;
+          applyOpen(openAmount*(1-alpha) + amt*alpha);
+        }
+      });
+
+      mpCamera = new Camera(videoEl, {
+        onFrame: async ()=> { if(mpHands) await mpHands.send({image: videoEl}); },
+        width: 640,
+        height: 480
+      });
+      await mpCamera.start();
+    }
+
+    function stopHands(){
+      camWrap.style.display = 'none';
+      try{ mpCamera && mpCamera.stop(); }catch(err){}
+      mpCamera = null;
+      mpHands = null;
+      octx.clearRect(0,0,overlay.width, overlay.height);
+    }
+
+    // Keyboard shortcuts: O open, C close, R replay, M music on/off, Space pulse, arrow keys spin, H hand gesture, T next look (only with the picker on)
+    window.addEventListener('keydown', (e)=>{
+      const keyName = (e.key || '').toLowerCase();
+      if(keyName === 'escape'){ closeCompose(); hideGiftNote(); return; }
+      // typing in the gift form must not trigger the card's shortcuts
+      if(e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName || '')) return;
+      unlockAudio();
+      if(keyName === 'm') setMusicWanted(!music.wanted);
+      if(keyName === 'h') toggleHands();
+      if(keyName === 'o') smoothTo(1, 260);
+      if(keyName === 'c') smoothTo(0, 260);
+      if(keyName === 'r' && story.running){ resetStory(); startStory(); }
+      if(keyName === ' '){ e.preventDefault(); manualStim(); }
+      if(keyName === 'g') openNextGift();      // unwrap the next gift from the keyboard
+      if(keyName === 'arrowleft') story.spinVelocity += 1.6;
+      if(keyName === 'arrowright') story.spinVelocity -= 1.6;
+      if(keyName === 't' && cardConfig.showThemePicker){
+        const names = Object.keys(cardConfig.themes);
+        applyTheme(names[(names.indexOf(cardConfig.theme) + 1) % names.length]);
+      }
+    });
+
+  </script>
+</body>
+</html>

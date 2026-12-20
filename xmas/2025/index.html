@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Interactive Christmas Card (Single File)</title>
+
+  <!-- Fancy script font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1:#050814;
+      --bg2:#0b1230;
+      --cardW:min(720px, 92vw);
+      --cardH:min(460px, 62vh);
+      --edge:#e9d9a6;
+      --ink:#f7f2e2;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      background: radial-gradient(1200px 800px at 50% 25%, #1a2a66 0%, var(--bg2) 35%, var(--bg1) 100%);
+      overflow:hidden;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+    }
+
+    /* Stage */
+    .stage{
+      position:relative;
+      width:100%;
+      height:100%;
+      display:grid;
+      place-items:center;
+    }
+
+    /* Subtle stars */
+    .stars{
+      position:absolute; inset:0;
+      background-image:
+        radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,.35) 40%, transparent 45%),
+        radial-gradient(1px 1px at 70% 25%, rgba(255,255,255,.25) 45%, transparent 55%),
+        radial-gradient(1px 1px at 45% 65%, rgba(255,255,255,.22) 45%, transparent 55%),
+        radial-gradient(2px 2px at 85% 70%, rgba(255,255,255,.18) 40%, transparent 45%),
+        radial-gradient(1px 1px at 12% 78%, rgba(255,255,255,.20) 45%, transparent 55%);
+      opacity:.7;
+      filter: blur(.2px);
+      pointer-events:none;
+    }
+
+    /* Card container */
+    .cardWrap{
+      width: var(--cardW);
+      height: var(--cardH);
+      position:relative;
+      perspective: 1400px;
+      user-select:none;
+      touch-action:none;
+    }
+
+    /* Inside scene (three.js) */
+    #scene{
+    position:absolute;
+    inset:0;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.55),
+        0 0 60px rgba(120,170,255,.12);
+    display:block;         /* ✅ 永远显示，确保 three.js 初始化拿到尺寸 */
+    opacity:0;             /* ✅ 关上时透明 */
+    pointer-events:none;
+    z-index:0;
+    background: radial-gradient(900px 600px at 50% 35%, rgba(90,140,255,.18), rgba(0,0,0,0));
+    }
+
+
+    /* Card "book" */
+    .card{
+      position:absolute;
+      inset:0;
+      border-radius:18px;
+      transform-style:preserve-3d;
+      box-shadow:
+        0 30px 80px rgba(0,0,0,.55),
+        0 0 60px rgba(255,220,120,.08);
+    }
+
+    .cardBase{
+      position:absolute; inset:0;
+      border-radius:18px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.06), rgba(0,0,0,0)),
+        radial-gradient(1200px 500px at 50% 115%, rgba(255,215,120,.10), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.03), rgba(0,0,0,.25));
+      border: 1px solid rgba(233,217,166,.25);
+      transform: translateZ(-2px);
+    }
+
+
+    .cover{
+    position:absolute;
+    inset:0;
+    border-radius:18px;
+    overflow:hidden;
+    border: 1px solid rgba(233,217,166,.35);
+    background:
+        radial-gradient(800px 480px at 30% 30%, rgba(255,255,255,.08), rgba(0,0,0,0)),
+        linear-gradient(145deg, rgba(255,255,255,.05), rgba(0,0,0,.28)),
+        linear-gradient(0deg, rgba(255,210,120,.05), rgba(0,0,0,0));
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.25);
+    transform-style:preserve-3d;
+    backface-visibility:hidden;
+    }
+
+    /* 背页静止 */
+    .backPage{
+    transform: translateZ(1px);
+    }
+
+    /* 单封面：沿底边翻起 */
+    .frontCover{
+    transform-origin: 50% 100%;   /* 底边铰链 */
+    transform: rotateX(0deg);
+    z-index: 2;
+    }
+
+    /* 封面内容改成真正的居中排版 */
+    .frontDesign{
+    position:absolute; inset:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap: 16px;
+    padding: 26px;
+    transform: translateZ(2px);
+    text-align:center;
+    }
+
+
+    /* Penguin badge */
+    .penguinBadge{
+      width:min(170px, 34vw);
+      aspect-ratio: 1/1;
+      border-radius:50%;
+      background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.22), rgba(0,0,0,0) 55%),
+                  linear-gradient(180deg, rgba(255,255,255,.08), rgba(0,0,0,.25));
+      border: 1px solid rgba(233,217,166,.42);
+      box-shadow: 0 0 30px rgba(255,220,140,.10);
+      display:grid;
+      place-items:center;
+    }
+
+    /* Simple "Pingu-ish" SVG avatar */
+    .penguinBadge svg{
+      width: 72%;
+      height: 72%;
+      filter: drop-shadow(0 0 10px rgba(255,220,120,.10));
+    }
+
+    .merry{
+      font-family:"Great Vibes", cursive;
+      font-size: clamp(34px, 4.6vw, 56px);
+      letter-spacing:.5px;
+      margin-top: 6px;
+      text-shadow: 0 0 18px rgba(255,220,120,.18);
+    }
+
+    .hint{
+      font-size: 13px;
+      opacity:.78;
+      text-align:center;
+      line-height:1.35;
+    }
+
+    .hint kbd{
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.18);
+    }
+
+    /* Top HUD */
+    .hud{
+      position:absolute;
+      left: 18px;
+      top: 14px;
+      right: 18px;
+      display:flex;
+      gap: 10px;
+      justify-content:space-between;
+      pointer-events:none;
+      opacity:.9;
+    }
+
+    .pill{
+      pointer-events:none;
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.18);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 10px 26px rgba(0,0,0,.25);
+      white-space:nowrap;
+    }
+
+    /* Webcam preview (tiny) */
+    #camWrap{
+      position:absolute;
+      right: 18px;
+      bottom: 18px;
+      width: 220px;
+      height: 140px;
+      border-radius: 14px;
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.2);
+      box-shadow: 0 14px 40px rgba(0,0,0,.35);
+      display:none;
+    }
+    #camWrap video, #camWrap canvas{
+      width:100%; height:100%;
+      object-fit: cover;
+      display:block;
+    }
+
+    /* Mobile-ish */
+    @media (max-width: 520px){
+      #camWrap{ width: 180px; height: 115px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="stars"></div>
+
+    <div class="cardWrap" id="cardWrap">
+
+      <!-- Three.js scene (inside) -->
+      <div id="scene"></div>
+
+      <!-- Card -->
+      <div class="card" id="card">
+        <div class="cardBase"></div>
+
+        <!-- Back page (static) -->
+        <div class="cover backPage" id="backPage"></div>
+
+        <!-- Front cover (flip up) -->
+        <div class="cover frontCover" id="frontCover">
+            <div class="frontDesign">
+                <div class="penguinBadge" aria-label="penguin avatar">
+                <!-- "Pingu-ish" penguin (original SVG) -->
+                 <svg viewBox="0 0 200 200" role="img" aria-hidden="true">
+                  <!-- body -->
+                  <ellipse cx="105" cy="108" rx="62" ry="74" fill="#0b0f14"/>
+                  <!-- belly -->
+                  <ellipse cx="115" cy="122" rx="40" ry="52" fill="#f2f3f4" opacity="0.95"/>
+                  <!-- head highlight -->
+                  <ellipse cx="85" cy="75" rx="22" ry="18" fill="#ffffff" opacity="0.08"/>
+                  <!-- beak -->
+                  <path d="M82 92 C96 86, 118 86, 130 94 C118 104, 96 106, 82 100 Z"
+                        fill="#f39a2d"/>
+                  <!-- eyes -->
+                  <circle cx="90" cy="75" r="8" fill="#ffffff"/>
+                  <circle cx="125" cy="78" r="8" fill="#ffffff"/>
+                  <circle cx="92" cy="76" r="4" fill="#1a1f2a"/>
+                  <circle cx="127" cy="79" r="4" fill="#1a1f2a"/>
+                  <!-- blush -->
+                  <circle cx="78" cy="90" r="7" fill="#ff7aa2" opacity="0.16"/>
+                  <circle cx="138" cy="92" r="7" fill="#ff7aa2" opacity="0.16"/>
+                  <!-- flippers -->
+                  <ellipse cx="55" cy="118" rx="18" ry="34" fill="#0b0f14" transform="rotate(-18 55 118)"/>
+                  <ellipse cx="155" cy="124" rx="18" ry="34" fill="#0b0f14" transform="rotate(16 155 124)"/>
+                  <!-- feet -->
+                  <ellipse cx="90" cy="176" rx="18" ry="10" fill="#f39a2d" opacity="0.9"/>
+                  <ellipse cx="130" cy="178" rx="18" ry="10" fill="#f39a2d" opacity="0.9"/>
+                </svg>
+                </div>
+            <div class="merry">Merry Christmas.</div>
+            <div class="hint">按住拖拽 → 打开<br/>(可选) 按 H 启用手势捏合打开</div>
+        </div>
+      </div>
+
+
+      <!-- Camera -->
+      <div id="camWrap">
+        <video id="video" playsinline muted></video>
+        <canvas id="overlay"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Three.js -->
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+
+  <!-- MediaPipe Hands (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+
+  <script>
+    /**********************
+     * 1) Card open by drag
+     **********************/
+    const cardWrap = document.getElementById('cardWrap');
+    const frontCover = document.getElementById('frontCover');
+    const sceneDiv = document.getElementById('scene');
+
+    let openAmount = 0; // 0 closed -> 1 open
+    let isDragging = false;
+    let dragStartX = 0;
+    let openAtDragStart = 0;
+
+    const clamp01 = (v)=> Math.max(0, Math.min(1, v));
+
+    function applyOpen(amount){
+        openAmount = clamp01(amount);
+
+        const maxDeg = 165;                 // 翻开角度
+        const deg = openAmount * maxDeg;
+
+        // 向上翻起：绕 X 轴
+        frontCover.style.transform = `rotateX(${-deg}deg)`;
+
+        // inside scene 透明度（你之前那套保留）
+        sceneDiv.style.opacity = (openAmount > 0.08)
+            ? clamp01((openAmount - 0.08) / 0.25)
+            : 0;
+    }
+
+    // init
+    applyOpen(0);
+
+    let dragStartY = 0;
+
+    function pointerDown(e){
+    isDragging = true;
+    dragStartY = (e.touches ? e.touches[0].clientY : e.clientY);
+    openAtDragStart = openAmount;
+    cardWrap.setPointerCapture?.(e.pointerId ?? 0);
+    }
+
+    function pointerMove(e){
+    if(!isDragging) return;
+    const y = (e.touches ? e.touches[0].clientY : e.clientY);
+    const dy = dragStartY - y;               // 向上拖 => dy 正 => 打开
+
+    const h = cardWrap.getBoundingClientRect().height;
+    const delta = dy / (h * 0.55);
+    applyOpen(openAtDragStart + delta);
+    }
+
+    function pointerUp(){
+      if(!isDragging) return;
+      isDragging = false;
+
+      // snap a bit
+      const target = (openAmount > 0.5) ? 1 : 0;
+      smoothTo(target, 240);
+    }
+
+    function smoothTo(target, ms=220){
+      const start = openAmount;
+      const t0 = performance.now();
+      function step(t){
+        const k = clamp01((t - t0)/ms);
+        // easeOutCubic
+        const eased = 1 - Math.pow(1-k, 3);
+        applyOpen(start + (target - start)*eased);
+        if(k < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    cardWrap.addEventListener('pointerdown', pointerDown);
+    window.addEventListener('pointermove', pointerMove, {passive:true});
+    window.addEventListener('pointerup', pointerUp);
+
+    // Touch fallback (iOS Safari sometimes prefers touch events)
+    cardWrap.addEventListener('touchstart', pointerDown, {passive:true});
+    window.addEventListener('touchmove', pointerMove, {passive:true});
+    window.addEventListener('touchend', pointerUp, {passive:true});
+
+    /**********************
+     * 2) Three.js inside scene: glowing golden tree + falling blue snow
+     **********************/
+    let renderer, scene, camera, clock;
+    let snowPoints;
+    const snowCount = 900;
+
+    function initThree(){
+      const w = sceneDiv.clientWidth;
+      const h = sceneDiv.clientHeight;
+
+      renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+      renderer.setSize(w, h);
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      sceneDiv.appendChild(renderer.domElement);
+
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(45, w/h, 0.1, 100);
+      camera.position.set(0, 1.7, 6.0);
+
+      clock = new THREE.Clock();
+
+      // subtle fog
+      scene.fog = new THREE.FogExp2(0x06102a, 0.10);
+
+      // lights
+      const amb = new THREE.AmbientLight(0x88aaff, 0.35);
+      scene.add(amb);
+
+      const key = new THREE.DirectionalLight(0xffe3a6, 1.1);
+      key.position.set(4, 6, 3);
+      scene.add(key);
+
+      const rim = new THREE.PointLight(0x8ac7ff, 1.0, 12);
+      rim.position.set(-3, 2.5, -2);
+      scene.add(rim);
+
+      // ground glow
+      const groundGeo = new THREE.CircleGeometry(3.3, 64);
+      const groundMat = new THREE.MeshStandardMaterial({
+        color: 0x0a1a44,
+        emissive: 0x1a5cff,
+        emissiveIntensity: 0.08,
+        roughness: 0.9,
+        metalness: 0.1,
+        transparent:true,
+        opacity: 0.55
+      });
+      const ground = new THREE.Mesh(groundGeo, groundMat);
+      ground.rotation.x = -Math.PI/2;
+      ground.position.y = -1.1;
+      scene.add(ground);
+
+      // ===== Wide glowing "vector" tree: Tube lines + leaves + flow =====
+        let treeGroup = new THREE.Group();
+        scene.add(treeGroup);
+
+        // helper: glowing tube (double layer for bloom-like feel)
+        function makeGlowTube(points, radius, color=0xffd36a){
+        const curve = new THREE.CatmullRomCurve3(points);
+        const geo = new THREE.TubeGeometry(curve, 800, radius, 10, false);
+
+        // inner bright core
+        const coreMat = new THREE.MeshBasicMaterial({
+            color,
+            transparent: true,
+            opacity: 0.85,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+        });
+        const core = new THREE.Mesh(geo, coreMat);
+
+        // outer soft glow (slightly larger scale)
+        const glowMat = new THREE.MeshBasicMaterial({
+            color,
+            transparent: true,
+            opacity: 0.22,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+        });
+        const glow = new THREE.Mesh(geo.clone(), glowMat);
+        glow.scale.set(1.35, 1.35, 1.35);
+
+        const g = new THREE.Group();
+        g.add(glow, core);
+        g.userData = { coreMat, glowMat, curve };
+        return g;
+        }
+
+        // gold sprite texture for particles
+        function makeGoldSprite(){
+        const c = document.createElement("canvas");
+        c.width = c.height = 64;
+        const ctx = c.getContext("2d");
+        const g = ctx.createRadialGradient(32,32,0,32,32,32);
+        g.addColorStop(0, "rgba(255,245,210,1)");
+        g.addColorStop(0.25, "rgba(255,210,120,0.95)");
+        g.addColorStop(1, "rgba(255,210,120,0)");
+        ctx.fillStyle = g;
+        ctx.fillRect(0,0,64,64);
+        return new THREE.CanvasTexture(c);
+        }
+        const goldSprite = makeGoldSprite();
+
+        // ---- Build spiral path points (tree "stroke") ----
+        const spiralPts = [];
+        {
+        const turns = 9.0;
+        const steps = 1400;
+        for(let i=0;i<=steps;i++){
+            const u = i/steps;             // 0..1
+            const y = -0.08 + u*2.20;
+            const r = 1.55*(1-u) + 0.06;
+            const a = u*turns*Math.PI*2;
+            const wob = 0.04*Math.sin(a*4.0 + u*35.0);
+            const x = (r+wob)*Math.cos(a);
+            const z = (r+wob)*Math.sin(a);
+            spiralPts.push(new THREE.Vector3(x, y, z));
+        }
+        }
+
+        // ---- Wide glowing spiral tube ----
+        const spiralTube = makeGlowTube(spiralPts, 0.030, 0xffd36a);
+        treeGroup.add(spiralTube);
+
+        // ---- Layered "ring tubes" as vector slices ----
+        function ringPoints(y, r){
+        const pts = [];
+        const n = 180;
+        for(let i=0;i<=n;i++){
+            const a = (i/n)*Math.PI*2;
+            const wob = 0.03*Math.sin(a*6.0 + y*2.0);
+            pts.push(new THREE.Vector3((r+wob)*Math.cos(a), y, (r+wob)*Math.sin(a)));
+        }
+        return pts;
+        }
+        {
+        const baseY = -0.05;
+        const topY = 2.05;
+        const layers = 14;
+        for(let i=0;i<layers;i++){
+            const t = i/(layers-1);
+            const y = baseY + t*(topY-baseY);
+            const r = (1.45*(1-t)) + 0.08;
+            const ring = makeGlowTube(ringPoints(y, r), 0.018, 0xffcf5a);
+            ring.rotation.x = 0.05*Math.sin(i*0.35);
+            ring.rotation.y = i*0.25;
+            treeGroup.add(ring);
+        }
+        }
+
+        // ---- Trunk as glow tube ----
+        {
+        const pts = [];
+        const seg = 80;
+        for(let i=0;i<=seg;i++){
+            const y = -1.05 + (i/seg)*1.35;
+            const wob = 0.02*Math.sin(i*0.28);
+            pts.push(new THREE.Vector3(wob, y, 0));
+        }
+        const trunk = makeGlowTube(pts, 0.035, 0xffbf45);
+        treeGroup.add(trunk);
+        }
+
+        // ---- Top star ----
+        let starMesh;
+        {
+        const starGeo = new THREE.IcosahedronGeometry(0.15, 0);
+        const starMat = new THREE.MeshBasicMaterial({
+            color: 0xfff2bf,
+            transparent: true,
+            opacity: 0.95,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+        });
+        starMesh = new THREE.Mesh(starGeo, starMat);
+        starMesh.position.set(0, 2.12, 0);
+        treeGroup.add(starMesh);
+        }
+
+        // ---- Leaves: gold particles around the tree (cone volume) ----
+        const leafCount = 1200;
+        const leafGeo = new THREE.BufferGeometry();
+        const leafPos = new Float32Array(leafCount*3);
+        const leafPhase = new Float32Array(leafCount);
+
+        for(let i=0;i<leafCount;i++){
+        const idx = i*3;
+        const u = Math.random();                 // height factor
+        const y = -0.05 + u*2.15;
+        const maxR = 1.55*(1-u) + 0.05;
+        const r = maxR * Math.sqrt(Math.random());
+        const a = Math.random()*Math.PI*2;
+
+        leafPos[idx+0] = r*Math.cos(a);
+        leafPos[idx+1] = y + (Math.random()*0.06 - 0.03);
+        leafPos[idx+2] = r*Math.sin(a);
+
+        leafPhase[i] = Math.random()*Math.PI*2;
+        }
+        leafGeo.setAttribute("position", new THREE.BufferAttribute(leafPos,3));
+        leafGeo.setAttribute("aPhase", new THREE.BufferAttribute(leafPhase,1));
+
+        const leafMat = new THREE.PointsMaterial({
+        map: goldSprite,
+        transparent: true,
+        opacity: 0.85,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        size: 0.10
+        });
+        const leaves = new THREE.Points(leafGeo, leafMat);
+        treeGroup.add(leaves);
+
+        // ---- Flow: a "comet" running along the spiral ----
+        const cometGeo = new THREE.BufferGeometry();
+        cometGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array([0,0,0]), 3));
+        const cometMat = new THREE.PointsMaterial({
+        map: goldSprite,
+        transparent: true,
+        opacity: 1.0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        size: 0.26
+        });
+        const comet = new THREE.Points(cometGeo, cometMat);
+        treeGroup.add(comet);
+
+        // store references for animation
+        treeGroup.userData = {
+        spiralPts,
+        spiralTube,
+        leaves,
+        leafMat,
+        comet,
+        cometMat,
+        starMesh
+        };
+
+
+
+      // blue snow particles
+      const snowGeo = new THREE.BufferGeometry();
+      const positions = new Float32Array(snowCount * 3);
+      const speeds = new Float32Array(snowCount);
+      const sizes = new Float32Array(snowCount);
+
+      for(let i=0;i<snowCount;i++){
+        const idx = i*3;
+        positions[idx+0] = (Math.random()*2-1) * 4.0;
+        positions[idx+1] = Math.random()*4.5 - 0.5;
+        positions[idx+2] = (Math.random()*2-1) * 3.8;
+        speeds[i] = 0.25 + Math.random()*0.65;
+        sizes[i] = 0.6 + Math.random()*1.4;
+      }
+
+      snowGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      snowGeo.setAttribute('aSpeed', new THREE.BufferAttribute(speeds, 1));
+      snowGeo.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
+
+      // Custom shader for soft glowing snowflakes
+      const snowMat = new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        uniforms: {
+          uTime: { value: 0 },
+          uPixelRatio: { value: Math.min(devicePixelRatio, 2) }
+        },
+        vertexShader: `
+          attribute float aSpeed;
+          attribute float aSize;
+          uniform float uTime;
+          uniform float uPixelRatio;
+          varying float vAlpha;
+          void main(){
+            vec3 p = position;
+            // falling
+            p.y = mod(p.y - uTime * aSpeed, 5.2) - 0.8;
+            // gentle drift
+            p.x += sin(uTime * 0.7 + position.z * 1.3) * 0.08;
+            p.z += cos(uTime * 0.6 + position.x * 1.2) * 0.06;
+
+            vec4 mv = modelViewMatrix * vec4(p, 1.0);
+            gl_Position = projectionMatrix * mv;
+
+            float dist = length(mv.xyz);
+            float s = aSize * (1.0 / max(0.6, dist));
+            gl_PointSize = s * 16.0 * uPixelRatio;
+            vAlpha = clamp(1.2 - dist * 0.18, 0.05, 1.0);
+          }
+        `,
+        fragmentShader: `
+          precision mediump float;
+          varying float vAlpha;
+          void main(){
+            vec2 uv = gl_PointCoord.xy - 0.5;
+            float r = length(uv);
+            float core = smoothstep(0.20, 0.02, r);
+            float glow = smoothstep(0.55, 0.10, r);
+            vec3 col = vec3(0.55, 0.82, 1.0); // light blue
+            float a = (core*0.85 + glow*0.45) * vAlpha;
+            gl_FragColor = vec4(col, a);
+          }
+        `
+      });
+
+      snowPoints = new THREE.Points(snowGeo, snowMat);
+      scene.add(snowPoints);
+
+      // animate
+      function animate(){
+        requestAnimationFrame(animate);
+        const t = clock.getElapsedTime();
+
+        if(snowPoints){
+          snowPoints.material.uniforms.uTime.value = t;
+        }
+        // subtle camera breathing
+        camera.position.x = Math.sin(t * 0.35) * 0.20;
+        camera.lookAt(0, 0.9, 0);
+
+        // ===== Tree animation: rotate + shimmer + flow comet =====
+        if (treeGroup && treeGroup.userData){
+        // 旋转（你说现在没有旋转，这里强制加）
+        treeGroup.rotation.y = t * 0.75;
+
+        // 线条整体布灵布灵（轻微强度变化）
+        const shimmer = 0.75 + 0.20 * Math.sin(t * 2.4);
+        // spiral tube: core/glow opacity pulsation
+        const spiral = treeGroup.userData.spiralTube;
+        if (spiral){
+            const core = spiral.children[1]; // (glow, core) => core at index 1
+            const glow = spiral.children[0];
+            core.material.opacity = shimmer;
+            glow.material.opacity = 0.20 + 0.10 * Math.sin(t * 1.8);
+        }
+
+        // leaf particles twinkle
+        treeGroup.userData.leafMat.opacity = 0.65 + 0.25 * Math.sin(t * 6.0);
+
+        // comet flows along spiral points
+        const pts = treeGroup.userData.spiralPts;
+        const len = pts.length;
+        const speed = 0.22; // 调大更快
+        const k = (t * speed) % 1;
+        const i = Math.floor(k * (len - 1));
+        const p = pts[i];
+        const arr = treeGroup.userData.comet.geometry.attributes.position.array;
+        arr[0] = p.x; arr[1] = p.y; arr[2] = p.z;
+        treeGroup.userData.comet.geometry.attributes.position.needsUpdate = true;
+
+        // star slight pulse
+        treeGroup.userData.starMesh.material.opacity = 0.75 + 0.25*Math.sin(t*3.3);
+        }
+
+
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      // resize
+      window.addEventListener('resize', ()=>{
+        const w2 = sceneDiv.clientWidth;
+        const h2 = sceneDiv.clientHeight;
+        renderer.setSize(w2, h2);
+        camera.aspect = w2/h2;
+        camera.updateProjectionMatrix();
+      });
+    }
+
+    initThree();
+
+    /**********************
+     * 3) MediaPipe Hands (optional)
+     *    Pinch (thumb+index) to open/close
+     **********************/
+    const camWrap = document.getElementById('camWrap');
+    const videoEl = document.getElementById('video');
+    const overlay = document.getElementById('overlay');
+    const octx = overlay.getContext('2d');
+
+    let handsEnabled = false;
+    let mpHands = null;
+    let mpCamera = null;
+
+
+    function dist2(a,b){
+      const dx = a.x-b.x, dy=a.y-b.y;
+      return Math.sqrt(dx*dx+dy*dy);
+    }
+
+    function toggleHands(){
+      handsEnabled = !handsEnabled;
+      if(handsEnabled){
+        startHands().catch(err=>{
+          console.warn(err);
+          handsEnabled = false;
+          camWrap.style.display = 'none';
+        });
+      }else{
+        stopHands();
+      }
+    }
+
+    async function startHands(){
+      camWrap.style.display = 'block';
+
+      // size overlay to match
+      const rect = camWrap.getBoundingClientRect();
+      overlay.width = rect.width;
+      overlay.height = rect.height;
+
+      mpHands = new Hands({
+        locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`
+      });
+      mpHands.setOptions({
+        maxNumHands: 1,
+        modelComplexity: 1,
+        minDetectionConfidence: 0.6,
+        minTrackingConfidence: 0.6
+      });
+
+      mpHands.onResults((results)=>{
+        octx.clearRect(0,0,overlay.width, overlay.height);
+
+        if(results.image){
+          octx.drawImage(results.image, 0,0, overlay.width, overlay.height);
+        }
+
+        if(results.multiHandLandmarks && results.multiHandLandmarks.length){
+          const lm = results.multiHandLandmarks[0];
+
+          // draw
+          drawConnectors(octx, lm, HAND_CONNECTIONS, {color:'#8ac7ff', lineWidth:2});
+          drawLandmarks(octx, lm, {color:'#ffeaa3', lineWidth:1, radius:2});
+
+          // pinch measure: thumb tip (4) + index tip (8)
+          const pinch = dist2(lm[4], lm[8]); // normalized 0..1-ish
+          // map pinch to open amount (smaller pinch => more open)
+          // tweak thresholds:
+          const closedPinch = 0.20;
+          const openPinch = 0.05;
+          let amt = (closedPinch - pinch) / (closedPinch - openPinch);
+          amt = clamp01(amt);
+
+          // Smooth a bit:
+          const alpha = 0.12;
+          applyOpen(openAmount*(1-alpha) + amt*alpha);
+        }
+      });
+
+      mpCamera = new Camera(videoEl, {
+        onFrame: async ()=> { await mpHands.send({image: videoEl}); },
+        width: 640,
+        height: 480
+      });
+      mpCamera.start();
+    }
+
+    function stopHands(){
+      camWrap.style.display = 'none';
+      try{ mpCamera && mpCamera.stop(); }catch{}
+      mpCamera = null;
+      mpHands = null;
+      octx.clearRect(0,0,overlay.width, overlay.height);
+    }
+
+    // Keyboard shortcut
+    window.addEventListener('keydown', (e)=>{
+      if(e.key.toLowerCase() === 'h') toggleHands();
+      if(e.key.toLowerCase() === 'o') smoothTo(1, 260);
+      if(e.key.toLowerCase() === 'c') smoothTo(0, 260);
+    });
+
+  </script>
+</body>
+</html>
