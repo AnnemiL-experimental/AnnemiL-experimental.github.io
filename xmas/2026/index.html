@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Xmas 2026</title>
-  <meta name="claude:search" content="An interactive single-page Christmas card. Drag the cover upward or tap it to flip it open; inside, flat rings rise from the ground, wake into evoked-potential waveforms and stack tier by tier into a slowly spinning line-art Christmas tree with drifting lights and snow, drawn in phosphor green like an oscilloscope screen. Tap the open card to send a pulse of light up the tree, drag sideways to spin it. A holiday e-card, greeting card, brainwave tree animation." />
+  <meta name="claude:search" content="An interactive single-page pop-up Christmas card. Swipe up or tap to lift the cover; the card opens flat and, from its fold, flat rings rise, wake into evoked-potential waveforms and stack tier by tier into a slowly spinning Christmas tree: a paper sculpture of curled green paper strips cut along the waveform, on a cream card under a night sky (or, in its other look, glowing phosphor-green lines like an oscilloscope screen), with gifts under the tree that visitors write for each other. Tap the open card to send a pulse of light up the tree, drag sideways to spin it. A holiday e-card, greeting card, brainwave tree animation." />
 
   <!-- Fancy script font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,8 +13,6 @@
 
   <style>
     :root{
-      --cardW:min(720px, 92vw);
-      --cardH:min(460px, 62vh);
       /* colours below are the oscilloscope look; applyTheme() in the script sets them from cardConfig */
       --bg1:#010904;
       --bg2:#010904;
@@ -66,12 +64,10 @@
       pointer-events:none;
     }
 
-    /* Card container */
+    /* The whole page is the table the card lies on; one canvas draws the card and everything that pops out of it */
     .cardWrap{
-      width: var(--cardW);
-      height: var(--cardH);
-      position:relative;
-      perspective: 1400px;
+      position:absolute;
+      inset:0;
       user-select:none;
       -webkit-user-select:none;
       -webkit-touch-callout:none;
@@ -79,25 +75,17 @@
       cursor:pointer;
     }
 
-    /* Inside scene (a 2D canvas is inserted here by the script) */
     #scene{
       position:absolute;
       inset:0;
-      border-radius:18px;
       overflow:hidden;
-      box-shadow:
-        0 30px 80px rgba(0,0,0,.55),
-        0 0 60px rgba(120,170,255,.12);
-      display:block;         /* always laid out so the canvas gets a real size */
-      opacity:0;             /* transparent while the card is closed */
       pointer-events:none;
       z-index:0;
-      background: radial-gradient(900px 600px at 50% 35%, var(--sceneGlow), rgba(0,0,0,0));
     }
     #scene canvas{
       position:absolute;
       left:0; top:0;
-      width:100%;            /* the bitmap is larger on high-density screens; CSS keeps it the size of the card */
+      width:100%;            /* the bitmap is larger on high-density screens; CSS keeps it the size of the page */
       height:100%;
       display:block;
     }
@@ -170,7 +158,8 @@
     /* Gift wall controls: the round "leave a gift" button and the pager, bottom right of the open card */
     #giftControls{
       position:absolute;
-      right:12px; bottom:12px;
+      right:max(12px, env(safe-area-inset-right));
+      bottom:max(12px, env(safe-area-inset-bottom));
       display:flex; gap:8px; align-items:center;
       z-index:6;
       opacity:0;
@@ -260,149 +249,25 @@
     }
     #giftCompose button[type="submit"]{ background: rgba(var(--edgeRgb), .18); border-color: rgba(var(--edgeRgb), .8); }
 
-    /* Card "book" */
-    .card{
-      position:absolute;
-      inset:0;
-      border-radius:18px;
-      transform-style:preserve-3d;
-      box-shadow:
-        0 30px 80px rgba(0,0,0,.55),
-        0 0 60px rgba(255,220,120,.08);
+    /* Paper look: the note in a gift and the writing form are slips of paper */
+    body.craft #giftNote, body.craft #giftCompose{
+      background:#f7f0e1;
+      color:#26372f;
+      border-color: rgba(84,68,44,.28);
+      box-shadow: 0 12px 34px rgba(0,0,0,.38);
     }
+    body.craft #giftCompose textarea, body.craft #giftCompose input{
+      color:#26372f;
+      background: rgba(255,255,255,.55);
+      border-color: rgba(84,68,44,.32);
+    }
+    body.craft #giftCompose textarea:focus, body.craft #giftCompose input:focus{ border-color: rgba(47,107,79,.9); }
+    body.craft #giftCompose ::placeholder{ color: rgba(38,55,47,.45); }
+    body.craft #giftCompose button{ color:#26372f; border-color: rgba(84,68,44,.4); }
+    body.craft #giftCompose button[type="submit"]{ background:#2f6b4f; border-color:#2f6b4f; color:#f7f0e1; }
+    body.craft #giftControls button{ background:#2f6b4f; border-color:#f7f0e1; color:#f7f0e1; }
 
-    .cardBase{
-      position:absolute; inset:0;
-      border-radius:18px;
-      background:
-        linear-gradient(135deg, rgba(255,255,255,.06), rgba(0,0,0,0)),
-        radial-gradient(1200px 500px at 50% 115%, rgba(255,215,120,.10), transparent 60%),
-        linear-gradient(180deg, rgba(255,255,255,.03), rgba(var(--shadeRgb),.25));
-      border: 1px solid rgba(var(--edgeRgb),.25);
-      transform: translateZ(-2px);
-    }
-
-    .cover{
-      position:absolute;
-      inset:0;
-      border-radius:18px;
-      overflow:hidden;
-      border: 1px solid rgba(var(--edgeRgb),.35);
-      background:
-        radial-gradient(800px 480px at 30% 30%, rgba(255,255,255,.08), rgba(0,0,0,0)),
-        linear-gradient(145deg, rgba(255,255,255,.05), rgba(var(--shadeRgb),.28)),
-        linear-gradient(0deg, rgba(255,210,120,.05), rgba(0,0,0,0));
-      box-shadow: inset 0 0 0 1px rgba(0,0,0,.25);
-      transform-style:preserve-3d;
-      backface-visibility:hidden;
-    }
-
-    /* Back page stays still */
-    .backPage{
-      transform: translateZ(1px);
-    }
-
-    /* Single cover, hinged along its bottom edge */
-    .frontCover{
-      transform-origin: 50% 100%;
-      transform: rotateX(0deg);
-      z-index: 2;
-    }
-    /* graticule on the cover, like a scope screen (transparent in looks without a grid) */
-    .frontCover::after{
-      content:"";
-      position:absolute;
-      inset:0;
-      border-radius:inherit;
-      pointer-events:none;
-      background-image:
-        repeating-linear-gradient(0deg, var(--grid) 0 1px, transparent 1px 46px),
-        repeating-linear-gradient(90deg, var(--grid) 0 1px, transparent 1px 46px);
-      background-position: 50% 50%;
-    }
-
-    .frontDesign{
-      position:absolute; inset:0;
-      display:flex;
-      flex-direction:column;
-      align-items:center;
-      justify-content:center;
-      gap: 12px;
-      padding: 22px;
-      transform: translateZ(2px);
-      text-align:center;
-    }
-
-    /* Penguin badge */
-    .penguinBadge{
-      width:min(160px, 32vw, 26vh);
-      aspect-ratio: 1/1;
-      border-radius:50%;
-      background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.22), rgba(0,0,0,0) 55%),
-                  linear-gradient(180deg, rgba(255,255,255,.08), rgba(var(--shadeRgb),.25));
-      border: 1px solid rgba(var(--edgeRgb),.42);
-      box-shadow: 0 0 30px rgba(255,220,140,.10);
-      display:grid;
-      place-items:center;
-    }
-
-    .penguinBadge svg{
-      width: 72%;
-      height: 72%;
-      overflow:visible;
-      filter: drop-shadow(0 0 10px rgba(255,220,120,.10));
-    }
-
-    .merry{
-      font-family:"Great Vibes", cursive;
-      font-size: clamp(34px, 4.6vw, 56px);
-      letter-spacing:.5px;
-      margin-top: 2px;
-      text-shadow: 0 0 18px var(--textGlow);
-    }
-
-    /* Teaser trace on the cover: a flat line with one evoked blip */
-    .coverTrace{
-      width:min(300px, 62%);
-      height:26px;
-      margin-top:-6px;
-      overflow:visible;
-    }
-    .coverTrace path{
-      fill:none;
-      stroke: var(--line);
-      stroke-width:1.6;
-      stroke-linecap:round;
-      stroke-linejoin:round;
-      opacity:.8;
-      stroke-dasharray: 1;
-      stroke-dashoffset: 1;
-      animation: coverSweep 4.2s cubic-bezier(.45,.05,.55,.95) infinite;
-    }
-    @keyframes coverSweep{
-      0%{ stroke-dashoffset:1; opacity:.8; }
-      70%{ stroke-dashoffset:0; opacity:.8; }
-      90%{ stroke-dashoffset:0; opacity:.8; }
-      100%{ stroke-dashoffset:0; opacity:0; }
-    }
-
-    .hint{
-      font-size: 13px;
-      opacity:.78;
-      text-align:center;
-      line-height:1.5;
-    }
-
-    .hint kbd{
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      padding: 2px 6px;
-      border-radius: 6px;
-      border: 1px solid rgba(var(--edgeRgb),.45);
-      background: rgba(var(--shadeRgb),.18);
-    }
-
-    /* Colour picker under the card: three swatches, one per look */
+    /* Colour picker at the bottom of the page: one swatch per look */
     #themePicker{
       position:absolute;
       left:50%;
@@ -412,7 +277,11 @@
       align-items:center;
       gap:10px;
       font-size:12px;
-      opacity:.8;
+      padding:6px 12px;
+      border-radius:999px;
+      background: rgba(0,0,0,.38);
+      color:#f1ede2;
+      z-index:4;
     }
     #themePicker[hidden]{ display:none; }
     #themePicker button{
@@ -475,7 +344,7 @@
     /* Webcam preview (tiny) */
     #camWrap{
       position:absolute;
-      right: 18px;
+      left: 18px;
       bottom: 18px;
       width: 220px;
       height: 140px;
@@ -490,6 +359,7 @@
       width:100%; height:100%;
       object-fit: cover;
       display:block;
+      transform: scaleX(-1);       /* shown like a mirror, so a hand moving right moves right */
     }
 
     @media (max-width: 520px){
@@ -497,30 +367,8 @@
       #greeting{ bottom:12px; font-size:26px; }
     }
 
-    /* Phone held upright: the card turns portrait so the tree can use the full width */
     @media (max-width: 600px) and (orientation: portrait){
-      :root{
-        --cardW: 90vw;
-        --cardH: min(74vh, 132vw);
-      }
-      .frontDesign{ gap: 16px; }
-      .penguinBadge{ width: min(150px, 40vw); }
-      .merry{ font-size: clamp(34px, 10.5vw, 46px); }
-      .hint{ font-size: 13.5px; line-height: 1.7; }
       #greeting{ bottom: 5%; font-size:30px; }
-    }
-    @supports (height: 100svh){
-      @media (max-width: 600px) and (orientation: portrait){
-        :root{ --cardH: min(74svh, 132vw); }
-      }
-    }
-    /* Phone on its side: very little height, so the cover content tightens up */
-    @media (max-height: 430px) and (orientation: landscape){
-      :root{ --cardH: 84vh; --cardW: min(720px, 80vw); }
-      .frontDesign{ gap: 4px; padding: 12px; }
-      .penguinBadge{ width: min(96px, 30vh); }
-      .merry{ font-size: 30px; margin-top:0; }
-      .hint{ font-size: 12px; line-height:1.35; }
     }
   </style>
 </head>
@@ -530,66 +378,10 @@
 
     <div class="cardWrap" id="cardWrap">
 
-      <!-- Inside page: a 2D canvas is inserted here by the script -->
+      <!-- The card, the tree and everything around them: a 2D canvas is inserted here by the script -->
       <div id="scene">
         <div id="greeting"><span class="line"></span><span class="signature"></span></div>
         <div id="giftNote" role="status" aria-live="polite"><span id="giftNoteTag"></span><span id="giftNoteText"></span></div>
-      </div>
-
-      <!-- Card -->
-      <div class="card" id="card">
-        <div class="cardBase"></div>
-
-        <!-- Back page (static) -->
-        <div class="cover backPage" id="backPage"></div>
-
-        <!-- Front cover (flips up) -->
-        <div class="cover frontCover" id="frontCover">
-          <div class="frontDesign">
-            <div class="penguinBadge" aria-label="penguin avatar">
-              <!-- Same penguin as last year, now wearing three EEG electrodes -->
-              <svg viewBox="0 0 200 200" role="img" aria-hidden="true">
-                <!-- body -->
-                <ellipse cx="105" cy="108" rx="62" ry="74" fill="#0b0f14"/>
-                <!-- belly -->
-                <ellipse cx="115" cy="122" rx="40" ry="52" fill="#f2f3f4" opacity="0.95"/>
-                <!-- head highlight -->
-                <ellipse cx="85" cy="75" rx="22" ry="18" fill="#ffffff" opacity="0.08"/>
-                <!-- electrode leads gathering into one cable -->
-                <g fill="none" stroke="#e9c873" stroke-width="1.5" stroke-linecap="round" opacity="0.85">
-                  <path d="M80 52 C92 36, 118 26, 142 22"/>
-                  <path d="M105 43 C114 32, 128 26, 142 22"/>
-                  <path d="M130 53 C134 40, 138 30, 142 22"/>
-                  <path d="M142 22 C152 16, 164 20, 168 32"/>
-                </g>
-                <!-- electrodes -->
-                <g fill="#ffd36a" stroke="#fff2c8" stroke-width="0.8">
-                  <circle cx="80" cy="52" r="4"/>
-                  <circle cx="105" cy="43" r="4"/>
-                  <circle cx="130" cy="53" r="4"/>
-                </g>
-                <!-- beak -->
-                <path d="M82 92 C96 86, 118 86, 130 94 C118 104, 96 106, 82 100 Z"
-                      fill="#f39a2d"/>
-                <!-- eyes -->
-                <circle cx="90" cy="75" r="8" fill="#ffffff"/>
-                <circle cx="125" cy="78" r="8" fill="#ffffff"/>
-                <circle cx="92" cy="76" r="4" fill="#1a1f2a"/>
-                <circle cx="127" cy="79" r="4" fill="#1a1f2a"/>
-                <!-- blush -->
-                <circle cx="78" cy="90" r="7" fill="#ff7aa2" opacity="0.16"/>
-                <circle cx="138" cy="92" r="7" fill="#ff7aa2" opacity="0.16"/>
-                <!-- flippers -->
-                <ellipse cx="55" cy="118" rx="18" ry="34" fill="#0b0f14" transform="rotate(-18 55 118)"/>
-                <ellipse cx="155" cy="124" rx="18" ry="34" fill="#0b0f14" transform="rotate(16 155 124)"/>
-                <!-- feet -->
-                <ellipse cx="90" cy="176" rx="18" ry="10" fill="#f39a2d" opacity="0.9"/>
-                <ellipse cx="130" cy="178" rx="18" ry="10" fill="#f39a2d" opacity="0.9"/>
-              </svg>
-            </div>
-            <div class="merry">Merry Xmas.</div>
-          </div>
-        </div>
       </div>
 
       <!-- Camera -->
@@ -634,14 +426,18 @@
      * 0) Things you may want to change
      **********************/
     const cardConfig = {
-      // The one written line inside the card. Change it freely, or set it to "" to show none.
+      // The line written on the cover, under the penguin.
+      coverText: "Merry Xmas.",
+      // A written line inside the card. Change it freely, or set it to "" to show none.
       greetingText: "",
       // Optional second line, e.g. "Annemi · 2026". Empty string hides it.
       signatureText: "",
       tierCount: 8,          // tiers of the tree, one per DBS contact
       treeSpinSpeed: 0.22,   // rad/s
       heartbeatSeconds: 4.6, // a wave of light climbs the finished tree this often
-      snowCount: 70,
+      snowCount: 110,
+      paperScenery: true,    // paper look only: a reindeer, a squirrel, a fox, two small pines and snowflakes around the tree
+      treeLights: true,      // paper look only: strings of small coloured lights round the tree, twinkling gently
       particleCount: 90,     // small lights spiralling up around the tree
       fireworkEverySeconds: 2.2,  // average gap between fireworks once the tree stands; 0 turns them off
       // Gifts under the tree. Visitors add them with the gift button (see giftWall below); each one opens to
@@ -682,11 +478,42 @@
         bass: ["C","C","C","F", "F","G","G","C", "C","C","C","F", "F","C","G","C",
                "C","C","C","C", "F","C","D","G", "C","C","C","C", "F","C","G","C"]
       },
-      // Which look the card opens in: "goldNavy", "scope" or "ink". T or the swatches under the card switch it.
-      theme: "scope",
-      showThemePicker: false,  // true shows the three swatches under the card and lets T switch looks
+      // Which look the card opens in: "paper" (cut paper with shadows) or "scope" (glowing oscilloscope lines);
+      // "goldNavy" and "ink" are two more line looks.
+      theme: "paper",
+      showThemePicker: false,  // true shows a swatch per look at the bottom of the page and lets T switch looks
+      themePickerLooks: ["paper", "scope"],
       // Each look is one warm-or-dark line colour plus one accent; "page" recolours the card itself.
       themes: {
+        paper: {
+          label: "Paper craft",
+          line: "#2f6b4f",
+          lineClear: "rgba(47,107,79,0)",
+          star: "#f8dd88",                    // lit faces of the folded star
+          starGlow: "rgba(248,221,136,0.22)",
+          stim: "#d9534a",
+          fireworks: ["#e2574c", "#f2c75c", "#f7f1e3", "#8cc3a2"],
+          snow: "#ffffff",
+          glow: "rgba(30,22,8,0.85)",         // here: the tree's shadow on the card
+          grid: "",
+          page: { bg1: "#131b2c", bg2: "#1a2740", bgGlow: "#2b3d63", sceneGlow: "rgba(0,0,0,0)",
+                  ink: "#f4ecdc", edgeRgb: "244,236,220", shadeRgb: "0,0,0", textGlow: "rgba(0,0,0,0)" },
+          // everything in this look is cut from a few sheets of coloured paper
+          craft: {
+            card: "#f3ead8",                  // the card itself
+            cardEdgeRgb: "84,68,44",
+            ink: "#24503f",                   // the writing on the cover
+            badge: "#bcd5c9",                 // the disc behind the penguin
+            tiers: ["#2a5e47", "#357458", "#2f684e", "#3d8262"],
+            trunk: "#7a5236",
+            starShade: "#c48f2c",             // faces of the star turned away from the light
+            ornaments: ["#e2574c", "#f2c75c", "#f7f1e3"],
+            frost: "#bfd4e2",                 // snowflakes glued flat onto the card
+            lights: ["#ff6f61", "#ffd15c", "#6fc6ff", "#ff9fcd", "#fff4d0"],     // the bulbs on the tree
+            confetti: ["#f7f1e3", "#f2c75c", "#e2574c", "#8cc3a2"],
+            gifts: ["#e2574c", "#f2c75c", "#f7f1e3", "#8cc3a2", "#4f7fb0"]
+          }
+        },
         goldNavy: {
           label: "Gold on navy",
           line: "#ffe4ae",                    // every trace and every tier
@@ -752,20 +579,22 @@
       rootStyle.setProperty('--accent', theme.stim);
       rootStyle.setProperty('--grid', theme.grid || 'transparent');
       for(const button of themeButtons) button.classList.toggle('current', button.dataset.theme === name);
+      if(document.body && document.body.classList) document.body.classList.toggle('craft', !!theme.craft);   // paper-coloured notes and form
     }
 
     const themeButtons = [];
+    const pickerLooks = (cardConfig.themePickerLooks || Object.keys(cardConfig.themes)).filter((name)=> cardConfig.themes[name]);
     (function buildThemePicker(){
       const picker = document.getElementById('themePicker');
       picker.hidden = !cardConfig.showThemePicker;
-      for(const name of Object.keys(cardConfig.themes)){
+      for(const name of pickerLooks){
         const theme = cardConfig.themes[name];
         const button = document.createElement('button');
         button.type = 'button';
         button.title = theme.label;
         button.setAttribute('aria-label', theme.label);
         button.dataset.theme = name;
-        button.style.background = theme.page.bg2;
+        button.style.background = theme.craft ? theme.craft.card : theme.page.bg2;
         button.style.color = theme.line;
         button.addEventListener('click', ()=> applyTheme(name));
         picker.appendChild(button);
@@ -776,10 +605,10 @@
 
 
     /**********************
-     * 1) Card open by drag
+     * 1) Opening the card: swipe up (or tap) lifts the cover, swipe down closes it;
+     *    on the open card a sideways drag turns the tree
      **********************/
     const cardWrap = document.getElementById('cardWrap');
-    const frontCover = document.getElementById('frontCover');
     const sceneDiv = document.getElementById('scene');
     const greetingEl = document.getElementById('greeting');
     const toastEl = document.getElementById('toast');
@@ -815,19 +644,9 @@
     const nowSec = ()=> performance.now() / 1000;
 
     function applyOpen(amount){
+      // the canvas reads openAmount every frame: it sets the angle of the cover, the camera and how far the tree has unfolded
       openAmount = clamp01(amount);
-
-      const maxDeg = 165;                 // how far the cover flips
-      const deg = openAmount * maxDeg;
       cardWrap.classList.toggle('isOpen', openAmount > 0.9);    // shows the gift button on the open card
-
-      // flip upward around the X axis
-      frontCover.style.transform = `rotateX(${-deg}deg)`;
-
-      // inside scene fades in as the cover lifts
-      sceneDiv.style.opacity = (openAmount > 0.08)
-        ? clamp01((openAmount - 0.08) / 0.25)
-        : 0;
 
       // the story inside starts once the card is mostly open and rewinds when it closes
       if(openAmount >= 0.6 && !story.running) startStory();
@@ -883,8 +702,9 @@
         return;
       }
 
-      const h = cardWrap.getBoundingClientRect().height;
-      const delta = dy / (h * 0.55);
+      // a swipe of about a third of the page lifts the cover all the way over
+      const h = Math.min(900, cardWrap.getBoundingClientRect().height);
+      const delta = dy / (h * 0.36);
       applyOpen(openAtDragStart + delta);
     }
 
@@ -904,20 +724,23 @@
       if(isTap && (now - lastTapTime) > 300){
         lastTapTime = now;
         if(openAmount > 0.9){ manualStim(dragStartX, dragStartY); return; }
-        if(openAmount < 0.1){ smoothTo(1, 520); return; }   // a tap on the closed card opens it
+        if(openAmount < 0.1){ smoothTo(1, openMilliseconds); return; }   // a tap on the closed card opens it
       }
 
       // snap open or closed
       const target = (openAmount > 0.5) ? 1 : 0;
-      smoothTo(target, 240);
+      smoothTo(target, 200 + 500 * Math.abs(target - openAmount));
     }
+
+    const openMilliseconds = 950;       // a full open or close from a tap, a key or a hand gesture
 
     function smoothTo(target, ms=220){
       const start = openAmount;
       const t0 = performance.now();
       function step(t){
         const k = clamp01((t - t0)/ms);
-        const eased = 1 - Math.pow(1-k, 3);   // easeOutCubic
+        // a long move starts gently (the cover has to get going); a short snap just settles
+        const eased = ms >= 600 ? (k < 0.5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2) / 2) : 1 - Math.pow(1-k, 3);
         applyOpen(start + (target - start)*eased);
         if(k < 1) requestAnimationFrame(step);
       }
@@ -1019,13 +842,11 @@
 
     // ----- scene layout (world units; the tree's axis is x = 0, z = 0) -----
     const tierCount = Math.max(3, cardConfig.tierCount | 0);
-    const groundY = -0.50;           // foot of the trunk
+    const groundY = -0.50;           // foot of the trunk = the surface of the open card
     const treeBaseY = 0.08;
     const treeTopY = 1.84;
     const starY = 2.18;
-    const cameraY = 1.80;
-    const cameraTargetY = 0.90;
-    const fovHalfTan = Math.tan(22.5 * Math.PI / 180);
+
     const coneRadius = (h)=> 1.62 * (1 - h) + 0.14;   // rough outline of the tree, h = 0 foot .. 1 star
 
     // ----- timeline (seconds after opening) -----
@@ -1094,12 +915,75 @@
     sceneDiv.insertBefore(sceneCanvas, sceneDiv.firstChild);
     const ctx = sceneCanvas.getContext('2d');
 
+    // The paper card. It lies on the table with its fold running left to right through the foot of the tree
+    // (z = 0). The back page lies toward the viewer; the cover is hinged on the fold. Closed, the cover rests on
+    // the back page. Opening lifts its near edge up and over until it lies flat behind the tree.
+    const paper = { width: 4.3, depth: 2.7, cornerRadius: 0.16 };
+
     const view = {
       width: 1, height: 1, pixelRatio: 1,
-      focal: 1, cameraZ: 6, cameraX: 0,
+      focal: 1, cameraX: 0, cameraY: 2, cameraZ: 6, shiftY: 0,
       pitchSin: 0, pitchCos: 1,
-      lineScale: 1
+      lineScale: 1,
+      pop: 1,              // 0..1: how far the tree, the gifts and the lights have unfolded out of the card
+      coverAngle: 0,       // radians: 0 = closed, PI = lying flat behind the tree
+      treePixels: 300,     // height of the standing tree on screen once the card is open
+      treeTopPixel: 0,     // where the star sits on screen once the card is open
+      horizonPixel: 0,     // the far edge of the open card on screen; rockets come up from behind it
+      closedPixelsPerUnit: 100,
+      openPixelsPerUnit: 100,
+      closedCamera: null, openCamera: null
     };
+
+    // the camera looks at (0, targetY, targetZ) from `distance` away, `elevation` above the table
+    function useCamera(elevation, distance, targetY, targetZ, shiftY){
+      view.pitchSin = Math.sin(elevation);
+      view.pitchCos = Math.cos(elevation);
+      view.cameraY = targetY + distance * view.pitchSin;
+      view.cameraZ = targetZ + distance * view.pitchCos;
+      view.shiftY = shiftY;
+    }
+
+    // world -> screen; writes into `projected`. projectFlat is for the paper itself; project is for everything
+    // that stands on it, and folds those things down into the crease while the card is closing.
+    const projected = { x: 0, y: 0, depth: 1 };
+    function projectFlat(x, y, z){
+      const dx = x - view.cameraX, dy = y - view.cameraY, dz = z - view.cameraZ;
+      const depth = -dy * view.pitchSin - dz * view.pitchCos;
+      const up = dy * view.pitchCos - dz * view.pitchSin;
+      projected.x = view.width / 2 + dx / depth * view.focal;
+      projected.y = view.height / 2 + view.shiftY - up / depth * view.focal;
+      projected.depth = depth;
+    }
+    function project(x, y, z){
+      const s = view.pop;
+      projectFlat(x * s, groundY + (y - groundY) * s, z * s);
+    }
+
+    // the nearest camera from which all `points` fit into the box, centred in it top to bottom
+    function fitCamera(elevation, targetY, targetZ, points, boxWidth, boxTop, boxBottom){
+      view.cameraX = 0;
+      let near = 1, far = 300, best = null;
+      for(let step=0;step<36;step++){
+        const distance = (near + far) / 2;
+        useCamera(elevation, distance, targetY, targetZ, 0);
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, tooClose = false;
+        for(const point of points){
+          projectFlat(point[0], point[1], point[2]);
+          if(projected.depth < 1) tooClose = true;
+          minX = Math.min(minX, projected.x); maxX = Math.max(maxX, projected.x);
+          minY = Math.min(minY, projected.y); maxY = Math.max(maxY, projected.y);
+        }
+        if(!tooClose && maxX - minX <= boxWidth && maxY - minY <= boxBottom - boxTop){
+          far = distance;
+          best = { elevation, distance, targetY, targetZ, shiftY: (boxTop + boxBottom) / 2 - (minY + maxY) / 2,
+                   pixelWidth: maxX - minX };
+        }else{
+          near = distance;
+        }
+      }
+      return best || { elevation, distance: far, targetY, targetZ, shiftY: 0, pixelWidth: boxWidth };
+    }
 
     function fitCanvas(){
       view.width = Math.max(1, sceneDiv.clientWidth);
@@ -1107,29 +991,627 @@
       view.pixelRatio = Math.min(self.devicePixelRatio || 1, 2);
       sceneCanvas.width = Math.round(view.width * view.pixelRatio);
       sceneCanvas.height = Math.round(view.height * view.pixelRatio);
-      const aspect = view.width / view.height;
-      view.cameraZ = 4.9 * Math.max(1, 0.90 / aspect);   // step back on narrow (phone) cards so the tree fits
-      view.focal = (view.height / 2) / fovHalfTan;
-      const len = Math.hypot(cameraY - cameraTargetY, view.cameraZ);
-      view.pitchSin = (cameraY - cameraTargetY) / len;
-      view.pitchCos = view.cameraZ / len;
-      view.lineScale = Math.max(0.8, Math.min(1.25, view.height / 460));
+      // a phone held upright gets a narrower, deeper card, seen through a longer lens so that its near edge
+      // does not spread much wider than the tree
+      const wide = clamp01((view.width / view.height - 0.75) / 0.6);
+      view.focal = (view.height / 2) / Math.tan(lerp(9, 15, wide) * Math.PI / 180);
+      paper.wide = wide;
+      paper.width = lerp(3.5, 4.5, wide);
+      paper.depth = lerp(3.9, 2.7, wide);
+      const halfWidth = paper.width / 2, depth = paper.depth;
+      const degrees = Math.PI / 180;
+
+      // closed: seen from well above, so the cover reads like a card lying on the table
+      view.closedCamera = fitCamera(
+        64 * degrees, groundY, depth / 2,
+        [[-halfWidth, groundY, 0], [halfWidth, groundY, 0], [-halfWidth, groundY, depth], [halfWidth, groundY, depth]],
+        Math.min(view.width * 0.86, 780),
+        view.height * 0.5 - Math.min(view.height * 0.34, 290), view.height * 0.5 + Math.min(view.height * 0.34, 290)
+      );
+      view.closedPixelsPerUnit = view.closedCamera.pixelWidth / paper.width;
+
+      // open: the camera comes down to look at the tree; the whole open card and the star stay on the page
+      view.openCamera = fitCamera(
+        lerp(22, 20, wide) * degrees, 0.6, 0,
+        [[-halfWidth, groundY, depth], [halfWidth, groundY, depth], [-halfWidth, groundY, -depth], [halfWidth, groundY, -depth],
+         [0, starY + 0.34, 0], [-1.8, treeBaseY + 0.2, 0], [1.8, treeBaseY + 0.2, 0]],
+        view.width * 0.95,
+        Math.max(54, view.height * 0.09), view.height - Math.max(14, view.height * 0.03)
+      );
+
+      // a few sizes on screen that the scene needs, measured with the open camera
+      const cam = view.openCamera;
+      useCamera(cam.elevation, cam.distance, cam.targetY, cam.targetZ, cam.shiftY);
+      projectFlat(0, groundY, 0);
+      const footPixel = projected.y;
+      projectFlat(0, starY + 0.05, 0);
+      view.treeTopPixel = projected.y;
+      view.treePixels = footPixel - projected.y;
+      projectFlat(0, groundY, -depth);
+      view.horizonPixel = projected.y;
+      view.lineScale = Math.max(0.8, Math.min(1.5, view.treePixels / 300));
+      view.openPixelsPerUnit = view.focal / cam.distance;
+      coverArt.stale = true;
+      cutouts.stale = true;
     }
+
+    // the camera for this moment: between the closed and the open view, following the cover
+    function aimCamera(t){
+      view.time = t;
+      const k = smoothstep(0, 1, openAmount);
+      const a = view.closedCamera, b = view.openCamera;
+      useCamera(lerp(a.elevation, b.elevation, k), lerp(a.distance, b.distance, k),
+                lerp(a.targetY, b.targetY, k), lerp(a.targetZ, b.targetZ, k), lerp(a.shiftY, b.shiftY, k));
+      view.cameraX = Math.sin(t * 0.3) * 0.10 * k;      // gentle sway, only once the card is open
+      // the closed cover lifts its edge a little now and then, as if it wanted to be opened
+      const peek = openAmount < 0.001 ? 0.035 * Math.pow(Math.max(0, Math.sin(t * 1.3)), 6) : 0;
+      view.coverAngle = openAmount * Math.PI + peek;
+      view.pop = smoothstep(0.45, 0.97, openAmount);
+    }
+
+    // ----- the cover's artwork: painted once into its own bitmap, then laid onto the cover as it turns -----
+    const coverArt = { canvas: document.createElement('canvas'), context: null, stale: true, theme: '', fontReady: false };
+    coverArt.context = coverArt.canvas.getContext('2d');
+    const coverFont = '"Great Vibes", "Snell Roundhand", "Apple Chancery", cursive';
+    try{
+      // the script font arrives a moment after the page: repaint the cover once it is here
+      if(document.fonts && document.fonts.load){
+        document.fonts.load('48px "Great Vibes"').then(()=>{ coverArt.fontReady = true; coverArt.stale = true; }, ()=>{});
+      }
+      if(document.fonts && document.fonts.addEventListener){
+        document.fonts.addEventListener('loadingdone', ()=>{ coverArt.stale = true; });
+      }
+    }catch(err){}
+
+    // the same penguin as last year, wearing three EEG electrodes; drawn in a 200 x 200 box
+    function paintPenguin(c, left, top, size){
+      c.save();
+      c.translate(left, top);
+      c.scale(size / 200, size / 200);
+      const oval = (cx, cy, rx, ry, turn, fill, alpha)=>{
+        c.globalAlpha = alpha; c.fillStyle = fill;
+        c.beginPath(); c.ellipse(cx, cy, rx, ry, turn, 0, Math.PI * 2); c.fill();
+      };
+      oval(105, 108, 62, 74, 0, '#0b0f14', 1);             // body
+      oval(115, 122, 40, 52, 0, '#f2f3f4', 0.95);          // belly
+      oval(85, 75, 22, 18, 0, '#ffffff', 0.08);            // head highlight
+      // electrode leads gathering into one cable
+      c.globalAlpha = 0.85; c.strokeStyle = '#e9c873'; c.lineWidth = 1.5; c.lineCap = 'round';
+      c.beginPath();
+      c.moveTo(80, 52); c.bezierCurveTo(92, 36, 118, 26, 142, 22);
+      c.moveTo(105, 43); c.bezierCurveTo(114, 32, 128, 26, 142, 22);
+      c.moveTo(130, 53); c.bezierCurveTo(134, 40, 138, 30, 142, 22);
+      c.moveTo(142, 22); c.bezierCurveTo(152, 16, 164, 20, 168, 32);
+      c.stroke();
+      // electrodes
+      c.globalAlpha = 1; c.fillStyle = '#ffd36a'; c.strokeStyle = '#fff2c8'; c.lineWidth = 0.8;
+      for(const spot of [[80, 52], [105, 43], [130, 53]]){
+        c.beginPath(); c.arc(spot[0], spot[1], 4, 0, Math.PI * 2); c.fill(); c.stroke();
+      }
+      // beak
+      c.fillStyle = '#f39a2d';
+      c.beginPath();
+      c.moveTo(82, 92); c.bezierCurveTo(96, 86, 118, 86, 130, 94); c.bezierCurveTo(118, 104, 96, 106, 82, 100);
+      c.closePath(); c.fill();
+      // eyes
+      oval(90, 75, 8, 8, 0, '#ffffff', 1); oval(125, 78, 8, 8, 0, '#ffffff', 1);
+      oval(92, 76, 4, 4, 0, '#1a1f2a', 1); oval(127, 79, 4, 4, 0, '#1a1f2a', 1);
+      // blush
+      oval(78, 90, 7, 7, 0, '#ff7aa2', 0.16); oval(138, 92, 7, 7, 0, '#ff7aa2', 0.16);
+      // flippers
+      oval(55, 118, 18, 34, -18 * Math.PI / 180, '#0b0f14', 1); oval(155, 124, 18, 34, 16 * Math.PI / 180, '#0b0f14', 1);
+      // feet
+      oval(90, 176, 18, 10, 0, '#f39a2d', 0.9); oval(130, 178, 18, 10, 0, '#f39a2d', 0.9);
+      c.restore();
+    }
+
+    // "#rrggbb" a part of the way toward "r,g,b"
+    function tintToward(hex, rgbList, amount){
+      const from = rgbOf(hex);
+      const to = rgbList.split(',').map(Number);
+      return 'rgb(' + from.map((value, n)=> Math.round(lerp(value, to[n], amount))).join(',') + ')';
+    }
+    const paperColor = ()=>{
+      if(palette.craft) return palette.craft.card;
+      const page = cardConfig.themes[cardConfig.theme].page;
+      return tintToward(page.bg2, page.edgeRgb, 0.055);
+    };
+    const paperEdgeRgb = ()=> palette.craft ? palette.craft.cardEdgeRgb : cardConfig.themes[cardConfig.theme].page.edgeRgb;
+
+    // "#rrggbb" darker (factor below 1) or lighter (above 1), for paper turned away from or toward the light
+    function shadeHex(hex, factor){
+      const rgb = rgbOf(hex);
+      const f = Math.max(0, factor);
+      return 'rgb(' + rgb.map((value)=> Math.round(f <= 1 ? value * f : value + (255 - value) * Math.min(1, f - 1))).join(',') + ')';
+    }
+
+    // trace a page and fill it; in the paper look it first drops a soft shadow, longer the higher the page is lifted
+    // (a few faint offset copies, which costs far less per frame than a blurred shadow)
+    function fillPage(angle, lift){
+      if(palette.craft){
+        const reach = (5 + 22 * lift) * view.lineScale;
+        ctx.fillStyle = '#000000';
+        ctx.globalAlpha = 0.075;
+        for(let layer=1;layer<=4;layer++){
+          tracePage(angle, reach * 0.12 * layer, reach * 0.3 * layer);
+          ctx.fill();
+        }
+      }
+      tracePage(angle);
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = paperColor();
+      ctx.fill();
+    }
+
+    function paintCoverArt(){
+      const page = cardConfig.themes[cardConfig.theme].page;
+      // as sharp as the closed card is on screen, within reason
+      const scale = Math.min(view.closedPixelsPerUnit * view.pixelRatio, 1500 / paper.width);
+      const artWidth = Math.max(64, Math.round(paper.width * scale));
+      const artHeight = Math.max(64, Math.round(paper.depth * scale));
+      coverArt.canvas.width = artWidth;
+      coverArt.canvas.height = artHeight;
+      const c = coverArt.context;
+      const px = scale / view.closedPixelsPerUnit;        // one screen pixel on the closed card, in bitmap pixels
+
+      // paper, with a soft highlight toward the top left
+      c.globalAlpha = 1;
+      c.fillStyle = paperColor();
+      c.fillRect(0, 0, artWidth, artHeight);
+      const sheen = c.createRadialGradient(artWidth * 0.3, artHeight * 0.3, 0, artWidth * 0.3, artHeight * 0.3, Math.max(artWidth, artHeight) * 0.75);
+      sheen.addColorStop(0, 'rgba(255,255,255,0.07)');
+      sheen.addColorStop(1, 'rgba(255,255,255,0)');
+      c.fillStyle = sheen;
+      c.fillRect(0, 0, artWidth, artHeight);
+      const slope = c.createLinearGradient(0, 0, artWidth * 0.6, artHeight);
+      slope.addColorStop(0, 'rgba(255,255,255,0.04)');
+      slope.addColorStop(1, 'rgba(' + page.shadeRgb + ',' + (palette.craft ? 0.05 : 0.26) + ')');
+      c.fillStyle = slope;
+      c.fillRect(0, 0, artWidth, artHeight);
+
+      // the penguin's round badge and the written line under it, centred as one group
+      const badge = Math.min(artHeight * 0.36, artWidth * 0.44);
+      const fontSize = Math.min(artHeight * 0.13, artWidth * 0.125);
+      const gap = badge * 0.09;
+      const text = cardConfig.coverText || '';
+      const groupHeight = badge + (text ? gap + fontSize * 1.05 : 0);
+      const centerX = artWidth / 2;
+      const badgeTop = (artHeight - groupHeight) / 2;
+      const badgeY = badgeTop + badge / 2;
+
+      if(palette.craft){
+        // paper look: a thin printed rule near the edge, the penguin on two stacked paper discs, the line in green ink
+        const craft = palette.craft;
+        const inset = Math.min(artWidth, artHeight) * 0.05, round = Math.min(artWidth, artHeight) * 0.045;
+        c.strokeStyle = craft.ink;
+        c.globalAlpha = 0.45;
+        c.lineWidth = Math.max(1, 1.4 * px);
+        c.beginPath();
+        c.moveTo(inset + round, inset);
+        c.arcTo(artWidth - inset, inset, artWidth - inset, artHeight - inset, round);
+        c.arcTo(artWidth - inset, artHeight - inset, inset, artHeight - inset, round);
+        c.arcTo(inset, artHeight - inset, inset, inset, round);
+        c.arcTo(inset, inset, artWidth - inset, inset, round);
+        c.closePath();
+        c.stroke();
+        c.globalAlpha = 1;
+        c.shadowColor = 'rgba(0,0,0,0.30)';
+        c.shadowBlur = 14 * px;
+        c.shadowOffsetY = 5 * px;
+        c.fillStyle = '#fbf7ee';
+        c.beginPath(); c.arc(centerX, badgeY, badge / 2, 0, Math.PI * 2); c.fill();
+        c.shadowBlur = 5 * px;
+        c.shadowOffsetY = 2 * px;
+        c.shadowColor = 'rgba(0,0,0,0.20)';
+        c.fillStyle = craft.badge;
+        c.beginPath(); c.arc(centerX, badgeY, badge * 0.44, 0, Math.PI * 2); c.fill();
+        c.shadowColor = 'rgba(0,0,0,0)';
+        c.shadowBlur = 0;
+        c.shadowOffsetY = 0;
+        paintPenguin(c, centerX - badge * 0.36, badgeTop + badge * 0.14, badge * 0.72);
+        if(text){
+          c.globalAlpha = 1;
+          c.font = Math.round(fontSize) + 'px ' + coverFont;
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          c.fillStyle = craft.ink;
+          c.fillText(text, centerX, badgeTop + badge + gap + fontSize * 0.55, artWidth * 0.86);
+        }
+        coverArt.theme = cardConfig.theme;
+        coverArt.stale = false;
+        return;
+      }
+
+      const halo = c.createRadialGradient(centerX, badgeY, badge * 0.45, centerX, badgeY, badge * 0.5 + 30 * px);
+      halo.addColorStop(0, 'rgba(255,220,140,0.10)');
+      halo.addColorStop(1, 'rgba(255,220,140,0)');
+      c.fillStyle = halo;
+      c.beginPath(); c.arc(centerX, badgeY, badge * 0.5 + 30 * px, 0, Math.PI * 2); c.fill();
+
+      c.save();
+      c.beginPath(); c.arc(centerX, badgeY, badge / 2, 0, Math.PI * 2); c.clip();
+      c.fillStyle = paperColor();
+      c.fillRect(centerX - badge / 2, badgeTop, badge, badge);
+      const fade = c.createLinearGradient(0, badgeTop, 0, badgeTop + badge);
+      fade.addColorStop(0, 'rgba(255,255,255,0.08)');
+      fade.addColorStop(1, 'rgba(' + page.shadeRgb + ',0.25)');
+      c.fillStyle = fade;
+      c.fillRect(centerX - badge / 2, badgeTop, badge, badge);
+      const glintX = centerX - badge * 0.15, glintY = badgeTop + badge * 0.30;
+      const glint = c.createRadialGradient(glintX, glintY, 0, glintX, glintY, badge * 0.525);
+      glint.addColorStop(0, 'rgba(255,255,255,0.22)');
+      glint.addColorStop(1, 'rgba(255,255,255,0)');
+      c.fillStyle = glint;
+      c.fillRect(centerX - badge / 2, badgeTop, badge, badge);
+      c.restore();
+      c.strokeStyle = 'rgba(' + page.edgeRgb + ',0.42)';
+      c.lineWidth = Math.max(1, px);
+      c.beginPath(); c.arc(centerX, badgeY, badge / 2, 0, Math.PI * 2); c.stroke();
+      paintPenguin(c, centerX - badge * 0.36, badgeTop + badge * 0.14, badge * 0.72);
+
+      if(text){
+        c.globalAlpha = 1;
+        c.font = Math.round(fontSize) + 'px ' + coverFont;
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillStyle = page.ink;
+        c.shadowColor = page.textGlow;
+        c.shadowBlur = 18 * px;
+        c.fillText(text, centerX, badgeTop + badge + gap + fontSize * 0.55, artWidth * 0.9);
+        c.shadowBlur = 0;
+        c.shadowColor = 'rgba(0,0,0,0)';
+      }
+      coverArt.theme = cardConfig.theme;
+      coverArt.stale = false;
+    }
+
+    // One page of the card as a path on screen. `angle` is how far the page has turned about the fold:
+    // 0 lies toward the viewer, PI lies away behind the tree. The two corners at the free edge are rounded.
+    const pageCorner = [];
+    for(let n=0;n<=5;n++) pageCorner.push([Math.cos(n / 5 * Math.PI / 2), Math.sin(n / 5 * Math.PI / 2)]);
+    function tracePage(angle, shiftX, shiftY){
+      const halfWidth = paper.width / 2, depth = paper.depth, radius = paper.cornerRadius;
+      const sinA = Math.sin(angle), cosA = Math.cos(angle);
+      const offsetX = shiftX || 0, offsetY = shiftY || 0;        // used for the page's shadow
+      const point = (across, along, first)=>{
+        projectFlat(across, groundY + along * sinA, along * cosA);
+        if(first) ctx.moveTo(projected.x + offsetX, projected.y + offsetY); else ctx.lineTo(projected.x + offsetX, projected.y + offsetY);
+      };
+      ctx.beginPath();
+      point(-halfWidth, 0, true);
+      for(let n=0;n<=5;n++) point(-halfWidth + radius * (1 - pageCorner[n][0]), depth - radius * (1 - pageCorner[n][1]));
+      for(let n=5;n>=0;n--) point(halfWidth - radius * (1 - pageCorner[n][0]), depth - radius * (1 - pageCorner[n][1]));
+      point(halfWidth, 0);
+      ctx.closePath();
+    }
+
+    function shadePage(alpha){
+      if(alpha <= 0.004) return;
+      ctx.globalAlpha = Math.min(1, alpha);
+      ctx.fillStyle = '#000000';
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+    function outlinePage(alpha){
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = 'rgba(' + paperEdgeRgb() + ',' + alpha + ')';
+      ctx.lineWidth = Math.max(1, 1.1 * view.lineScale);
+      ctx.stroke();
+    }
+
+    // the back page: flat on the table, toward the viewer
+    function drawBackPage(){
+      fillPage(0, 0);
+      shadePage(0.35 * (1 - clamp01(view.coverAngle / (Math.PI / 2))));     // in the cover's shadow until it is upright
+      outlinePage(0.30);
+    }
+
+    // the cover, at whatever angle it has reached. Seen from outside it shows the artwork, from inside plain paper.
+    function drawCover(){
+      const angle = view.coverAngle;
+      const sinA = Math.sin(angle), cosA = Math.cos(angle);
+      const depth = paper.depth, halfWidth = paper.width / 2;
+      const outsideShows = cosA * (view.cameraY - groundY) - sinA * view.cameraZ > 0;
+      tracePage(angle);
+      if(!outsideShows){
+        fillPage(angle, Math.abs(sinA));
+        shadePage((palette.craft ? 0.16 : 0.30) * (1 - smoothstep(Math.PI * 0.45, Math.PI, angle)));  // still leaning forward: in its own shadow
+        outlinePage(0.30);
+        return;
+      }
+      if(coverArt.stale || coverArt.theme !== cardConfig.theme) paintCoverArt();
+      const art = coverArt.canvas;
+      // Rows of the artwork run parallel to the fold, and the camera never turns sideways, so every row lands
+      // on one horizontal line of the screen. Walk down the screen and lay the matching row on each line.
+      const depthAtFold = -(groundY - view.cameraY) * view.pitchSin + view.cameraZ * view.pitchCos;
+      const depthSlope = -depth * sinA * view.pitchSin - depth * cosA * view.pitchCos;
+      const upAtFold = (groundY - view.cameraY) * view.pitchCos + view.cameraZ * view.pitchSin;
+      const upSlope = depth * sinA * view.pitchCos - depth * cosA * view.pitchSin;
+      const centerY = view.height / 2 + view.shiftY;
+      const yFold = centerY - view.focal * upAtFold / depthAtFold;
+      const yEdge = centerY - view.focal * (upAtFold + upSlope) / (depthAtFold + depthSlope);
+      const rowAt = (y)=>{
+        const q = centerY - y;
+        return (view.focal * upAtFold - q * depthAtFold) / (q * depthSlope - view.focal * upSlope);
+      };
+      const step = 1;        // one screen pixel per row; each row is a matching slice of the artwork, scaled smoothly
+      const yStart = Math.floor(Math.min(yFold, yEdge)), yEnd = Math.ceil(Math.max(yFold, yEdge));
+      fillPage(angle, Math.abs(sinA));
+      ctx.save();
+      ctx.clip();
+      ctx.imageSmoothingEnabled = true;
+      for(let y = yStart; y < yEnd; y += step){
+        const row = rowAt(y + step / 2);
+        if(!(row >= -0.01 && row <= 1.01)) continue;
+        const rowSpan = Math.abs(rowAt(y + step * 1.5) - row);
+        const sourceHeight = Math.max(1, Math.min(art.height, rowSpan * art.height));
+        const sourceY = Math.max(0, Math.min(art.height - sourceHeight, row * art.height - sourceHeight / 2));
+        const rowDepth = depthAtFold + clamp01(row) * depthSlope;
+        const left = view.width / 2 + (-halfWidth - view.cameraX) / rowDepth * view.focal;
+        const width = paper.width / rowDepth * view.focal;
+        ctx.drawImage(art, 0, sourceY, art.width, sourceHeight, left, y, width, step * 1.5);
+      }
+      ctx.restore();
+      tracePage(angle);
+      shadePage((palette.craft ? 0.28 : 0.5) * clamp01(angle / (Math.PI / 2)));       // the outside darkens as it tips away from the light
+      outlinePage(0.38);
+    }
+
+    // ----- paper look: small cut-paper figures that stand up on the card -----
+    // Each figure is painted once into its own bitmap, from flat shapes with a soft shadow under every piece
+    // (like paper glued on paper), and is then drawn every frame as one flat sheet standing on the card.
+    // Painters work in card units with y pointing up and the origin at the middle of the figure's foot.
+    const paperShapes = {
+      oval(c, x, y, rx, ry, turn, color){
+        c.fillStyle = color;
+        c.beginPath(); c.ellipse(x, y, rx, ry, turn || 0, 0, Math.PI * 2); c.fill();
+      },
+      limb(c, x0, y0, x1, y1, width, color){
+        c.strokeStyle = color; c.lineWidth = width;
+        c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke();
+      },
+      bend(c, x0, y0, cx, cy, x1, y1, width, color){
+        c.strokeStyle = color; c.lineWidth = width;
+        c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(cx, cy, x1, y1); c.stroke();
+      },
+      patch(c, points, color){
+        c.fillStyle = color;
+        c.beginPath(); c.moveTo(points[0], points[1]);
+        for(let n=2;n<points.length;n+=2) c.lineTo(points[n], points[n + 1]);
+        c.closePath(); c.fill();
+      }
+    };
+    const cutoutArt = {
+      // a reindeer in profile, looking right toward the tree, in a red scarf
+      reindeer: { width: 1.24, height: 1.42, paint(c){
+        const { oval, limb, bend } = paperShapes;
+        const coat = '#a8744a', coatDark = '#8b5d3a', cream = '#efe1c6', horn = '#6c4a30', hornFar = '#59402b', hoof = '#46301f';
+        limb(c, -0.15, 0.44, -0.17, 0.05, 0.058, coatDark); limb(c, 0.15, 0.44, 0.18, 0.05, 0.058, coatDark);   // far legs
+        limb(c, -0.17, 0.045, -0.17, 0.02, 0.064, hoof); limb(c, 0.18, 0.045, 0.18, 0.02, 0.064, hoof);
+        bend(c, 0.40, 0.97, 0.42, 1.12, 0.36, 1.25, 0.030, hornFar);                                           // far antler
+        limb(c, 0.41, 1.07, 0.50, 1.15, 0.026, hornFar); limb(c, 0.39, 1.17, 0.47, 1.27, 0.024, hornFar);
+        oval(c, -0.34, 0.60, 0.055, 0.04, 0.5, cream);                                                         // tail
+        oval(c, 0, 0.52, 0.34, 0.175, 0, coat);                                                                // body
+        oval(c, -0.02, 0.425, 0.21, 0.06, 0, cream);                                                           // belly
+        limb(c, -0.24, 0.46, -0.25, 0.05, 0.062, coat); limb(c, 0.23, 0.46, 0.25, 0.05, 0.062, coat);          // near legs
+        limb(c, -0.25, 0.045, -0.25, 0.02, 0.068, hoof); limb(c, 0.25, 0.045, 0.25, 0.02, 0.068, hoof);
+        limb(c, 0.25, 0.57, 0.33, 0.85, 0.15, coat);                                                           // neck
+        oval(c, 0.26, 0.975, 0.06, 0.028, 0.6, coatDark);                                                      // ear
+        oval(c, 0.37, 0.90, 0.125, 0.09, 0.15, coat);                                                          // head
+        oval(c, 0.475, 0.865, 0.085, 0.06, 0, '#b98457');                                                      // muzzle
+        oval(c, 0.552, 0.872, 0.036, 0.036, 0, '#e2574c');                                                     // nose
+        oval(c, 0.395, 0.93, 0.015, 0.015, 0, '#2a1c12');                                                      // eye
+        bend(c, 0.33, 0.98, 0.31, 1.13, 0.21, 1.25, 0.034, horn);                                              // near antler
+        limb(c, 0.315, 1.07, 0.41, 1.16, 0.028, horn); limb(c, 0.275, 1.16, 0.355, 1.28, 0.026, horn);
+        limb(c, 0.21, 1.25, 0.13, 1.31, 0.026, horn);
+        limb(c, 0.235, 0.705, 0.375, 0.745, 0.075, '#e2574c');                                                 // scarf
+        limb(c, 0.25, 0.69, 0.20, 0.55, 0.058, '#e2574c');
+        limb(c, 0.205, 0.585, 0.19, 0.555, 0.06, '#f2c75c');
+        oval(c, -0.13, 0.60, 0.022, 0.022, 0, cream); oval(c, -0.03, 0.635, 0.018, 0.018, 0, cream); oval(c, 0.07, 0.60, 0.02, 0.02, 0, cream);
+      } },
+      // a squirrel sitting up, looking left toward the tree, holding an acorn
+      squirrel: { width: 0.78, height: 0.66, paint(c){
+        const { oval, limb } = paperShapes;
+        const fur = '#c8743a', furLight = '#e3a468', cream = '#f1e3c8', dark = '#2a1c12';
+        const plume = (width, color)=>{
+          c.strokeStyle = color; c.lineWidth = width;
+          c.beginPath();
+          c.moveTo(0.09, 0.07);
+          c.bezierCurveTo(0.30, 0.05, 0.33, 0.30, 0.24, 0.42);
+          c.bezierCurveTo(0.19, 0.50, 0.11, 0.49, 0.12, 0.42);
+          c.stroke();
+        };
+        plume(0.15, fur); plume(0.06, furLight);                                 // tail
+        oval(c, -0.055, 0.02, 0.075, 0.022, 0, fur);                             // feet
+        oval(c, 0.0, 0.165, 0.118, 0.155, 0.12, fur);                            // body
+        oval(c, -0.045, 0.15, 0.06, 0.10, 0.12, cream);                          // belly
+        oval(c, 0.035, 0.085, 0.085, 0.075, 0, fur);                             // haunch
+        oval(c, -0.035, 0.455, 0.024, 0.042, -0.25, fur);                        // ear
+        oval(c, -0.075, 0.365, 0.088, 0.082, 0, fur);                            // head
+        oval(c, -0.145, 0.345, 0.05, 0.04, 0, furLight);                         // muzzle
+        oval(c, -0.19, 0.352, 0.012, 0.012, 0, dark);                            // nose
+        oval(c, -0.095, 0.385, 0.013, 0.013, 0, dark);                           // eye
+        oval(c, -0.175, 0.215, 0.03, 0.036, 0, '#d9a55a');                       // acorn
+        oval(c, -0.175, 0.243, 0.034, 0.018, 0, '#7a5236');
+        limb(c, -0.07, 0.235, -0.15, 0.215, 0.036, fur);                         // arm
+      } },
+      // a fox sitting with its tail curled round, looking left toward the tree
+      fox: { width: 1.04, height: 0.86, paint(c){
+        const { oval, limb, patch } = paperShapes;
+        const coat = '#e07a30', coatDark = '#c5621f', cream = '#f7ecd8', dark = '#3b2a22';
+        c.strokeStyle = coat; c.lineWidth = 0.17;                                // tail, white at the tip
+        c.beginPath(); c.moveTo(0.12, 0.095); c.bezierCurveTo(0.30, 0.05, 0.44, 0.12, 0.42, 0.27); c.stroke();
+        limb(c, 0.424, 0.235, 0.405, 0.335, 0.135, cream);
+        patch(c, [0.02, 0.60, 0.065, 0.735, 0.10, 0.585], coatDark);             // far ear
+        oval(c, 0.10, 0.105, 0.125, 0.10, 0, coatDark);                          // haunch
+        oval(c, 0.02, 0.24, 0.15, 0.215, 0.10, coat);                            // body
+        oval(c, -0.055, 0.25, 0.072, 0.15, 0.10, cream);                         // chest
+        limb(c, 0.005, 0.20, -0.005, 0.045, 0.052, coatDark); limb(c, -0.005, 0.045, -0.005, 0.024, 0.056, dark);   // far front leg
+        limb(c, -0.07, 0.20, -0.085, 0.045, 0.054, coat); limb(c, -0.085, 0.045, -0.085, 0.024, 0.058, dark);       // near front leg
+        patch(c, [-0.115, 0.60, -0.075, 0.755, -0.015, 0.615], coat);            // near ear, dark at the tip
+        patch(c, [-0.089, 0.705, -0.075, 0.755, -0.055, 0.71], dark);
+        oval(c, -0.06, 0.525, 0.13, 0.105, 0, coat);                             // head
+        patch(c, [-0.14, 0.59, -0.305, 0.478, -0.13, 0.44], coat);               // muzzle
+        oval(c, -0.12, 0.468, 0.085, 0.04, 0.12, cream);                         // cheek
+        oval(c, -0.30, 0.48, 0.018, 0.018, 0, dark);                             // nose
+        oval(c, -0.115, 0.553, 0.018, 0.012, -0.3, dark);                        // eye
+      } },
+      pineTall: { width: 0.86, height: 1.12, paint(c){ paintPaperPine(c, 0.74, 1.04, '#74b392', '#8cc3a2'); } },
+      pineSmall: { width: 0.66, height: 0.80, paint(c){ paintPaperPine(c, 0.56, 0.72, '#8cc3a2', '#74b392'); } }
+    };
+    // a small pine: three paper triangles on a short trunk, each with a snowy white hem
+    function paintPaperPine(c, width, height, colorA, colorB){
+      paperShapes.limb(c, 0, 0.02, 0, height * 0.24, 0.07, '#7a5236');
+      const hems = [0.16, 0.40, 0.62], tips = [0.60, 0.83, 1.0], spans = [0.5, 0.39, 0.27];
+      for(let n=0;n<3;n++){
+        const hem = hems[n] * height, tip = tips[n] * height, half = spans[n] * width;
+        paperShapes.patch(c, [-half, hem, half, hem, 0, tip], n % 2 ? colorB : colorA);
+        c.save();
+        c.shadowColor = 'rgba(0,0,0,0)';
+        paperShapes.patch(c, [-half, hem, half, hem, half * 0.80, hem + 0.045, half * 0.5, hem + 0.02, half * 0.2, hem + 0.05,
+                              -half * 0.15, hem + 0.02, -half * 0.5, hem + 0.05, -half * 0.8, hem + 0.022], '#f7f3ea');
+        c.restore();
+      }
+    }
+
+    const cutouts = { stale: true, sheets: {} };
+    function buildCutouts(){
+      const unit = Math.max(110, Math.min(520, view.openPixelsPerUnit * view.pixelRatio * 1.2));     // bitmap pixels per card unit
+      const margin = 0.07;
+      for(const name of Object.keys(cutoutArt)){
+        const art = cutoutArt[name];
+        const sheet = cutouts.sheets[name] || (cutouts.sheets[name] = { canvas: document.createElement('canvas'), shade: document.createElement('canvas') });
+        const width = Math.ceil((art.width + margin * 2) * unit), height = Math.ceil((art.height + margin * 2) * unit);
+        sheet.canvas.width = width; sheet.canvas.height = height;
+        sheet.shade.width = width; sheet.shade.height = height;
+        sheet.unit = unit;
+        sheet.footX = width / 2;
+        sheet.footY = height - margin * unit;
+        const c = sheet.canvas.getContext('2d');
+        c.save();
+        c.translate(sheet.footX, sheet.footY);
+        c.scale(unit, -unit);
+        c.lineCap = 'round';
+        c.lineJoin = 'round';
+        c.shadowColor = 'rgba(0,0,0,0.30)';            // the soft edge under every piece of paper
+        c.shadowBlur = 0.014 * unit;
+        c.shadowOffsetX = 0.005 * unit;
+        c.shadowOffsetY = 0.008 * unit;
+        art.paint(c);
+        c.restore();
+        // the same outline in black: the figure's shadow on the card
+        const shadeContext = sheet.shade.getContext('2d');
+        shadeContext.globalCompositeOperation = 'source-over';
+        shadeContext.clearRect(0, 0, width, height);
+        shadeContext.drawImage(sheet.canvas, 0, 0);
+        shadeContext.globalCompositeOperation = 'source-in';
+        shadeContext.fillStyle = '#000000';
+        shadeContext.fillRect(0, 0, width, height);
+      }
+      cutouts.stale = false;
+    }
+
+    // Where each figure stands. On a wide card the far ones flank the tree; on a phone's narrow card they stand
+    // further back, where they show above the tree. The squirrel (left) and the fox (right) sit beside the tree
+    // where the card is wide enough ('side': behind the gifts), and otherwise in the near corners ('near').
+    const roomBesideTree = (halfWidth)=> halfWidth >= 2.1;
+    const sceneryPieces = [
+      { art: 'pineTall', delay: 1.9, phase: 1.7, layer: ()=> 'far',
+        x: (halfWidth)=> Math.min(1.62, halfWidth - 0.62), z: (back)=> -back - 0.45 },
+      { art: 'reindeer', delay: 1.4, phase: 0.0, layer: ()=> 'far',
+        x: (halfWidth)=> -Math.min(1.72, halfWidth - 0.56), z: (back)=> -back },
+      { art: 'pineSmall', delay: 2.2, phase: 3.1, layer: ()=> 'far',
+        x: (halfWidth)=> Math.min(1.98, halfWidth - 0.27), z: (back)=> -back + 0.30 },
+      { art: 'squirrel', delay: 2.8, phase: 4.2, flip: true,          // painted looking left; turned to look at the tree
+        layer: (halfWidth)=> roomBesideTree(halfWidth) ? 'side' : 'near',
+        x: (halfWidth)=> roomBesideTree(halfWidth) ? -(halfWidth - 0.33) : -(halfWidth - 0.40),
+        z: (back, depth, halfWidth)=> roomBesideTree(halfWidth) ? 0.55 : depth - 0.40 },
+      { art: 'fox', delay: 3.2, phase: 2.6,                            // the squirrel's opposite number, on the right
+        layer: (halfWidth)=> roomBesideTree(halfWidth) ? 'side' : 'near',
+        x: (halfWidth)=> roomBesideTree(halfWidth) ? halfWidth - 0.50 : halfWidth - 0.56,
+        z: (back, depth, halfWidth)=> roomBesideTree(halfWidth) ? 0.50 : depth - 0.36 }
+    ];
+    function drawCutouts(t, ts, layer){
+      if(!cardConfig.paperScenery) return;
+      if(cutouts.stale) buildCutouts();
+      const halfWidth = paper.width / 2;
+      const back = lerp(3.0, 1.6, paper.wide || 0);
+      for(const piece of sceneryPieces){
+        if(piece.layer(halfWidth) !== layer) continue;
+        const stand = clamp01((ts - piece.delay) / 0.7);
+        if(stand <= 0) continue;
+        const sheet = cutouts.sheets[piece.art];
+        project(piece.x(halfWidth), groundY, piece.z(back, paper.depth, halfWidth));
+        const scale = view.focal / projected.depth * view.pop / sheet.unit;      // screen pixels per bitmap pixel
+        // the sheet starts lying flat on the page and swings up on its foot until it stands
+        const swing = Math.PI / 2 * easeOutBack(stand);
+        const upright = Math.sin(swing) * view.pitchCos + Math.cos(swing) * view.pitchSin;
+        const sway = 0.028 * Math.sin(t * 1.2 + piece.phase) * stand;            // paper trembles a little
+        const footX = projected.x, footY = projected.y;
+        // shadow on the card, falling away to the back right
+        const tall = Math.max(0, Math.sin(swing));
+        ctx.save();
+        ctx.globalAlpha = 0.17 * stand;
+        ctx.transform(piece.flip ? -scale : scale, 0, -0.5 * scale * tall, 0.62 * scale * view.pitchSin * tall + 0.0001, footX, footY);
+        ctx.drawImage(sheet.shade, -sheet.footX, -sheet.footY);
+        ctx.restore();
+        ctx.save();
+        ctx.globalAlpha = 1;
+        ctx.transform(piece.flip ? -scale : scale, 0, -sway * scale, scale * upright, footX, footY);
+        ctx.drawImage(sheet.canvas, -sheet.footX, -sheet.footY);
+        ctx.restore();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    // a six-armed snowflake of radius 1 around the origin, as a path
+    function snowflakePath(){
+      ctx.beginPath();
+      for(let arm=0;arm<6;arm++){
+        const angle = arm * Math.PI / 3, cosA = Math.cos(angle), sinA = Math.sin(angle);
+        ctx.moveTo(0, 0); ctx.lineTo(cosA, sinA);
+        for(const along of [0.42, 0.70]){
+          for(const side of [-1, 1]){
+            const twig = angle + side * Math.PI / 3, reach = along < 0.5 ? 0.30 : 0.22;
+            ctx.moveTo(cosA * along, sinA * along);
+            ctx.lineTo(cosA * along + Math.cos(twig) * reach, sinA * along + Math.sin(twig) * reach);
+          }
+        }
+      }
+    }
+
+    // pale paper snowflakes glued flat onto the two pages (x in half card widths, z in card depths)
+    const groundFlakes = [
+      { x: -0.50, z: -0.90, size: 0.20, turn: 0.2 }, { x: 0.30, z: -0.93, size: 0.15, turn: 0.5 },
+      { x: 0.86, z: -0.20, size: 0.13, turn: 0.1 }, { x: -0.88, z: -0.30, size: 0.14, turn: 0.4 },
+      { x: 0.88, z: 0.48, size: 0.17, turn: 0.3 }, { x: 0.42, z: 0.93, size: 0.13, turn: 0.0 },
+      { x: -0.20, z: 0.94, size: 0.10, turn: 0.45 }, { x: -0.90, z: 0.42, size: 0.11, turn: 0.25 }
+    ];
+    function drawGroundFlakes(){
+      if(!cardConfig.paperScenery) return;
+      ctx.strokeStyle = palette.craft.frost;
+      ctx.lineCap = 'round';
+      ctx.globalAlpha = 0.9;
+      for(const flake of groundFlakes){
+        project(flake.x * paper.width / 2, groundY, flake.z * paper.depth);
+        const size = view.focal / projected.depth * view.pop * flake.size;
+        if(size < 3) continue;
+        ctx.save();
+        ctx.translate(projected.x, projected.y);
+        ctx.scale(size, size * view.pitchSin);       // lying on the card, so squashed by the camera's angle
+        ctx.rotate(flake.turn);
+        ctx.lineWidth = 0.13;
+        snowflakePath();
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.globalAlpha = 1;
+    }
+
     window.addEventListener('resize', fitCanvas);
     window.addEventListener('orientationchange', ()=> setTimeout(fitCanvas, 250));
     if(typeof ResizeObserver !== 'undefined') new ResizeObserver(fitCanvas).observe(sceneDiv);
     fitCanvas();
-
-    // world -> screen; writes into `projected`
-    const projected = { x: 0, y: 0, depth: 1 };
-    function project(x, y, z){
-      const dx = x - view.cameraX, dy = y - cameraY, dz = z - view.cameraZ;
-      const depth = -dy * view.pitchSin - dz * view.pitchCos;
-      const up = dy * view.pitchCos - dz * view.pitchSin;
-      projected.x = view.width / 2 + dx / depth * view.focal;
-      projected.y = view.height / 2 - up / depth * view.focal;
-      projected.depth = depth;
-    }
 
     // Stroke a polyline whose opacity varies along its length (near side bright, far side faint).
     // Points are grouped into runs of similar opacity so the joins stay smooth.
@@ -1164,8 +1646,10 @@
 
     function softDot(x, y, radius, color, alpha){
       ctx.fillStyle = color;
-      ctx.globalAlpha = alpha * 0.22;
-      ctx.beginPath(); ctx.arc(x, y, radius * 2.6, 0, Math.PI * 2); ctx.fill();
+      if(!palette.craft){              // glowing looks get a halo; a paper dot is just a dot
+        ctx.globalAlpha = alpha * 0.22;
+        ctx.beginPath(); ctx.arc(x, y, radius * 2.6, 0, Math.PI * 2); ctx.fill();
+      }
       ctx.globalAlpha = alpha;
       ctx.beginPath(); ctx.arc(x, y, radius, 0, Math.PI * 2); ctx.fill();
       ctx.globalAlpha = 1;
@@ -1178,7 +1662,21 @@
         const drift = Math.sin(t * 0.5 + flake.phase) * 0.012;
         const size = flake.size * view.lineScale * (frontLayer ? 1.7 : 1);
         ctx.fillStyle = palette.snow;
-        ctx.globalAlpha = flake.alpha * (frontLayer ? 0.35 : 0.6);
+        ctx.globalAlpha = palette.craft ? Math.min(1, flake.alpha * (frontLayer ? 0.8 : 1.25)) : flake.alpha * (frontLayer ? 0.35 : 0.6);
+        if(palette.craft && cardConfig.paperScenery && flake.size > 1.55){
+          // paper look: the bigger flakes are real six-armed snowflakes, turning slowly as they fall
+          ctx.save();
+          ctx.translate((flake.x + drift) * view.width, fall * view.height);
+          ctx.scale(size * 2.5, size * 2.5);
+          ctx.rotate(t * (0.25 + flake.speed * 8) + flake.phase);
+          ctx.strokeStyle = palette.snow;
+          ctx.lineCap = 'round';
+          ctx.lineWidth = 0.17;
+          snowflakePath();
+          ctx.stroke();
+          ctx.restore();
+          continue;
+        }
         ctx.beginPath();
         ctx.arc((flake.x + drift) * view.width, fall * view.height, size, 0, Math.PI * 2);
         ctx.fill();
@@ -1190,10 +1688,11 @@
     function drawGroundGlow(strength){
       project(0, groundY, 0);
       const cx = projected.x, cy = projected.y;
-      const rx = view.focal / view.cameraZ * 2.1;
+      const rx = view.focal / projected.depth * Math.min(1.9, paper.width / 2 - 0.1) * view.pop;
+      if(rx < 1) return;
       ctx.save();
       ctx.translate(cx, cy);
-      ctx.scale(1, 0.16);
+      ctx.scale(1, view.pitchSin);                 // a circle on the card, seen from above at the camera's angle
       const g = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
       g.addColorStop(0, palette.glow);
       g.addColorStop(1, 'rgba(0,0,0,0)');
@@ -1218,8 +1717,10 @@
         const twinkle = 0.55 + 0.45 * Math.sin(ts * 2.6 + mote.twinkle);
         const alpha = edgeFade * grownFade * twinkle * (nearSide ? 0.95 : 0.40);
         if(alpha < 0.03) continue;
-        softDot(projected.x, projected.y, mote.size * view.lineScale * (nearSide ? 1 : 0.8),
-                mote.bright ? palette.star : palette.line, alpha);
+        const moteColor = palette.craft
+          ? palette.craft.confetti[Math.floor(mote.twinkle * 10) % palette.craft.confetti.length]    // paper confetti
+          : (mote.bright ? palette.star : palette.line);
+        softDot(projected.x, projected.y, mote.size * view.lineScale * (nearSide ? 1 : 0.8), moteColor, alpha);
       }
     }
 
@@ -1255,7 +1756,8 @@
         if(age >= s.life){ sparks.splice(n, 1); continue; }
         const fade = Math.pow(1 - age / s.life, 1.5);
         project(s.x + s.vx * age, s.y + s.vy * age - 0.45 * age * age, s.z + s.vz * age);   // gentle gravity
-        softDot(projected.x, projected.y, s.size * view.lineScale, palette.star, fade);
+        softDot(projected.x, projected.y, s.size * view.lineScale,
+                palette.craft ? palette.craft.confetti[Math.floor(s.life * 97) % palette.craft.confetti.length] : palette.star, fade);
       }
     }
 
@@ -1285,20 +1787,23 @@
                       twinkle: Math.random() * Math.PI * 2 });
       }
       fireworks.push({ x, y, launch: launchAt, rise: 0.55 + Math.random() * 0.25, color, coreColor, shards,
+                       from: Math.max(view.horizonPixel, y + 0.3 * view.treePixels),    // the rocket comes up from behind the card
                        size: (sizeScale || 1) * (0.88 + Math.random() * 0.22) });
     }
 
     function launchRandomFirework(launchAt, sizeScale, wantedSide){
-      // to the sides of the tree and above it, away from the greeting
+      // in the sky to the sides of the tree and above it
       const side = wantedSide || (Math.random() < 0.5 ? -1 : 1);
-      const x = view.width * (0.5 + side * (0.14 + Math.random() * 0.26));
-      const y = view.height * (0.14 + Math.random() * 0.30);
-      launchFirework(launchAt, x, y, sizeScale);
+      const reach = view.treePixels;
+      const x = view.width / 2 + side * reach * (0.30 + Math.random() * 0.62);
+      const highest = Math.max(view.height * 0.07, view.treeTopPixel - reach * 0.85);
+      const y = lerp(highest, view.treeTopPixel + reach * 0.42, Math.random());
+      launchFirework(launchAt, Math.max(view.width * 0.07, Math.min(view.width * 0.93, x)), y, sizeScale);
     }
 
     function drawFireworks(t){
-      // sizes follow the card: its height on a wide card, its width on a tall phone card
-      const unit = Math.min(view.height, view.width);
+      // sizes follow the tree, and never outgrow the page
+      const unit = Math.min(1.5 * view.treePixels, 1.2 * Math.min(view.height, view.width));
       const drag = 2.1;
       const trailSeconds = 0.17;
       ctx.lineCap = 'round';
@@ -1309,8 +1814,8 @@
         if(sinceLaunch < fw.rise){
           // rocket: a bright streak easing up to the burst point
           const k = easeOutCubic(sinceLaunch / fw.rise);
-          const y = lerp(view.height + 8, fw.y, k);
-          const tail = Math.min(0.10 * unit, (view.height - y) * 0.6) * (1 - k * 0.6);
+          const y = lerp(fw.from, fw.y, k);
+          const tail = Math.min(0.10 * unit, (fw.from - y) * 0.6) * (1 - k * 0.6);
           ctx.strokeStyle = fw.color;
           ctx.globalAlpha = 0.28;
           ctx.lineWidth = 5.5 * view.lineScale;
@@ -1324,7 +1829,7 @@
         if(age > 1.9){ fireworks.splice(n, 1); continue; }
         const reachScale = 0.64 * unit * fw.size;
         // flash at the burst point, then a soft halo that follows the ring outward
-        if(age < 0.30){
+        if(age < 0.30 && !palette.craft){
           const flash = 1 - age / 0.30;
           const radius = (0.10 + 0.10 * (age / 0.30)) * unit * fw.size;
           const g = ctx.createRadialGradient(fw.x, fw.y, 0, fw.x, fw.y, radius);
@@ -1473,27 +1978,33 @@
       giftPagerEl.textContent = (giftStore.page + 1) + '/' + pages;
     }
 
-    // The pile: up to three rows across the front of the tree, the back row nearest the trunk. Each row is
-    // centred, and a longer row in front of a shorter one staggers them so every box can be seen and tapped.
-    // A tall phone card has more room below the tree, so the rows spread further apart there.
+    // The pile: up to three arcs of boxes on the near page of the card, curving round the front of the tree
+    // and clear of its lowest tier, so that no box hides under the paper tree. Row 0 is the outermost arc.
     function layoutGifts(){
       giftLayoutAspect = view.width / view.height;
       const count = gifts.length;
-      const rowCount = count <= 4 ? 1 : count <= 9 ? 2 : 3;
+      const innerRadius = 1.95;
+      const roomy = paper.width >= 4.2;          // a wide card has room for long arcs, so two of them hold everything
+      const rowCount = roomy ? (count <= 7 ? 1 : 2) : (count <= 4 ? 1 : count <= 9 ? 2 : 3);
       const sizes = [];
       for(let r=0;r<rowCount;r++) sizes.push(Math.floor(count / rowCount) + (r < count % rowCount ? 1 : 0));
       if(rowCount > 1 && sizes[0] === sizes[rowCount - 1] && sizes[rowCount - 1] > 1){ sizes[0]++; sizes[rowCount - 1]--; }
-      const tallCard = giftLayoutAspect < 0.9;
-      const frontZ = tallCard ? 1.50 : 1.15;
-      const rowGap = tallCard ? 0.62 : 0.50;
+      const ringGap = Math.min(0.5, (paper.depth - 0.28 - innerRadius) / Math.max(1, rowCount - 1));
       let index = 0;
       for(let r=0;r<rowCount;r++){
-        const step = Math.min((tallCard ? 0.46 : 0.50) + 0.06 * r, 2.7 / Math.max(1, sizes[r] - 1));   // narrower on a phone so the ends stay on the card
+        const radius = innerRadius + (rowCount - 1 - r) * ringGap;
+        // the ends stay on the card, and leave room for the squirrel and the fox
+        const sideMargin = !cardConfig.paperScenery ? 0.22
+          : roomy ? (r === rowCount - 1 ? 0.75 : 0.50)       // wide card: they sit beside the tree, just behind the arcs' ends
+          : (r <= 1 ? 0.60 : 0.22);                          // narrow card: they sit in the near corners
+        const widest = Math.min(1.3, Math.asin(Math.min(1, (paper.width / 2 - sideMargin) / radius)));
+        const step = Math.min(0.62 / radius, 2 * widest / Math.max(1, sizes[r] - 1));
         for(let n=0;n<sizes[r];n++){
           const gift = gifts[index++];
+          const angle = (n - (sizes[r] - 1) / 2) * step;
           gift.row = r;
-          gift.targetX = (n - (sizes[r] - 1) / 2) * step + 0.03 * Math.sin(index * 2.4);
-          gift.targetZ = frontZ - r * rowGap + 0.04 * Math.cos(index * 1.7);
+          gift.targetX = radius * Math.sin(angle) + 0.03 * Math.sin(index * 2.4);
+          gift.targetZ = radius * Math.cos(angle) + 0.03 * Math.cos(index * 1.7);
           if(!gift.placed){ gift.x = gift.targetX; gift.z = gift.targetZ; gift.placed = true; }
         }
       }
@@ -1701,7 +2212,8 @@
         if(gifts.indexOf(giftNote.gift) >= 0) showGiftNote(giftNote.gift); else giftNote.showAt = -1;
       }
       const pageFill = cardConfig.themes[cardConfig.theme].page.bg2;
-      const colors = palette.fireworks;
+      const craft = palette.craft;
+      const colors = craft ? craft.gifts : palette.fireworks;
       for(const index of giftDrawOrder){
         const gift = gifts[index];
         gift.x += (gift.targetX - gift.x) * slide;
@@ -1739,25 +2251,44 @@
           giftCorners[n].x = projected.x; giftCorners[n].y = projected.y; giftCorners[n].depth = projected.depth;
         }
         const c = giftCorners;
-        const bodyAlpha = gift.opened ? lerp(1, 0.62, clamp01(openAge / 0.8)) : 1;
+        const bodyAlpha = (gift.opened && !craft) ? lerp(1, 0.62, clamp01(openAge / 0.8)) : 1;
         const edge = 1.4 * view.lineScale;
 
         // remember where it is on the card, for taps
         project(gift.x, groundY + hop + tall / 2, gift.z);
         gift.screenX = projected.x; gift.screenY = projected.y;
-        gift.hitRadius = Math.max(22, view.focal / projected.depth * gift.width * 0.85);
+        gift.hitRadius = Math.max(22, view.focal / projected.depth * gift.width * 0.85 * view.pop);
 
         // the four walls, far ones first (corner numbering: bit 0 = x side, bit 1 = z side, bit 2 = top)
-        const walls = [[0, 1, 5, 4], [1, 3, 7, 5], [3, 2, 6, 7], [2, 0, 4, 6]];
+        if(craft){
+          // the box's shadow on the card
+          const shift = 3.5 * view.lineScale;
+          ctx.globalAlpha = 0.20 * gift.appear;
+          ctx.fillStyle = '#000000';
+          ctx.beginPath();
+          ctx.moveTo(c[0].x + shift, c[0].y + shift * 0.6); ctx.lineTo(c[1].x + shift, c[1].y + shift * 0.6);
+          ctx.lineTo(c[3].x + shift, c[3].y + shift * 0.6); ctx.lineTo(c[2].x + shift, c[2].y + shift * 0.6);
+          ctx.closePath(); ctx.fill();
+        }
+        // each wall: its four corners, then which way it faces before the box is turned
+        const walls = [[0, 1, 5, 4, 0, -1], [1, 3, 7, 5, 1, 0], [3, 2, 6, 7, 0, 1], [2, 0, 4, 6, -1, 0]];
         walls.sort((p, q)=> (c[q[0]].depth + c[q[1]].depth) - (c[p[0]].depth + c[p[1]].depth));
         const lidOff = gift.opened && openAge > 0.12;
         for(let w=0;w<4;w++){
-          if(w === 2 && lidOff){
+          if(w === 2 && lidOff && !craft){
             // light spilling out of the open box, between the far walls and the near ones
             const glow = 0.55 + 0.20 * Math.sin(t * 2.4 + index);
             softDot((c[4].x + c[7].x) / 2, (c[4].y + c[7].y) / 2, 5.0 * view.lineScale, ribbon, glow * clamp01((openAge - 0.12) / 0.3));
           }
           const wall = walls[w];
+          if(craft){
+            // cut paper: a flat colour, lighter where the wall faces the light; an open box shows the shaded inside of its far walls
+            const facing = (wall[4] * cosY + wall[5] * sinY) * -0.64 + (-wall[4] * sinY + wall[5] * cosY) * 0.77;
+            const bright = (w < 2 && lidOff) ? 0.62 : 0.86 + 0.16 * facing;
+            strokeQuad(c[wall[0]], c[wall[1]], c[wall[2]], c[wall[3]], shadeHex(color, bright), 1, shadeHex(color, bright * 0.78), 0.9, edge * 0.6);
+            ribbonLine(c[wall[0]], c[wall[1]], c[wall[2]], c[wall[3]], shadeHex(ribbon, bright), 1, edge * 2.4);
+            continue;
+          }
           strokeQuad(c[wall[0]], c[wall[1]], c[wall[2]], c[wall[3]], pageFill, 0.94, color, bodyAlpha, edge);
           ctx.globalAlpha = 0.10 * bodyAlpha; ctx.fillStyle = color; ctx.fill();
           ribbonLine(c[wall[0]], c[wall[1]], c[wall[2]], c[wall[3]], ribbon, bodyAlpha, edge * 1.25);
@@ -1778,14 +2309,19 @@
             giftLid[n].x = projected.x; giftLid[n].y = projected.y;
           }
           const lidAlpha = 1 - lidK;
-          strokeQuad(giftLid[0], giftLid[1], giftLid[2], giftLid[3], pageFill, 0.94 * lidAlpha, color, lidAlpha, edge);
-          ctx.globalAlpha = 0.14 * lidAlpha; ctx.fillStyle = color; ctx.fill();
-          ribbonLine(giftLid[0], giftLid[1], giftLid[2], giftLid[3], ribbon, lidAlpha, edge * 1.25);
-          ribbonLine(giftLid[1], giftLid[2], giftLid[3], giftLid[0], ribbon, lidAlpha, edge * 1.25);
+          const ribbonWidth = edge * (craft ? 2.4 : 1.25);
+          if(craft){
+            strokeQuad(giftLid[0], giftLid[1], giftLid[2], giftLid[3], shadeHex(color, 1.14), lidAlpha, shadeHex(color, 0.82), lidAlpha, edge * 0.6);
+          }else{
+            strokeQuad(giftLid[0], giftLid[1], giftLid[2], giftLid[3], pageFill, 0.94 * lidAlpha, color, lidAlpha, edge);
+            ctx.globalAlpha = 0.14 * lidAlpha; ctx.fillStyle = color; ctx.fill();
+          }
+          ribbonLine(giftLid[0], giftLid[1], giftLid[2], giftLid[3], ribbon, lidAlpha, ribbonWidth);
+          ribbonLine(giftLid[1], giftLid[2], giftLid[3], giftLid[0], ribbon, lidAlpha, ribbonWidth);
           // bow: two small loops and a knot at the middle of the lid
           const bowX = (giftLid[0].x + giftLid[2].x) / 2, bowY = (giftLid[0].y + giftLid[2].y) / 2;
           const loop = Math.max(4, Math.hypot(giftLid[1].x - giftLid[0].x, giftLid[1].y - giftLid[0].y) * 0.26);
-          ctx.globalAlpha = lidAlpha; ctx.strokeStyle = ribbon; ctx.lineWidth = edge * 1.1;
+          ctx.globalAlpha = lidAlpha; ctx.strokeStyle = ribbon; ctx.lineWidth = edge * (craft ? 1.8 : 1.1);
           for(const side of [-1, 1]){
             ctx.beginPath();
             ctx.ellipse(bowX + side * loop * 0.62, bowY - loop * 0.55, loop * 0.62, loop * 0.34, side * 0.55, 0, Math.PI * 2);
@@ -1831,7 +2367,7 @@
       project(0, centerY, 0);
       const cx = projected.x, cy = projected.y;
       const worldSize = 0.23 * easeOutBack(appear) * (1 + 0.03 * Math.sin(t * 2.1) + 0.12 * glow);
-      const size = view.focal / view.cameraZ * worldSize;     // size on screen, for the halo and rays
+      const size = view.focal / projected.depth * worldSize * view.pop;     // size on screen, for the halo
       if(size <= 0.2) return;
 
       // halo
@@ -1863,8 +2399,9 @@
 
       // Light every face that is turned toward the camera and paint it into a small off-screen bitmap
       // with a per-pixel depth test, so near faces always cover far ones, at every angle.
-      const dark = rgbOf(palette.line), bright = rgbOf(palette.star);
-      const sampling = view.pixelRatio * 2;                       // 2x2 samples per screen pixel smooths the edges
+      const dark = rgbOf(palette.craft ? palette.craft.starShade : palette.line), bright = rgbOf(palette.star);
+      let sampling = view.pixelRatio * 2;                         // 2x2 samples per screen pixel smooths the edges
+      if(size * 1.12 * sampling > 196) sampling = 196 / (size * 1.12);     // a very large star gets by with fewer
       const half = Math.min(200, Math.ceil(size * 1.12 * sampling) + 3);
       const dim = half * 2;
       if(starBitmap.dim !== dim){
@@ -1886,11 +2423,11 @@
         nx /= len; ny /= len; nz /= len;
         const mx = (a[0]+b[0]+c[0]) / 3, my = (a[1]+b[1]+c[1]) / 3, mz = (a[2]+b[2]+c[2]) / 3;
         if(nx * mx + ny * (my - centerY) + nz * mz < 0){ nx = -nx; ny = -ny; nz = -nz; }   // make the normal point outward
-        const toCamera = nx * (view.cameraX - mx) + ny * (cameraY - my) + nz * (view.cameraZ - mz);
+        const toCamera = nx * (view.cameraX - mx) + ny * (view.cameraY - my) + nz * (view.cameraZ - mz);
         if(toCamera <= 0) continue;
         const lit = Math.max(0, nx * starLight[0] + ny * starLight[1] + nz * starLight[2]);
         const k = Math.min(1, 0.22 + 0.78 * Math.pow(lit, 0.8) + 0.25 * glow);
-        const dimShade = 0.30;      // unlit faces keep a little of the line colour
+        const dimShade = palette.craft ? 1 : 0.30;      // unlit faces keep a little of the line colour; a paper star keeps its shaded paper
         const red = Math.round(lerp(dark[0] * dimShade, bright[0], k));
         const green = Math.round(lerp(dark[1] * dimShade, bright[1], k));
         const blue = Math.round(lerp(dark[2] * dimShade, bright[2], k));
@@ -1930,6 +2467,187 @@
       ctx.globalAlpha = 1;
     }
 
+    // ----- paper look: every tier is a strip of paper curled into a cone, its top edge cut along the evoked response -----
+    const bandEdge = { topX: new Float32Array(300), topY: new Float32Array(300), bottomX: new Float32Array(300), bottomY: new Float32Array(300) };
+    const lightX = -0.64, lightZ = 0.77;         // the light comes from the front left
+    function paperBand(tier, index, spin, nearSide){
+      const craft = palette.craft;
+      const k = tier.k;
+      const steps = 4 * Math.round(Math.max(24, Math.min(280, tier.count / 2)) / 4);      // a multiple of 4, see the hem below
+      const skirt = lerp(0.03, 0.27, k);
+      const topRadius = tier.radius * lerp(0.04, 1, k);
+      const bottomRadius = topRadius + 0.13 * k;
+      const lean = (topRadius - bottomRadius) / skirt;      // the cone narrows upward, and the cut edge keeps that slope
+      const start = nearSide ? 0 : Math.PI;
+      for(let s=0;s<=steps;s++){
+        const theta = start + s / steps * Math.PI;
+        let u = ((theta - tier.angle0 - spin) / (Math.PI * 2)) % 1;
+        if(u < 0) u += 1;
+        const at = u * tier.count, j = Math.min(tier.count - 1, Math.floor(at));
+        const lift = tier.amp * 1.15 * lerp(tier.wave[j], tier.wave[j + 1], at - j) * k;
+        const radius = topRadius + lean * lift;
+        const cosT = Math.cos(theta), sinT = Math.sin(theta);
+        project(radius * cosT, tier.baseY + lift, radius * sinT);
+        bandEdge.topX[s] = projected.x; bandEdge.topY[s] = projected.y;
+        project(bottomRadius * cosT, tier.baseY - skirt, bottomRadius * sinT);
+        bandEdge.bottomX[s] = projected.x; bandEdge.bottomY[s] = projected.y;
+      }
+      ctx.beginPath();
+      ctx.moveTo(bandEdge.topX[0], bandEdge.topY[0]);
+      for(let s=1;s<=steps;s++) ctx.lineTo(bandEdge.topX[s], bandEdge.topY[s]);
+      for(let s=steps;s>=0;s-=4) ctx.lineTo(bandEdge.bottomX[s], bandEdge.bottomY[s]);     // the hem is a plain arc: every 4th point will do
+      ctx.closePath();
+
+      // shading: around a cone the light changes with the angle, which runs evenly across the screen
+      const color = craft.tiers[index % craft.tiers.length];
+      const fromX = bandEdge.bottomX[0], toX = bandEdge.bottomX[steps];
+      ctx.globalAlpha = 1;
+      if(Math.abs(toX - fromX) < 2){
+        ctx.fillStyle = shadeHex(color, nearSide ? 0.9 : 0.62);
+      }else{
+        const shading = ctx.createLinearGradient(fromX, 0, toX, 0);
+        for(let q=0;q<=6;q++){
+          const theta = start + q / 6 * Math.PI;
+          const facing = Math.cos(theta) * lightX + Math.sin(theta) * lightZ;
+          const bright = nearSide ? 0.84 + 0.20 * facing + 0.12 * tier.glow     // the outside of the paper
+                                  : 0.60 - 0.10 * facing;                       // far half: we look at its shaded inside
+          shading.addColorStop((1 - Math.cos(q / 6 * Math.PI)) / 2, shadeHex(color, bright));
+        }
+        ctx.fillStyle = shading;
+      }
+      ctx.fill();
+
+      // the cut edge catches a little light; under the skirt a soft shadow falls on whatever is below
+      ctx.lineJoin = 'round';
+      if(nearSide){
+        ctx.beginPath();
+        ctx.moveTo(bandEdge.topX[0], bandEdge.topY[0]);
+        for(let s=1;s<=steps;s++) ctx.lineTo(bandEdge.topX[s], bandEdge.topY[s]);
+        ctx.strokeStyle = 'rgba(255,255,255,0.34)';
+        ctx.lineWidth = 1.0 * view.lineScale;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(bandEdge.bottomX[0], bandEdge.bottomY[0]);
+        for(let s=4;s<=steps;s+=4) ctx.lineTo(bandEdge.bottomX[s], bandEdge.bottomY[s]);
+        ctx.strokeStyle = 'rgba(0,0,0,0.13)';
+        ctx.lineWidth = 5 * view.lineScale * view.pop;
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(0,0,0,0.16)';
+        ctx.lineWidth = 1.6 * view.lineScale;
+        ctx.stroke();
+
+        // a small paper bauble on the tip of every stim artifact that faces the viewer
+        if(k > 0.6){
+          const grow = clamp01((k - 0.6) / 0.4);
+          for(let e=0;e<tier.epochs;e++){
+            const theta = tier.angle0 + spin + (e + 0.08) / tier.epochs * Math.PI * 2;
+            const sinT = Math.sin(theta);
+            if(sinT < 0.12) continue;
+            const lift = tier.amp * 1.15 * k;
+            const radius = topRadius + lean * lift;
+            project(radius * Math.cos(theta), tier.baseY + lift, radius * sinT);
+            const size = (2.5 + 0.9 * tier.glow) * view.lineScale * grow * view.pop;
+            ctx.globalAlpha = 0.25;
+            ctx.fillStyle = '#000000';
+            ctx.beginPath(); ctx.arc(projected.x + size * 0.35, projected.y + size * 0.45, size, 0, Math.PI * 2); ctx.fill();
+            ctx.globalAlpha = 1;
+            ctx.fillStyle = craft.ornaments[(index + e) % craft.ornaments.length];
+            ctx.beginPath(); ctx.arc(projected.x, projected.y, size, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+        if(cardConfig.treeLights && k > 0.9) paperLights(tier, index, spin, topRadius, bottomRadius, skirt);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    // A string of small coloured lights draped round the outside of one tier, on the side that faces the viewer.
+    // The string sags a little between bulbs; the bulbs are dark paper dots until the star is lit, then they
+    // come on and twinkle, each at its own pace.
+    function paperLights(tier, index, spin, topRadius, bottomRadius, skirt){
+      const colors = palette.craft.lights;
+      const down = 0.56;                                     // how far down the skirt the string hangs
+      const radius = lerp(topRadius, bottomRadius, down) + 0.012;
+      const height = tier.baseY - skirt * down;
+      const count = Math.max(5, Math.round(2 * Math.PI * radius / 0.40));
+      const sag = 0.028 * Math.min(1, radius + 0.3);
+      const turn = tier.angle0 * 0.5 + spin;                 // the string goes round with the tree
+      const samples = count * 6;
+      ctx.strokeStyle = '#1b3b2e';
+      ctx.lineWidth = 0.9 * view.lineScale;
+      ctx.globalAlpha = 0.8;
+      ctx.beginPath();
+      let penDown = false;
+      for(let s=0;s<=samples;s++){
+        const theta = turn + s / samples * Math.PI * 2;
+        const sinT = Math.sin(theta);
+        if(sinT < 0.03){ penDown = false; continue; }
+        project(radius * Math.cos(theta), height - sag * Math.cos(s / 6 * Math.PI * 2), radius * sinT);
+        if(penDown) ctx.lineTo(projected.x, projected.y); else ctx.moveTo(projected.x, projected.y);
+        penDown = true;
+      }
+      ctx.stroke();
+      const size = 2.5 * view.lineScale * view.pop;
+      for(let b=0;b<count;b++){
+        const theta = turn + b / count * Math.PI * 2;
+        const sinT = Math.sin(theta);
+        if(sinT < 0.05) continue;
+        project(radius * Math.cos(theta), height - sag - 0.016, radius * sinT);
+        const edge = smoothstep(0.05, 0.22, sinT);           // bulbs fade as they turn out of sight
+        const twinkle = 0.62 + 0.38 * Math.sin(view.time * (1.7 + 0.25 * ((b * 7 + index * 3) % 5)) + b * 2.4 + index * 1.7);
+        const glow = (tier.lit || 0) * twinkle;
+        const color = colors[(b + index * 2) % colors.length];
+        if(glow > 0.02){
+          ctx.globalAlpha = 0.24 * glow * edge;              // the light the bulb throws on the paper around it
+          ctx.fillStyle = color;
+          ctx.beginPath(); ctx.arc(projected.x, projected.y, size * 2.7, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.globalAlpha = edge;
+        ctx.fillStyle = shadeHex(color, 0.50 + 0.50 * glow);
+        ctx.beginPath(); ctx.arc(projected.x, projected.y, size, 0, Math.PI * 2); ctx.fill();
+        if(glow > 0.3){
+          ctx.globalAlpha = 0.75 * glow * edge;
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath(); ctx.arc(projected.x - size * 0.3, projected.y - size * 0.32, size * 0.36, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function paperTrunk(grownK){
+      const half = 0.11, top = lerp(groundY, treeBaseY + 0.25, grownK);
+      project(-half, groundY, 0); const ax = projected.x, ay = projected.y;
+      project(half, groundY, 0); const bx = projected.x, by = projected.y;
+      project(half, top, 0); const cx = projected.x, cy = projected.y;
+      project(-half, top, 0);
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = palette.craft.trunk;
+      ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.lineTo(cx, cy); ctx.lineTo(projected.x, projected.y); ctx.closePath(); ctx.fill();
+    }
+
+    // a fine grain over everything that was drawn, so flat colours read as paper
+    const grain = { pattern: null };
+    function paperGrain(){
+      if(!grain.pattern){
+        const tile = document.createElement('canvas');
+        tile.width = tile.height = 128;
+        const tileContext = tile.getContext('2d');
+        const image = tileContext.createImageData(128, 128);
+        for(let n=0;n<128*128;n++){
+          const shade = Math.random() < 0.5 ? 255 : 0;
+          image.data[n * 4] = shade; image.data[n * 4 + 1] = shade; image.data[n * 4 + 2] = shade;
+          image.data[n * 4 + 3] = Math.random() * Math.random() * 30;
+        }
+        tileContext.putImageData(image, 0, 0);
+        grain.pattern = ctx.createPattern(tile, 'repeat');
+      }
+      if(!grain.pattern) return;
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = 'source-atop';
+      ctx.fillStyle = grain.pattern;
+      ctx.fillRect(0, 0, view.width, view.height);
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
     function drawScene(t){
       ctx.setTransform(view.pixelRatio, 0, 0, view.pixelRatio, 0, 0);
       ctx.clearRect(0, 0, view.width, view.height);
@@ -1939,30 +2657,35 @@
       const dt = Math.min(0.1, Math.max(0, t - story.lastFrameTime));
       story.lastFrameTime = t;
 
-      // gentle camera sway
-      view.cameraX = Math.sin(t * 0.3) * 0.10;
-
-      // oscilloscope graticule (only in looks that define a grid colour)
-      if(palette.grid){
-        const step = view.height / 8;
-        ctx.strokeStyle = palette.grid;
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        for(let gx = view.width / 2 % step; gx < view.width; gx += step){ ctx.moveTo(gx, 0); ctx.lineTo(gx, view.height); }
-        for(let gy = step; gy < view.height; gy += step){ ctx.moveTo(0, gy); ctx.lineTo(view.width, gy); }
-        ctx.stroke();
-      }
+      aimCamera(t);
 
       const ts = story.running ? t - story.startTime : -1;   // seconds since the card opened
       const grown = ts >= 0 ? clamp01((ts - firstLaunch) / (starTime - firstLaunch)) : 0;
 
-      drawGroundGlow(grown);
+      // the paper first: the back page, and the cover too once it has swung past upright and lies behind the tree.
+      // Until then the cover is nearer than everything inside the card and is drawn last.
+      const coverInFront = Math.cos(view.coverAngle) > 0;
       drawSnow(t, false);
+      drawBackPage();
+      if(!coverInFront){
+        drawCover();
+        // the crease between the two pages
+        projectFlat(-paper.width / 2, groundY, 0); const creaseX = projected.x, creaseY = projected.y;
+        projectFlat(paper.width / 2, groundY, 0);
+        ctx.strokeStyle = 'rgba(' + paperEdgeRgb() + ',0.22)';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(creaseX, creaseY); ctx.lineTo(projected.x, projected.y); ctx.stroke();
+      }
 
-      if(ts < 0){
+      const craft = palette.craft;
+      if(ts < 0 || view.pop <= 0.001){
+        if(coverInFront) drawCover();
         drawSnow(t, true);
+        if(craft) paperGrain();
         return;
       }
+      drawGroundGlow(grown);
+      if(craft) drawGroundFlakes();
 
       // rotation: slow steady spin, plus whatever the finger added (with a little inertia after release)
       if(!isSpinning){
@@ -1989,10 +2712,11 @@
       drawFireworks(t);
 
       drawMotes(ts, spin, grown, false);
+      if(craft) drawCutouts(t, ts, 'far');       // the reindeer and the small pines stand behind the tree
 
       // --- trunk: grows as the tiers arrive
       const trunkK = easeInOutCubic(grown);
-      if(trunkK > 0){
+      if(trunkK > 0 && !craft){
         project(0, groundY, 0); const x0 = projected.x, y0 = projected.y;
         project(0, lerp(groundY, starY - 0.16, trunkK), 0);
         ctx.strokeStyle = palette.line;
@@ -2002,13 +2726,14 @@
         ctx.globalAlpha = 1;
       }
 
-      // --- gifts sit under the lowest ring, so they are drawn before the tiers
-      drawGifts(t, ts);
+      // --- gifts: line boxes show through the line tree, so they are drawn before the tiers (paper ones come later)
+      if(!craft) drawGifts(t, ts);
 
       // --- tiers
       const beatAge = ts > starTime ? (ts - starTime) % heartbeatPeriod : -1;
       for(let i=0;i<tierCount;i++){
         const tier = tiers[i];
+        tier.live = false;
         const flight = (ts - launchTime(i)) / flightSeconds;
         if(flight <= 0) continue;
         const k = easeInOutCubic(clamp01(flight));          // 0 = a small flat ring at the foot, 1 = a full tier
@@ -2027,10 +2752,17 @@
           glow = Math.min(1, glow);
         }
 
+        const baseY = lerp(groundY + 0.06, tier.y, rise);
+        if(craft){
+          // paper: the far half of the cone now (we see its inside); the near halves follow once all the far ones are down
+          tier.live = true; tier.k = k; tier.baseY = baseY; tier.glow = glow;
+          tier.lit = clamp01((ts - starTime - 0.10 * i) / 0.5);       // the lights come on tier by tier once the star is lit
+          paperBand(tier, i, spin, false);
+          continue;
+        }
         const flare = 0.40;
         const n = tier.count;
         const widen = lerp(0.04, 1, k);
-        const baseY = lerp(groundY + 0.06, tier.y, rise);
         for(let j=0;j<=n;j++){
           const theta = tier.angle0 + spin + j / n * Math.PI * 2;
           const sinT = Math.sin(theta);
@@ -2061,6 +2793,14 @@
         }
       }
 
+      if(craft){
+        if(trunkK > 0) paperTrunk(trunkK);
+        for(let i=tierCount-1;i>=0;i--) if(tiers[i].live) paperBand(tiers[i], i, spin, true);
+        drawCutouts(t, ts, 'side');    // the squirrel, when it sits beside the tree
+        drawGifts(t, ts);              // paper boxes stand in front of the tree
+        drawCutouts(t, ts, 'near');    // the squirrel, when it sits in the near corner instead
+      }
+
       // --- star
       const starAppear = clamp01((ts - starTime) / 0.7);
       if(starAppear > 0){
@@ -2075,7 +2815,9 @@
 
       drawMotes(ts, spin, grown, true);
       drawSparks(t);
+      if(coverInFront) drawCover();
       drawSnow(t, true);
+      if(craft) paperGrain();
 
       if(ts > greetingTime && cardConfig.greetingText) greetingEl.classList.add('show');
     }
@@ -2108,8 +2850,7 @@
 
     function animate(){
       requestAnimationFrame(animate);
-      if(openAmount < 0.02) return;   // closed: nothing to draw
-      drawScene(nowSec());
+      drawScene(nowSec());            // the closed card is drawn here too
     }
 
 
@@ -2252,7 +2993,7 @@
 
     /**********************
      * 3) MediaPipe Hands (optional, loaded only when H is pressed)
-     *    Pinch (thumb+index) to open/close
+     *    Flick the hand up to open the card, move it left or right to turn the tree, flick it down to close
      **********************/
     const camWrap = document.getElementById('camWrap');
     const videoEl = document.getElementById('video');
@@ -2299,14 +3040,46 @@
       return mediaPipeLoading;
     }
 
-    function dist2(a,b){
-      const dx = a.x-b.x, dy=a.y-b.y;
-      return Math.sqrt(dx*dx+dy*dy);
+    // What the hand does to the card. Called with the palm's place in the camera picture, x and y from 0 to 1,
+    // x already mirrored (so "right" is the person's own right) and y growing downward.
+    const handTrail = [];                    // where the palm was over the last moments: {time, x, y}
+    const handGesture = { lastSeen: -10, quietUntil: 0 };
+    const handSpinPixels = 380;              // a sweep across the whole picture turns the tree like a drag this long
+    function handleHandSample(time, x, y){
+      // a hand that has just come into view starts a new trail, so its arrival is not taken for a movement
+      if(time - handGesture.lastSeen > 0.35) handTrail.length = 0;
+      handGesture.lastSeen = time;
+      const previous = handTrail[handTrail.length - 1];
+      handTrail.push({ time, x, y });
+      while(time - handTrail[0].time > 0.45) handTrail.shift();
+      if(time < handGesture.quietUntil) return;
+
+      // open card: the tree follows the hand left and right
+      if(previous && openAmount > 0.9){
+        const stepX = x - previous.x, stepY = y - previous.y;
+        if(Math.abs(stepX) > Math.abs(stepY) * 0.8 && Math.abs(stepX) < 0.2){
+          spinTreeBy(stepX * handSpinPixels, time - previous.time);
+        }
+      }
+
+      // a flick: within the trail the hand went a long way, mostly up or mostly down
+      if(handTrail.length < 3) return;
+      const travelUp = handTrail[0].y - y;
+      const travelSide = Math.abs(x - handTrail[0].x);
+      if(openAmount < 0.5 && travelUp > 0.20 && travelUp > travelSide * 1.6){
+        smoothTo(1, openMilliseconds);
+        handGesture.quietUntil = time + 1.3;       // the hand coming back down must not close it again
+        handTrail.length = 0;
+      }else if(openAmount > 0.9 && -travelUp > 0.26 && -travelUp > travelSide * 1.8){
+        smoothTo(0, openMilliseconds);
+        handGesture.quietUntil = time + 1.3;
+        handTrail.length = 0;
+      }
     }
 
     function toggleHands(){
       if(!gestureAvailable){
-        showToast('No camera here, so no pinch gesture. Drag, tap, or press O / C.');
+        showToast('No camera here, so no hand gestures. Swipe up to open, drag sideways to turn the tree.');
         return;
       }
       handsEnabled = !handsEnabled;
@@ -2315,7 +3088,7 @@
           console.warn(err);
           handsEnabled = false;
           stopHands();
-          showToast('The camera did not start. Drag, tap, or press O / C instead.');
+          showToast('The camera did not start. Swipe up to open, drag sideways to turn the tree.');
         });
       }else{
         stopHands();
@@ -2355,17 +3128,10 @@
           drawConnectors(octx, lm, HAND_CONNECTIONS, {color:'#8ac7ff', lineWidth:2});
           drawLandmarks(octx, lm, {color:'#ffeaa3', lineWidth:1, radius:2});
 
-          // pinch measure: thumb tip (4) + index tip (8)
-          const pinch = dist2(lm[4], lm[8]); // normalized 0..1-ish
-          // map pinch to open amount (smaller pinch => more open)
-          const closedPinch = 0.20;
-          const openPinch = 0.05;
-          let amt = (closedPinch - pinch) / (closedPinch - openPinch);
-          amt = clamp01(amt);
-
-          // smooth a bit
-          const alpha = 0.12;
-          applyOpen(openAmount*(1-alpha) + amt*alpha);
+          // the middle of the palm: the wrist and the four knuckles, averaged
+          let palmX = 0, palmY = 0;
+          for(const index of [0, 5, 9, 13, 17]){ palmX += lm[index].x / 5; palmY += lm[index].y / 5; }
+          handleHandSample(nowSec(), 1 - palmX, palmY);      // the camera picture is not mirrored; the gesture is
         }
       });
 
@@ -2375,6 +3141,7 @@
         height: 480
       });
       await mpCamera.start();
+      showToast('Hand gestures on: flick up to open, move sideways to turn the tree, flick down to close.', 5600);
     }
 
     function stopHands(){
@@ -2385,7 +3152,7 @@
       octx.clearRect(0,0,overlay.width, overlay.height);
     }
 
-    // Keyboard shortcuts: O open, C close, R replay, M music on/off, Space pulse, arrow keys spin, H hand gesture, T next look (only with the picker on)
+    // Keyboard shortcuts: O open, C close, R replay, M music on/off, Space pulse, G next gift, arrow keys spin, H hand gestures, T next look (only with the picker on)
     window.addEventListener('keydown', (e)=>{
       const keyName = (e.key || '').toLowerCase();
       if(keyName === 'escape'){ closeCompose(); hideGiftNote(); return; }
@@ -2394,16 +3161,15 @@
       unlockAudio();
       if(keyName === 'm') setMusicWanted(!music.wanted);
       if(keyName === 'h') toggleHands();
-      if(keyName === 'o') smoothTo(1, 260);
-      if(keyName === 'c') smoothTo(0, 260);
+      if(keyName === 'o') smoothTo(1, openMilliseconds);
+      if(keyName === 'c') smoothTo(0, openMilliseconds);
       if(keyName === 'r' && story.running){ resetStory(); startStory(); }
       if(keyName === ' '){ e.preventDefault(); manualStim(); }
       if(keyName === 'g') openNextGift();      // unwrap the next gift from the keyboard
       if(keyName === 'arrowleft') story.spinVelocity += 1.6;
       if(keyName === 'arrowright') story.spinVelocity -= 1.6;
       if(keyName === 't' && cardConfig.showThemePicker){
-        const names = Object.keys(cardConfig.themes);
-        applyTheme(names[(names.indexOf(cardConfig.theme) + 1) % names.length]);
+        applyTheme(pickerLooks[(pickerLooks.indexOf(cardConfig.theme) + 1) % pickerLooks.length]);
       }
     });
 
