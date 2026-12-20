@@ -68,6 +68,23 @@
       img: IMG + 'c3N1tHx6cKmhbv7Gt8M4cwHWPUZ.jpg', url: TMDB + '1240889-teenage-sex-and-death-at-camp-miasma', poster: 'jcGvB76v8p1sqYXXkBetWASV0uM.jpg', note: '第一次看到如此牛逼的床戏' },
     { title: 'Resident Evil', zh: '生化危机', year: 2026, director: 'Zach Cregger', seen: '2026-09-22', venue: 'Regal',
       img: IMG + 'vqNSvCFknXObgqn7nOFrJVEeGht.jpg', url: TMDB + '1423191-resident-evil', poster: 'gAgWJhUSQWCgtKR8170nMkYlBda.jpg', note: '还能这么拍啊' },
+    // Seen at some point; the dates are lost.
+    { title: 'The Lighthouse', year: 2019, director: 'Robert Eggers',
+      img: IMG + 'sYLzRuEcwSz0L1Z92wQNrETHU9O.jpg', url: TMDB + '503919-the-lighthouse', poster: 'dwXmOYJVM1VIkkSXHY5zYSaLJLC.jpg' },
+    { title: 'The Social Network', year: 2010, director: 'David Fincher',
+      img: IMG + '1PXwh3nJzgRkkYnqfWInJNypeL4.jpg', url: TMDB + '37799-the-social-network', poster: 'n0ybibhJtQ5icDqTp8eRytcIHJx.jpg' },
+    { title: 'The Lord of the Rings: The Fellowship of the Ring', year: 2001, director: 'Peter Jackson',
+      img: IMG + 'z51Wzj94hvAIsWfknifKTqKJRwp.jpg', url: TMDB + '120-the-lord-of-the-rings-the-fellowship-of-the-ring', poster: '6oom5QYQ2yQTMJIbnvbkBL9cHo6.jpg' },
+    { title: 'The Lord of the Rings: The Two Towers', year: 2002, director: 'Peter Jackson',
+      img: IMG + '6G73mNyooWAEQTpckPSnFxFoNmc.jpg', url: TMDB + '121-the-lord-of-the-rings-the-two-towers', poster: '5VTN0pR8gcqV3EPUHHfMGnJYN9L.jpg' },
+    { title: 'The Lord of the Rings: The Return of the King', year: 2003, director: 'Peter Jackson',
+      img: IMG + 'ctiw6FZK4N36LmkjSklWEbuvlq9.jpg', url: TMDB + '122-the-lord-of-the-rings-the-return-of-the-king', poster: 'rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg' },
+    { title: 'The Hobbit: An Unexpected Journey', year: 2012, director: 'Peter Jackson',
+      img: IMG + 'e9XpCB9XoTSvek6O7PNvJMhSlIK.jpg', url: TMDB + '49051-the-hobbit-an-unexpected-journey', poster: 'yHA9Fc37VmpUA5UncTxxo3rTGVA.jpg' },
+    { title: 'The Hobbit: The Desolation of Smaug', year: 2013, director: 'Peter Jackson',
+      img: IMG + '5ZYxL6k4ZHrEmrFvmY4HZVzerxG.jpg', url: TMDB + '57158-the-hobbit-the-desolation-of-smaug', poster: 'xQYiXsheRCDBA39DOrmaw1aSpbk.jpg' },
+    { title: 'The Hobbit: The Battle of the Five Armies', year: 2014, director: 'Peter Jackson',
+      img: IMG + '3UbaCMmqOd7mca4Y5DOzY2ZVTyX.jpg', url: TMDB + '122917-the-hobbit-the-battle-of-the-five-armies', poster: 'xT98tLqatZPQApyRmlPL12LtiWp.jpg' },
   ];
 
   const el = (tag, cls, text) => {
