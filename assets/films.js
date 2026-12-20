@@ -148,7 +148,8 @@
       const a = el('a', 'poster-sheet');
       a.href = posters.dataset.href || 'films.html';
       a.setAttribute('aria-label', [fullName(f), stamp(f.seen), f.venue].filter(Boolean).join(', '));
-      a.append(el('span', 'poster-card', f.zh || f.title));
+      // Poster wall shows the English title; the Chinese title stays on films.html.
+      a.append(el('span', 'poster-card', f.title));
       if (f.poster) {
         const img = el('img');
         img.src = POSTER + f.poster; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
@@ -156,7 +157,7 @@
         a.append(img);
       }
       if (f.missed) a.append(el('span', 'reel-missed', 'Missed'));
-      a.append(el('span', 'poster-tag', [f.zh || f.title, stamp(f.seen)].filter(Boolean).join(' · ')));
+      a.append(el('span', 'poster-tag', [f.title, stamp(f.seen)].filter(Boolean).join(' · ')));
       li.append(a);
       posters.append(li);
     });
