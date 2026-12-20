@@ -1576,6 +1576,8 @@ a.t:focus-visible { outline: 2.5px solid var(--ink); outline-offset: 3px; backgr
 .misc-panels .int-block:nth-child(3) { box-shadow: 8px 8px 0 var(--acid); transform: rotate(-0.6deg); }
 .misc-panels .int-block p { margin-bottom: 1.2rem; flex: 1; }
 .misc-panels .print-btn { align-self: flex-start; }
+/* Row of year buttons inside a panel (Christmas cards) */
+.misc-panels .year-links { display: flex; flex-wrap: wrap; gap: 0.9rem 1rem; }
 
 /* ═══ Footer ══════════════════════════════════════════════════ */
 footer {
