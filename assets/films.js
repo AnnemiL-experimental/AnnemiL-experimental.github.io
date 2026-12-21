@@ -2,11 +2,12 @@
    Everything on films.html (contact sheet + ticket stubs) and the reel preview
    in the Gallery is rendered from this list.
    To add a film, add one entry. Only `title` is required:
-     title     English / display title
-     zh        Chinese title (optional)
+     title     original title (Chinese films in simplified Chinese)
+     zh        a second, Chinese title shown first (optional; not used at the moment)
      year      release year
      director
-     seen      'YYYY-MM-DD' — the day I watched it (the reel sorts newest first)
+     seen      'YYYY-MM-DD' — the day I watched it (the reel sorts newest first);
+               'YYYY' alone when only the year is remembered
      venue     cinema
      img       landscape still (TMDB backdrop URL or a local path under gallery/films/)
      url       page the frame links to
@@ -22,51 +23,51 @@
   const POSTER = 'https://image.tmdb.org/t/p/w342/';
 
   const FILMS = [
-    { title: 'A Clockwork Orange', zh: '发条橙', year: 1971, director: 'Stanley Kubrick', seen: '2026-12-02', venue: 'Metrograph',
+    { title: 'A Clockwork Orange', year: 1971, director: 'Stanley Kubrick', seen: '2026-12-02', venue: 'Metrograph',
       img: IMG + '3hwKS7e21hzEnXZaOs2FE6e97bc.jpg', url: TMDB + '185-a-clockwork-orange', poster: '4sHeTAp65WrSSuc05nRBKddhBxO.jpg', note: 'Threesome还能这样拍？' },
-    { title: 'All of a Sudden', year: 2026, director: 'Ryusuke Hamaguchi', seen: '2026-11-30', venue: 'Film at Lincoln Center',
+    { title: '急に具合が悪くなる', year: 2026, director: 'Ryusuke Hamaguchi', seen: '2026-11-30', venue: 'Film at Lincoln Center',
       img: IMG + 'rQEfTB65F71Y2yIlAzv3GJ3m7Rz.jpg', url: TMDB + '1476614', poster: '8G7NkGFbUzsdngfDTYU3tlgKkVp.jpg', note: '“So who are you actually?” Certainly the best one of my life, yet.' },
-    { title: 'Salò, or the 120 Days of Sodom', zh: '索多玛的120天', year: 1975, director: 'Pier Paolo Pasolini', seen: '2026-11-28', venue: 'Metrograph',
+    { title: 'Salò o le 120 giornate di Sodoma', year: 1975, director: 'Pier Paolo Pasolini', seen: '2026-11-28', venue: 'Metrograph',
       img: IMG + 'agwkvkJTJrpRlheTn1Qe1qEgJh4.jpg', url: TMDB + '5336-salo-o-le-120-giornate-di-sodoma', poster: 'xnaDdiRfZlJaTf6JRc4in40eaeI.jpg', note: 'Very instructive.' },
-    { title: 'Taxi Driver', zh: '出租车司机', year: 1976, director: 'Martin Scorsese', seen: '2026-11-27', venue: 'Metrograph',
+    { title: 'Taxi Driver', year: 1976, director: 'Martin Scorsese', seen: '2026-11-27', venue: 'Metrograph',
       img: IMG + '9uddYYTNcLWpzUkl5iw1RUYhLhY.jpg', url: TMDB + '103-taxi-driver', poster: 'ekstpH614fwDX8DUln1a2Opz0N8.jpg', note: '好孤独好荒诞' },
     { title: 'Club Kid', year: 2026, director: 'Jordan Firstman', seen: '2026-11-17', venue: 'Angelika · 35mm',
       img: IMG + '767ZDrZk48YlKM4cmOvdQF9yFHn.jpg', url: TMDB + '1585239-club-kid', poster: 'o1qMU0ZB5XDX8IXJFFu3AkhOqjh.jpg', note: '离婚官司中的好友锐评：感觉看到了十年后的他自己。' },
-    { title: 'Blade Runner: The Final Cut', zh: '银翼杀手', year: 1982, director: 'Ridley Scott', seen: '2026-11-11', venue: 'Metrograph',
+    { title: 'Blade Runner: The Final Cut', year: 1982, director: 'Ridley Scott', seen: '2026-11-11', venue: 'Metrograph',
       img: IMG + 'ttElRvb4c4w4SWUQmMFVJqRMX2Q.jpg', url: TMDB + '78-blade-runner', poster: '63N9uy8nd9j7Eog2axPQ8lbr3Wj.jpg', note: 'All those moments will be lost in time, like tears in rain. Time to die.' },
     { title: 'You Can See Everything', year: 2026, director: 'Nathan Fielder & Lance Oppenheim', seen: '2026-11-06', venue: 'Regal',
       img: IMG + 'fnIcdPVaO4JAzfLhv8OVEqFK6a7.jpg', url: TMDB + '1765072-you-can-see-everything', poster: '1CfIdJEAm3m1bgZ0jgjmZRxiCi5.jpg', note: '好刻奇的互动式的爱的表现形式。' },
-    { title: 'Possible Love', year: 2026, director: 'Lee Chang-dong', seen: '2026-10-27', venue: 'Film at Lincoln Center',
+    { title: '가능한 사랑', year: 2026, director: 'Lee Chang-dong', seen: '2026-10-27', venue: 'Film at Lincoln Center',
       img: IMG + 'k0BY5D4Ya6NHhsvNYMmaabpvUtS.jpg', url: TMDB + '1483525', poster: 'dLz9yHeLw4x4sD0WTSNi7HuK2ke.jpg', note: 'Possible love.' },
-    { title: 'Once Upon a Time in the Middle East', zh: '欢迎来龙餐馆', year: 2026, director: 'Wen Muye', seen: '2026-10-10', venue: 'Regal',
+    { title: '欢迎来龙餐馆', year: 2026, director: 'Wen Muye', seen: '2026-10-10', venue: 'Regal',
       img: IMG + 'x4sR1INMC2cy66mrP2HHF10eju1.jpg', url: TMDB + '1391021', poster: 'uS5RSCYHw9DJFZ0mMLJaPnuKNjA.jpg', note: '主旋律下想发声的四不像。' },
     { title: 'Fatherland', year: 2026, director: 'Paweł Pawlikowski', seen: '2026-10-05', venue: 'NYFF',
       img: IMG + 'zKoBjLggS4v22a9ZiCvmLaZrht7.jpg', url: TMDB + '1437696-fatherland', poster: 'oNejN1l69nBF8LdQwy5FkAQZT44.jpg', note: '管风琴。' },
     { title: 'Primetime', year: 2026, director: 'Lance Oppenheim', seen: '2026-09-29', venue: 'Regal',
       img: IMG + '4E5RVsSUG1A4Adwbqupu5w6kofZ.jpg', url: TMDB + '1375441-primetime', poster: 'lmrulvLbmaejTix1YaMxo1oGhH1.jpg', note: '小罗伯特到底还想抢走谁的工作……' },
-    { title: 'A Brighter Summer Day', zh: '牯岭街少年杀人事件', year: 1991, director: 'Edward Yang', seen: '2026-09-16', venue: 'Metrograph',
+    { title: '牯岭街少年杀人事件', year: 1991, director: 'Edward Yang', seen: '2026-09-16', venue: 'Metrograph',
       img: IMG + 'hypv7bDxzqdhJfEpjRKf1aQbdc.jpg', url: TMDB + '15804', poster: '3l8fOAwiN3N5n3hHnZ51eog7Zu2.jpg', note: '张震好嫩' },
-    { title: 'Akira', zh: '阿基拉', year: 1988, director: 'Katsuhiro Otomo', seen: '2026-09-04', venue: 'Regal · 4K',
+    { title: 'AKIRA', year: 1988, director: 'Katsuhiro Otomo', seen: '2026-09-04', venue: 'Regal · 4K',
       img: IMG + 'fK40VGYIm7hmKrLJ26fgPQU0qRG.jpg', url: TMDB + '149-akira', poster: 'neZ0ykEsPqxamsX6o5QNUFILQrz.jpg', note: '我也想当机车少年。' },
-    { title: 'Center Stage', zh: '阮玲玉', year: 1991, director: 'Stanley Kwan', seen: '2026-08-25', venue: 'Film Forum',
+    { title: '阮玲玉', year: 1991, director: 'Stanley Kwan', seen: '2026-08-25', venue: 'Film Forum',
       img: IMG + 'sZhMWwFYPpgnmhntFeg3jyL7nnR.jpg', url: TMDB + '68004', poster: 'mrRQD7dJzZ39sgwhbsFQ8kK8UjT.jpg', note: '唉。' },
     { title: 'The History of Concrete', year: 2026, director: 'John Wilson', seen: '2026-10-30', venue: 'New Plaza Cinema',
       img: IMG + 'dsyJUsyrl2rBiF0k9RpSKT2YQzL.jpg', url: TMDB + '1596296-the-history-of-concrete', poster: '2GWR1g1VdUNnNpLh6XfAQ6LVfyd.jpg', note: 'Actually the history of love?' },
-    { title: 'La Bola Negra', zh: '黑球', year: 2026, director: 'Javier Ambrossi & Javier Calvo', seen: '2026-11-15', venue: 'Angelika',
+    { title: 'La bola negra', year: 2026, director: 'Javier Ambrossi & Javier Calvo', seen: '2026-11-15', venue: 'Angelika',
       img: IMG + 'bDsmYvrzto7xrEwqDpLC3SPhn9A.jpg', url: TMDB + '1422041-la-bola-negra', poster: '7HwFQTMghL6HOvzEnXYUvyuZXeh.jpg', note: '人类真的能承受这样的旋律吗。' },
-    { title: 'Ghost in the Shell', zh: '攻壳机动队', year: 1995, director: 'Mamoru Oshii', seen: '2026-09-24', venue: '30th anniversary · 4K',
+    { title: 'GHOST IN THE SHELL / 攻殻機動隊', year: 1995, director: 'Mamoru Oshii', seen: '2026-09-24', venue: '30th anniversary · 4K',
       img: IMG + 'm1LUdsYnFThcrbvRzlpbsFioEQT.jpg', url: TMDB + '9323-ghost-in-the-shell', poster: '9gC88zYUBARRSThcG93MvW14sqx.jpg', note: '经典。' },
     { title: 'The Odyssey', year: 2026, director: 'Christopher Nolan', seen: '2026-09-15', venue: 'IMAX 70mm', missed: true,
       img: IMG + 'r57L2UBLPKcHdZQYg8tagv9XqK2.jpg', url: TMDB + '1368337-the-odyssey', poster: '5rhTDKUhPYvpdQIijFIs5VoWsON.jpg', note: '买了70mm的票但睡过了至今没去看。' },
     { title: 'Disclosure Day', year: 2026, director: 'Steven Spielberg', seen: '2026-08-10', venue: 'Roxy Cinema',
       img: IMG + 'pW4Ah1A6SgZNQNmf5AgiIYPzFHF.jpg', url: TMDB + '1275779-disclosure-day', poster: 'AnJ8IQJI23hNpYXVNaythu061Ru.jpg', note: 'Inte-resting.' },
-    { title: 'In the Mood for Love', zh: '花样年华', year: 2000, director: 'Wong Kar-wai', seen: '2026-08-08', venue: 'Metrograph',
+    { title: '花样年华', year: 2000, director: 'Wong Kar-wai', seen: '2026-08-08', venue: 'Metrograph',
       img: IMG + 'ffQFnAUm2Uu4RU0nijpjPRf9TBT.jpg', url: TMDB + '843-in-the-mood-for-love', poster: '8BgGbbWiLNhPtkMkN0gGTnbtvBv.jpg', note: '满脑子穿着旗袍跳一步之遥不知道为什么……' },
-    { title: 'Happy Together', zh: '春光乍泄', year: 1997, director: 'Wong Kar-wai', seen: '2026-08-17', venue: 'Metrograph',
+    { title: '春光乍泄', year: 1997, director: 'Wong Kar-wai', seen: '2026-08-17', venue: 'Metrograph',
       img: IMG + '2Xkd3WeAx11cHxb4Lr3wnSNDWcd.jpg', url: TMDB + '18329-happy-together', poster: 'kO4KjUkQOfWSBw06Bdl7m6AlEP7.jpg', note: '不如我哋由头嚟过。' },
     { title: 'Teenage Sex and Death at Camp Miasma', year: 2026, director: 'Jane Schoenbrun', seen: '2026-08-23', venue: 'Regal',
       img: IMG + 'c3N1tHx6cKmhbv7Gt8M4cwHWPUZ.jpg', url: TMDB + '1240889-teenage-sex-and-death-at-camp-miasma', poster: 'jcGvB76v8p1sqYXXkBetWASV0uM.jpg', note: '第一次看到如此牛逼的床戏' },
-    { title: 'Resident Evil', zh: '生化危机', year: 2026, director: 'Zach Cregger', seen: '2026-09-22', venue: 'Regal',
+    { title: 'Resident Evil', year: 2026, director: 'Zach Cregger', seen: '2026-09-22', venue: 'Regal',
       img: IMG + 'vqNSvCFknXObgqn7nOFrJVEeGht.jpg', url: TMDB + '1423191-resident-evil', poster: 'gAgWJhUSQWCgtKR8170nMkYlBda.jpg', note: '还能这么拍啊' },
     // Seen at some point; the dates are lost.
     { title: 'The Lighthouse', year: 2019, director: 'Robert Eggers',
@@ -85,6 +86,119 @@
       img: IMG + '5ZYxL6k4ZHrEmrFvmY4HZVzerxG.jpg', url: TMDB + '57158-the-hobbit-the-desolation-of-smaug', poster: 'xQYiXsheRCDBA39DOrmaw1aSpbk.jpg' },
     { title: 'The Hobbit: The Battle of the Five Armies', year: 2014, director: 'Peter Jackson',
       img: IMG + '3UbaCMmqOd7mca4Y5DOzY2ZVTyX.jpg', url: TMDB + '122917-the-hobbit-the-battle-of-the-five-armies', poster: 'xT98tLqatZPQApyRmlPL12LtiWp.jpg' },
+    // 2018 — from an old list; only the year survives. Newest of the year first.
+    { title: '影', year: 2018, director: 'Zhang Yimou', seen: '2018',
+      img: IMG + '1A0h3Bek2eyxHNRikyZdXDGXxdS.jpg', url: TMDB + '463319', poster: 'h0iIEYdJ65xXiKjwtdUXy0bG07x.jpg' },
+    { title: 'Hotel Transylvania 3: Summer Vacation', year: 2018, director: 'Genndy Tartakovsky', seen: '2018',
+      img: IMG + 'gvUYIHWzq7r3KuzAaKvly2h0SjM.jpg', url: TMDB + '400155-hotel-transylvania-3-summer-vacation', poster: 'lzE5BwGQea1nek7TPXUuC5AZ6rq.jpg' },
+    { title: '江湖儿女', year: 2018, director: 'Jia Zhangke', seen: '2018',
+      img: IMG + 'eLqkx8A6NoYfVf9EKHEOJf5ljxk.jpg', url: TMDB + '441393', poster: 'l6UkF23uWkO25x7UEMnT0H4R5GR.jpg' },
+    { title: '万引き家族', year: 2018, director: 'Hirokazu Kore-eda', seen: '2018',
+      img: IMG + 'dVRkhmtDn3EiyhX6c9SfL7klCoU.jpg', url: TMDB + '505192', poster: '4nfRUOv3LX5zLn98WS1WqVBk9E9.jpg' },
+    { title: '一出好戏', year: 2018, director: 'Huang Bo', seen: '2018',
+      img: IMG + 'bVbOOjbtvlMShUNfrVQxPmZiII2.jpg', url: TMDB + '535170', poster: 'gHCKsCcjGwERPGvZa4JUrfKbi2F.jpg' },
+    { title: '快把我哥带走', year: 2018, director: 'Cheng Fenfen', seen: '2018',
+      img: IMG + '6rEquC3i0iH2eY9otMLXc6GP831.jpg', url: TMDB + '543628', poster: '13LfNxb54HHSxgvnnLVRm4NKX49.jpg' },
+    { title: 'Mission: Impossible - Fallout', year: 2018, director: 'Christopher McQuarrie', seen: '2018',
+      img: IMG + '5jnoAA74Qwb5w6B9FMvnc20n6Ie.jpg', url: TMDB + '353081-mission-impossible-fallout', poster: 'AkJQpZp9WoNdj7pLYSj1L0RcMMN.jpg' },
+    { title: 'Skyscraper', year: 2018, director: 'Rawson Marshall Thurber', seen: '2018',
+      img: IMG + 'oMKFQmoVgB69fyXfSMu0lGlHJP2.jpg', url: TMDB + '447200-skyscraper', poster: '52ml62vClzrlqvXZq2FEW6UF6c1.jpg' },
+    { title: '西虹市首富', year: 2018, director: 'Yan Fei & Peng Damo', seen: '2018',
+      img: IMG + 'huJOhVMWb3slceLm6ftmOir2RHl.jpg', url: TMDB + '538331', poster: 'AlvbSlFnAAnE7k3r2INbG5Ydb3K.jpg' },
+    { title: '邪不压正', year: 2018, director: 'Jiang Wen', seen: '2018',
+      img: IMG + 'jNR8Y9e0x8TLHvsBs1RXzVwcnYy.jpg', url: TMDB + '503235', poster: 'cTq6MDrP4ighdavPDw3xyp8UWw7.jpg' },
+    { title: '我不是药神', year: 2018, director: 'Wen Muye', seen: '2018',
+      img: IMG + 'dDQho10aLlZNJ2Gq6fcCx2t8aQQ.jpg', url: TMDB + '532753', poster: 'xxtK8DWdIwdxF5X2TJcIRDSEtE6.jpg' },
+    { title: '动物世界', year: 2018, director: 'Han Yan', seen: '2018',
+      img: IMG + 'tQahfiUjOFPSDCfJ0vc4apVIQGp.jpg', url: TMDB + '518764', poster: 'kxc25B05Gq4CbCoWbyTFf9iF0wn.jpg' },
+    { title: 'Escape Plan 2: Hades', year: 2018, director: 'Steven C. Miller', seen: '2018',
+      img: IMG + 'xIAaN3AQqaJiN5RJ0WsmBady8Hq.jpg', url: TMDB + '440471-escape-plan-2-hades', poster: 'A6tb8JNrie2qT8JC2tGqshayuck.jpg' },
+    { title: 'Jurassic World: Fallen Kingdom', year: 2018, director: 'J. A. Bayona', seen: '2018',
+      img: IMG + 'gBmrsugfWpiXRh13Vo3j0WW55qD.jpg', url: TMDB + '351286-jurassic-world-fallen-kingdom', poster: 'x2Us3jR6ToMJjbcPbLimYoxf6xr.jpg' },
+    { title: 'Incredibles 2', year: 2018, director: 'Brad Bird', seen: '2018',
+      img: IMG + 'mabuNsGJgRuCTuGqjFkWe1xdu19.jpg', url: TMDB + '260513-incredibles-2', poster: '9lFKBtaVIhP7E2Pk0IY1CwTKTMZ.jpg' },
+    { title: 'Ocean\'s Eight', year: 2018, director: 'Gary Ross', seen: '2018',
+      img: IMG + 'scQf03Fm3jeyv4FH04qvi4fp4wh.jpg', url: TMDB + '402900-ocean-s-eight', poster: 'MvYpKlpFukTivnlBhizGbkAe3v.jpg' },
+    { title: 'Solo: A Star Wars Story', year: 2018, director: 'Ron Howard', seen: '2018',
+      img: IMG + '7LZ0K4FsALrt7OeNIGOVLNuKQRU.jpg', url: TMDB + '348350-solo-a-star-wars-story', poster: '4oD6VEccFkorEBTEDXtpLAaz0Rl.jpg' },
+    { title: 'A Quiet Place', year: 2018, director: 'John Krasinski', seen: '2018',
+      img: IMG + 'nHRUtBwFNnNN70vcQ7lAsjc2T6S.jpg', url: TMDB + '447332-a-quiet-place', poster: 'nAU74GmpUk7t5iklEp3bufwDq4n.jpg' },
+    { title: '我是你妈', year: 2018, director: 'Zhang Xiao', seen: '2018',
+      img: IMG + '1gozxDOrDdXgbfrXo01LslJQLV8.jpg', url: TMDB + '522917', poster: 'z27SIzj5utEv3ak0cBMHTkmBy5d.jpg' },
+    { title: 'Avengers: Infinity War', year: 2018, director: 'Anthony Russo & Joe Russo', seen: '2018',
+      img: IMG + 'mDfJG3LC3Dqb67AZ52x3Z0jU0uB.jpg', url: TMDB + '299536-avengers-infinity-war', poster: '7WsyChQLEftFiDOVTGkv3hFpyyt.jpg' },
+    { title: 'DESTINY 鎌倉ものがたり', year: 2017, director: 'Takashi Yamazaki', seen: '2018',
+      img: IMG + 'yuKD3TjbRIKFmMaJceXMZaFcmUr.jpg', url: TMDB + '492136-destiny', poster: 'h7FFTr5zUvOuiZmyYOMSMcedJ87.jpg' },
+    { title: '后来的我们', year: 2018, director: 'René Liu', seen: '2018',
+      img: IMG + '891MRTCJkqnxgkvatKg6ImBRJ8u.jpg', url: TMDB + '508747', poster: '45tKwttzp8Ac47DbjtA6NV12F1r.jpg' },
+    { title: '幕后玩家', year: 2018, director: 'Ren Peng-Yuan', seen: '2018',
+      img: IMG + 'oZ5RP0WYMqWYA8WxoADoHd2aQfU.jpg', url: TMDB + '521871', poster: 'aKpQdfHPY5eKJENBuTboizXR1s3.jpg' },
+    { title: 'Isle of Dogs', year: 2018, director: 'Wes Anderson', seen: '2018',
+      img: IMG + 'jB5zHG1eHh0OC1S61itXNApZlLD.jpg', url: TMDB + '399174-isle-of-dogs', poster: '4C7ZHv5LUPq7XzxC3nq8mBr77sP.jpg' },
+    { title: 'Снежная королева 3. Огонь и лед', year: 2016, director: 'Aleksey Tsitsilin', seen: '2018',
+      img: IMG + 'zfpmUM0h0KuhAJ0yz8LF7o21O06.jpg', url: TMDB + '362058-3', poster: 'nZmUrl59UXIC1pXrviJMB3ERCnv.jpg' },
+    { title: 'Annihilation', year: 2018, director: 'Alex Garland', seen: '2018',
+      img: IMG + '9trZvBr44UGedUOiGo3jgSUw13e.jpg', url: TMDB + '300668-annihilation', poster: '4YRplSk6BhH6PRuE9gfyw9byUJ6.jpg' },
+    { title: 'Ready Player One', year: 2018, director: 'Steven Spielberg', seen: '2018',
+      img: IMG + '5a7lMDn3nAj2ByO0X1fg6BhUphR.jpg', url: TMDB + '333339-ready-player-one', poster: 'pU1ULUq8D3iRxl1fdX2lZIzdHuI.jpg' },
+    { title: 'Pacific Rim: Uprising', year: 2018, director: 'Steven S. DeKnight', seen: '2018',
+      img: IMG + 'oMaj75G2WFw66xI1TREg1hrToSg.jpg', url: TMDB + '268896-pacific-rim-uprising', poster: 'nFWhttU8PM50t25NPdy7PE7rv3G.jpg' },
+    { title: 'Le Grand Méchant Renard et autres contes...', year: 2017, director: 'Benjamin Renner & Patrick Imbert', seen: '2018',
+      img: IMG + 'xte6dUGLvFss0ZJIau9avtrfTQR.jpg', url: TMDB + '453191-le-grand-mechant-renard-et-autres-contes', poster: '3Nib5a3p2O7yPFSTTNwChp0cnsh.jpg' },
+    { title: 'The Shape of Water', year: 2017, director: 'Guillermo del Toro', seen: '2018',
+      img: IMG + 'abirSHwWgKajV3hXhaIR5lcCIXe.jpg', url: TMDB + '399055-the-shape-of-water', poster: '9zfwPffUXpBrEP26yp0q1ckXDcj.jpg' },
+    { title: 'Intouchables', year: 2011, director: 'Éric Toledano & Olivier Nakache', seen: '2018',
+      img: IMG + 'q6OGlZ1KMEb14AC8KbPCxyNOal6.jpg', url: TMDB + '77338-intouchables', poster: '1QU7HKgsQbGpzsJbJK4pAVQV9F5.jpg' },
+    { title: 'Black Panther', year: 2018, director: 'Ryan Coogler', seen: '2018',
+      img: IMG + '19Ed4XgjahPm4U8JT7SnntERIlt.jpg', url: TMDB + '284054-black-panther', poster: 'uxzzxijgPIY7slzFvMotPv8wjKA.jpg' },
+    { title: 'Three Billboards Outside Ebbing, Missouri', year: 2017, director: 'Martin McDonagh', seen: '2018',
+      img: IMG + 'oQHF0Y4gCw6VdPmapjsbZoxY2ht.jpg', url: TMDB + '359940-three-billboards-outside-ebbing-missouri', poster: 'bRYLt8fV82tdVoDppSFTZIcJiLN.jpg' },
+    { title: '闺蜜2', year: 2018, director: 'Barbara Wong Chun-chun', seen: '2018',
+      img: IMG + 'iHGLA5iVEUoSp49FVoecUL6HrF6.jpg', url: TMDB + '457591-2', poster: 'aAzrPeJRW9MFmkiNx9UtfIJNN6w.jpg' },
+    { title: 'Black Water', year: 2018, director: 'Pasha Patriki', seen: '2018',
+      img: IMG + 'noNMHp461qETqftTGRC4xJtJ8Pf.jpg', url: TMDB + '454615-black-water', poster: 'qvcJ2gPPELyoGkuUgVZ3JV7Jxb8.jpg' },
+    { title: '祖宗十九代', year: 2018, director: 'Guo Degang', seen: '2018',
+      img: IMG + 'uC60nAD1LDFCWT1bYf5XGkvD8iF.jpg', url: TMDB + '514617', poster: 'nb9M9R2ehAff5a5IKmlnzM9xAMN.jpg' },
+    { title: '红海行动', year: 2018, director: 'Dante Lam Chiu-yin', seen: '2018',
+      img: IMG + 'zYWgVYAI7elv6lpnXCyUtIkSOpM.jpg', url: TMDB + '460555', poster: '6ctXBO0o5fKQvGdSJsPc8TAYCvp.jpg' },
+    { title: '唐人街探案2', year: 2018, director: 'Chen Sicheng', seen: '2018',
+      img: IMG + '2PtF8iqJyac3waFfwNPaCnLrOUn.jpg', url: TMDB + '505513-2', poster: 'p88dG7zfvne14Fn2UHFa2lqijyE.jpg' },
+    { title: '西游记女儿国', year: 2018, director: 'Soi Cheang', seen: '2018',
+      img: IMG + 'w5wRVjmHrHrBuhwtYMcbqGrYT2w.jpg', url: TMDB + '437543', poster: 'zMYnxPIkUVaRIuTpS77B8hLGkBB.jpg' },
+    { title: '捉妖记2', year: 2018, director: 'Raman Hui Shing-Ngai', seen: '2018',
+      img: IMG + 'gKDuRB6Uj3gzF8Dd85DOtkxi7KC.jpg', url: TMDB + '497984-2', poster: '9wOkj2VXLvqUPQ77MUzgzuz6Cv5.jpg' },
+    { title: 'Peter Rabbit', year: 2018, director: 'Will Gluck', seen: '2018',
+      img: IMG + '1wj8H9gdtkb98Tl3zu0hrHfW0qw.jpg', url: TMDB + '381719-peter-rabbit', poster: 'lugOvdaNpbVGQK9TyMRDiUbLtY6.jpg' },
+    { title: 'Fifty Shades Freed', year: 2018, director: 'James Foley', seen: '2018',
+      img: IMG + '9ywA15OAiwjSTvg3cBs9B7kOCBF.jpg', url: TMDB + '337167-fifty-shades-freed', poster: 'jjPJ4s3DWZZvI4vw8Xfi4Vqa1Q8.jpg' },
+    { title: '南极之恋', year: 2018, director: 'Wu Youyin', seen: '2018',
+      img: IMG + 'xCDY0NOxavNUc6JCfAKmXqMc0LB.jpg', url: TMDB + '502086', poster: 'u9YKjzJX4B8LcIEZbe2Lyvxu6rl.jpg' },
+    { title: '坏爸爸', year: 2018, seen: '2018',
+      url: TMDB + '1607122', poster: 'oBbDMqoH2ApFxfehoKH8AYfyzPo.jpg' },
+    { title: 'Duck Duck Goose', year: 2018, director: 'Christopher Jenkins', seen: '2018',
+      img: IMG + 'cn6SzcqqJslI787kthET65T19fU.jpg', url: TMDB + '375107-duck-duck-goose', poster: '7XURM64DYa9DpS70I2rM4suvq1s.jpg' },
+    { title: 'Maze Runner: The Death Cure', year: 2018, director: 'Wes Ball', seen: '2018',
+      img: IMG + 'zGCfnZ3bCowMY9So9ZGpsyuOYl3.jpg', url: TMDB + '336843-maze-runner-the-death-cure', poster: 's8K0US4tUEoOrQ1LDh0eppuwGDx.jpg' },
+    { title: 'Wonder', year: 2017, director: 'Stephen Chbosky', seen: '2018',
+      img: IMG + 'b7xQ5fuyVO4c24igizCfPgF6n7q.jpg', url: TMDB + '406997-wonder', poster: 'sONh3LYGFcVDTy8pm1tbSOB13Li.jpg' },
+    { title: 'सीक्रेट सुपरस्टार', year: 2017, director: 'Advait Chandan', seen: '2018',
+      img: IMG + 'yrQTyiJpki9dCuIU0bGhGXBu7Zh.jpg', url: TMDB + '441889', poster: 'muBWxzSCZzElvLrHvN0ZbdS3FQw.jpg' },
+    { title: 'Jackie', year: 2016, director: 'Pablo Larraín', seen: '2018',
+      img: IMG + 'lF41LYBSLVpZ61rZci471pqi6UW.jpg', url: TMDB + '376866-jackie', poster: 'nF9N33PfhizMEzbfxHoxXBo2vx9.jpg' },
+    { title: '英雄本色2018', year: 2018, director: 'Ding Sheng', seen: '2018',
+      img: IMG + '3K7LUBE6vADQQLexdCy3VrlWjty.jpg', url: TMDB + '497768', poster: 't8qGa6DfvqRMbTTEwgFzGEDEk6r.jpg' },
+    { title: '我是好人', year: 2018, director: 'Xing Jianjun', seen: '2018',
+      img: IMG + 'rUpCSKxIFs9ca9kWmI1Cc6GdbNw.jpg', url: TMDB + '806462', poster: 'ijHew9EdtUD1S7ziVpAHGh8Zi3P.jpg' },
+    { title: 'Suburbicon', year: 2017, director: 'George Clooney', seen: '2018',
+      img: IMG + 'dmgFJdivUmV4vGLkbPD49KVjlHx.jpg', url: TMDB + '395458-suburbicon', poster: 'yqYwf0kPK2SaCWM80msl4nYK6U7.jpg' },
+    { title: 'Салют-7', year: 2017, director: 'Klim Shipenko', seen: '2018',
+      img: IMG + 'ixSWXuavLZsAedVDM2ntEV8LJ2J.jpg', url: TMDB + '438740-7', poster: 's2ktgF2ze4aVt9bXBUvxFJllqyd.jpg' },
+    { title: '卧底巨星', year: 2018, director: 'Vincent Kok Tak-chiu', seen: '2018',
+      img: IMG + '8CJypIEFZ9ldtg6y6JXzeeoL8D9.jpg', url: TMDB + '498419', poster: 'eFVaLgwXb9rZRhR7ecXXLmqSq2G.jpg' },
+    { title: '无问西东', year: 2018, director: 'Fangfang Li', seen: '2018',
+      img: IMG + 'arULWjWheaUhyOyn6aNhsFZoMiz.jpg', url: TMDB + '289930', poster: 'szMFnofjf6RZN596GVlDVmf1CSP.jpg' },
+    { title: '7 Guardians of the Tomb', year: 2018, director: 'Kimble Rendall', seen: '2018',
+      img: IMG + '2CjY7TiNDKhuI0rk8K0Vq0UvIHZ.jpg', url: TMDB + '409582-7-guardians-of-the-tomb', poster: 'lBW7Aq7RzsFbrnmn9RCkpd6GbXf.jpg' },
   ];
 
   const el = (tag, cls, text) => {
@@ -95,9 +209,11 @@
   };
   const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
   const parts = (iso) => /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+  const yearOnly = (iso) => /^\d{4}$/.test(iso || '');
   const stamp = (iso) => {
     const m = parts(iso);
-    return m ? `${+m[3]} ${MONTHS[+m[2] - 1]} ${m[1]}` : '';
+    if (m) return `${+m[3]} ${MONTHS[+m[2] - 1]} ${m[1]}`;
+    return yearOnly(iso) ? iso : '';
   };
   const fullName = (f) => (f.zh ? `${f.zh} · ${f.title}` : f.title);
 
@@ -165,7 +281,6 @@
       const a = el('a', 'poster-sheet');
       a.href = posters.dataset.href || 'films.html';
       a.setAttribute('aria-label', [fullName(f), stamp(f.seen), f.venue].filter(Boolean).join(', '));
-      // Poster wall shows the English title; the Chinese title stays on films.html.
       a.append(el('span', 'poster-card', f.title));
       if (f.poster) {
         const img = el('img');
@@ -193,8 +308,9 @@
       const row = el('div', 'sheet-row');
       const label = el('header', 'sheet-month');
       const m = /^(\d{4})-(\d{2})$/.exec(key);
-      label.append(el('h2', 'sheet-mon', m ? MONTHS[+m[2] - 1] : 'N/D'));
-      label.append(el('p', 'sheet-count', `${m ? m[1] : 'undated'} · ${list.length} ${list.length === 1 ? 'film' : 'films'}`));
+      const y = yearOnly(key);
+      label.append(el('h2', 'sheet-mon', m ? MONTHS[+m[2] - 1] : y ? key : 'N/D'));
+      label.append(el('p', 'sheet-count', `${m ? m[1] : y ? 'sometime' : 'undated'} · ${list.length} ${list.length === 1 ? 'film' : 'films'}`));
       const track = el('ol', 'sheet-track');
       list.forEach((f) => track.append(frame(f, true)));
       row.append(label, track);
@@ -231,7 +347,7 @@
       const when = el('div', 'stub-when');
       const d = parts(f.seen);
       when.append(el('span', 'stub-day', d ? d[3] : '??'));
-      when.append(el('span', 'stub-my', d ? `${MONTHS[+d[2] - 1]} ${d[1]}` : 'date lost'));
+      when.append(el('span', 'stub-my', d ? `${MONTHS[+d[2] - 1]} ${d[1]}` : yearOnly(f.seen) ? f.seen : 'date lost'));
       const bar = el('span', 'stub-bar'); bar.setAttribute('aria-hidden', 'true');
       tear.append(when, bar, el('span', 'stub-no', `No. ${String(films.length - i).padStart(3, '0')}`));
 
