@@ -173,8 +173,6 @@
       img: IMG + '9ywA15OAiwjSTvg3cBs9B7kOCBF.jpg', url: TMDB + '337167-fifty-shades-freed', poster: 'jjPJ4s3DWZZvI4vw8Xfi4Vqa1Q8.jpg' },
     { title: '南极之恋', year: 2018, director: 'Wu Youyin', seen: '2018',
       img: IMG + 'xCDY0NOxavNUc6JCfAKmXqMc0LB.jpg', url: TMDB + '502086', poster: 'u9YKjzJX4B8LcIEZbe2Lyvxu6rl.jpg' },
-    { title: '坏爸爸', year: 2018, seen: '2018',
-      url: TMDB + '1607122', poster: 'oBbDMqoH2ApFxfehoKH8AYfyzPo.jpg' },
     { title: 'Duck Duck Goose', year: 2018, director: 'Christopher Jenkins', seen: '2018',
       img: IMG + 'cn6SzcqqJslI787kthET65T19fU.jpg', url: TMDB + '375107-duck-duck-goose', poster: '7XURM64DYa9DpS70I2rM4suvq1s.jpg' },
     { title: 'Maze Runner: The Death Cure', year: 2018, director: 'Wes Ball', seen: '2018',
