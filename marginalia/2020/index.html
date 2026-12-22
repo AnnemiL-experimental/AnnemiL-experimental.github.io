@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2020 — Marginalia — Annemi Li</title>
+<meta name="description" content="Annemi Li — Marginalia, 2020.">
+<meta name="generator" content="_writing/build.py">
+<link rel="canonical" href="https://annemi.studio/marginalia/2020/">
+<link rel="alternate" type="application/rss+xml" title="Annemi Li — Marginalia" href="/marginalia/feed.xml">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2020 — Marginalia — Annemi Li">
+<meta property="og:description" content="Annemi Li — Marginalia, 2020.">
+<meta property="og:url" content="https://annemi.studio/marginalia/2020/">
+<meta property="og:image" content="https://annemi.studio/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  // Before first paint: enable JS-only reveals, restore theme and motion preference.
+  (function () {
+    var d = document.documentElement, t = null;
+    d.classList.add('js');
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    d.dataset.theme = t || 'paper';
+    d.dataset.motion = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduce' : 'full';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Jacquard+24&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=Noto+Serif+SC:wght@200;300;400;600&display=swap">
+<link rel="stylesheet" href="/assets/frames.css?v=8b9d76d2">
+<link rel="stylesheet" href="/assets/marginalia.css?v=878cf5d5">
+</head>
+<body>
+
+<a class="skip-link" href="#marginalia">Skip to content</a>
+
+<!-- Ripple background canvas (decorative) -->
+<canvas id="rippleCanvas" aria-hidden="true"></canvas>
+
+<nav aria-label="Primary">
+  <a href="/" class="logo"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="6" y="6" width="32" height="32" fill="#FF2E88"/><rect x="2.5" y="2.5" width="32" height="32" fill="#FFE600" stroke="#0E0E10" stroke-width="2.5"/><path d="M8.5 30 L18.5 8.5 L28.5 30" fill="none" stroke="#0E0E10" stroke-width="3.6"/><path d="M11.5 23.5 L15 23.5 L16.5 19 L18.3 27.5 L20 21 L21.4 23.5 L25.5 23.5" fill="none" stroke="#FF2E88" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span class="logo-word">And ne forhtedon ná<span class="logo-px" aria-hidden="true"><i style="left:0.3721em;top:0.6512em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:0.7209em;top:0.4186em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:0.7209em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i style="left:1.1395em;top:0.4651em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:1.1628em;top:0.2326em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:1.1860em;top:0.6977em;width:0.0930em;height:0.0930em"></i><i style="left:1.7674em;top:0.4186em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:1.7674em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:2.1860em;top:0.4884em;width:0.0930em;height:0.0930em"></i><i style="left:2.7907em;top:0.3256em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:2.7907em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:3.0465em;top:0.4884em;width:0.0930em;height:0.0930em"></i><i style="left:3.0930em;top:0.6977em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:3.4651em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:3.7674em;top:0.2791em;width:0.0930em;height:0.0930em"></i><i style="left:3.7674em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:4.1860em;top:0.3256em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:4.4651em;top:0.4884em;width:0.0930em;height:0.0930em"></i><i style="left:4.8140em;top:0.4651em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:4.8372em;top:0.2326em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:4.8605em;top:0.6977em;width:0.0930em;height:0.0930em"></i><i style="left:5.1860em;top:0.4884em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:5.2326em;top:0.6977em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:5.6047em;top:0.4186em;width:0.0930em;height:0.0930em"></i><i style="left:5.6047em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:6.2791em;top:0.4186em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:6.2791em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i style="left:6.6977em;top:0.4884em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:6.7442em;top:0.6977em;width:0.0930em;height:0.0930em"></i></span></span></a>
+  <div class="nav-right">
+    <ul>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#philosophy">Philosophy</a></li>
+      <li><a href="/#research">Research</a></li>
+      <li><a href="/#education">Education</a></li>
+      <li><a href="/#gallery">Gallery</a></li>
+      <li><a href="/#interests">Misc</a></li>
+      <li><a href="/marginalia/" aria-current="true">Marginalia</a></li>
+    </ul>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark Night City theme">Night City</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- Written by _writing/build.py: edit the Markdown there, not this file. -->
+<section id="marginalia" class="zine-page">
+  <div class="section-head fade-in" data-word="2020">
+    <p class="section-label">Zine</p>
+    <h1 class="section-title"><span data-chroma="static">2020</span></h1>
+    <p class="gallery-desc">4 from this year</p>
+  </div>
+  <div class="view-switch bz-filter" role="group" aria-label="Show only one kind of writing"><button type="button" data-show="" aria-pressed="true">All</button><button type="button" data-show="thought" aria-pressed="false">Thought</button><button type="button" data-show="note" aria-pressed="false">Note</button></div>
+  <div class="bz-year">
+    <h2 class="bz-yr">DEC</h2>
+    <div class="bz-grid">
+      <article class="bz bz-thought bz-old fade-in" id="t1231-1704" data-kind="thought"><div class="bz-in"><div class="bz-bubble"><div class="bz-said" lang="zh"><p>要去和世界建立链接，喝一杯日威，种一株仙人球，看一次日出日落，赶一次海，等一朵花开，写一首诗，抱一次月亮，握一只手，吻一个人，说一次我爱你。被操蛋生活撕碎，再一次次把碎片小心翼翼收集并拼凑成新的自己。<br>
+『我们不应该害怕爱别人，不应该害怕被别人爱，不应该害怕说出来。』</p>
+</div></div><p class="bz-meta"><a href="#t1231-1704"><time datetime="2020-12-31T17:04">31 DEC 2020 17:04</time></a> · WeChat Moments</p></div></article>
+      <article class="bz bz-thought bz-old fade-in" id="t1231-1628" data-kind="thought"><div class="bz-in"><div class="bz-bubble"><div class="bz-said" lang="zh"><p>今年的愿望其实是从很小的时候就萌生了的一种渴望，只不过现在才不会羞于出口：希望能拥有一个家，永远不会对我上锁的那种。</p>
+</div></div><p class="bz-meta"><a href="#t1231-1628"><time datetime="2020-12-31T16:28">31 DEC 2020 16:28</time></a> · WeChat Moments</p></div></article>
+      <article class="bz bz-thought bz-old fade-in" id="t1231-1054" data-kind="thought"><div class="bz-in"><div class="bz-bubble"><div class="bz-said" lang="zh"><p>2018年12月31日 相信未来线上live<br>
+李逼说：“我决定从明天开始，把每一天都过得像2018年一样，过得像一首诗，或者像一团狗屎。”</p>
+</div></div><p class="bz-meta"><a href="#t1231-1054"><time datetime="2020-12-31T10:54">31 DEC 2020 10:54</time></a> · WeChat Moments</p></div></article>
+      <article class="bz bz-note fade-in" data-kind="note"><div class="bz-in"><p class="bz-meta"><span>№ 01 · Note</span><time datetime="2020-12-31">31 DEC 2020</time></p><h3 class="bz-title" lang="zh"><a class="bz-link" href="/marginalia/dawn-on-the-island/">我在荒岛上迎接黎明</a></h3><p class="bz-lede" lang="zh">摘自王小波《我在荒岛上迎接黎明》。</p></div></article>
+    </div>
+  </div>
+  <div class="post-turn" role="navigation" aria-label="Other years"><a class="turn is-newer" href="/marginalia/2021/"><span>After →</span><b>2021</b></a></div>
+  <p class="archive-note films-back"><a href="/marginalia/">← back to Marginalia</a></p>
+</section>
+
+</main>
+
+<!-- ─── Footer ─── -->
+<footer>
+  <p class="copy">© 2026 Annemi Li</p>
+</footer>
+
+<script src="/assets/ripple.js?v=0ec57f24"></script>
+<script src="/assets/marginalia.js?v=4b5a676c"></script>
+<script src="/assets/frames.js?v=41109f48"></script>
+
+</body>
+</html>
