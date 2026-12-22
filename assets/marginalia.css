@@ -1,0 +1,262 @@
+/* ═══ Marginalia ══════════════════════════════════════════════════════
+   Loaded after frames.css, only by the pages _writing/build.py makes.
+   Index: a zine table. Each kind of writing is a different piece of paper —
+     essay   a stapled comic, cover printed in two halftone plates
+     poem    a slip torn from a notebook
+     thought a speech bubble
+     travel  a photograph, taped down
+     note    a typed index card
+   Papers stay paper-coloured in both themes, like the ticket stubs and envelopes.
+   Post: one plain sheet, set for reading. */
+
+#marginalia.zine-page { max-width: var(--wide); min-height: calc(100svh - 11rem); }
+@media (max-width: 1240px) { #marginalia { padding-top: 8rem; } }   /* the bar at the top is two rows here */
+.bz[hidden], .bz-year[hidden] { display: none; }
+.bz-empty { font-family: var(--serif); font-size: 1.05rem; line-height: 2; margin: 1rem 0 3rem; }
+html:not(.js) .bz-filter { display: none; }
+
+/* The row of kinds is links here and buttons on a year's page; they look the same. */
+.view-switch a {
+  font-family: var(--label); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 0.55rem 0.9rem; color: var(--ink); text-decoration: none; border: var(--edge) solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+}
+.view-switch a:hover, .view-switch a[aria-current] { background: var(--acid); color: #0E0E10; box-shadow: 4px 4px 0 var(--hot); }
+.bz-years { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1.3rem; margin: -1rem 0 2.6rem; font-family: var(--display); font-size: 1.25rem; letter-spacing: 0.04em; }
+.bz-years span { font-family: var(--label); font-size: 0.64rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--graphite); }
+.bz-years a { color: var(--ink); text-decoration: none; border-bottom: 3px solid var(--hot); line-height: 1.35; }
+.bz-years a:hover { background: var(--acid); color: #0E0E10; }
+.bz-years small { font-family: var(--label); font-size: 0.6rem; font-weight: 700; letter-spacing: 0; margin-left: 0.3rem; opacity: 0.75; }
+
+.bz-year { margin-bottom: 3.4rem; }
+.bz-yr {
+  font-family: var(--display); font-weight: 400; font-size: 2.6rem; line-height: 1; letter-spacing: 0.04em;
+  display: flex; align-items: center; gap: 1.2rem; margin-bottom: 2.2rem;
+}
+.bz-yr::after { content: ''; flex: 1; border-top: var(--edge) dashed var(--ink); opacity: 0.5; }
+
+.bz-grid { --bz-gap: 44px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--bz-gap) 34px; align-items: start; }
+.bz-grid.is-packed { grid-auto-rows: 4px; row-gap: 0; grid-auto-flow: row dense; }
+.bz-grid.is-packed .bz { grid-row-end: span var(--rows, 80); }
+.bz { grid-column-end: span 4; min-width: 0; }
+.bz-essay { grid-column-end: span 8; }
+
+/* ─── Shared by every paper ─── */
+.bz-in {
+  --cream: #FBF6E6; --black: #0E0E10; --tilt: -1.2deg; --print: var(--hot);
+  position: relative; color: var(--black);
+  transform: rotate(var(--tilt));
+  transition: transform var(--t-hover) steps(3, end);
+}
+.bz:nth-child(4n+2) .bz-in { --tilt: 1.4deg; --print: var(--cyan); }
+.bz:nth-child(4n+3) .bz-in { --tilt: -0.7deg; --print: var(--acid); }
+.bz:nth-child(4n) .bz-in   { --tilt: 0.9deg; }
+.bz:hover, .bz:focus-within { position: relative; z-index: 3; }
+.bz-in:hover, .bz-in:focus-within { transform: rotate(0) scale(1.02); }
+.bz-title { font-family: var(--serif); font-weight: 600; font-size: 1.2rem; line-height: 1.45; letter-spacing: 0.03em; text-wrap: balance; }
+.bz-link { color: inherit; text-decoration: none; }
+.bz-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }   /* the whole paper is the link */
+.bz-in:hover .bz-link { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.bz-link:focus-visible { outline: none; }
+.bz-link:focus-visible::after { outline: 3px solid var(--hot); outline-offset: 5px; }
+.bz-said a { position: relative; z-index: 2; color: #B00050; }
+.bz-lede { font-family: var(--serif); font-size: 0.86rem; line-height: 1.75; color: #34343A; margin-top: 0.45rem; }
+.bz-meta { font-family: var(--label); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A4658; }
+.bz-pic { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(1.1); transition: filter 0.4s steps(4, end); }
+.bz-in:hover .bz-pic, .bz-in:focus-within .bz-pic { filter: none; }
+@media (hover: none) { .bz-pic { filter: grayscale(30%); } }
+.bz-draft {
+  position: absolute; right: -6px; top: -12px; z-index: 2; pointer-events: none;
+  font-family: var(--label); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em;
+  background: #0E0E10; color: #FFE600; padding: 0.25rem 0.55rem; transform: rotate(4deg);
+}
+
+/* a strip of tape */
+.bz-photo::before, .bz-photo::after, .bz-slip::before, .bz-note .bz-in::before {
+  content: ''; position: absolute; z-index: 2; width: 74px; height: 22px; pointer-events: none;
+  background: rgba(255, 230, 0, 0.78); border-inline: 2px dotted rgba(14, 14, 16, 0.25);
+}
+
+/* ─── Essay: a stapled comic ─── */
+.bz-essay .bz-in {
+  background: var(--cream); border: 3px solid var(--black);
+  /* the pages behind the cover */
+  box-shadow: 4px 4px 0 -1px var(--cream), 4px 4px 0 1px var(--black), 8px 8px 0 -1px var(--cream), 8px 8px 0 1px var(--black), 16px 16px 0 var(--print);
+}
+.bz-essay .bz-in::before {   /* the fold, and two staples */
+  content: ''; position: absolute; z-index: 1; left: 0; top: 0; bottom: 0; width: 14px; pointer-events: none;
+  background:
+    linear-gradient(#0E0E10, #0E0E10) 5px 22% / 3px 26px no-repeat,
+    linear-gradient(#0E0E10, #0E0E10) 5px 78% / 3px 26px no-repeat,
+    linear-gradient(90deg, rgba(14, 14, 16, 0.22), transparent);
+}
+.bz-front { position: relative; aspect-ratio: 2 / 1; overflow: hidden; border-bottom: 3px solid var(--black); }
+.bz-art { display: block; width: 100%; height: 100%; }
+.bz-art use { mix-blend-mode: multiply; transition: transform var(--t-hover) steps(2, end); }
+.bz-essay .bz-in:hover .bz-art use { transform: translate(9px, -7px); }
+.bz-corner {   /* the box in the corner of every comic: number, date, price */
+  position: absolute; left: 26px; top: 0; background: var(--cream); border: 3px solid var(--black); border-top: 0;
+  padding: 0.55rem 0.7rem 0.5rem; display: grid; justify-items: center; gap: 0.15rem;
+  font-family: var(--label); font-size: 0.56rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.5;
+}
+.bz-corner b { font-family: var(--display); font-weight: 400; font-size: 1.7rem; line-height: 1.1; letter-spacing: 0.02em; }
+.bz-foot { padding: 1.1rem 1.5rem 1.4rem 1.8rem; }
+.bz-kind { font-family: var(--label); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em; color: #B00050; margin-bottom: 0.35rem; }
+.bz-essay .bz-title { font-size: clamp(1.35rem, 2.4vw, 1.9rem); line-height: 1.3; }
+
+/* ─── Travel: a taped photograph ─── */
+.bz-travel .bz-in { background: #FFFFFF; border: 2px solid var(--black); padding: 12px 12px 1.2rem; box-shadow: 7px 7px 0 var(--print); }
+.bz-photo { position: relative; aspect-ratio: 4 / 3; background: var(--print); }
+.bz-photo::before { left: -30px; top: -20px; transform: rotate(-32deg); }
+.bz-photo::after { right: -30px; top: -18px; transform: rotate(28deg); }
+.bz-place {
+  position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 20px);
+  font-family: var(--label); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.06em;
+  background: #FFE600; border: 2px solid var(--black); padding: 0.15rem 0.5rem; transform: rotate(-1.5deg);
+}
+.bz-nowhere { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 1rem; font-family: var(--display); font-size: 2.6rem; line-height: 1.1; }
+.bz-travel .bz-meta { margin: 0.9rem 0.3rem 0.25rem; }
+.bz-travel .bz-title, .bz-travel .bz-lede { margin-inline: 0.3rem; }
+
+/* ─── Poem: a torn slip ─── */
+.bz-torn { filter: drop-shadow(5px 6px 0 rgba(14, 14, 16, 0.8)); }
+:root[data-theme="ink"] .bz-torn { filter: drop-shadow(5px 6px 0 var(--print)); }
+.bz-slip { position: relative; padding-top: 10px; }
+.bz-slip::before { left: 50%; top: 0; transform: translateX(-50%) rotate(-3deg); }
+.bz-verse, .bz-slip .bz-meta { background: #FFFBEF; }
+.bz-verse { padding: 2.2rem 1.7rem 1.2rem; font-family: var(--serif); font-size: 0.96rem; line-height: 2.05; }
+.bz-verse .bz-title { margin-bottom: 0.7rem; }
+.bz-verse.is-vertical { writing-mode: vertical-rl; height: fit-content; min-height: 13rem; max-height: 22rem; width: 100%; overflow: hidden; padding: 2.4rem 1.6rem 1rem; }
+.bz-verse.is-vertical .bz-title { margin: 0 0 0 0.9rem; }
+.bz-slip .bz-meta {
+  padding: 0.4rem 1.7rem 1.9rem; margin-top: -2px; position: relative;
+  clip-path: polygon(0 0, 100% 0, 100% 82%, 96% 92%, 91% 83%, 87% 95%, 81% 86%, 76% 97%, 70% 87%, 64% 94%, 59% 85%, 53% 98%, 47% 88%, 42% 95%, 36% 84%, 31% 96%, 25% 88%, 19% 97%, 14% 85%, 8% 94%, 4% 86%, 0 95%);
+}
+
+/* ─── Thought: a speech bubble ─── */
+.bz-bubble { position: relative; background: #FFFFFF; border: 3px solid var(--black); border-radius: 26px; padding: 1.3rem 1.5rem 1.4rem; margin-bottom: 30px; box-shadow: 6px 6px 0 var(--print); }
+.bz-bubble::before, .bz-bubble::after { content: ''; position: absolute; left: 44px; top: 100%; width: 40px; height: 28px; clip-path: polygon(0 0, 100% 0, 12% 100%); background: var(--black); }
+.bz-bubble::after { left: 48px; margin-top: -1px; width: 29px; height: 21px; background: #FFFFFF; }
+.bz-said { font-family: var(--serif); font-size: 1.02rem; line-height: 1.8; }
+.bz-said p + p { margin-top: 0.6rem; }
+.bz-thought .bz-title { margin-bottom: 0.4rem; }
+.bz-thought .bz-meta { padding-left: 1.4rem; color: var(--graphite); }
+
+/* Old posts moved in by the hundred: the whole text, its photographs in squares, no page of their own */
+.bz-old { scroll-margin-top: 7rem; }
+.bz-old .bz-meta a { color: inherit; text-decoration: none; }
+.bz-old .bz-meta a:hover { text-decoration: underline; }
+.bz-old:target .bz-bubble { background: #FFE600; }
+.bz-old:target .bz-bubble::after { background: #FFE600; }
+.bz-old .bz-said { font-size: 0.95rem; overflow-wrap: anywhere; }
+.bz-said > * + figure, .bz-said > * + .fig-row { margin-top: 0.9rem; }
+.bz-said figure a { display: block; cursor: zoom-in; }
+.bz-said figure img { display: block; max-width: 100%; max-height: 22rem; border: 2px solid var(--black); }
+.bz-said .fig-row { grid-template-columns: repeat(3, 1fr); gap: 5px; margin-inline: 0; margin-bottom: 0; }
+.bz-said .fig-row:has(figure:nth-child(2):last-child), .bz-said .fig-row:has(figure:nth-child(4):last-child) { grid-template-columns: repeat(2, 1fr); }
+.bz-said .fig-row img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.bz-said figcaption { font-family: var(--label), var(--serif); font-size: 0.66rem; color: #4A4658; margin-top: 0.3rem; }
+
+/* ─── Note: a typed index card ─── */
+.bz-note .bz-in {
+  padding: 1.7rem 1.4rem 1.5rem; border: 2px solid var(--black); box-shadow: 6px 6px 0 var(--print);
+  background: linear-gradient(#FF2E88, #FF2E88) 0 3.35rem / 100% 1.5px no-repeat, var(--cream);
+}
+.bz-note .bz-in::before { left: 50%; top: -12px; transform: translateX(-50%) rotate(2deg); }
+.bz-note .bz-meta { display: flex; justify-content: space-between; gap: 1rem; line-height: 1.2rem; white-space: nowrap; margin-bottom: 1.3rem; }
+.bz-note .bz-title { font-family: var(--label), var(--serif); font-weight: 700; font-size: 1.05rem; }
+.bz-note .bz-lede { font-family: var(--mono), var(--serif); font-size: 0.8rem; }
+
+@media (max-width: 960px) {
+  .bz-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 28px; }
+  .bz, .bz-poem { grid-column-end: span 3; }
+  .bz-essay, .bz-travel { grid-column-end: span 6; }
+}
+@media (max-width: 620px) {
+  .bz-grid { --bz-gap: 38px; grid-template-columns: minmax(0, 1fr); }
+  .bz:nth-child(n) { grid-column: auto; }
+  .bz:nth-child(n) .bz-in { --tilt: 0deg; }
+  .bz-essay .bz-in { margin-right: 14px; }
+  .bz-front { aspect-ratio: 4 / 3; }
+}
+
+/* ═══ A post ═════════════════════════════════════════════════════ */
+#marginalia.post { max-width: 860px; }
+.post-sheet {
+  background: var(--panel); border: var(--edge) solid var(--ink); box-shadow: 10px 10px 0 var(--hot);
+  padding: clamp(1.6rem, 6vw, 4rem) clamp(1.2rem, 8vw, 5.5rem) clamp(2.4rem, 7vw, 4.5rem);
+}
+.post-poem .post-sheet { box-shadow: 10px 10px 0 var(--cyan); }
+.post-thought .post-sheet { box-shadow: 10px 10px 0 var(--acid); }
+:root[data-theme="ink"] .post-sheet { border-color: var(--cyan); }
+.post-head { margin-bottom: 2.6rem; }
+.post-title { font-family: var(--serif); font-weight: 600; font-size: clamp(1.75rem, 5vw, 2.8rem); line-height: 1.3; letter-spacing: 0.02em; text-wrap: balance; overflow-wrap: anywhere; }
+.post-title [data-chroma] { --sx: -2px; --sy: 1.5px; }
+.post-meta { font-family: var(--label); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; color: var(--graphite); margin-top: 1rem; }
+
+.post-body { font-family: var(--serif); font-size: 1.06rem; line-height: 1.95; overflow-wrap: break-word; text-autospace: normal; }
+.post-body > * + * { margin-top: 1.35em; }
+.post-body h2, .post-body h3, .post-body h4 { font-weight: 600; line-height: 1.45; margin-top: 2.2em; }
+.post-body h2 { font-size: 1.45rem; }
+.post-body h3 { font-size: 1.2rem; }
+.post-body h4 { font-size: 1.06rem; }
+.post-body h2 + *, .post-body h3 + *, .post-body h4 + * { margin-top: 0.8em; }
+.post-body a { color: var(--hot-ink); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.post-body a:hover { background: var(--acid); color: #0E0E10; }
+.post-body strong { font-weight: 600; }
+/* Chinese has no italics: emphasis is a dot under each character. */
+.post-body em.zh, .bz-in em.zh { font-style: normal; text-emphasis: filled dot; text-emphasis-position: under right; }
+.post-body ul, .post-body ol { padding-left: 1.5em; }
+.post-body li + li { margin-top: 0.4em; }
+.post-body li::marker { color: var(--hot-ink); }
+.post-body li > ul, .post-body li > ol { margin-top: 0.4em; }
+.post-body blockquote { border-left: 6px solid var(--hot); padding: 0.1em 0 0.1em 1.3em; color: var(--graphite); }
+.post-body blockquote > * + * { margin-top: 0.8em; }
+.post-body hr { border: 0; height: 14px; width: 74px; margin: 2.8em auto; background: radial-gradient(circle, var(--ink) 3.5px, transparent 4px) 0 50% / 24.6px 14px; }
+.post-body code { font-family: var(--mono); font-size: 0.86em; background: color-mix(in srgb, var(--ink) 9%, transparent); padding: 0.1em 0.35em; }
+.post-body pre { overflow-x: auto; padding: 1.1rem 1.2rem; line-height: 1.65; border: 2px solid var(--ink); background: color-mix(in srgb, var(--ink) 5%, var(--panel)); }
+.post-body pre code { background: none; padding: 0; font-size: 0.82rem; }
+.table-wrap { overflow-x: auto; }
+.post-body table { border-collapse: collapse; font-size: 0.9rem; line-height: 1.6; }
+.post-body th, .post-body td { text-align: left; vertical-align: top; padding: 0.5rem 1.2rem 0.5rem 0; border-bottom: 1px solid var(--rule); }
+.post-body th { font-weight: 600; border-bottom: 2px solid var(--ink); }
+
+/* Photographs run a little wider than the words. */
+.post-body figure { margin: 2.2em calc(clamp(0rem, 4vw, 2.6rem) * -1); }
+.post-body figure a { display: block; cursor: zoom-in; background: none; }
+.post-body figure img { display: block; max-width: 100%; max-height: 82vh; width: auto; height: auto; margin-inline: auto; border: 2px solid var(--ink); }
+.post-body p img { max-width: 100%; height: auto; vertical-align: middle; }
+.post-body figcaption { font-family: var(--label), var(--serif); font-size: 0.74rem; line-height: 1.7; color: var(--graphite); margin-top: 0.7rem; text-align: center; }
+.fig-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 1rem; margin: 2.2em calc(clamp(0rem, 4vw, 2.6rem) * -1); }
+.post-body .fig-row figure { margin: 0; }
+.post-body .fig-row img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+
+.fn { font-family: var(--label); font-size: 0.68em; line-height: 0; margin-left: 0.15em; }
+.fn a { text-decoration: none; font-weight: 700; padding: 0.2em; }
+.post-body .footnotes { margin-top: 3.4rem; padding-top: 1.4rem; border-top: 1px dashed var(--ink); font-size: 0.86rem; line-height: 1.8; }
+.footnotes li:target, .fn:target { background: var(--acid); color: #0E0E10; }
+.footnotes li:target a, .fn:target a { color: #0E0E10; }
+
+.post-poem .post-body { font-size: 1.14rem; line-height: 2.2; }
+.post-poem .post-body > * + * { margin-top: 1.9em; }
+.post-poem .post-body > p.gap { margin-top: 5.2em; }
+.post-thought .post-body { font-size: 1.24rem; line-height: 1.9; }
+/* vertical: true — columns run right to left; a long poem scrolls sideways */
+.post.is-vertical .post-body { writing-mode: vertical-rl; height: fit-content; max-height: min(32rem, 70svh); width: 100%; margin-left: auto; overflow-x: auto; padding-bottom: 1rem; }
+.post.is-vertical .post-body > * + * { margin: 0 1.9em 0 0; }
+.post.is-vertical .post-body > p.gap { margin: 0 5.2em 0 0; }
+
+.post-turn { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin-top: 3.4rem; }
+.turn {
+  display: block; padding: 0.9rem 1.1rem 1rem; color: var(--ink); background: var(--panel); text-decoration: none;
+  border: var(--edge) solid var(--ink); box-shadow: 5px 5px 0 var(--ink); transition: transform var(--t-press) var(--ease-out), box-shadow var(--t-press) var(--ease-out);
+}
+.turn:hover { background: var(--acid); color: #0E0E10; box-shadow: 5px 5px 0 var(--hot); transform: translate(-2px, -2px); }
+.turn:active { transform: translate(5px, 5px); box-shadow: 0 0 0 var(--ink); }
+.turn span { display: block; font-family: var(--label); font-size: 0.64rem; font-weight: 700; letter-spacing: 0.06em; }
+.turn b { display: block; font-family: var(--serif); font-weight: 600; font-size: 0.98rem; line-height: 1.5; margin-top: 0.25rem; }
+.turn.is-newer { grid-column: 2; text-align: right; }
+@media (max-width: 620px) {
+  .post-turn { grid-template-columns: 1fr; }
+  .turn.is-newer { grid-column: auto; }
+  .post-sheet { box-shadow: 6px 6px 0 var(--hot); }
+}

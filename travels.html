@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travels — Annemi Li</title>
+<meta name="description" content="Annemi Li — where I went, how I got there, and what I photographed.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Travels — Annemi Li">
+<meta property="og:description" content="Where I went and how I got there: a map of routes, postmarks, and my own photographs.">
+<meta property="og:url" content="https://annemi.studio/travels.html">
+<meta property="og:image" content="https://annemi.studio/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  // Before first paint: enable JS-only reveals, restore theme and motion preference.
+  (function () {
+    var d = document.documentElement, t = null;
+    d.classList.add('js');
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    d.dataset.theme = t || 'paper';
+    d.dataset.motion = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduce' : 'full';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Jacquard+24&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=Noto+Serif+SC:wght@200;300;400;600&display=swap">
+<link rel="stylesheet" href="assets/frames.css?v=20261222b">
+</head>
+<body>
+
+<a class="skip-link" href="#travels">Skip to content</a>
+
+<!-- Ripple background canvas (decorative) -->
+<canvas id="rippleCanvas" aria-hidden="true"></canvas>
+
+<nav aria-label="Primary">
+  <a href="./" class="logo"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="6" y="6" width="32" height="32" fill="#FF2E88"/><rect x="2.5" y="2.5" width="32" height="32" fill="#FFE600" stroke="#0E0E10" stroke-width="2.5"/><path d="M8.5 30 L18.5 8.5 L28.5 30" fill="none" stroke="#0E0E10" stroke-width="3.6"/><path d="M11.5 23.5 L15 23.5 L16.5 19 L18.3 27.5 L20 21 L21.4 23.5 L25.5 23.5" fill="none" stroke="#FF2E88" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span class="logo-word">And ne forhtedon ná<span class="logo-px" aria-hidden="true"><i style="left:0.3721em;top:0.6512em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:0.7209em;top:0.4186em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:0.7209em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i style="left:1.1395em;top:0.4651em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:1.1628em;top:0.2326em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:1.1860em;top:0.6977em;width:0.0930em;height:0.0930em"></i><i style="left:1.7674em;top:0.4186em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:1.7674em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:2.1860em;top:0.4884em;width:0.0930em;height:0.0930em"></i><i style="left:2.7907em;top:0.3256em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:2.7907em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:3.0465em;top:0.4884em;width:0.0930em;height:0.0930em"></i><i style="left:3.0930em;top:0.6977em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:3.4651em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:3.7674em;top:0.2791em;width:0.0930em;height:0.0930em"></i><i style="left:3.7674em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:4.1860em;top:0.3256em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:4.4651em;top:0.4884em;width:0.0930em;height:0.0930em"></i><i style="left:4.8140em;top:0.4651em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:4.8372em;top:0.2326em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:4.8605em;top:0.6977em;width:0.0930em;height:0.0930em"></i><i style="left:5.1860em;top:0.4884em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:5.2326em;top:0.6977em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:5.6047em;top:0.4186em;width:0.0930em;height:0.0930em"></i><i style="left:5.6047em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:6.2791em;top:0.4186em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:6.2791em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i style="left:6.6977em;top:0.4884em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:6.7442em;top:0.6977em;width:0.0930em;height:0.0930em"></i></span></span></a>
+  <div class="nav-right">
+    <ul>
+      <li><a href="./#about">About</a></li>
+      <li><a href="./#philosophy">Philosophy</a></li>
+      <li><a href="./#research">Research</a></li>
+      <li><a href="./#education">Education</a></li>
+      <li><a href="./#gallery" aria-current="true">Gallery</a></li>
+      <li><a href="./#interests">Misc</a></li>
+      <li><a href="/marginalia/">Marginalia</a></li>
+    </ul>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark Night City theme">Night City</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ─── Travels ─── -->
+<section id="travels" class="travels-page">
+  <div class="section-head fade-in" data-word="TRAVELS">
+    <p class="section-label">Gallery · 行</p>
+    <h1 class="section-title"><span data-chroma="static">Travels</span></h1>
+    <p class="gallery-desc">where I went, how I got there, what I photographed · 地图、航线与邮戳</p>
+  </div>
+
+  <!-- Everything below is rendered from assets/travels.js — add a trip by adding one entry there. -->
+  <div class="tv-layout">
+    <div class="tv-side">
+      <div class="tv-map" id="travelMap">
+        <div class="tv-ctl" role="group" aria-label="Map controls">
+          <button type="button" data-map="in" aria-label="Zoom in">+</button>
+          <button type="button" data-map="out" aria-label="Zoom out">−</button>
+          <button type="button" data-map="home">全部 · All</button>
+          <button type="button" data-map="world">世界 · World</button>
+        </div>
+      </div>
+      <p class="tv-readout" id="travelReadout" aria-live="polite"></p>
+      <p class="tv-stats" id="travelStats"></p>
+    </div>
+
+    <ol class="tv-list" id="trips"></ol>
+  </div>
+
+  <p class="archive-note" id="travelMapNote">
+    Coastlines from <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>.
+    Routes are great circles, so the distances are as the crow flies.
+    Every photograph is my own.
+  </p>
+  <p class="archive-note films-back"><a href="./#travels">← back to the Gallery</a></p>
+</section>
+
+</main>
+
+<!-- ─── Footer ─── -->
+<footer>
+  <p class="copy">© 2026 Annemi Li</p>
+</footer>
+
+<script src="assets/ripple.js?v=20261105"></script>
+<script src="assets/travels.js?v=20261204b"></script>
+<script src="assets/frames.js?v=20261204a"></script>
+
+</body>
+</html>

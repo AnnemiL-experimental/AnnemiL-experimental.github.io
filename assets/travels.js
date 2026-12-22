@@ -1,0 +1,604 @@
+/* ANNEMI — Travels
+   Everything on travels.html (the map, the routes, the envelopes with their
+   postmarks and photo-stamps) and the postmark row in the Gallery is rendered
+   from the two lists below.
+
+   1. PLACES — every city once. `at` is [latitude, longitude], as copied from any map app.
+        key: { name: 'Chongqing', zh: '重庆', at: [29.56, 106.55] }
+        (add label: 'left' to print the name on the left of the dot, when two places sit close together)
+
+   2. TRIPS — one entry per trip. Only `place` and `from` are required:
+        place    key of the place the postmark is from
+        route    keys in the order travelled, e.g. ['xian', 'chongqing', 'xian'] — drawn on the map
+        by       'air' (dashed great-circle line) · 'rail' · 'road' · 'sea' (solid line); default 'air'.
+                 One word for the whole trip, or a list with one per leg: ['air', 'road', 'air']
+        from     'YYYY-MM-DD' (or 'YYYY-MM', or 'YYYY') — the day I left
+        to       same format — the day I came back (optional)
+        title    optional; defaults to the place name
+        note     a line of my own
+        photos   my own photographs, shown as stamps; each one:
+                   src   the small file (about 600px wide), e.g. 'gallery/travels/2026-chongqing-01-sm.jpg'
+                   lg    the large file for the viewer (optional; falls back to src)
+                   cap   caption (optional)
+                   tall  true for a portrait photograph
+*/
+(function () {
+  'use strict';
+
+  // Coastlines: Natural Earth 1:50m land (public domain), via the world-atlas package.
+  // Land only, on purpose: the map draws no borders.
+  const LAND_URL = 'https://cdn.jsdelivr.net/npm/world-atlas@2/land-50m.json';
+  // The meridian in the middle of the map. 150°E puts the Pacific in the centre,
+  // so Asia sits on the left, the Americas on the right, and the seam runs down the Atlantic.
+  const CENTER = 150;
+
+  const PLACES = {
+    xian:      { name: "Xi'an",     zh: '西安', at: [34.26, 108.94] },
+    chongqing: { name: 'Chongqing', zh: '重庆', at: [29.56, 106.55] },
+    chengdu:   { name: 'Chengdu',   zh: '成都', at: [30.66, 104.07] },
+    shanghai:  { name: 'Shanghai',  zh: '上海', at: [31.23, 121.47] },
+    newyork:   { name: 'New York',  zh: '纽约', at: [40.71, -74.01] },
+    oxford:    { name: 'Oxford, Ohio', zh: '牛津', at: [39.51, -84.74] },
+    cvg:       { name: 'Cincinnati', zh: '辛辛那提', at: [39.05, -84.66] },
+    kona:      { name: 'Kona',      zh: '科纳', at: [19.64, -155.99], label: 'left' },
+    hilo:      { name: 'Hilo',      zh: '希洛', at: [19.72, -155.08] },
+  };
+
+  const TRIPS = [
+    { place: 'kona', title: '夏威夷大岛 · Big Island, Hawaiʻi',
+      route: ['cvg', 'kona', 'hilo', 'cvg'], by: ['air', 'road', 'air'], from: '2026-06-16', to: '2026-06-22' },
+  ];
+
+  // Postmark inks: [on paper, on the night map]. One per trip, in turn.
+  const INKS = [
+    ['#C4005A', '#FF2E88'], ['#0B6FB8', '#00F0FF'], ['#0E0E10', '#F3F1EA'],
+    ['#C8410B', '#FF9A2E'], ['#5B34C9', '#B58CFF'], ['#0B7F56', '#3DDC97'],
+  ];
+  const BY = {
+    air:  'By air · 航空',
+    rail: 'By rail · 铁路',
+    road: 'By road · 公路',
+    sea:  'By sea · 海运',
+  };
+
+  // ─── Small helpers ───
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+  const svgEl = (tag, attrs) => {
+    const n = document.createElementNS(SVGNS, tag);
+    if (attrs) Object.keys(attrs).forEach((k) => n.setAttribute(k, attrs[k]));
+    return n;
+  };
+  const root = document.documentElement;
+  const calm = () => root.dataset.motion === 'reduce';
+  const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+  const parse = (s) => {
+    const m = /^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/.exec(s || '');
+    return m ? { y: +m[1], m: m[2] ? +m[2] : 0, d: m[3] ? +m[3] : 0 } : null;
+  };
+  const dm = (p) => [p.d || '', p.m ? MONTHS[p.m - 1] : ''].filter(Boolean).join(' ');
+  // '16–19 JUL 2021' · '30 JUL – 2 AUG 2021' · 'MAR 2024' · '2024'
+  function when(t) {
+    const a = parse(t.from), b = parse(t.to);
+    if (!a) return '';
+    const one = [dm(a), a.y].filter(Boolean).join(' ');
+    if (!b || t.to === t.from) return one;
+    if (a.y !== b.y) return `${one} – ${[dm(b), b.y].filter(Boolean).join(' ')}`;
+    if (a.m === b.m && a.d && b.d) return `${a.d}–${b.d} ${MONTHS[a.m - 1]} ${a.y}`;
+    return `${dm(a)} – ${dm(b)} ${a.y}`;
+  }
+  const placeName = (p) => (p.zh ? `${p.zh} · ${p.name}` : p.name);
+
+  // ─── Geometry: Equal Earth projection, centred on CENTER ───
+  const W = 1000, D2R = Math.PI / 180;
+  const A1 = 1.340264, A2 = -0.081106, A3 = 0.000893, A4 = 0.003796, M = Math.sqrt(3) / 2;
+  const S = W / (2 * Math.PI / (M * A1));
+  const H = 2 * 1.31737 * S;
+  const wrap = (l) => ((((l + 180) % 360) + 360) % 360) - 180;       // → [-180, 180)
+  // `lr` is longitude already measured from CENTER.
+  function project(lr, lat) {
+    const t = Math.asin(M * Math.sin(lat * D2R)), t2 = t * t, t6 = t2 * t2 * t2;
+    const x = (lr * D2R) * Math.cos(t) / (M * (A1 + 3 * A2 * t2 + t6 * (7 * A3 + 9 * A4 * t2)));
+    const y = t * (A1 + A2 * t2 + t6 * (A3 + A4 * t2));
+    return [W / 2 + x * S, H / 2 - y * S];
+  }
+  const xy = (place) => project(wrap(place.at[1] - CENTER), place.at[0]);
+  const f2 = (n) => n.toFixed(2);
+  const toPath = (pts, close) => {
+    let d = '';
+    for (let i = 0; i < pts.length; i++) {
+      const p = project(pts[i][0], pts[i][1]);
+      d += (i ? 'L' : 'M') + f2(p[0]) + ' ' + f2(p[1]);
+    }
+    return d + (close ? 'Z' : '');
+  };
+
+  // A line of [lon, lat] points → pieces in map longitude, broken where it runs off one edge and back in the other.
+  function cutLine(pts) {
+    const out = [];
+    let cur = [], prev = null;
+    for (let i = 0; i < pts.length; i++) {
+      const p = [wrap(pts[i][0] - CENTER), pts[i][1]];
+      if (prev && Math.abs(p[0] - prev[0]) > 180) {
+        const sgn = prev[0] > 0 ? 1 : -1;
+        const t = (180 * sgn - prev[0]) / (p[0] + 360 * sgn - prev[0]);
+        const lat = prev[1] + t * (p[1] - prev[1]);
+        cur.push([180 * sgn, lat]);
+        out.push(cur);
+        cur = [[-180 * sgn, lat]];
+      }
+      cur.push(p);
+      prev = p;
+    }
+    out.push(cur);
+    return out;
+  }
+  // Points down (or up) the map's edge, so a cut polygon closes along the curved edge rather than across it.
+  function alongEdge(lon, a, b) {
+    const pts = [], n = Math.max(1, Math.ceil(Math.abs(b - a) / 2));
+    for (let i = 0; i <= n; i++) pts.push([lon, a + (b - a) * (i / n)]);
+    return pts;
+  }
+  // A closed ring → one or more closed rings that stay inside the map.
+  function cutRing(ring) {
+    const pieces = cutLine(ring);
+    if (pieces.length === 1) return pieces;
+    pieces[0] = pieces.pop().concat(pieces[0].slice(1));     // the ring started mid-piece
+    return pieces.map((pc) => {
+      const s = pc[0], e = pc[pc.length - 1];
+      if ((s[0] > 0) === (e[0] > 0)) return pc.concat(alongEdge(e[0], e[1], s[1]));
+      const pole = (s[1] + e[1]) / 2 < 0 ? -90 : 90;         // it wraps the whole map: close around the pole
+      return pc.concat(alongEdge(e[0], e[1], pole), alongEdge(s[0], pole, s[1]));
+    });
+  }
+
+  // Great circle between two places: the points along it, and its length.
+  function greatCircle(a, b) {
+    const v = (p) => {
+      const la = p.at[0] * D2R, lo = p.at[1] * D2R;
+      return [Math.cos(la) * Math.cos(lo), Math.cos(la) * Math.sin(lo), Math.sin(la)];
+    };
+    const A = v(a), B = v(b);
+    const dot = Math.max(-1, Math.min(1, A[0] * B[0] + A[1] * B[1] + A[2] * B[2]));
+    const ang = Math.acos(dot);
+    if (ang < 1e-9) return { pts: [[a.at[1], a.at[0]]], km: 0 };
+    const n = Math.max(2, Math.ceil(ang / D2R)), pts = [];
+    for (let i = 0; i <= n; i++) {
+      const f = i / n, s1 = Math.sin((1 - f) * ang) / Math.sin(ang), s2 = Math.sin(f * ang) / Math.sin(ang);
+      const x = s1 * A[0] + s2 * B[0], y = s1 * A[1] + s2 * B[1], z = s1 * A[2] + s2 * B[2];
+      pts.push([Math.atan2(y, x) / D2R, Math.atan2(z, Math.hypot(x, y)) / D2R]);
+    }
+    return { pts, km: ang * 6371 };
+  }
+
+  // ─── Trips, worked out once ───
+  const trips = TRIPS
+    .filter((t) => PLACES[t.place])
+    .slice()
+    .sort((a, b) => (a.from || '').localeCompare(b.from || ''))      // oldest first, to number them
+    .map((t, i) => {
+      const keys = (t.route && t.route.length ? t.route : [t.place]).filter((k) => PLACES[k]);
+      const legs = [];
+      for (let j = 1; j < keys.length; j++) legs.push(greatCircle(PLACES[keys[j - 1]], PLACES[keys[j]]));
+      return Object.assign({}, t, {
+        id: `trip-${t.from || 'undated'}-${t.place}`,
+        no: i + 1,
+        ink: INKS[i % INKS.length],
+        by: keys.slice(1).map((_, j) => { const m = Array.isArray(t.by) ? t.by[j] : t.by; return BY[m] ? m : 'air'; }),
+        keys,
+        legs,
+        km: Math.round(legs.reduce((s, l) => s + l.km, 0)),
+        main: PLACES[t.place],
+      });
+    })
+    .reverse();                                                       // newest first on the page
+  const visited = [...new Set(trips.flatMap((t) => t.keys))];
+  const byId = (id) => trips.find((t) => t.id === id);
+  const km = (n) => n.toLocaleString('en-US');
+
+  // ─── Postmark: a round cancel with the place round the rim, the date in the middle, and wavy lines ───
+  let uid = 0;
+  function postmark(t) {
+    const n = ++uid, p = t.main, d = parse(t.from);
+    const svg = svgEl('svg', { viewBox: '0 0 212 120', class: 'postmark', 'aria-hidden': 'true', focusable: 'false' });
+    svg.append(
+      svgEl('circle', { cx: 60, cy: 60, r: 55, class: 'pm-ring' }),
+      svgEl('circle', { cx: 60, cy: 60, r: 36, class: 'pm-ring pm-thin' }),
+      svgEl('path', { id: `pm-t${n}`, d: 'M18.5 60A41.5 41.5 0 0 1 101.5 60', fill: 'none' }),
+      svgEl('path', { id: `pm-b${n}`, d: 'M9.5 60A50.5 50.5 0 0 0 110.5 60', fill: 'none' })
+    );
+    const rim = (id, cls, text) => {
+      const tx = svgEl('text', { class: cls });
+      const tp = svgEl('textPath', { href: `#${id}`, startOffset: '50%', 'text-anchor': 'middle' });
+      tp.textContent = text;
+      tx.append(tp);
+      return tx;
+    };
+    svg.append(rim(`pm-t${n}`, 'pm-rim', p.name.toUpperCase()));
+    svg.append(rim(`pm-b${n}`, 'pm-rim pm-zh', p.zh || '★ ★ ★'));
+    if (d) {
+      const top = dm(d);
+      if (top) { const a = svgEl('text', { x: 60, y: 57, class: 'pm-day', 'text-anchor': 'middle' }); a.textContent = top; svg.append(a); }
+      const b = svgEl('text', { x: 60, y: top ? 74 : 66, class: 'pm-year', 'text-anchor': 'middle' }); b.textContent = String(d.y); svg.append(b);
+    }
+    [34, 47, 60, 73, 86].forEach((y) => svg.append(svgEl('path', { d: `M119 ${y}q11-7 22 0t22 0 22 0 22 0`, class: 'pm-wave' })));
+    return svg;
+  }
+  const inked = (node, t) => {
+    node.style.setProperty('--tk', t.ink[0]);
+    node.style.setProperty('--tk-n', t.ink[1]);
+    return node;
+  };
+
+  // ─── Gallery: a row of postmarks, each one opening its envelope on the travels page ───
+  const marks = document.getElementById('postmarks');
+  if (marks) {
+    trips.forEach((t) => {
+      const li = el('li', 'mark');
+      const a = inked(el('a', 'mark-link'), t);
+      a.href = `${marks.dataset.href || 'travels.html'}#${t.id}`;
+      a.setAttribute('aria-label', [placeName(t.main), when(t)].filter(Boolean).join(', '));
+      a.append(postmark(t));
+      li.append(a);
+      marks.append(li);
+    });
+  }
+
+  // ─── Travels page ───
+  const mapBox = document.getElementById('travelMap');
+  const list = document.getElementById('trips');
+  if (!mapBox || !list) return;
+
+  const stats = document.getElementById('travelStats');
+  if (stats) {
+    const total = trips.reduce((s, t) => s + t.km, 0);
+    stats.textContent = `${trips.length} ${trips.length === 1 ? 'trip' : 'trips'} · ${visited.length} places · ${km(total)} km`;
+  }
+
+  // Envelopes
+  trips.forEach((t) => {
+    const li = inked(el('li', 'tv-card'), t);
+    li.id = t.id;
+    const paper = el('div', 'tv-paper');
+
+    const top = el('p', 'tv-top');
+    const modes = [...new Set(t.by)];
+    top.append(el('span', 'tv-no', `No. ${String(t.no).padStart(3, '0')}`), el('span', 'tv-by', modes.length ? `By ${modes.join(' & ')} · ${modes.map((m) => BY[m].split(' · ')[1]).join(' / ')}` : ''));
+    paper.append(top);
+
+    paper.append(el('h2', 'tv-title', t.title ? t.title : placeName(t.main)));
+    if (t.keys.length > 1) paper.append(el('p', 'tv-line', t.keys.map((k) => PLACES[k].zh || PLACES[k].name).join(' → ')));
+    paper.append(el('p', 'tv-when', [when(t), t.km ? `${km(t.km)} km` : ''].filter(Boolean).join(' · ')));
+    if (t.note) paper.append(el('p', 'tv-say', t.note));
+
+    const stamps = el('div', 'tv-stamps');
+    stamps.dataset.credit = 'Photo: Annemi Li';
+    const photos = t.photos || [];
+    photos.forEach((ph, i) => {
+      const fig = el('figure', 'tv-stamp' + (ph.tall ? ' is-tall' : ''));
+      fig.dataset.location = t.main.name;
+      const d = parse(t.from);
+      if (d) fig.dataset.year = String(d.y);
+      const a = el('a');
+      a.href = ph.lg || ph.src;
+      a.dataset.lightbox = 'travels';
+      const img = el('img');
+      img.src = ph.src; img.loading = 'lazy'; img.decoding = 'async';
+      img.alt = ph.cap || `${t.main.name}, photograph ${i + 1}`;
+      a.append(img);
+      fig.append(a, el('figcaption', 'sr-only', ph.cap || placeName(t.main)));
+      stamps.append(fig);
+    });
+    if (!photos.length) stamps.classList.add('is-bare');
+    const mark = el('span', 'tv-mark');
+    mark.append(postmark(t));
+    stamps.append(mark);
+    paper.append(stamps);
+
+    const show = el('button', 'tv-show', '在地图上看 · Show on map');
+    show.type = 'button';
+    show.dataset.trip = t.id;
+    show.setAttribute('aria-pressed', 'false');
+    paper.append(show);
+
+    li.append(paper);
+    list.append(li);
+  });
+
+  // Map
+  const svg = svgEl('svg', { class: 'tv-svg', role: 'group', 'aria-label': 'Map of the places I have travelled to, with the routes between them' });
+  const globe = svgEl('path', { class: 'tv-globe' });
+  const grat = svgEl('path', { class: 'tv-grat' });
+  const land = svgEl('path', { class: 'tv-land', 'fill-rule': 'evenodd' });
+  const coast = svgEl('path', { class: 'tv-coast' });
+  const gRoutes = svgEl('g', { class: 'tv-routes' });
+  const gPins = svgEl('g', { class: 'tv-pins' });
+  svg.append(globe, grat, land, coast, gRoutes, gPins);
+  mapBox.prepend(svg);
+
+  // The outline of the world and a 30° grid.
+  globe.setAttribute('d', toPath(alongEdge(-180, -90, 90).concat(alongEdge(180, 90, -90)), true));
+  {
+    let d = '';
+    for (let lon = -150; lon < 180; lon += 30) d += toPath(alongEdge(wrap(lon - CENTER), -90, 90));
+    for (let lat = -60; lat <= 60; lat += 30) d += toPath([[-180, lat], [180, lat]]);
+    grat.setAttribute('d', d);
+  }
+
+  // Routes: one path per trip (all its legs).
+  const routeOf = {};
+  const boxOf = {};
+  trips.forEach((t) => {
+    const g = inked(svgEl('g', { class: 'tv-route' }), t);
+    const box = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+    const grow = (p) => { box.x0 = Math.min(box.x0, p[0]); box.x1 = Math.max(box.x1, p[0]); box.y0 = Math.min(box.y0, p[1]); box.y1 = Math.max(box.y1, p[1]); };
+    t.keys.forEach((k) => grow(xy(PLACES[k])));
+    t.legs.forEach((leg, j) => {
+      let d = '';
+      cutLine(leg.pts).forEach((piece) => {
+        d += toPath(piece);
+        piece.forEach((q) => grow(project(q[0], q[1])));
+      });
+      g.append(svgEl('path', { d, 'data-by': t.by[j] }));
+    });
+    boxOf[t.id] = box;
+    if (!t.legs.length) return;
+    routeOf[t.id] = g;
+    gRoutes.append(g);
+  });
+
+  // Pins: one per place.
+  const pinOf = {};
+  visited.forEach((k) => {
+    const p = PLACES[k], at = xy(p);
+    const g = svgEl('g', { class: 'tv-pin', tabindex: '0', role: 'button', 'aria-label': `${placeName(p)} — show trips` });
+    g.dataset.place = k;
+    g.dataset.x = at[0]; g.dataset.y = at[1];
+    const label = svgEl('text', p.label === 'left' ? { x: -10, y: 4, class: 'tv-label', 'text-anchor': 'end' } : { x: 10, y: 4, class: 'tv-label' });
+    label.textContent = p.zh ? `${p.zh} ${p.name}` : p.name;
+    g.append(svgEl('circle', { r: 13, class: 'tv-hit' }), svgEl('circle', { r: 5.5, class: 'tv-dot' }), label);
+    pinOf[k] = g;
+    gPins.append(g);
+  });
+
+  // ─── View: pan, zoom, fly ───
+  const view = { x: 0, y: 0, w: W, h: H };
+  const MIN_W = 16, MAX_W = W * 1.04;
+  let size = { w: 1, h: 1 }, raf = 0;
+  const measure = () => {
+    const r = mapBox.getBoundingClientRect();
+    size = { w: Math.max(1, r.width), h: Math.max(1, r.height) };
+  };
+  function setView(v) {
+    const a = size.w / size.h;
+    const w = Math.min(MAX_W, Math.max(MIN_W, v.w)), h = w / a;
+    // Stay on the map: no further than its edges, or centred when the frame is bigger than the world.
+    const keep = (c, half, max) => (2 * half >= max ? max / 2 : Math.min(max - half, Math.max(half, c)));
+    const cx = keep(v.x + v.w / 2, w / 2, W), cy = keep(v.y + v.h / 2, h / 2, H);
+    view.x = cx - w / 2; view.y = cy - h / 2; view.w = w; view.h = h;
+    svg.setAttribute('viewBox', `${f2(view.x)} ${f2(view.y)} ${f2(w)} ${f2(h)}`);
+    const k = w / size.w;                                    // map units per screen pixel
+    for (const key in pinOf) {
+      const g = pinOf[key];
+      g.setAttribute('transform', `translate(${g.dataset.x} ${g.dataset.y}) scale(${k.toFixed(4)})`);
+    }
+    svg.classList.toggle('is-far', w > 420);                 // too far out for every label
+  }
+  function frame(box, pad) {
+    const a = size.w / size.h;
+    let w = Math.max(box.x1 - box.x0, 1) * (1 + 2 * pad), h = Math.max(box.y1 - box.y0, 1) * (1 + 2 * pad);
+    w = Math.max(w, 20); h = Math.max(h, 20 / a);
+    if (w / h < a) w = h * a; else h = w / a;
+    return { x: (box.x0 + box.x1) / 2 - w / 2, y: (box.y0 + box.y1) / 2 - h / 2, w, h };
+  }
+  function fly(to) {
+    cancelAnimationFrame(raf);
+    if (calm()) { setView(to); return; }
+    const from = { x: view.x, y: view.y, w: view.w, h: view.h }, t0 = performance.now(), dur = 620;
+    const step = (now) => {
+      const u = Math.min(1, (now - t0) / dur), e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+      setView({ x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e, w: from.w + (to.w - from.w) * e, h: from.h + (to.h - from.h) * e });
+      if (u < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  }
+  const allBox = () => {
+    const b = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+    trips.forEach((t) => { const o = boxOf[t.id]; b.x0 = Math.min(b.x0, o.x0); b.y0 = Math.min(b.y0, o.y0); b.x1 = Math.max(b.x1, o.x1); b.y1 = Math.max(b.y1, o.y1); });
+    return isFinite(b.x0) ? b : { x0: 0, y0: 0, x1: W, y1: H };
+  };
+  const home = () => frame(allBox(), 0.14);
+  const world = () => frame({ x0: 0, y0: 0, x1: W, y1: H }, 0);
+  function zoom(factor, cx, cy) {
+    const w = Math.min(MAX_W, Math.max(MIN_W, view.w * factor)), f = w / view.w;
+    if (cx == null) { cx = view.x + view.w / 2; cy = view.y + view.h / 2; }
+    cancelAnimationFrame(raf);
+    setView({ x: cx - (cx - view.x) * f, y: cy - (cy - view.y) * f, w, h: view.h * f });
+  }
+
+  // ─── Selection: a trip or a place ───
+  const readout = document.getElementById('travelReadout');
+  let current = null;                                        // { trip } | { place } | null
+  function paint() {
+    const trip = current && current.trip ? byId(current.trip) : null;
+    const place = current && current.place ? current.place : null;
+    svg.classList.toggle('has-on', !!(trip || place));
+    trips.forEach((t) => {
+      const on = trip ? t === trip : place ? t.keys.includes(place) : false;
+      if (routeOf[t.id]) routeOf[t.id].classList.toggle('is-on', on);
+      const card = document.getElementById(t.id);
+      card.classList.toggle('is-on', on);
+      card.querySelector('.tv-show').setAttribute('aria-pressed', String(!!trip && t === trip));
+    });
+    for (const k in pinOf) pinOf[k].classList.toggle('is-on', trip ? trip.keys.includes(k) : k === place);
+    if (!readout) return;
+    readout.textContent = '';
+    if (trip) {
+      readout.append(el('span', 'tv-read-head', `No. ${String(trip.no).padStart(3, '0')} · ${placeName(trip.main)}`));
+      readout.append(el('span', 'tv-read-sub', [trip.keys.map((k) => PLACES[k].name).join(' → '), when(trip), trip.km ? `${km(trip.km)} km` : ''].filter(Boolean).join(' · ')));
+    } else if (place) {
+      const there = trips.filter((t) => t.keys.includes(place));
+      readout.append(el('span', 'tv-read-head', placeName(PLACES[place])));
+      const row = el('span', 'tv-read-sub');
+      there.forEach((t) => {
+        const b = el('button', 'tv-jump', `No. ${String(t.no).padStart(3, '0')} · ${when(t)}`);
+        b.type = 'button'; b.dataset.jump = t.id;
+        row.append(b);
+      });
+      readout.append(row);
+    } else {
+      readout.append(el('span', 'tv-read-sub', 'Pick a place on the map, or an envelope · 点地图上的城市，或点一封信'));
+    }
+  }
+  function select(next, opts) {
+    current = next;
+    paint();
+    if (opts && opts.still) return;
+    if (next && next.trip) fly(frame(boxOf[next.trip], 0.22));
+    else if (next && next.place) { const at = xy(PLACES[next.place]); fly(frame({ x0: at[0] - 13, x1: at[0] + 13, y0: at[1] - 9, y1: at[1] + 9 }, 0)); }
+    else fly(home());
+  }
+  const scrollTo = (node) => node.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'center' });
+
+  list.addEventListener('click', (e) => {
+    const b = e.target.closest('.tv-show');
+    if (!b) return;
+    const same = current && current.trip === b.dataset.trip;
+    select(same ? null : { trip: b.dataset.trip });
+    if (!same) {
+      const r = mapBox.getBoundingClientRect();
+      if (r.top < 60 || r.bottom > window.innerHeight) scrollTo(mapBox);
+    }
+  });
+  const pickPin = (g) => {
+    const k = g.dataset.place;
+    select(current && current.place === k ? null : { place: k });
+  };
+  let dragged = false;
+  gPins.addEventListener('click', (e) => {
+    const g = e.target.closest('.tv-pin');
+    if (g && !dragged) pickPin(g);
+  });
+  gPins.addEventListener('keydown', (e) => {
+    const g = e.target.closest('.tv-pin');
+    if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pickPin(g); }
+  });
+  if (readout) readout.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-jump]');
+    if (!b) return;
+    const card = document.getElementById(b.dataset.jump);
+    scrollTo(card);
+    card.querySelector('.tv-show').focus({ preventScroll: true });
+  });
+  mapBox.querySelectorAll('[data-map]').forEach((b) => b.addEventListener('click', () => {
+    const what = b.dataset.map;
+    if (what === 'in') zoom(0.6);
+    else if (what === 'out') zoom(1 / 0.6);
+    else if (what === 'world') { select(null, { still: true }); fly(world()); }
+    else select(null);
+  }));
+
+  // Mouse: drag to pan. Trackpad pinch (or ctrl + wheel): zoom at the pointer. Touch scrolls the page as usual.
+  let drag = null;
+  svg.addEventListener('pointerdown', (e) => {
+    dragged = false;
+    if (e.pointerType === 'touch' || e.button !== 0) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, vx: view.x, vy: view.y, moved: false };
+  });
+  svg.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.moved && Math.hypot(dx, dy) < 4) return;
+    if (!drag.moved) { drag.moved = true; svg.setPointerCapture(drag.id); svg.classList.add('is-dragging'); cancelAnimationFrame(raf); }
+    const k = view.w / size.w;
+    setView({ x: drag.vx - dx * k, y: drag.vy - dy * k, w: view.w, h: view.h });
+  });
+  const drop = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    dragged = drag.moved;
+    drag = null;
+    svg.classList.remove('is-dragging');
+  };
+  svg.addEventListener('pointerup', drop);
+  svg.addEventListener('pointercancel', drop);
+  svg.addEventListener('wheel', (e) => {
+    if (!e.ctrlKey && !e.metaKey) return;
+    e.preventDefault();
+    const r = svg.getBoundingClientRect();
+    zoom(Math.exp(e.deltaY * 0.01), view.x + ((e.clientX - r.left) / r.width) * view.w, view.y + ((e.clientY - r.top) / r.height) * view.h);
+  }, { passive: false });
+
+  // First frame, and keep the frame when the box changes shape.
+  measure();
+  setView(home());
+  paint();
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(() => {
+      const c = { x: view.x + view.w / 2, y: view.y + view.h / 2 }, w = view.w;
+      measure();
+      setView({ x: c.x - w / 2, y: c.y - (w * size.h / size.w) / 2, w, h: w * size.h / size.w });
+    }).observe(mapBox);
+  }
+  // travels.html#trip-… opens on that trip.
+  const openHash = () => {
+    const t = byId(decodeURIComponent(location.hash.slice(1)));
+    if (t) select({ trip: t.id });
+  };
+  openHash();
+  window.addEventListener('hashchange', openHash);
+
+  // ─── Coastlines ───
+  const note = document.getElementById('travelMapNote');
+  fetch(LAND_URL)
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((topo) => {
+      const tf = topo.transform;
+      const arcs = topo.arcs.map((arc) => {
+        if (!tf) return arc;
+        let x = 0, y = 0;
+        return arc.map((p) => { x += p[0]; y += p[1]; return [x * tf.scale[0] + tf.translate[0], y * tf.scale[1] + tf.translate[1]]; });
+      });
+      const ringOf = (idx) => {
+        let pts = [];
+        idx.forEach((i) => {
+          const a = i < 0 ? arcs[~i].slice().reverse() : arcs[i];
+          pts = pts.concat(pts.length ? a.slice(1) : a);
+        });
+        return pts;
+      };
+      let fill = '';
+      const walk = (g) => {
+        if (g.type === 'GeometryCollection') g.geometries.forEach(walk);
+        else if (g.type === 'Polygon') g.arcs.forEach((r) => cutRing(ringOf(r)).forEach((pc) => { fill += toPath(pc, true); }));
+        else if (g.type === 'MultiPolygon') g.arcs.forEach((poly) => poly.forEach((r) => cutRing(ringOf(r)).forEach((pc) => { fill += toPath(pc, true); })));
+      };
+      Object.keys(topo.objects).forEach((k) => walk(topo.objects[k]));
+      land.setAttribute('d', fill);
+
+      // The coast is the same arcs as lines — minus the data's own seam down 180° and along the pole.
+      const SEAM = wrap(180 - CENTER);
+      const seam = (p) => Math.abs(p[0] - SEAM) < 0.02 || p[1] < -89.9;
+      let line = '';
+      arcs.forEach((arc) => cutLine(arc).forEach((piece) => {
+        let run = [];
+        for (let i = 0; i < piece.length; i++) {
+          if (i && seam(piece[i]) && seam(piece[i - 1])) {
+            if (run.length > 1) line += toPath(run);
+            run = [];
+          }
+          run.push(piece[i]);
+        }
+        if (run.length > 1) line += toPath(run);
+      }));
+      coast.setAttribute('d', line);
+      mapBox.classList.add('has-land');
+    })
+    .catch(() => {
+      if (note) note.textContent = 'The coastlines did not load — the routes are still true.';
+    });
+})();

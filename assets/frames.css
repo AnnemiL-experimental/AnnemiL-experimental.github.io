@@ -1647,7 +1647,8 @@ section.is-arrived .section-title [data-chroma] > .chroma-layer.c { animation: s
   .research-item:nth-child(even) { grid-column: 2 / span 11; }
 }
 
-@media (max-width: 960px) {
+/* Seven links, the motto and the theme button need about 1210px in one row. */
+@media (max-width: 1240px) {
   nav { flex-wrap: wrap; padding: 0.7rem 1.1rem 0; gap: 0.4rem 1rem; }
   .nav-right { display: contents; }
   nav .theme-toggle { margin-left: auto; }
@@ -1698,6 +1699,152 @@ section.is-arrived .section-title [data-chroma] > .chroma-layer.c { animation: s
   .misc-panels { grid-template-columns: 1fr; }
   .misc-panels .int-block:nth-child(n) { transform: none; }
 }
+
+/* ═══ Travels: map, routes, postmarks ═══════════════════════════
+   Rendered by assets/travels.js. The map is one SVG (Equal Earth, Pacific in
+   the middle); each trip is an airmail envelope whose photographs are stamps,
+   cancelled by a postmark. Envelopes stay paper-coloured in both themes. */
+:root, :root[data-theme="paper"] {
+  --sea: #FFFDF6; --sea-dot: rgba(0, 180, 238, 0.5); --land: #FFE600; --coast: #0E0E10;
+  --grat: rgba(14, 14, 16, 0.16); --pin: #FF2E88; --pin-line: #0E0E10;
+}
+:root[data-theme="ink"] {
+  --sea: #0A0A14; --sea-dot: rgba(0, 240, 255, 0.14); --land: #24143C; --coast: #00F0FF;
+  --grat: rgba(243, 241, 234, 0.1); --pin: #F9F002; --pin-line: #07070D;
+}
+#travels { max-width: var(--wide); }
+
+.tv-layout { display: grid; gap: 2.6rem; }
+@media (min-width: 1000px) {
+  .tv-layout { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2.8rem; align-items: start; }
+  .tv-side { position: sticky; top: 5.4rem; }
+}
+
+.tv-map {
+  position: relative; aspect-ratio: 5 / 4; overflow: hidden;
+  border: var(--edge) solid var(--ink); box-shadow: 10px 10px 0 var(--hot);
+  background: radial-gradient(var(--sea-dot) 1.1px, transparent 1.5px) 0 0 / 7px 7px, var(--sea);
+}
+:root[data-theme="ink"] .tv-map { box-shadow: 10px 10px 0 var(--cyan), var(--glow-cyan); }
+.tv-svg { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.tv-svg.is-dragging { cursor: grabbing; }
+.tv-svg path { vector-effect: non-scaling-stroke; }
+.tv-globe { fill: none; stroke: var(--coast); stroke-width: 1.5; opacity: 0.5; }
+.tv-grat { fill: none; stroke: var(--grat); stroke-width: 1; }
+.tv-land { fill: var(--land); stroke: var(--land); stroke-width: 0.6; stroke-linejoin: round; }
+.tv-coast { fill: none; stroke: var(--coast); stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; }
+:root[data-theme="ink"] .tv-coast { stroke-width: 1; opacity: 0.85; }
+
+.tv-route { fill: none; stroke: var(--tk); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: opacity var(--t-hover) steps(2, end); }
+.tv-route [data-by="air"] { stroke-dasharray: 8 7; }
+.tv-route [data-by="sea"] { stroke-dasharray: 1 6; }
+:root[data-theme="ink"] .tv-route { stroke: var(--tk-n); }
+.tv-svg.has-on .tv-route { opacity: 0.16; }
+.tv-svg.has-on .tv-route.is-on { opacity: 1; stroke-width: 4; }
+
+.tv-pin { cursor: pointer; outline: none; }
+.tv-hit { fill: transparent; }
+.tv-dot { fill: var(--pin); stroke: var(--pin-line); stroke-width: 2; }
+.tv-label {
+  font-family: var(--label); font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+  fill: var(--ink); stroke: var(--sea); stroke-width: 3.5px; paint-order: stroke; stroke-linejoin: round;
+  pointer-events: none;
+}
+.tv-svg.is-far .tv-pin:not(.is-on):not(:hover):not(:focus-visible) .tv-label { display: none; }
+.tv-svg.has-on .tv-pin:not(.is-on) { opacity: 0.45; }
+.tv-pin.is-on .tv-dot, .tv-pin:hover .tv-dot { r: 7.5px; }
+.tv-pin:focus-visible .tv-dot { stroke: var(--hot); stroke-width: 4; r: 7.5px; }
+
+.tv-ctl { position: absolute; top: 0.7rem; right: 0.7rem; z-index: 1; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.4rem; max-width: calc(100% - 1.4rem); }
+.tv-ctl button, .tv-show, .tv-jump {
+  font-family: var(--label); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.38rem 0.6rem; min-width: 2rem; cursor: pointer;
+  color: var(--ink); background: var(--panel);
+  border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+}
+.tv-ctl button:hover, .tv-jump:hover { background: var(--acid); color: #0E0E10; }
+.tv-ctl button:active, .tv-show:active, .tv-jump:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+
+.tv-readout { margin-top: 1.5rem; min-height: 3.2rem; display: flex; flex-direction: column; gap: 0.35rem; }
+.tv-read-head { font-family: var(--serif); font-size: 1.05rem; font-weight: 600; letter-spacing: 0.04em; }
+.tv-read-sub { font-family: var(--label); font-size: 0.64rem; letter-spacing: 0.06em; line-height: 1.8; color: var(--graphite); display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tv-stats { margin-top: 0.6rem; font-family: var(--label); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--hot-ink); }
+
+/* Envelopes */
+.tv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.4rem; }
+.tv-card {
+  --tk: #C4005A; position: relative; padding: 9px; scroll-margin-top: 6rem;
+  background: repeating-linear-gradient(-45deg, #FF2E88 0 13px, #FBF6E6 13px 26px, #00B4EE 26px 39px, #FBF6E6 39px 52px);
+  border: 2px solid #0E0E10; box-shadow: 6px 6px 0 rgba(14, 14, 16, 0.85);
+  transition: transform var(--t-hover) steps(3, end);
+}
+:root[data-theme="ink"] .tv-card { box-shadow: 6px 6px 0 var(--tk-n); }
+.tv-card:nth-child(odd) { transform: rotate(-0.5deg); }
+.tv-card:nth-child(even) { transform: rotate(0.6deg); }
+.tv-card.is-on { transform: none; box-shadow: 8px 8px 0 var(--hot); }
+.tv-paper { background: #FBF6E6; color: #0E0E10; padding: 1.1rem 1.2rem 1.2rem; }
+.tv-top { display: flex; justify-content: space-between; gap: 1rem; font-family: var(--label); font-size: 0.56rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+.tv-by { color: var(--tk); }
+.tv-title { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; line-height: 1.3; letter-spacing: 0.04em; margin-top: 0.55rem; }
+.tv-line { font-family: var(--serif); font-size: 0.9rem; margin-top: 0.2rem; }
+.tv-when { font-family: var(--label); font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; color: #4A4658; margin-top: 0.35rem; }
+.tv-say { font-family: var(--serif); font-size: 0.9rem; font-weight: 600; line-height: 1.6; color: #D4005F; margin-top: 0.8rem; transform: rotate(-0.6deg); }
+
+/* Photographs as stamps: 12px perforations all round (sizes are multiples of 12 so the holes meet at the corners). */
+.tv-stamps { position: relative; display: flex; flex-wrap: wrap; gap: 14px; margin-top: 1.1rem; padding-bottom: 46px; }
+.tv-stamp {
+  flex: 0 0 auto; width: 180px; height: 144px; padding: 9px; margin: 0;
+  background: radial-gradient(circle at center, transparent 0 3.2px, #FFFFFF 3.7px) -6px -6px / 12px 12px;
+  filter: drop-shadow(2px 3px 0 rgba(14, 14, 16, 0.55));
+}
+.tv-stamp.is-tall { width: 144px; height: 180px; }
+.tv-stamp:nth-child(odd) { transform: rotate(-1.4deg); }
+.tv-stamp:nth-child(even) { transform: rotate(1.1deg); }
+.tv-stamp a { display: block; width: 100%; height: 100%; background: #0E0E10; }
+.tv-stamp a:focus-visible { outline: 3px solid var(--hot); outline-offset: 2px; }
+.tv-stamp img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tv-mark {
+  position: absolute; left: 96px; top: 62px; width: 196px; pointer-events: none;
+  color: var(--tk); transform: rotate(-11deg); mix-blend-mode: multiply; opacity: 0.9;
+}
+.tv-stamps.is-bare { padding-bottom: 0; }
+.tv-stamps.is-bare .tv-mark { position: static; display: block; margin-left: auto; }
+.tv-show { margin-top: 1.1rem; background: #FBF6E6; color: #0E0E10; border-color: #0E0E10; box-shadow: 3px 3px 0 #0E0E10; }
+.tv-show:hover, .tv-show[aria-pressed="true"] { background: #FFE600; }
+.tv-show[aria-pressed="true"] { box-shadow: 3px 3px 0 #FF2E88; }
+
+/* The postmark itself (also used in the Gallery) */
+.postmark { display: block; width: 100%; height: auto; overflow: visible; }
+.pm-ring { fill: none; stroke: currentColor; stroke-width: 3; }
+.pm-ring.pm-thin { stroke-width: 1.5; }
+.pm-wave { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.pm-rim { font-family: var(--label); font-size: 9.5px; font-weight: 700; letter-spacing: 0.14em; fill: currentColor; }
+.pm-rim.pm-zh { font-family: var(--serif); font-size: 10.5px; letter-spacing: 0.5em; }
+.pm-day { font-family: var(--display); font-size: 19px; letter-spacing: 0.04em; fill: currentColor; }
+.pm-year { font-family: var(--label); font-size: 11px; font-weight: 700; letter-spacing: 0.14em; fill: currentColor; }
+
+/* Gallery: a scatter of postmarks on a strip of envelope paper */
+.mark-wall {
+  list-style: none; margin: 0; padding: 1.6rem 1.4rem; display: flex; flex-wrap: wrap; gap: 1.2rem 1.8rem; align-items: center;
+  background: #FBF6E6; border: var(--edge) solid var(--ink); box-shadow: 8px 8px 0 var(--hot);
+}
+:root[data-theme="ink"] .mark-wall { box-shadow: 8px 8px 0 var(--cyan), var(--glow-cyan); }
+.mark { width: 200px; transition: transform var(--t-hover) steps(3, end); }
+.mark:nth-child(4n+1) { transform: rotate(-9deg); }
+.mark:nth-child(4n+2) { transform: rotate(6deg) translateY(6px); }
+.mark:nth-child(4n+3) { transform: rotate(-3deg) translateY(-4px); }
+.mark:nth-child(4n)   { transform: rotate(11deg); }
+.mark:hover, .mark:focus-within { transform: rotate(0) scale(1.08); }
+.mark-link { display: block; color: var(--tk); }
+.mark-link:focus-visible { outline: 3px solid var(--hot); outline-offset: 6px; }
+
+@media (max-width: 720px) {
+  .tv-map { aspect-ratio: 1 / 1; box-shadow: 6px 6px 0 var(--hot); }
+  .tv-card:nth-child(n) { transform: none; }
+  .mark { width: 150px; }
+  .mark-wall { justify-content: center; padding: 1.2rem 0.8rem; }
+}
+@media (prefers-reduced-motion: reduce) { .tv-card, .mark, .tv-route { transition: none; } }
 
 /* ═══ Reduced motion (system setting or the footer toggle) ═════
    All animation and the pointer-driven split stop; the static comic
