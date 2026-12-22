@@ -23,6 +23,8 @@
   const POSTER = 'https://image.tmdb.org/t/p/w342/';
 
   const FILMS = [
+    { title: 'Elsinore', year: 2026, director: 'Simon Stone', seen: '2026-12-22', venue: 'Village East by Angelika',
+      img: IMG + 'AlUUcnCiPbZUcAKoiS7GyXN7y6Z.jpg', url: TMDB + '1599230-elsinore', poster: 'kohUtEueIVyDXC30MaOdi36aAwn.jpg', note: 'Remember me. --Ian' },
     { title: 'A Clockwork Orange', year: 1971, director: 'Stanley Kubrick', seen: '2026-12-02', venue: 'Metrograph',
       img: IMG + '3hwKS7e21hzEnXZaOs2FE6e97bc.jpg', url: TMDB + '185-a-clockwork-orange', poster: '4sHeTAp65WrSSuc05nRBKddhBxO.jpg', note: 'Threesome还能这样拍？' },
     { title: '急に具合が悪くなる', year: 2026, director: 'Ryusuke Hamaguchi', seen: '2026-11-30', venue: 'Film at Lincoln Center',
@@ -31,7 +33,7 @@
       img: IMG + 'agwkvkJTJrpRlheTn1Qe1qEgJh4.jpg', url: TMDB + '5336-salo-o-le-120-giornate-di-sodoma', poster: 'xnaDdiRfZlJaTf6JRc4in40eaeI.jpg', note: 'Very instructive.' },
     { title: 'Taxi Driver', year: 1976, director: 'Martin Scorsese', seen: '2026-11-27', venue: 'Metrograph',
       img: IMG + '9uddYYTNcLWpzUkl5iw1RUYhLhY.jpg', url: TMDB + '103-taxi-driver', poster: 'ekstpH614fwDX8DUln1a2Opz0N8.jpg', note: '好孤独好荒诞' },
-    { title: 'Club Kid', year: 2026, director: 'Jordan Firstman', seen: '2026-11-17', venue: 'Angelika · 35mm',
+    { title: 'Club Kid', year: 2026, director: 'Jordan Firstman', seen: '2026-11-17', venue: 'Angelika New York · 35mm',
       img: IMG + '767ZDrZk48YlKM4cmOvdQF9yFHn.jpg', url: TMDB + '1585239-club-kid', poster: 'o1qMU0ZB5XDX8IXJFFu3AkhOqjh.jpg', note: '离婚官司中的好友锐评：感觉看到了十年后的他自己。' },
     { title: 'Blade Runner: The Final Cut', year: 1982, director: 'Ridley Scott', seen: '2026-11-11', venue: 'Metrograph',
       img: IMG + 'ttElRvb4c4w4SWUQmMFVJqRMX2Q.jpg', url: TMDB + '78-blade-runner', poster: '63N9uy8nd9j7Eog2axPQ8lbr3Wj.jpg', note: 'All those moments will be lost in time, like tears in rain. Time to die.' },
@@ -53,7 +55,7 @@
       img: IMG + 'sZhMWwFYPpgnmhntFeg3jyL7nnR.jpg', url: TMDB + '68004', poster: 'mrRQD7dJzZ39sgwhbsFQ8kK8UjT.jpg', note: '唉。' },
     { title: 'The History of Concrete', year: 2026, director: 'John Wilson', seen: '2026-10-30', venue: 'New Plaza Cinema',
       img: IMG + 'dsyJUsyrl2rBiF0k9RpSKT2YQzL.jpg', url: TMDB + '1596296-the-history-of-concrete', poster: '2GWR1g1VdUNnNpLh6XfAQ6LVfyd.jpg', note: 'Actually the history of love?' },
-    { title: 'La bola negra', year: 2026, director: 'Javier Ambrossi & Javier Calvo', seen: '2026-11-15', venue: 'Angelika',
+    { title: 'La bola negra', year: 2026, director: 'Javier Ambrossi & Javier Calvo', seen: '2026-11-15', venue: 'Angelika New York',
       img: IMG + 'bDsmYvrzto7xrEwqDpLC3SPhn9A.jpg', url: TMDB + '1422041-la-bola-negra', poster: '7HwFQTMghL6HOvzEnXYUvyuZXeh.jpg', note: '人类真的能承受这样的旋律吗。' },
     { title: 'GHOST IN THE SHELL / 攻殻機動隊', year: 1995, director: 'Mamoru Oshii', seen: '2026-09-24', venue: '30th anniversary · 4K',
       img: IMG + 'm1LUdsYnFThcrbvRzlpbsFioEQT.jpg', url: TMDB + '9323-ghost-in-the-shell', poster: '9gC88zYUBARRSThcG93MvW14sqx.jpg', note: '经典。' },
