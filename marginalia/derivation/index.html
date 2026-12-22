@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh" data-theme="paper">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>忘记了怎么走 — Annemi Li</title>
+<meta name="description" content="你要写一个derivation, 你已经写过这一切无数遍了，你知道从哪个式子开始推，你知道你最后会得到哪个式子，你把原式和结论都列在纸上，现在你只需要把中间空白的部分填上，但你就是想不起来了，一个小…">
+<meta name="generator" content="_writing/build.py">
+<link rel="canonical" href="https://annemi.studio/marginalia/derivation/">
+<link rel="alternate" type="application/rss+xml" title="Annemi Li — Marginalia" href="/marginalia/feed.xml">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="忘记了怎么走 — Annemi Li">
+<meta property="og:description" content="你要写一个derivation, 你已经写过这一切无数遍了，你知道从哪个式子开始推，你知道你最后会得到哪个式子，你把原式和结论都列在纸上，现在你只需要把中间空白的部分填上，但你就是想不起来了，一个小…">
+<meta property="og:url" content="https://annemi.studio/marginalia/derivation/">
+<meta property="og:image" content="https://annemi.studio/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  // Before first paint: enable JS-only reveals, restore theme and motion preference.
+  (function () {
+    var d = document.documentElement, t = null;
+    d.classList.add('js');
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    d.dataset.theme = t || 'paper';
+    d.dataset.motion = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduce' : 'full';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Jacquard+24&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=Noto+Serif+SC:wght@200;300;400;600&display=swap">
+<link rel="stylesheet" href="/assets/frames.css?v=8b9d76d2">
+<link rel="stylesheet" href="/assets/marginalia.css?v=878cf5d5">
+</head>
+<body>
+
+<a class="skip-link" href="#marginalia">Skip to content</a>
+
+<!-- Ripple background canvas (decorative) -->
+<canvas id="rippleCanvas" aria-hidden="true"></canvas>
+
+<nav aria-label="Primary">
+  <a href="/" class="logo"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="6" y="6" width="32" height="32" fill="#FF2E88"/><rect x="2.5" y="2.5" width="32" height="32" fill="#FFE600" stroke="#0E0E10" stroke-width="2.5"/><path d="M8.5 30 L18.5 8.5 L28.5 30" fill="none" stroke="#0E0E10" stroke-width="3.6"/><path d="M11.5 23.5 L15 23.5 L16.5 19 L18.3 27.5 L20 21 L21.4 23.5 L25.5 23.5" fill="none" stroke="#FF2E88" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span class="logo-word">And ne forhtedon ná<span class="logo-px" aria-hidden="true"><i style="left:0.3721em;top:0.6512em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:0.7209em;top:0.4186em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:0.7209em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i style="left:1.1395em;top:0.4651em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:1.1628em;top:0.2326em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:1.1860em;top:0.6977em;width:0.0930em;height:0.0930em"></i><i style="left:1.7674em;top:0.4186em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:1.7674em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:2.1860em;top:0.4884em;width:0.0930em;height:0.0930em"></i><i style="left:2.7907em;top:0.3256em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:2.7907em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:3.0465em;top:0.4884em;width:0.0930em;height:0.0930em"></i><i style="left:3.0930em;top:0.6977em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:3.4651em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:3.7674em;top:0.2791em;width:0.0930em;height:0.0930em"></i><i style="left:3.7674em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:4.1860em;top:0.3256em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:4.4651em;top:0.4884em;width:0.0930em;height:0.0930em"></i><i style="left:4.8140em;top:0.4651em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:4.8372em;top:0.2326em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:4.8605em;top:0.6977em;width:0.0930em;height:0.0930em"></i><i style="left:5.1860em;top:0.4884em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:5.2326em;top:0.6977em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:5.6047em;top:0.4186em;width:0.0930em;height:0.0930em"></i><i style="left:5.6047em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:6.2791em;top:0.4186em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:6.2791em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i style="left:6.6977em;top:0.4884em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:6.7442em;top:0.6977em;width:0.0930em;height:0.0930em"></i></span></span></a>
+  <div class="nav-right">
+    <ul>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#philosophy">Philosophy</a></li>
+      <li><a href="/#research">Research</a></li>
+      <li><a href="/#education">Education</a></li>
+      <li><a href="/#gallery">Gallery</a></li>
+      <li><a href="/#interests">Misc</a></li>
+      <li><a href="/marginalia/" aria-current="true">Marginalia</a></li>
+    </ul>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark Night City theme">Night City</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- Written by _writing/build.py: edit the Markdown there, not this file. -->
+<section id="marginalia" class="post post-note">
+<article class="post-sheet">
+<header class="post-head">
+<p class="section-label">№ 06 · Note</p>
+<h1 class="post-title"><span data-chroma="static">忘记了怎么走</span></h1>
+<p class="post-meta"><time datetime="2025-04-11">11 APR 2025</time> · 3 min</p>
+</header>
+<div class="post-body" lang="zh">
+<p>你要写一个derivation, 你已经写过这一切无数遍了，你知道从哪个式子开始推，你知道你最后会得到哪个式子，你把原式和结论都列在纸上，现在你只需要把中间空白的部分填上，但你就是想不起来了，一个小时前你才花了两个小时看这些东西，但你就是想不起来了。</p>
+<p>你说你现在做的都是nothing but math and physics, 你知道这不难，你过去可以很好地解决这些问题，但现在你就是想不起来了。什么substantial derivative, 什么partial derivative, 你过去一个月写的草稿纸有几百页，但你就是什么都想不起来了。</p>
+<p>你想你已经退而求其次了很久了，你已经看不懂数学很久了，你也看不懂哲学很久了，你不再好奇很多事情，你退而求其次地开始做应用题，你学工程，你所需要做的所有事情就是把数字代进那些公式，你不用考虑那些公式是怎么来的，那些数字又是怎么来的。从零到一百，你只用走最简单的一步就好了，但你还是想不起来怎么走。</p>
+<p>为什么会想不起来呢？还要妥协到什么地步呢？如果结果注定很糟糕，过程也很痛苦，那你该去哪里找意义呢？该怎么劝自己继续下去呢？你想到林奕含写邯郸学步，写“忘记了怎么走，只好爬着回去了”，你想到你甚至忘记了怎么爬，一道题给你答案你也默写不出来。</p>
+<p>你又开始解离，开始想到那些像被笼罩在浓雾中的东西。你想到都灵之马，想到唐志军，想到荣格的红书，想到福柯的疯癫与文明——这本书在你第一次读到时被放置在货架的最底层，和很多别的封皮花花绿绿的书挤在一起；八九年后你再看到它，它已经和很多个它并肩站在最显眼的位置，你不用蹲下也不用踮脚就能读到它。</p>
+<p>你觉得很好笑，你发现你还记得很多个你第一次遇见某一本书的场景，但你又开始担心，担心不知道什么时候就连这些画面也记不清了。</p>
+<p>你的视野很模糊，你的眼睛在融化、像那些符号那些数字一样融化，你看到一只红胸鸲，于是你想到神明：如果世上真有神明，神明为何难你至此？</p>
+<p>你不知道答案，但你知道你很快甚至就会忘记这个问题。</p>
+</div>
+</article>
+<div class="post-turn" role="navigation" aria-label="Other issues"><a class="turn is-older" href="/marginalia/involuntary/"><span>← Previous · № 05</span><b lang="zh">不随意肌</b></a><a class="turn is-newer" href="/marginalia/why-we-care/"><span>Next → · № 07</span><b lang="zh">上周五的讲座，孟加拉老头儿问了一个问…</b></a></div>
+<p class="archive-note films-back"><a href="/marginalia/">← back to Marginalia</a></p>
+</section>
+
+</main>
+
+<!-- ─── Footer ─── -->
+<footer>
+  <p class="copy">© 2026 Annemi Li</p>
+</footer>
+
+<script src="/assets/ripple.js?v=0ec57f24"></script>
+<script src="/assets/marginalia.js?v=4b5a676c"></script>
+<script src="/assets/frames.js?v=41109f48"></script>
+
+</body>
+</html>

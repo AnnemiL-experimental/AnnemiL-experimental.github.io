@@ -12,6 +12,11 @@
 #marginalia.zine-page { max-width: var(--wide); min-height: calc(100svh - 11rem); }
 @media (max-width: 1240px) { #marginalia { padding-top: 8rem; } }   /* the bar at the top is two rows here */
 .bz[hidden], .bz-year[hidden] { display: none; }
+/* The Chinese serif draws curly quotes a full square wide; in English text take them from a Latin face. */
+@font-face { font-family: 'Latin Quotes'; src: local('Georgia'), local('Times New Roman'), local('Noto Serif'); unicode-range: U+2018-2019, U+201C-201D; }
+#marginalia:lang(en), #marginalia :lang(en) { --serif: 'Latin Quotes', 'Noto Serif SC', 'Songti SC', serif; }
+#marginalia:lang(zh), #marginalia :lang(zh) { --serif: 'Noto Serif SC', 'Songti SC', serif; }
+
 .bz-empty { font-family: var(--serif); font-size: 1.05rem; line-height: 2; margin: 1rem 0 3rem; }
 html:not(.js) .bz-filter { display: none; }
 
@@ -238,6 +243,7 @@ html:not(.js) .bz-filter { display: none; }
 
 .post-poem .post-body { font-size: 1.14rem; line-height: 2.2; }
 .post-poem .post-body > * + * { margin-top: 1.9em; }
+.post-body > p.gap { margin-top: 3.8em; }
 .post-poem .post-body > p.gap { margin-top: 5.2em; }
 .post-thought .post-body { font-size: 1.24rem; line-height: 1.9; }
 /* vertical: true — columns run right to left; a long poem scrolls sideways */

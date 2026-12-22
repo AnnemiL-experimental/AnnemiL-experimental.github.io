@@ -31,7 +31,7 @@ KINDS = {  # key: (中文, English, other names accepted in `kind:`)
     'travel':  ('游记', 'Travel',  ['travels', '旅行']),
     'note':    ('随笔', 'Note',    ['notes', '日记', '笔记']),
 }
-KEYS = {'title', 'date', 'kind', 'summary', 'cover', 'place', 'vertical', 'lang', 'slug'}
+KEYS = {'title', 'date', 'kind', 'summary', 'cover', 'place', 'vertical', 'lang', 'slug', 'when'}
 FRONT = 24  # how many posts the front page lays out; everything is on the page of its year
 MONTHS = 'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split()
 CJK = r'\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af'
@@ -251,8 +251,8 @@ class Markdown:
                 para = [re.sub(r'^[ \u3000]+', lambda m: '\u2003' * max(1, round(sum(2 if c == '\u3000' else 1 for c in m[0]) / 2)), x) for x in para]
             else:
                 para = [x.strip() for x in para]
-            # In a poem, two or more blank lines are a longer silence than one.
-            wide = self.poem and out and i > 1 and not lines[i - 1].strip() and not lines[i - 2].strip()
+            # Two or more blank lines are a longer silence than one.
+            wide = out and i > 1 and not lines[i - 1].strip() and not lines[i - 2].strip()
             out.append(('<p class="gap">' if wide else '<p>') + self.inline(chr(10).join(para)) + '</p>')
             i = j
         return '\n'.join(out) + '\n'
@@ -338,6 +338,7 @@ class Post:
             self.slug = self.date.isoformat()
         self.vertical = meta.get('vertical', '').lower() in ('true', 'yes', '1', '是')
         self.place = meta.get('place', '')
+        self.when = meta.get('when', '')  # shown instead of the date, when the day itself is lost
         md = Markdown(body, poem=self.kind == 'poem')
         self.html, self.body = md.html, md.body
         self.text = plain(re.sub(r'<figure>.*?</figure>|<h\d>.*?</h\d>', ' ', md.body, flags=re.S))
@@ -358,7 +359,7 @@ class Post:
 
     @property
     def day(self):
-        return f'{self.date.day} {MONTHS[self.date.month - 1]} {self.date.year}'
+        return self.when or f'{self.date.day} {MONTHS[self.date.month - 1]} {self.date.year}'
 
     def lines(self, count):
         """Opening lines, as broken in the file, with a blank between stanzas (poems)."""

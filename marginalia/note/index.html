@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Note — Marginalia — Annemi Li</title>
+<meta name="description" content="Annemi Li — Marginalia: note.">
+<meta name="generator" content="_writing/build.py">
+<link rel="canonical" href="https://annemi.studio/marginalia/note/">
+<link rel="alternate" type="application/rss+xml" title="Annemi Li — Marginalia" href="/marginalia/feed.xml">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Note — Marginalia — Annemi Li">
+<meta property="og:description" content="Annemi Li — Marginalia: note.">
+<meta property="og:url" content="https://annemi.studio/marginalia/note/">
+<meta property="og:image" content="https://annemi.studio/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  // Before first paint: enable JS-only reveals, restore theme and motion preference.
+  (function () {
+    var d = document.documentElement, t = null;
+    d.classList.add('js');
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    d.dataset.theme = t || 'paper';
+    d.dataset.motion = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduce' : 'full';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Jacquard+24&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=Noto+Serif+SC:wght@200;300;400;600&display=swap">
+<link rel="stylesheet" href="/assets/frames.css?v=8b9d76d2">
+<link rel="stylesheet" href="/assets/marginalia.css?v=878cf5d5">
+</head>
+<body>
+
+<a class="skip-link" href="#marginalia">Skip to content</a>
+
+<!-- Ripple background canvas (decorative) -->
+<canvas id="rippleCanvas" aria-hidden="true"></canvas>
+
+<nav aria-label="Primary">
+  <a href="/" class="logo"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="6" y="6" width="32" height="32" fill="#FF2E88"/><rect x="2.5" y="2.5" width="32" height="32" fill="#FFE600" stroke="#0E0E10" stroke-width="2.5"/><path d="M8.5 30 L18.5 8.5 L28.5 30" fill="none" stroke="#0E0E10" stroke-width="3.6"/><path d="M11.5 23.5 L15 23.5 L16.5 19 L18.3 27.5 L20 21 L21.4 23.5 L25.5 23.5" fill="none" stroke="#FF2E88" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span class="logo-word">And ne forhtedon ná<span class="logo-px" aria-hidden="true"><i style="left:0.3721em;top:0.6512em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:0.7209em;top:0.4186em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:0.7209em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i style="left:1.1395em;top:0.4651em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:1.1628em;top:0.2326em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:1.1860em;top:0.6977em;width:0.0930em;height:0.0930em"></i><i style="left:1.7674em;top:0.4186em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:1.7674em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:2.1860em;top:0.4884em;width:0.0930em;height:0.0930em"></i><i style="left:2.7907em;top:0.3256em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:2.7907em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:3.0465em;top:0.4884em;width:0.0930em;height:0.0930em"></i><i style="left:3.0930em;top:0.6977em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:3.4651em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:3.7674em;top:0.2791em;width:0.0930em;height:0.0930em"></i><i style="left:3.7674em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:4.1860em;top:0.3256em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:4.4651em;top:0.4884em;width:0.0930em;height:0.0930em"></i><i style="left:4.8140em;top:0.4651em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:4.8372em;top:0.2326em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:4.8605em;top:0.6977em;width:0.0930em;height:0.0930em"></i><i style="left:5.1860em;top:0.4884em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:5.2326em;top:0.6977em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:5.6047em;top:0.4186em;width:0.0930em;height:0.0930em"></i><i style="left:5.6047em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:6.2791em;top:0.4186em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:6.2791em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i style="left:6.6977em;top:0.4884em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:6.7442em;top:0.6977em;width:0.0930em;height:0.0930em"></i></span></span></a>
+  <div class="nav-right">
+    <ul>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#philosophy">Philosophy</a></li>
+      <li><a href="/#research">Research</a></li>
+      <li><a href="/#education">Education</a></li>
+      <li><a href="/#gallery">Gallery</a></li>
+      <li><a href="/#interests">Misc</a></li>
+      <li><a href="/marginalia/" aria-current="true">Marginalia</a></li>
+    </ul>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark Night City theme">Night City</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- Written by _writing/build.py: edit the Markdown there, not this file. -->
+<section id="marginalia" class="zine-page">
+  <div class="section-head fade-in" data-word="NOTE">
+    <p class="section-label">Zine</p>
+    <h1 class="section-title"><span data-chroma="static">Note</span></h1>
+    <p class="gallery-desc">6 in all</p>
+  </div>
+  <div class="view-switch" role="group" aria-label="Kinds of writing"><a href="/marginalia/">All</a><a href="/marginalia/essay/">Essay</a><a href="/marginalia/poem/">Poem</a><a href="/marginalia/thought/">Thought</a><a href="/marginalia/note/" aria-current="page">Note</a></div>
+
+  <div class="bz-year">
+    <h2 class="bz-yr">2026</h2>
+    <div class="bz-grid">
+      <article class="bz bz-note fade-in" data-kind="note"><div class="bz-in"><p class="bz-meta"><span>№ 14 · Note</span><time datetime="2026-08-03">3 AUG 2026</time></p><h3 class="bz-title" lang="en"><a class="bz-link" href="/marginalia/fully-human/">What makes us fully human</a></h3><p class="bz-lede" lang="en">A passage from Baihan Lin, on AI and mental healthcare.</p></div></article>
+    </div>
+  </div>
+  <div class="bz-year">
+    <h2 class="bz-yr">2025</h2>
+    <div class="bz-grid">
+      <article class="bz bz-note fade-in" data-kind="note"><div class="bz-in"><p class="bz-meta"><span>№ 08 · Note</span><time datetime="2025-04-23">23 APR 2025</time></p><h3 class="bz-title" lang="zh"><a class="bz-link" href="/marginalia/seven-pm/">你不懂这一切的意义是什么</a></h3><p class="bz-lede" lang="zh">孟加拉老头儿的听力出问题了，安静环境下一米以内才能听见大声讲话的声音。想到两年前上Chinese satire的时候，Dr. Liu枕叶受损，左眼几乎失明。你右眼看不清很久，拖了半年才想起来去医院，你不知道你…</p></div></article>
+      <article class="bz bz-note fade-in" data-kind="note"><div class="bz-in"><p class="bz-meta"><span>№ 06 · Note</span><time datetime="2025-04-11">11 APR 2025</time></p><h3 class="bz-title" lang="zh"><a class="bz-link" href="/marginalia/derivation/">忘记了怎么走</a></h3><p class="bz-lede" lang="zh">你要写一个derivation, 你已经写过这一切无数遍了，你知道从哪个式子开始推，你知道你最后会得到哪个式子，你把原式和结论都列在纸上，现在你只需要把中间空白的部分填上，但你就是想不起来了，一个小…</p></div></article>
+      <article class="bz bz-note fade-in" data-kind="note"><div class="bz-in"><p class="bz-meta"><span>№ 05 · Note</span><time datetime="2025-02-28">28 FEB 2025</time></p><h3 class="bz-title" lang="zh"><a class="bz-link" href="/marginalia/involuntary/">不随意肌</a></h3><p class="bz-lede" lang="zh">本人：老头儿前两天课上给了一个模型，一个泵一天能泵1902加仑的液体，它只连接了两条管道，输入管道的横截面面积是7.6平方厘米，输出管道的横截面面积是3.1平方厘米。你觉得这个泵在现实中可能存在吗…</p></div></article>
+    </div>
+  </div>
+  <div class="bz-year">
+    <h2 class="bz-yr">2024</h2>
+    <div class="bz-grid">
+      <article class="bz bz-note fade-in" data-kind="note"><div class="bz-in"><p class="bz-meta"><span>№ 03 · Note</span><time datetime="2024-01-19">19 JAN 2024</time></p><h3 class="bz-title" lang="zh"><a class="bz-link" href="/marginalia/first-day/">第一日</a></h3><p class="bz-lede" lang="zh">本来并不想写，但是今天是你死后的第一个生日，也就写了。 死后第一个生日真的是个很奇怪的说法。人有生死，便有了生日与死日。多年来，我从未为你过过生日，当然，也还未曾为你过死日，那么今天这个死生…</p></div></article>
+    </div>
+  </div>
+  <div class="bz-year">
+    <h2 class="bz-yr">2023</h2>
+    <div class="bz-grid">
+      <article class="bz bz-note fade-in" data-kind="note"><div class="bz-in"><p class="bz-meta"><span>№ 02 · Note</span><time datetime="2023-12-31">2021–2023</time></p><h3 class="bz-title" lang="zh"><a class="bz-link" href="/marginalia/undated/">丢失了日期</a></h3><p class="bz-lede" lang="zh">現在的小孩真可憐，全是抽電子煙的，一輩子體會不到抵著額頭借火那幾秒的曖昧。 舊愛新婚，故人重逢，病終床沿，三大人生釋然時。 互聯網很神奇，現代人經常說互聯網沒有記憶，卻靠互聯網儲存記憶…</p></div></article>
+    </div>
+  </div>
+  <p class="archive-note films-back"><a href="/marginalia/">← back to Marginalia</a></p>
+</section>
+
+</main>
+
+<!-- ─── Footer ─── -->
+<footer>
+  <p class="copy">© 2026 Annemi Li</p>
+</footer>
+
+<script src="/assets/ripple.js?v=0ec57f24"></script>
+<script src="/assets/marginalia.js?v=4b5a676c"></script>
+<script src="/assets/frames.js?v=41109f48"></script>
+
+</body>
+</html>
