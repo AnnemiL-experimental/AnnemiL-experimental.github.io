@@ -203,7 +203,7 @@
 
   // ─── Postmark: a round cancel with the place round the rim, the date in the middle, and wavy lines ───
   let uid = 0;
-  function postmark(t) {
+  function postmark(t, zh = true) {
     const n = ++uid, p = t.main, d = parse(t.from);
     const svg = svgEl('svg', { viewBox: '0 0 212 120', class: 'postmark', 'aria-hidden': 'true', focusable: 'false' });
     svg.append(
@@ -220,7 +220,7 @@
       return tx;
     };
     svg.append(rim(`pm-t${n}`, 'pm-rim', p.name.toUpperCase()));
-    svg.append(rim(`pm-b${n}`, 'pm-rim pm-zh', p.zh || '★ ★ ★'));
+    svg.append(rim(`pm-b${n}`, 'pm-rim pm-zh', (zh && p.zh) || '★ ★ ★'));
     if (d) {
       const top = dm(d);
       if (top) { const a = svgEl('text', { x: 60, y: 57, class: 'pm-day', 'text-anchor': 'middle' }); a.textContent = top; svg.append(a); }
@@ -235,15 +235,15 @@
     return node;
   };
 
-  // ─── Gallery: a row of postmarks, each one opening its envelope on the travels page ───
+  // ─── Gallery: a row of postmarks (English only), each one opening its envelope on the travels page ───
   const marks = document.getElementById('postmarks');
   if (marks) {
     trips.forEach((t) => {
       const li = el('li', 'mark');
       const a = inked(el('a', 'mark-link'), t);
       a.href = `${marks.dataset.href || 'travels.html'}#${t.id}`;
-      a.setAttribute('aria-label', [placeName(t.main), when(t)].filter(Boolean).join(', '));
-      a.append(postmark(t));
+      a.setAttribute('aria-label', [t.main.name, when(t)].filter(Boolean).join(', '));
+      a.append(postmark(t, false));
       li.append(a);
       marks.append(li);
     });
