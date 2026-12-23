@@ -22,6 +22,7 @@
                    cap   caption (optional)
                    tall  true for a portrait photograph
                    at    where it was taken, when that is not the trip's main place (optional)
+                   by    who took it, when it wasn't me (optional)
 */
 (function () {
   'use strict';
@@ -50,7 +51,7 @@
 
   const TRIPS = [
     { place: 'losangeles', title: '加州 · California',
-      route: ['losangeles', 'longbeach', 'bombaybeach'], by: 'road', from: '2023-05-13', to: '2023-05-16',
+      route: ['cvg', 'losangeles', 'longbeach', 'bombaybeach'], by: ['air', 'road', 'road'], from: '2023-05-13', to: '2023-05-16',
       photos: [
         { src: 'gallery/travels/2023-california-01-sm.jpg', lg: 'gallery/travels/2023-california-01.jpg', cap: '四年了我还是能把环影喝破产', at: 'Three Broomsticks, Los Angeles', tall: true },
         { src: 'gallery/travels/2023-california-02-sm.jpg', lg: 'gallery/travels/2023-california-02.jpg', cap: '夜景 · 14 May', at: 'Lookout Point Park, Los Angeles' },
@@ -58,7 +59,7 @@
         { src: 'gallery/travels/2023-california-04-sm.jpg', lg: 'gallery/travels/2023-california-04.jpg', cap: '15 May', at: "Mother's Beach, Long Beach", tall: true },
         { src: 'gallery/travels/2023-california-05-sm.jpg', lg: 'gallery/travels/2023-california-05.jpg', cap: '15 May', at: 'California' },
         { src: 'gallery/travels/2023-california-06-sm.jpg', lg: 'gallery/travels/2023-california-06.jpg', cap: '16 May', at: 'Ski Inn, Imperial County' },
-        { src: 'gallery/travels/2023-california-07-sm.jpg', lg: 'gallery/travels/2023-california-07.jpg', cap: '16 May', at: 'California', tall: true },
+        { src: 'gallery/travels/2023-california-07-sm.jpg', lg: 'gallery/travels/2023-california-07.jpg', cap: '16 May', at: 'California', tall: true, by: 'Mason Yu' },
       ] },
     { place: 'kona', title: '夏威夷大岛 · Big Island, Hawaiʻi',
       route: ['cvg', 'kona', 'hilo', 'cvg'], by: ['air', 'road', 'air'], from: '2026-06-16', to: '2026-06-22' },
@@ -297,6 +298,7 @@
     photos.forEach((ph, i) => {
       const fig = el('figure', 'tv-stamp' + (ph.tall ? ' is-tall' : ''));
       fig.dataset.location = ph.at || t.main.name;
+      if (ph.by) fig.dataset.credit = `Photo: ${ph.by}`;
       const d = parse(t.from);
       if (d) fig.dataset.year = String(d.y);
       const a = el('a');
@@ -403,6 +405,36 @@
       g.setAttribute('transform', `translate(${g.dataset.x} ${g.dataset.y}) scale(${k.toFixed(4)})`);
     }
     svg.classList.toggle('is-far', w > 420);                 // too far out for every label
+    placeLabels();
+  }
+  // Keep the names inside the frame and off each other: try the usual side, then the other,
+  // then a little above or below; a name with no room left waits for a hover or a closer zoom.
+  function placeLabels() {
+    const k = view.w / size.w, H_ = 15, taken = [];
+    const pins = Object.keys(pinOf).map((key) => ({ key, g: pinOf[key], on: pinOf[key].classList.contains('is-on') }))
+      .sort((a, b) => b.on - a.on);
+    const at = (g) => [(g.dataset.x - view.x) / k, (g.dataset.y - view.y) / k];
+    const hits = (b, o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1];
+    const dots = pins.map((p) => { const [x, y] = at(p.g); return { key: p.key, b: [x - 7, y - 7, x + 7, y + 7] }; });
+    pins.forEach(({ key, g }) => {
+      const label = g.querySelector('.tv-label'), lw = label.getComputedTextLength();
+      if (!lw) return;
+      const [x, y] = at(g), left = PLACES[key].label === 'left';
+      const spots = [];
+      [0, -11, 11, -20, 20].forEach((dy) => [left, !left].forEach((l) => spots.push([l, dy])));
+      const fit = spots.find(([l, dy]) => {
+        const x0 = l ? x - 10 - lw : x + 10, b = [x0, y + dy - H_ / 2, x0 + lw, y + dy + H_ / 2];
+        if (b[0] < 6 || b[2] > size.w - 6) return false;
+        if (taken.some((o) => hits(b, o)) || dots.some((d) => d.key !== key && hits(b, d.b))) return false;
+        taken.push(b);
+        return true;
+      });
+      g.classList.toggle('is-crowded', !fit);
+      const [l, dy] = fit || [x > size.w / 2, 0];
+      label.setAttribute('x', l ? -10 : 10);
+      label.setAttribute('y', 4 + dy);
+      label.setAttribute('text-anchor', l ? 'end' : 'start');
+    });
   }
   function frame(box, pad) {
     const a = size.w / size.h;
@@ -451,6 +483,7 @@
       card.querySelector('.tv-show').setAttribute('aria-pressed', String(!!trip && t === trip));
     });
     for (const k in pinOf) pinOf[k].classList.toggle('is-on', trip ? trip.keys.includes(k) : k === place);
+    placeLabels();
     if (!readout) return;
     readout.textContent = '';
     if (trip) {

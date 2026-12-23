@@ -1756,6 +1756,7 @@ section.is-arrived .section-title [data-chroma] > .chroma-layer.c { animation: s
   pointer-events: none;
 }
 .tv-svg.is-far .tv-pin:not(.is-on):not(:hover):not(:focus-visible) .tv-label { display: none; }
+.tv-pin.is-crowded:not(:hover):not(:focus-visible) .tv-label { visibility: hidden; }
 .tv-svg.has-on .tv-pin:not(.is-on) { opacity: 0.45; }
 .tv-pin.is-on .tv-dot, .tv-pin:hover .tv-dot { r: 7.5px; }
 .tv-pin:focus-visible .tv-dot { stroke: var(--hot); stroke-width: 4; r: 7.5px; }
