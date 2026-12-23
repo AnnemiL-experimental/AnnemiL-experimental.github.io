@@ -157,6 +157,7 @@ html:not(.js) .bz-filter { display: none; }
 .bz-said figure a { display: block; cursor: zoom-in; }
 .bz-said figure img { display: block; max-width: 100%; max-height: 22rem; border: 2px solid var(--black); }
 .bz-said .fig-row { grid-template-columns: repeat(3, 1fr); gap: 5px; margin-inline: 0; margin-bottom: 0; }
+.bz-said > .fig-row:first-child { margin-top: 0; }
 .bz-said .fig-row:has(figure:nth-child(2):last-child), .bz-said .fig-row:has(figure:nth-child(4):last-child) { grid-template-columns: repeat(2, 1fr); }
 .bz-said .fig-row img { width: 100%; aspect-ratio: 1; object-fit: cover; }
 .bz-said figcaption { font-family: var(--label), var(--serif); font-size: 0.66rem; color: #4A4658; margin-top: 0.3rem; }
