@@ -48,6 +48,7 @@
     longbeach:   { name: 'Long Beach', zh: '长滩', at: [33.77, -118.19], label: 'left' },
     bombaybeach: { name: 'Bombay Beach', zh: '孟买海滩', at: [33.35, -115.73] },
     seattle:   { name: 'Seattle',   zh: '西雅图', at: [47.61, -122.33] },
+    orlando:   { name: 'Orlando',   zh: '奥兰多', at: [28.54, -81.38] },
     hilo:      { name: 'Hilo',      zh: '希洛', at: [19.72, -155.08] },
   };
 
@@ -93,6 +94,13 @@
         { src: 'gallery/travels/2023-seattle-14-sm.jpg', lg: 'gallery/travels/2023-seattle-14.jpg', at: 'Chihuly Garden and Glass', tall: true },
         { src: 'gallery/travels/2023-seattle-15-sm.jpg', lg: 'gallery/travels/2023-seattle-15.jpg', at: 'Chihuly Garden and Glass', tall: true },
         { src: 'gallery/travels/2023-seattle-16-sm.jpg', lg: 'gallery/travels/2023-seattle-16.jpg', at: 'Chihuly Garden and Glass', tall: true },
+      ] },
+    { place: 'orlando', title: '奥兰多 · Orlando', from: '2024-03',
+      photos: [
+        { src: 'gallery/travels/2024-orlando-01-sm.jpg', lg: 'gallery/travels/2024-orlando-01.jpg', at: 'Universal Orlando' },
+        { src: 'gallery/travels/2024-orlando-02-sm.jpg', lg: 'gallery/travels/2024-orlando-02.jpg', at: 'Orlando', tall: true },
+        { src: 'gallery/travels/2024-orlando-03-sm.jpg', lg: 'gallery/travels/2024-orlando-03.jpg', at: 'EPCOT', tall: true },
+        { src: 'gallery/travels/2024-orlando-04-sm.jpg', lg: 'gallery/travels/2024-orlando-04.jpg', at: 'EPCOT', tall: true },
       ] },
     { place: 'kona', title: '夏威夷大岛 · Big Island, Hawaiʻi',
       route: ['cvg', 'kona', 'hilo', 'cvg'], by: ['air', 'road', 'air'], from: '2026-06-16', to: '2026-06-22' },
