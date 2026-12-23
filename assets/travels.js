@@ -21,6 +21,7 @@
                    lg    the large file for the viewer (optional; falls back to src)
                    cap   caption (optional)
                    tall  true for a portrait photograph
+                   at    where it was taken, when that is not the trip's main place (optional)
 */
 (function () {
   'use strict';
@@ -41,10 +42,24 @@
     oxford:    { name: 'Oxford, Ohio', zh: '牛津', at: [39.51, -84.74] },
     cvg:       { name: 'Cincinnati', zh: '辛辛那提', at: [39.05, -84.66] },
     kona:      { name: 'Kona',      zh: '科纳', at: [19.64, -155.99], label: 'left' },
+    losangeles:  { name: 'Los Angeles', zh: '洛杉矶', at: [34.05, -118.24], label: 'left' },
+    longbeach:   { name: 'Long Beach', zh: '长滩', at: [33.77, -118.19], label: 'left' },
+    bombaybeach: { name: 'Bombay Beach', zh: '孟买海滩', at: [33.35, -115.73] },
     hilo:      { name: 'Hilo',      zh: '希洛', at: [19.72, -155.08] },
   };
 
   const TRIPS = [
+    { place: 'losangeles', title: '加州 · California',
+      route: ['losangeles', 'longbeach', 'bombaybeach'], by: 'road', from: '2023-05-13', to: '2023-05-16',
+      photos: [
+        { src: 'gallery/travels/2023-california-01-sm.jpg', lg: 'gallery/travels/2023-california-01.jpg', cap: '四年了我还是能把环影喝破产', at: 'Three Broomsticks, Los Angeles', tall: true },
+        { src: 'gallery/travels/2023-california-02-sm.jpg', lg: 'gallery/travels/2023-california-02.jpg', cap: '夜景 · 14 May', at: 'Lookout Point Park, Los Angeles' },
+        { src: 'gallery/travels/2023-california-03-sm.jpg', lg: 'gallery/travels/2023-california-03.jpg', cap: '冻死', at: 'California', tall: true },
+        { src: 'gallery/travels/2023-california-04-sm.jpg', lg: 'gallery/travels/2023-california-04.jpg', cap: '15 May', at: "Mother's Beach, Long Beach", tall: true },
+        { src: 'gallery/travels/2023-california-05-sm.jpg', lg: 'gallery/travels/2023-california-05.jpg', cap: '15 May', at: 'California' },
+        { src: 'gallery/travels/2023-california-06-sm.jpg', lg: 'gallery/travels/2023-california-06.jpg', cap: '16 May', at: 'Ski Inn, Imperial County' },
+        { src: 'gallery/travels/2023-california-07-sm.jpg', lg: 'gallery/travels/2023-california-07.jpg', cap: '16 May', at: 'California', tall: true },
+      ] },
     { place: 'kona', title: '夏威夷大岛 · Big Island, Hawaiʻi',
       route: ['cvg', 'kona', 'hilo', 'cvg'], by: ['air', 'road', 'air'], from: '2026-06-16', to: '2026-06-22' },
   ];
@@ -281,7 +296,7 @@
     const photos = t.photos || [];
     photos.forEach((ph, i) => {
       const fig = el('figure', 'tv-stamp' + (ph.tall ? ' is-tall' : ''));
-      fig.dataset.location = t.main.name;
+      fig.dataset.location = ph.at || t.main.name;
       const d = parse(t.from);
       if (d) fig.dataset.year = String(d.y);
       const a = el('a');
