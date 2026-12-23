@@ -177,6 +177,8 @@ class Markdown:
         m, cap = self.IMG.fullmatch(html.escape(line, quote=False)), self.IMG.fullmatch(line)[3]
         note = f'<figcaption class="ra-cap">{self.inline(cap)}</figcaption>' if cap else ''
         label = '' if m[1] else ' aria-label="Open photograph"'
+        if re.search(r'_long\.\w+$', m[2]):  # a strip of stills: scroll inside a frame, it would be a sliver in the lightbox
+            return f'<figure class="is-long"><div class="long-strip" tabindex="0" role="group" aria-label="长图，可以往下滚">{self.img(m)}</div>{note}</figure>'
         return f'<figure><a href="{self.url(m[2])}" data-lightbox="post" aria-haspopup="dialog"{label}>{self.img(m)}</a>{note}</figure>'
 
     # ── blocks ──
