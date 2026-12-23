@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2022 — Marginalia — Annemi Li</title>
+<meta name="description" content="Annemi Li — Marginalia, 2022.">
+<meta name="generator" content="_writing/build.py">
+<link rel="canonical" href="https://annemi.studio/marginalia/2022/">
+<link rel="alternate" type="application/rss+xml" title="Annemi Li — Marginalia" href="/marginalia/feed.xml">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2022 — Marginalia — Annemi Li">
+<meta property="og:description" content="Annemi Li — Marginalia, 2022.">
+<meta property="og:url" content="https://annemi.studio/marginalia/2022/">
+<meta property="og:image" content="https://annemi.studio/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  // Before first paint: enable JS-only reveals, restore theme and motion preference.
+  (function () {
+    var d = document.documentElement, t = null;
+    d.classList.add('js');
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    d.dataset.theme = t || 'paper';
+    d.dataset.motion = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduce' : 'full';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Jacquard+24&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=Noto+Serif+SC:wght@200;300;400;600&display=swap">
+<link rel="stylesheet" href="/assets/frames.css?v=8b9d76d2">
+<link rel="stylesheet" href="/assets/marginalia.css?v=878cf5d5">
+</head>
+<body>
+
+<a class="skip-link" href="#marginalia">Skip to content</a>
+
+<!-- Ripple background canvas (decorative) -->
+<canvas id="rippleCanvas" aria-hidden="true"></canvas>
+
+<nav aria-label="Primary">
+  <a href="/" class="logo"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="6" y="6" width="32" height="32" fill="#FF2E88"/><rect x="2.5" y="2.5" width="32" height="32" fill="#FFE600" stroke="#0E0E10" stroke-width="2.5"/><path d="M8.5 30 L18.5 8.5 L28.5 30" fill="none" stroke="#0E0E10" stroke-width="3.6"/><path d="M11.5 23.5 L15 23.5 L16.5 19 L18.3 27.5 L20 21 L21.4 23.5 L25.5 23.5" fill="none" stroke="#FF2E88" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span class="logo-word">And ne forhtedon ná<span class="logo-px" aria-hidden="true"><i style="left:0.3721em;top:0.6512em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:0.7209em;top:0.4186em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:0.7209em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i style="left:1.1395em;top:0.4651em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:1.1628em;top:0.2326em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:1.1860em;top:0.6977em;width:0.0930em;height:0.0930em"></i><i style="left:1.7674em;top:0.4186em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:1.7674em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:2.1860em;top:0.4884em;width:0.0930em;height:0.0930em"></i><i style="left:2.7907em;top:0.3256em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:2.7907em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:3.0465em;top:0.4884em;width:0.0930em;height:0.0930em"></i><i style="left:3.0930em;top:0.6977em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:3.4651em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:3.7674em;top:0.2791em;width:0.0930em;height:0.0930em"></i><i style="left:3.7674em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:4.1860em;top:0.3256em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:4.4651em;top:0.4884em;width:0.0930em;height:0.0930em"></i><i style="left:4.8140em;top:0.4651em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:4.8372em;top:0.2326em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:4.8605em;top:0.6977em;width:0.0930em;height:0.0930em"></i><i style="left:5.1860em;top:0.4884em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:5.2326em;top:0.6977em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:5.6047em;top:0.4186em;width:0.0930em;height:0.0930em"></i><i style="left:5.6047em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:6.2791em;top:0.4186em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:6.2791em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i style="left:6.6977em;top:0.4884em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:6.7442em;top:0.6977em;width:0.0930em;height:0.0930em"></i></span></span></a>
+  <div class="nav-right">
+    <ul>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#philosophy">Philosophy</a></li>
+      <li><a href="/#research">Research</a></li>
+      <li><a href="/#education">Education</a></li>
+      <li><a href="/#gallery">Gallery</a></li>
+      <li><a href="/#interests">Misc</a></li>
+      <li><a href="/marginalia/" aria-current="true">Marginalia</a></li>
+    </ul>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark Night City theme">Night City</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- Written by _writing/build.py: edit the Markdown there, not this file. -->
+<section id="marginalia" class="zine-page">
+  <div class="section-head fade-in" data-word="2022">
+    <p class="section-label">Zine</p>
+    <h1 class="section-title"><span data-chroma="static">2022</span></h1>
+    <p class="gallery-desc">13 from this year</p>
+  </div>
+  <div class="bz-year">
+    <h2 class="bz-yr">FEB</h2>
+    <div class="bz-grid">
+      <article class="bz bz-thought bz-old fade-in" id="t0201-0300" data-kind="thought"><div class="bz-in"><div class="bz-bubble"><div class="bz-said" lang="zh"><p>心口痛到只能趴著，吃強效安定，半小時後意識斷層，夢見陽光，真心的笑和無畏的擁抱，夢見春花爛漫，夢見侑同我話不如我哋由頭嚟過。</p>
+</div></div><p class="bz-meta"><a href="#t0201-0300"><time datetime="2022-02-01T03:00">1 FEB 2022 03:00</time></a> · WeChat Moments</p></div></article>
+    </div>
+  </div>
+  <div class="bz-year">
+    <h2 class="bz-yr">JAN</h2>
+    <div class="bz-grid">
+      <article class="bz bz-thought bz-old fade-in" id="t0128-0428" data-kind="thought"><div class="bz-in"><div class="bz-bubble"><div class="bz-said" lang="zh"><p>一點點癒合，一點點把碎片撿起來重新拼湊，一點點變成連續的整體，一點點拖著愧疚自卑在生路匍匐。</p>
+</div></div><p class="bz-meta"><a href="#t0128-0428"><time datetime="2022-01-28T04:28">28 JAN 2022 04:28</time></a> · WeChat Moments</p></div></article>
+      <article class="bz bz-thought bz-old fade-in" id="t0122-0540" data-kind="thought"><div class="bz-in"><div class="bz-bubble"><div class="bz-said" lang="zh"><p>那年我十六歲，剛結束在省醫心理科長達三年多的半封閉生活，認識了沈繆宬，一個人去了三十多個城市與國家，睡過不分男女的大通舖睡過電車站睡過天橋睡過長椅，巴黎聖母院還沒起火，我自己停了藥，靠酒精和尼古丁來熬過戒斷期，對未來沒有任何想望，莫名其妙考了托福申了美本，一杯奶茶拐到了向遠方，少年在夜晚十一點的的士上給我聽一生中最愛，突然又對人類燃起了希望，學會了抓不住就擁抱道別，學會了道歉，跨年夜和陳欣庚去聽島嶼的8+8，拍了好多陳欣庚打瞌睡的照片，覺得八年沒有獨活，覺得世界不值得但人們值得，相信有一天我打開窗時李瞿葉桂子會站在陽光裡手捧鮮花等我，相信世上還有明天。</p>
+</div></div><p class="bz-meta"><a href="#t0122-0540"><time datetime="2022-01-22T05:40">22 JAN 2022 05:40</time></a> · WeChat Moments</p></div></article>
+      <article class="bz bz-thought bz-old fade-in" id="t0116-2130" data-kind="thought"><div class="bz-in"><div class="bz-bubble"><div class="bz-said" lang="zh"><p>今天洗澡的时候发现护发素没有了，在架子上找了半天找到了你用过的护发素，我不知道为什么还保留着这样东西，白天下楼扔垃圾的时候把你从海南给我带回来的东西扔了，搬着箱子走去垃圾桶的路上右手一滑东西撒了一地，我蹲在地上捡了半天，回来之后收拾屋子，你的漱口水你的护发素你的发膜你的沐浴露你的村上隆太阳花你的海贼王手办，脸上有疤持武士刀的绿头发和那个举着海盗旗的黄头发的叫什么来着？我突然不记得了。又看到你用过的红白格子发圈，我把它塞进了枕头底下。这是第几天我有点记不清。你先是骂我有病然后半个多月不理我，你突然说你不会回来了然后让我把你的东西都扔掉，刚开始还以为是不会回来我身边了，很生气很愤懑，但日子还得照旧过，打扫书架还是要把你的手办一个个擦干净，整理衣帽间还是把你的被子叠好。然后才知道你说你不会回来了这句话的意思。你也知道这种事情我不是第一次经历，所以听到你妈妈电话的时候我依旧没什么反应，满脑子只剩下一个问题：我有没有和你说再见？又想起来最近半年里你无数次跟我提到你觉得人生凝固了你坚持不下去了，你不是个爱抱怨的人啊我当然知道，我说我养你啊，你又讲那时间长了我肯定会嫌弃你。你撒娇要妈妈喂你葡萄吃，然后又转头跟我说让我也得这么跟你撒娇，我说好的。<br>
+现在我想撒娇求你回来，好不好啊？</p>
+</div></div><p class="bz-meta"><a href="#t0116-2130"><time datetime="2022-01-16T21:30">16 JAN 2022 21:30</time></a> · WeChat Moments</p></div></article>
+      <article class="bz bz-thought bz-old fade-in" id="t0116-2045" data-kind="thought"><div class="bz-in"><div class="bz-bubble"><div class="bz-said" lang="zh"><p>年轻人总是喜欢在自杀前把身边所有人推开，以为往人胸膛里插一刀就可以让人对之的恨盖过爱生的思念。<br>
+愚蠢至极。</p>
+<p>难怪年轻，难怪死在年轻。</p>
+</div></div><p class="bz-meta"><a href="#t0116-2045"><time datetime="2022-01-16T20:45">16 JAN 2022 20:45</time></a> · WeChat Moments</p></div></article>
+      <article class="bz bz-thought bz-old fade-in" id="t0112-0540" data-kind="thought"><div class="bz-in"><div class="bz-bubble"><div class="bz-said" lang="zh"><p>想念说不出口的时候，就变成了长久的凝望。</p>
+</div></div><p class="bz-meta"><a href="#t0112-0540"><time datetime="2022-01-12T05:40">12 JAN 2022 05:40</time></a> · WeChat Moments</p></div></article>
+      <article class="bz bz-thought bz-old fade-in" id="t0112-0429" data-kind="thought"><div class="bz-in"><div class="bz-bubble"><div class="bz-said" lang="zh"><p>作为虚无主义者一生中最浪漫的事情莫过于走了很远的路带着花去看你。</p>
+<p>然后再从你家楼上跳下去</p>
+</div></div><p class="bz-meta"><a href="#t0112-0429"><time datetime="2022-01-12T04:29">12 JAN 2022 04:29</time></a> · WeChat Moments</p></div></article>
+      <article class="bz bz-thought bz-old fade-in" id="t0107-1003" data-kind="thought"><div class="bz-in"><div class="bz-bubble"><div class="bz-said" lang="zh"><p>「要結婚嗎。」<br>
+「嗯。」</p>
+</div></div><p class="bz-meta"><a href="#t0107-1003"><time datetime="2022-01-07T10:03">7 JAN 2022 10:03</time></a> · WeChat Moments</p></div></article>
+      <article class="bz bz-thought bz-old fade-in" id="t0105-0402" data-kind="thought"><div class="bz-in"><div class="bz-bubble"><div class="bz-said" lang="zh"><p>進行了半年多每小時兩千人民幣的諮詢後給我帶來的影響有：認清自己的需求並表達出來；求不得的就不求；和普人講話時要用普通話；接受自己的不原諒；坦然面對隨時會到來的死亡。</p>
+</div></div><p class="bz-meta"><a href="#t0105-0402"><time datetime="2022-01-05T04:02">5 JAN 2022 04:02</time></a> · WeChat Moments</p></div></article>
+      <article class="bz bz-thought bz-old fade-in" id="t0105-0345" data-kind="thought"><div class="bz-in"><div class="bz-bubble"><div class="bz-said" lang="zh"><p>當被在乎的人罵「你真是有病」的時候就像被按頭淹進水裡，好不容易重構起對人類的期待又被徹底打碎，就陷入水裡不斷下沉，就被看不見的繩索勒到潮狀呼吸，大腦缺氧致使腦死亡，一切感官全部停擺，如果說你是早晨五點五十三分的朝陽，那你又沈沒在我面前，致使視線一點點模糊，浸泡在墨水一樣黏稠的黑，於是你拔出刀自刎雙眼，既然世界在暗淡，那就先讓自己看不見。</p>
+</div></div><p class="bz-meta"><a href="#t0105-0345"><time datetime="2022-01-05T03:45">5 JAN 2022 03:45</time></a> · WeChat Moments</p></div></article>
+      <article class="bz bz-thought bz-old fade-in" id="t0105-0335" data-kind="thought"><div class="bz-in"><div class="bz-bubble"><div class="bz-said" lang="zh"><p>繼溝通欲喪失後表達欲也被磨沒了，想發聲想舉旗的時候必須要考慮到父母，平常的惡埋沒在一張張文件下，媒體寫的文章全部避重就輕卻也不敢指出其所缺，年紀越大考慮得越多越瞻前顧後，這是個講錯一句話就要被連坐的時代，這是韭國。</p>
+</div></div><p class="bz-meta"><a href="#t0105-0335"><time datetime="2022-01-05T03:35">5 JAN 2022 03:35</time></a> · WeChat Moments</p></div></article>
+      <article class="bz bz-thought bz-old fade-in" id="t0103-2218" data-kind="thought"><div class="bz-in"><div class="bz-bubble"><div class="bz-said" lang="zh"><p>飨宴始 霍乱起 五位无为<br>
+穷枯骨 跋涉川 疯成封城<br>
+元月四 太平声 长安常安<br>
+七日后 风雪散 灵柩新就</p>
+</div></div><p class="bz-meta"><a href="#t0103-2218"><time datetime="2022-01-03T22:18">3 JAN 2022 22:18</time></a> · WeChat Moments</p></div></article>
+      <article class="bz bz-thought bz-old fade-in" id="t0102-1849" data-kind="thought"><div class="bz-in"><div class="bz-bubble"><div class="bz-said" lang="zh"><p>过去这一年没有任何长进，除了喝酒嗑药就是吐血吐酸吐胆汁，学业拉胯到甚至有门课拿了A-，住院次数创了新高，我也越活越像Patrick Melrose</p>
+</div></div><p class="bz-meta"><a href="#t0102-1849"><time datetime="2022-01-02T18:49">2 JAN 2022 18:49</time></a> · WeChat Moments</p></div></article>
+    </div>
+  </div>
+  <div class="post-turn" role="navigation" aria-label="Other years"><a class="turn is-older" href="/marginalia/2021/"><span>← Before</span><b>2021</b></a><a class="turn is-newer" href="/marginalia/2023/"><span>After →</span><b>2023</b></a></div>
+  <p class="archive-note films-back"><a href="/marginalia/">← back to Marginalia</a></p>
+</section>
+
+</main>
+
+<!-- ─── Footer ─── -->
+<footer>
+  <p class="copy">© 2026 Annemi Li</p>
+</footer>
+
+<script src="/assets/ripple.js?v=0ec57f24"></script>
+<script src="/assets/marginalia.js?v=4b5a676c"></script>
+<script src="/assets/frames.js?v=41109f48"></script>
+
+</body>
+</html>
