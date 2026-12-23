@@ -95,7 +95,8 @@
         { src: 'gallery/travels/2023-seattle-15-sm.jpg', lg: 'gallery/travels/2023-seattle-15.jpg', at: 'Chihuly Garden and Glass', tall: true },
         { src: 'gallery/travels/2023-seattle-16-sm.jpg', lg: 'gallery/travels/2023-seattle-16.jpg', at: 'Chihuly Garden and Glass', tall: true },
       ] },
-    { place: 'orlando', title: '奥兰多 · Orlando', from: '2024-03',
+    { place: 'orlando', title: '奥兰多 · Orlando',
+      route: ['cvg', 'orlando', 'cvg'], by: 'air', from: '2024-03',
       photos: [
         { src: 'gallery/travels/2024-orlando-01-sm.jpg', lg: 'gallery/travels/2024-orlando-01.jpg', at: 'Universal Orlando' },
         { src: 'gallery/travels/2024-orlando-02-sm.jpg', lg: 'gallery/travels/2024-orlando-02.jpg', at: 'Orlando', tall: true },
