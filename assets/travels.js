@@ -52,6 +52,8 @@
     orlando:   { name: 'Orlando',   at: [28.54, -81.38] },
     pittsburgh: { name: 'Pittsburgh', at: [40.44, -79.99] },
     newhaven:  { name: 'New Haven', at: [41.31, -72.93] },
+    ithaca:    { name: 'Ithaca',    at: [42.44, -76.50], label: 'left' },
+    chicago:   { name: 'Chicago',   at: [41.88, -87.63], label: 'left' },
     boston:    { name: 'Boston',    at: [42.36, -71.06] },
     winstonsalem:  { name: 'Winston-Salem', at: [36.13, -80.28] },
     southcarolina: { name: 'South Carolina', at: [34.85, -82.39] },
@@ -146,6 +148,13 @@
         { src: 'gallery/travels/2025-newyork-04-sm.jpg', lg: 'gallery/travels/2025-newyork-04.jpg', at: 'Museum of Modern Art, New York' },
         { src: 'gallery/travels/2025-newyork-05-sm.jpg', lg: 'gallery/travels/2025-newyork-05.jpg', at: 'Museum of Modern Art, New York' },
       ] },
+    { place: 'ithaca',
+      route: ['cvg', 'newyork', 'ithaca', 'newyork', 'cvg'], by: 'air', from: '2025-03',
+      photos: [
+        { src: 'gallery/travels/2025-ithaca-01-sm.jpg', lg: 'gallery/travels/2025-ithaca-01.jpg', at: 'Ithaca' },
+      ] },
+    { place: 'chicago',
+      route: ['oxford', 'chicago', 'oxford'], by: 'road', from: '2025-03' },
     { place: 'kona',
       route: ['cvg', 'kona', 'hilo', 'cvg'], by: ['air', 'road', 'air'], from: '2026-06-16', to: '2026-06-22' },
   ];
