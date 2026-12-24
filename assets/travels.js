@@ -5,6 +5,7 @@
 
    1. PLACES — every city once. `at` is [latitude, longitude], as copied from any map app.
         key: { name: 'Chongqing', zh: '重庆', at: [29.56, 106.55] }
+        zh is only for places in China; everywhere else is written in English alone.
         (add label: 'left' to print the name on the left of the dot, when two places sit close together)
 
    2. TRIPS — one entry per trip. Only `place` and `from` are required:
@@ -40,34 +41,34 @@
     chengdu:   { name: 'Chengdu',   zh: '成都', at: [30.66, 104.07] },
     shenyang:  { name: 'Shenyang',  zh: '沈阳', at: [41.80, 123.43] },
     shanghai:  { name: 'Shanghai',  zh: '上海', at: [31.23, 121.47] },
-    newyork:   { name: 'New York',  zh: '纽约', at: [40.71, -74.01], label: 'left' },
-    oxford:    { name: 'Oxford, Ohio', zh: '牛津', at: [39.51, -84.74], label: 'left' },
-    cvg:       { name: 'Cincinnati', zh: '辛辛那提', at: [39.05, -84.66] },
-    kona:      { name: 'Kona',      zh: '科纳', at: [19.64, -155.99], label: 'left' },
-    losangeles:  { name: 'Los Angeles', zh: '洛杉矶', at: [34.05, -118.24], label: 'left' },
-    longbeach:   { name: 'Long Beach', zh: '长滩', at: [33.77, -118.19], label: 'left' },
-    bombaybeach: { name: 'Bombay Beach', zh: '孟买海滩', at: [33.35, -115.73] },
-    seattle:   { name: 'Seattle',   zh: '西雅图', at: [47.61, -122.33] },
-    orlando:   { name: 'Orlando',   zh: '奥兰多', at: [28.54, -81.38] },
-    pittsburgh: { name: 'Pittsburgh', zh: '匹兹堡', at: [40.44, -79.99] },
-    newhaven:  { name: 'New Haven', zh: '纽黑文', at: [41.31, -72.93] },
-    boston:    { name: 'Boston',    zh: '波士顿', at: [42.36, -71.06] },
-    winstonsalem:  { name: 'Winston-Salem', zh: '北卡', at: [36.13, -80.28] },
-    southcarolina: { name: 'South Carolina', zh: '南卡', at: [34.85, -82.39] },
-    atlanta:   { name: 'Atlanta',   zh: '亚特兰大', at: [33.75, -84.39] },
-    alabama:   { name: 'Alabama',   zh: '阿拉巴马', at: [33.52, -86.80], label: 'left' },
-    tennessee: { name: 'Tennessee', zh: '田纳西', at: [36.16, -86.78], label: 'left' },
-    kentucky:  { name: 'Kentucky',  zh: '肯塔基', at: [38.25, -85.76], label: 'left' },
-    bloomington: { name: 'Bloomington', zh: '印第安纳', at: [39.17, -86.53], label: 'left' },
-    hilo:      { name: 'Hilo',      zh: '希洛', at: [19.72, -155.08] },
+    newyork:   { name: 'New York',  at: [40.71, -74.01], label: 'left' },
+    oxford:    { name: 'Oxford, Ohio', at: [39.51, -84.74], label: 'left' },
+    cvg:       { name: 'Cincinnati', at: [39.05, -84.66] },
+    kona:      { name: 'Kona',      at: [19.64, -155.99], label: 'left' },
+    losangeles:  { name: 'Los Angeles', at: [34.05, -118.24], label: 'left' },
+    longbeach:   { name: 'Long Beach', at: [33.77, -118.19], label: 'left' },
+    bombaybeach: { name: 'Bombay Beach', at: [33.35, -115.73] },
+    seattle:   { name: 'Seattle',   at: [47.61, -122.33] },
+    orlando:   { name: 'Orlando',   at: [28.54, -81.38] },
+    pittsburgh: { name: 'Pittsburgh', at: [40.44, -79.99] },
+    newhaven:  { name: 'New Haven', at: [41.31, -72.93] },
+    boston:    { name: 'Boston',    at: [42.36, -71.06] },
+    winstonsalem:  { name: 'Winston-Salem', at: [36.13, -80.28] },
+    southcarolina: { name: 'South Carolina', at: [34.85, -82.39] },
+    atlanta:   { name: 'Atlanta',   at: [33.75, -84.39] },
+    alabama:   { name: 'Alabama',   at: [33.52, -86.80], label: 'left' },
+    tennessee: { name: 'Tennessee', at: [36.16, -86.78], label: 'left' },
+    kentucky:  { name: 'Kentucky',  at: [38.25, -85.76], label: 'left' },
+    bloomington: { name: 'Bloomington', at: [39.17, -86.53], label: 'left' },
+    hilo:      { name: 'Hilo',      at: [19.72, -155.08] },
   };
 
   const TRIPS = [
-    { place: 'losangeles', title: '加州 · California',
+    { place: 'losangeles', title: 'California',
       route: ['cvg', 'losangeles', 'longbeach', 'bombaybeach'], by: ['air', 'road', 'road'], from: '2023-05-13', to: '2023-05-16',
       photos: [
         { src: 'gallery/travels/2023-california-01-sm.jpg', lg: 'gallery/travels/2023-california-01.jpg', cap: '四年了我还是能把环影喝破产', at: 'Three Broomsticks, Los Angeles', tall: true },
-        { src: 'gallery/travels/2023-california-02-sm.jpg', lg: 'gallery/travels/2023-california-02.jpg', cap: '夜景 · 14 May', at: 'Lookout Point Park, Los Angeles' },
+        { src: 'gallery/travels/2023-california-02-sm.jpg', lg: 'gallery/travels/2023-california-02.jpg', cap: 'Night view · 14 May', at: 'Lookout Point Park, Los Angeles' },
         { src: 'gallery/travels/2023-california-03-sm.jpg', lg: 'gallery/travels/2023-california-03.jpg', cap: '冻死', at: 'California', tall: true },
         { src: 'gallery/travels/2023-california-04-sm.jpg', lg: 'gallery/travels/2023-california-04.jpg', cap: '15 May', at: "Mother's Beach, Long Beach", tall: true },
         { src: 'gallery/travels/2023-california-05-sm.jpg', lg: 'gallery/travels/2023-california-05.jpg', cap: '15 May', at: 'California' },
@@ -85,7 +86,7 @@
         { src: 'gallery/travels/2023-shenyang-06-sm.jpg', lg: 'gallery/travels/2023-shenyang-06.jpg', cap: '提梁壶', at: 'Shenyang Museum', tall: true },
         { src: 'gallery/travels/2023-shenyang-07-sm.jpg', lg: 'gallery/travels/2023-shenyang-07.jpg', cap: '花卉盆景', at: 'Shenyang Museum', tall: true },
       ] },
-    { place: 'seattle', title: '西雅图 · Seattle',
+    { place: 'seattle', title: 'Seattle',
       route: ['cvg', 'seattle', 'cvg'], by: 'air', from: '2023-10',
       photos: [
         { src: 'gallery/travels/2023-seattle-01-sm.jpg', lg: 'gallery/travels/2023-seattle-01.jpg', at: 'Seattle' },
@@ -105,7 +106,7 @@
         { src: 'gallery/travels/2023-seattle-15-sm.jpg', lg: 'gallery/travels/2023-seattle-15.jpg', at: 'Chihuly Garden and Glass', tall: true },
         { src: 'gallery/travels/2023-seattle-16-sm.jpg', lg: 'gallery/travels/2023-seattle-16.jpg', at: 'Chihuly Garden and Glass', tall: true },
       ] },
-    { place: 'orlando', title: '奥兰多 · Orlando',
+    { place: 'orlando', title: 'Orlando',
       route: ['cvg', 'orlando', 'cvg'], by: 'air', from: '2024-03',
       photos: [
         { src: 'gallery/travels/2024-orlando-01-sm.jpg', lg: 'gallery/travels/2024-orlando-01.jpg', at: 'Universal Orlando' },
@@ -113,20 +114,20 @@
         { src: 'gallery/travels/2024-orlando-03-sm.jpg', lg: 'gallery/travels/2024-orlando-03.jpg', at: 'EPCOT', tall: true },
         { src: 'gallery/travels/2024-orlando-04-sm.jpg', lg: 'gallery/travels/2024-orlando-04.jpg', at: 'EPCOT', tall: true },
       ] },
-    { place: 'newhaven', title: '一路往东北 · Oxford to New Haven',
+    { place: 'newhaven', title: 'Oxford to New Haven',
       route: ['oxford', 'pittsburgh', 'newyork', 'newhaven', 'oxford'], by: 'road', from: '2024-06-21', to: '2024-06-25',
       photos: [
-        { src: 'gallery/travels/2024-northeast-01-sm.jpg', lg: 'gallery/travels/2024-northeast-01.jpg', cap: '匹兹堡 · Pittsburgh', at: 'Carnegie Mellon University, Pittsburgh', tall: true },
-        { src: 'gallery/travels/2024-northeast-02-sm.jpg', lg: 'gallery/travels/2024-northeast-02.jpg', cap: '纽约 · New York', at: 'Manhattan, New York', tall: true },
-        { src: 'gallery/travels/2024-northeast-03-sm.jpg', lg: 'gallery/travels/2024-northeast-03.jpg', cap: '纽约 · New York', at: 'The Met, New York', tall: true },
+        { src: 'gallery/travels/2024-northeast-01-sm.jpg', lg: 'gallery/travels/2024-northeast-01.jpg', cap: 'Pittsburgh', at: 'Carnegie Mellon University, Pittsburgh', tall: true },
+        { src: 'gallery/travels/2024-northeast-02-sm.jpg', lg: 'gallery/travels/2024-northeast-02.jpg', cap: 'New York', at: 'Manhattan, New York', tall: true },
+        { src: 'gallery/travels/2024-northeast-03-sm.jpg', lg: 'gallery/travels/2024-northeast-03.jpg', cap: 'New York', at: 'The Met, New York', tall: true },
       ] },
-    { place: 'boston', title: '波士顿 · Boston',
+    { place: 'boston', title: 'Boston',
       route: ['cvg', 'boston', 'cvg'], by: 'air', from: '2024-11-27',
       photos: [
         { src: 'gallery/travels/2024-boston-01-sm.jpg', lg: 'gallery/travels/2024-boston-01.jpg', cap: '从MFA出来就蹲在地铁上了', at: 'Boston', tall: true },
         { src: 'gallery/travels/2024-boston-02-sm.jpg', lg: 'gallery/travels/2024-boston-02.jpg', cap: '小向推荐的餐厅', at: 'Izakaya Ittoku, Cambridge', tall: true },
       ] },
-    { place: 'atlanta', title: '一路南下 · Oxford to Atlanta',
+    { place: 'atlanta', title: 'Oxford to Atlanta',
       route: ['oxford', 'winstonsalem', 'southcarolina', 'atlanta', 'alabama', 'tennessee', 'kentucky', 'bloomington', 'oxford'], by: 'road', from: '2024-12-22',
       note: '再次感慨2098这张专跟公路旅行的适配程度',
       photos: [
@@ -134,7 +135,7 @@
         { src: 'gallery/travels/2024-south-02-sm.jpg', lg: 'gallery/travels/2024-south-02.jpg', cap: '这个mochi奶茶非常非常非常好喝', at: 'Atlanta', tall: true },
         { src: 'gallery/travels/2024-south-03-sm.jpg', lg: 'gallery/travels/2024-south-03.jpg', cap: '真寂静岭啊 · 26 Dec', at: 'On the road', tall: true },
       ] },
-    { place: 'kona', title: '夏威夷大岛 · Big Island, Hawaiʻi',
+    { place: 'kona', title: 'Big Island, Hawaiʻi',
       route: ['cvg', 'kona', 'hilo', 'cvg'], by: ['air', 'road', 'air'], from: '2026-06-16', to: '2026-06-22' },
   ];
 
