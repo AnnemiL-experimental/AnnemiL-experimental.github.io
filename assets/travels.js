@@ -137,6 +137,15 @@
       ] },
     { place: 'sanjose',
       route: ['cvg', 'sanjose', 'cvg'], by: 'air', from: '2025-01' },
+    { place: 'newyork',
+      route: ['cvg', 'newyork', 'cvg'], by: 'air', from: '2025-02',
+      photos: [
+        { src: 'gallery/travels/2025-newyork-01-sm.jpg', lg: 'gallery/travels/2025-newyork-01.jpg', cap: '好吃爱吃但真的太撑了（。', at: 'BM, New York', tall: true },
+        { src: 'gallery/travels/2025-newyork-02-sm.jpg', lg: 'gallery/travels/2025-newyork-02.jpg', cap: '来看星月夜但没有拍星月夜，跑去拍了旁边的莎乐美。', at: 'Museum of Modern Art, New York', tall: true },
+        { src: 'gallery/travels/2025-newyork-03-sm.jpg', lg: 'gallery/travels/2025-newyork-03.jpg', at: 'Museum of Modern Art, New York' },
+        { src: 'gallery/travels/2025-newyork-04-sm.jpg', lg: 'gallery/travels/2025-newyork-04.jpg', at: 'Museum of Modern Art, New York' },
+        { src: 'gallery/travels/2025-newyork-05-sm.jpg', lg: 'gallery/travels/2025-newyork-05.jpg', at: 'Museum of Modern Art, New York' },
+      ] },
     { place: 'kona',
       route: ['cvg', 'kona', 'hilo', 'cvg'], by: ['air', 'road', 'air'], from: '2026-06-16', to: '2026-06-22' },
   ];
