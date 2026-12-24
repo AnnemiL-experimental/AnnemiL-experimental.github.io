@@ -43,6 +43,14 @@ class Problem(Exception):
     """Something in a post that has to be fixed before it can be built."""
 
 
+def find_kind(name):
+    name = name.strip().lower()
+    for k, (zh, en, more) in KINDS.items():
+        if name in [k, zh, en.lower(), *more]:
+            return k
+    raise Problem(f'不认识的类型「{name}」，可以用：' + '、'.join(f'{k}（{v[0]}）' for k, v in KINDS.items()))
+
+
 def esc(s):
     return html.escape(str(s), quote=True)
 
@@ -330,10 +338,7 @@ class Post:
         else:
             raise Problem('没有日期：文件名写成 2026-12-22-名字.md，或在开头加一行 date: 2026-12-22')
 
-        kind = (meta.get('kind') or 'note').strip().lower()
-        self.kind = next((k for k, (zh, en, more) in KINDS.items() if kind in [k, zh, en.lower(), *more]), None)
-        if not self.kind:
-            raise Problem(f'不认识的类型「{kind}」，可以用：' + '、'.join(f'{k}（{v[0]}）' for k, v in KINDS.items()))
+        self.kind = find_kind(meta.get('kind') or 'note')
 
         self.slug = re.sub(r'[^\w-]+', '-', meta.get('slug') or name[2] or self.date.isoformat()).strip('-').lower()
         if not self.slug:
@@ -381,11 +386,10 @@ class Post:
 
 class Old:
     """One entry of a file in _writing/old/ — a moment, a weibo."""
-    kind = 'thought'
 
-    def __init__(self, when, clock, place, source, body, draft):
-        self.date, self.clock, self.place, self.source, self.draft = when, clock, place, source, draft
-        md = Markdown(body)
+    def __init__(self, when, clock, place, kind, source, body, draft):
+        self.date, self.clock, self.place, self.kind, self.source, self.draft = when, clock, place, kind, source, draft
+        md = Markdown(body, poem=kind == 'poem')
         self.html, self.images = md.html, md.images
         text = plain(md.html)
         self.lang = 'zh' if len(re.findall(f'[{CJK}]', text)) * 4 > len(text) else 'en'
@@ -396,7 +400,7 @@ class Old:
 
 
 def read_old(path, draft):
-    head = re.compile(r'##\s+(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T]+(\d{1,2}:\d{2})(?::\d{2})?)?(?:\s*·\s*(.*?))?\s*$')
+    head = re.compile(r'##\s+(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T]+(\d{1,2}:\d{2})(?::\d{2})?)?(?:\s*·\s*(.*?))?(?:\s*\{(.+?)\})?\s*$')
     text = path.read_text(encoding='utf-8-sig').replace('\r\n', '\n')
     source = ''
     m = re.match(r'\s*---[ \t]*\n(.*?)\n---[ \t]*(?:\n|$)', text, re.S)
@@ -430,7 +434,7 @@ def read_old(path, draft):
             day = dt.date(int(m[1]), int(m[2]), int(m[3]))
         except ValueError:
             raise Problem(f'日期不对：{ln}')
-        now, body = (day, (m[4] or '').zfill(5) if m[4] else '', m[5] or ''), []
+        now, body = (day, (m[4] or '').zfill(5) if m[4] else '', m[5] or '', find_kind(m[6] or 'thought')), []
     done()
     return out
 
@@ -467,8 +471,20 @@ def old_card(p):
     facts = [f'<a href="#{p.id}"><time datetime="{p.date}{"T" + p.clock if p.clock else ""}">{p.day}{" " + p.clock if p.clock else ""}</time></a>']
     facts += [esc(x) for x in (p.place, p.source) if x]
     flag = '<span class="bz-draft">Draft</span>' if p.draft else ''
-    return (f'<article class="bz bz-thought bz-old fade-in" id="{p.id}" data-kind="thought"><div class="bz-in">'
-            f'<div class="bz-bubble"><div class="bz-said" lang="{p.lang}">{said}</div></div><p class="bz-meta">{" · ".join(facts)}</p>{flag}</div></article>')
+    meta = f'<p class="bz-meta">{" · ".join(facts)}</p>'
+    text = f'<div class="bz-said" lang="{p.lang}">{said}</div>'
+    if p.kind == 'poem':
+        inner = f'<div class="bz-slip"><div class="bz-torn"><div class="bz-verse">{text}</div>{meta}</div></div>'
+    elif p.kind == 'essay':
+        inner = f'<div class="bz-foot"><p class="bz-kind">{KINDS[p.kind][1]}</p>{text}{meta}</div>'
+    elif p.kind == 'note':
+        inner = meta + text
+    elif p.kind == 'travel':
+        inner = text + meta
+    else:
+        inner = f'<div class="bz-bubble">{text}</div>{meta}'
+    return (f'<article class="bz bz-{p.kind} bz-old fade-in" id="{p.id}" data-kind="{p.kind}"><div class="bz-in">'
+            f'{inner}{flag}</div></article>')
 
 
 def card(p, base, n):
