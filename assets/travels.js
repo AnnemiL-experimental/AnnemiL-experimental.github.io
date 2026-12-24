@@ -52,6 +52,12 @@
     pittsburgh: { name: 'Pittsburgh', zh: '匹兹堡', at: [40.44, -79.99] },
     newhaven:  { name: 'New Haven', zh: '纽黑文', at: [41.31, -72.93] },
     boston:    { name: 'Boston',    zh: '波士顿', at: [42.36, -71.06] },
+    winstonsalem:  { name: 'Winston-Salem', zh: '北卡', at: [36.13, -80.28] },
+    southcarolina: { name: 'South Carolina', zh: '南卡', at: [34.85, -82.39] },
+    atlanta:   { name: 'Atlanta',   zh: '亚特兰大', at: [33.75, -84.39] },
+    alabama:   { name: 'Alabama',   zh: '阿拉巴马', at: [33.52, -86.80], label: 'left' },
+    tennessee: { name: 'Tennessee', zh: '田纳西', at: [36.16, -86.78], label: 'left' },
+    kentucky:  { name: 'Kentucky',  zh: '肯塔基', at: [38.25, -85.76], label: 'left' },
     hilo:      { name: 'Hilo',      zh: '希洛', at: [19.72, -155.08] },
   };
 
@@ -118,6 +124,14 @@
       photos: [
         { src: 'gallery/travels/2024-boston-01-sm.jpg', lg: 'gallery/travels/2024-boston-01.jpg', cap: '从MFA出来就蹲在地铁上了', at: 'Boston', tall: true },
         { src: 'gallery/travels/2024-boston-02-sm.jpg', lg: 'gallery/travels/2024-boston-02.jpg', cap: '小向推荐的餐厅', at: 'Izakaya Ittoku, Cambridge', tall: true },
+      ] },
+    { place: 'atlanta', title: '一路南下 · Oxford to Atlanta',
+      route: ['oxford', 'winstonsalem', 'southcarolina', 'atlanta', 'alabama', 'tennessee', 'kentucky', 'oxford'], by: 'road', from: '2024-12-22',
+      note: '再次感慨2098这张专跟公路旅行的适配程度',
+      photos: [
+        { src: 'gallery/travels/2024-south-01-sm.jpg', lg: 'gallery/travels/2024-south-01.jpg', at: 'Kin No Tori Ramen Bar, Atlanta' },
+        { src: 'gallery/travels/2024-south-02-sm.jpg', lg: 'gallery/travels/2024-south-02.jpg', cap: '这个mochi奶茶非常非常非常好喝', at: 'Atlanta', tall: true },
+        { src: 'gallery/travels/2024-south-03-sm.jpg', lg: 'gallery/travels/2024-south-03.jpg', cap: '真寂静岭啊 · 26 Dec', at: 'On the road', tall: true },
       ] },
     { place: 'kona', title: '夏威夷大岛 · Big Island, Hawaiʻi',
       route: ['cvg', 'kona', 'hilo', 'cvg'], by: ['air', 'road', 'air'], from: '2026-06-16', to: '2026-06-22' },
