@@ -17,7 +17,8 @@
         to       same format — the day I came back (optional)
         note     a line of my own
         log      what I wrote on the way, in order (optional); each: { on: '17 May', at: 'Bloomington', say: '…' }
-                 (\n in say starts a new line); pics: ['07', …] shows shots + '07-sm.jpg', and '07.jpg' in the viewer
+                 (\n in say starts a new line); pics: ['07', …] shows shots + '07-sm.jpg', and '07.jpg' in the viewer;
+                 'gull.mp4' shows shots + 'gull-sm.jpg' and plays shots + 'gull.mp4'
         photos   my own photographs, shown as stamps; each one:
                    src   the small file (about 600px wide), e.g. 'gallery/travels/2026-chongqing-01-sm.jpg'
                    lg    the large file for the viewer (optional; falls back to src); an .mp4 here plays as a video
@@ -221,14 +222,16 @@
         { on: '27 Jul', at: 'Mikiya Wagyu Shabu House, Santa Clara', say: '兜兜转转半年又回来了属于是\n火车延点半小时，但餐厅十一点半才开门，于是一切都变得刚刚好。\n上次来吃这家和牛放题的时候超级难过啊啊啊啊啊啊这次终于可以好好吃饭\n陈某又花了八伯多块订酒店并宣称让她看看到底凭什么这么贵，来了以后发现这里在办老爹车fest封路了，于是哥们儿被迫瘸着腿背着包拎着箱子开始爬坡😜\n本人：你知道吗，我订民宿花了115.43\n朋友：哈哈哈哈哈哈哈哈哈哈这家我也吃过！！\n我：完全是轨迹交错', pics: ['29', '30', '31'] },
         { on: '27 Jul', at: 'California', say: '我会在每次吃到寿喜烧时想起陈欣庚✊', pics: ['32'] },
         { on: '27 Jul', at: 'Half Moon Bay State Beach', say: '距离黄黄给我分享这首歌竟然已经过去七年了吗\n朋友：😭\n我：岁月如梭。。', pics: ['33', '34'] },
-        { on: '27 Jul', at: 'Half Moon Bay', say: '不轨武装分子想要打劫我幸好我眼疾手快及时打开手机录像逃过一劫\n朋友：为什么你有手持相机云台\n我：完全手稳哈' },
-        { on: '27 Jul', at: 'Half Moon Bay', say: '宝宝你为什么长青春痘\n好多鸟啊但我相机放酒店了😆😆😆\n朋友：呜呜鸟嘴\n朋友：但是它下蛋啊\n我：哈哈哈哈哈哈哈我不知道它有没有下蛋\n朋友：=-=你可以理解为：虽然它没有激素导致长青春痘，但是它受激素影响下蛋。😂我在做啥，解释我的脑回路嘛😂\n朋友：哈哈哈哈哈哈哈可爱' },
+        { on: '27 Jul', at: 'Half Moon Bay', say: '不轨武装分子想要打劫我幸好我眼疾手快及时打开手机录像逃过一劫\n朋友：为什么你有手持相机云台\n我：完全手稳哈', pics: ['gull.mp4'] },
+        { on: '27 Jul', at: 'Half Moon Bay', say: '宝宝你为什么长青春痘\n好多鸟啊但我相机放酒店了😆😆😆\n朋友：呜呜鸟嘴\n朋友：但是它下蛋啊\n我：哈哈哈哈哈哈哈我不知道它有没有下蛋\n朋友：=-=你可以理解为：虽然它没有激素导致长青春痘，但是它受激素影响下蛋。😂我在做啥，解释我的脑回路嘛😂\n朋友：哈哈哈哈哈哈哈可爱', pics: ['gull-sitting.mp4'] },
         { on: '28 Jul', at: 'San Jose', say: '谁懂\n感觉是在地狱游荡了十几个轮回后发现了一件前世遗留之物\n上次喝到婴儿肥还是上次\n朋友：woc 我爸就很喜欢这个人\n我：这个真的好喝\n朋友：第一次喝还是南京总统府边上那个人开的店，正好十年前', pics: ['35'] },
         { on: '28 Jul', at: 'Serious Dumpling, San Jose', say: '毫赤', pics: ['36'] },
         { on: '28 Jul', at: 'Gate of Heaven Cemetery, Cupertino', say: '明慧毓秀，贞毅高华。\n今天天气好好哦，就是爬山好累(#`′)\n朋友：讵意撄疾陷身，迺以芳华骤逝，悼惜弥深，应予明令褒扬，用昭志节，而表遗徽。', pics: ['37'] },
         { on: '29 Jul', at: 'Monterey', pics: ['38'] },
         { on: '29 Jul', at: 'On the train', say: '好漂亮的光\n我脸怎么这么大。\n朋友：确实大\n我：？\n朋友：你也说我过 还给你了\n我：小鼻子小眼睛小肚鸡肠', pics: ['39'] },
-        { on: '29 Jul', at: 'Point Conception', say: '真的好漂亮\n朋友：这哪啊\n我：应该叫point conception' },
+        { on: '29 Jul', at: 'Point Conception', say: '真的好漂亮\n朋友：这哪啊\n我：应该叫point conception', pics: ['point-conception.mp4'] },
+        { on: '29 Jul', at: 'On the train', pics: ['hills.mp4'] },
+        { on: '29 Jul', at: 'On the train', say: '下次来应该开diesel', pics: ['diesel.mp4'] },
         { on: '30 Jul', at: 'Toma Restaurant & Bar, Santa Barbara', say: '毫赤', pics: ['40', '41', '42', '43', '44', '45'] },
         { on: '30 Jul', at: 'Hidden Valley Park, Santa Barbara', say: '“那是一道女娲炼石也无法弥补的天裂。”\n——白先勇《树犹如此》', pics: ['46'] },
         { on: '30 Jul', at: 'Alessia Patisserie & Cafe, Santa Barbara', say: '毫赤\n朋友：好吃的东西太多了\n我：我到处吃', pics: ['47'] },
@@ -237,13 +240,6 @@
         { on: '30 Jul', at: 'Nonstop Sushi & Sake Bar, Los Angeles', say: '这个是今天最毫赤的', pics: ['52', '53'] },
         { on: '31 Jul', at: 'A Day with David Bowie, Los Angeles', say: '94‘', pics: ['54', '55'] },
         { on: '31 Jul', at: 'Pacific Catch, Los Angeles', say: '一般毫赤', pics: ['56', '57'] },
-      ],
-      photos: [
-        { src: 'gallery/travels/2025-starlight-gull-sm.jpg', lg: 'gallery/travels/2025-starlight-gull.mp4', cap: '不轨武装分子', at: 'Half Moon Bay', tall: true },
-        { src: 'gallery/travels/2025-starlight-gull-sitting-sm.jpg', lg: 'gallery/travels/2025-starlight-gull-sitting.mp4', cap: '宝宝你为什么长青春痘', at: 'Half Moon Bay', tall: true },
-        { src: 'gallery/travels/2025-starlight-point-conception-sm.jpg', lg: 'gallery/travels/2025-starlight-point-conception.mp4', cap: '真的好漂亮', at: 'Point Conception', tall: true },
-        { src: 'gallery/travels/2025-starlight-hills-sm.jpg', lg: 'gallery/travels/2025-starlight-hills.mp4', at: 'California', tall: true },
-        { src: 'gallery/travels/2025-starlight-diesel-sm.jpg', lg: 'gallery/travels/2025-starlight-diesel.mp4', cap: '下次来应该开diesel', at: 'California', tall: true },
       ] },
     { place: 'kona',
       route: ['cvg', 'kona', 'hilo', 'cvg'], by: ['air', 'road', 'air'], from: '2026-06-16', to: '2026-06-22' },
@@ -489,13 +485,14 @@
           const row = el('div', 'tv-log-pics');
           row.dataset.credit = 'Photo: Annemi Li';
           g.pics.forEach((n, i) => {
-            const fig = el('figure'), a = el('a'), img = el('img');
+            const video = /\.mp4$/i.test(n), name = n.replace(/\.mp4$/i, '');
+            const fig = el('figure', video ? 'is-video' : ''), a = el('a'), img = el('img');
             fig.dataset.location = g.at || t.main.name;
             fig.dataset.year = t.from.slice(0, 4);
-            a.href = `${t.shots}${n}.jpg`;
+            a.href = `${t.shots}${name}.${video ? 'mp4' : 'jpg'}`;
             a.dataset.lightbox = 'travels';
-            img.src = `${t.shots}${n}-sm.jpg`; img.loading = 'lazy'; img.decoding = 'async';
-            img.alt = `${g.at || t.main.name}, photograph ${i + 1}`;
+            img.src = `${t.shots}${name}-sm.jpg`; img.loading = 'lazy'; img.decoding = 'async';
+            img.alt = `${g.at || t.main.name}, ${video ? 'video' : 'photograph'} ${i + 1}`;
             a.append(img);
             fig.append(a);
             row.append(fig);
