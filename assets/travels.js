@@ -155,6 +155,12 @@
       ] },
     { place: 'chicago',
       route: ['oxford', 'chicago', 'oxford'], by: 'road', from: '2025-03' },
+    { place: 'boston',
+      route: ['cvg', 'boston', 'cvg'], by: 'air', from: '2025-04',
+      photos: [
+        { src: 'gallery/travels/2025-boston-01-sm.jpg', lg: 'gallery/travels/2025-boston-01.jpg', at: 'Brattle Book Shop, Boston', tall: true },
+        { src: 'gallery/travels/2025-boston-02-sm.jpg', lg: 'gallery/travels/2025-boston-02.jpg', at: 'Izakaya Ittoku, Cambridge' },
+      ] },
     { place: 'kona',
       route: ['cvg', 'kona', 'hilo', 'cvg'], by: ['air', 'road', 'air'], from: '2026-06-16', to: '2026-06-22' },
   ];
