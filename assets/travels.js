@@ -58,6 +58,7 @@
     alabama:   { name: 'Alabama',   zh: '阿拉巴马', at: [33.52, -86.80], label: 'left' },
     tennessee: { name: 'Tennessee', zh: '田纳西', at: [36.16, -86.78], label: 'left' },
     kentucky:  { name: 'Kentucky',  zh: '肯塔基', at: [38.25, -85.76], label: 'left' },
+    bloomington: { name: 'Bloomington', zh: '印第安纳', at: [39.17, -86.53], label: 'left' },
     hilo:      { name: 'Hilo',      zh: '希洛', at: [19.72, -155.08] },
   };
 
@@ -126,7 +127,7 @@
         { src: 'gallery/travels/2024-boston-02-sm.jpg', lg: 'gallery/travels/2024-boston-02.jpg', cap: '小向推荐的餐厅', at: 'Izakaya Ittoku, Cambridge', tall: true },
       ] },
     { place: 'atlanta', title: '一路南下 · Oxford to Atlanta',
-      route: ['oxford', 'winstonsalem', 'southcarolina', 'atlanta', 'alabama', 'tennessee', 'kentucky', 'oxford'], by: 'road', from: '2024-12-22',
+      route: ['oxford', 'winstonsalem', 'southcarolina', 'atlanta', 'alabama', 'tennessee', 'kentucky', 'bloomington', 'oxford'], by: 'road', from: '2024-12-22',
       note: '再次感慨2098这张专跟公路旅行的适配程度',
       photos: [
         { src: 'gallery/travels/2024-south-01-sm.jpg', lg: 'gallery/travels/2024-south-01.jpg', at: 'Kin No Tori Ramen Bar, Atlanta' },
