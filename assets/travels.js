@@ -40,8 +40,8 @@
     chengdu:   { name: 'Chengdu',   zh: '成都', at: [30.66, 104.07] },
     shenyang:  { name: 'Shenyang',  zh: '沈阳', at: [41.80, 123.43] },
     shanghai:  { name: 'Shanghai',  zh: '上海', at: [31.23, 121.47] },
-    newyork:   { name: 'New York',  zh: '纽约', at: [40.71, -74.01] },
-    oxford:    { name: 'Oxford, Ohio', zh: '牛津', at: [39.51, -84.74] },
+    newyork:   { name: 'New York',  zh: '纽约', at: [40.71, -74.01], label: 'left' },
+    oxford:    { name: 'Oxford, Ohio', zh: '牛津', at: [39.51, -84.74], label: 'left' },
     cvg:       { name: 'Cincinnati', zh: '辛辛那提', at: [39.05, -84.66] },
     kona:      { name: 'Kona',      zh: '科纳', at: [19.64, -155.99], label: 'left' },
     losangeles:  { name: 'Los Angeles', zh: '洛杉矶', at: [34.05, -118.24], label: 'left' },
@@ -49,6 +49,8 @@
     bombaybeach: { name: 'Bombay Beach', zh: '孟买海滩', at: [33.35, -115.73] },
     seattle:   { name: 'Seattle',   zh: '西雅图', at: [47.61, -122.33] },
     orlando:   { name: 'Orlando',   zh: '奥兰多', at: [28.54, -81.38] },
+    pittsburgh: { name: 'Pittsburgh', zh: '匹兹堡', at: [40.44, -79.99] },
+    newhaven:  { name: 'New Haven', zh: '纽黑文', at: [41.31, -72.93] },
     hilo:      { name: 'Hilo',      zh: '希洛', at: [19.72, -155.08] },
   };
 
@@ -102,6 +104,13 @@
         { src: 'gallery/travels/2024-orlando-02-sm.jpg', lg: 'gallery/travels/2024-orlando-02.jpg', at: 'Orlando', tall: true },
         { src: 'gallery/travels/2024-orlando-03-sm.jpg', lg: 'gallery/travels/2024-orlando-03.jpg', at: 'EPCOT', tall: true },
         { src: 'gallery/travels/2024-orlando-04-sm.jpg', lg: 'gallery/travels/2024-orlando-04.jpg', at: 'EPCOT', tall: true },
+      ] },
+    { place: 'newhaven', title: '一路往东北 · Oxford to New Haven',
+      route: ['oxford', 'pittsburgh', 'newyork', 'newhaven', 'oxford'], by: 'road', from: '2024-06-21', to: '2024-06-25',
+      photos: [
+        { src: 'gallery/travels/2024-northeast-01-sm.jpg', lg: 'gallery/travels/2024-northeast-01.jpg', cap: '匹兹堡 · Pittsburgh', at: 'Carnegie Mellon University, Pittsburgh', tall: true },
+        { src: 'gallery/travels/2024-northeast-02-sm.jpg', lg: 'gallery/travels/2024-northeast-02.jpg', cap: '纽约 · New York', at: 'Manhattan, New York', tall: true },
+        { src: 'gallery/travels/2024-northeast-03-sm.jpg', lg: 'gallery/travels/2024-northeast-03.jpg', cap: '纽约 · New York', at: 'The Met, New York', tall: true },
       ] },
     { place: 'kona', title: '夏威夷大岛 · Big Island, Hawaiʻi',
       route: ['cvg', 'kona', 'hilo', 'cvg'], by: ['air', 'road', 'air'], from: '2026-06-16', to: '2026-06-22' },
