@@ -15,7 +15,6 @@
                  One word for the whole trip, or a list with one per leg: ['air', 'road', 'air']
         from     'YYYY-MM-DD' (or 'YYYY-MM', or 'YYYY') — the day I left
         to       same format — the day I came back (optional)
-        title    optional; defaults to the place name
         note     a line of my own
         photos   my own photographs, shown as stamps; each one:
                    src   the small file (about 600px wide), e.g. 'gallery/travels/2026-chongqing-01-sm.jpg'
@@ -64,7 +63,7 @@
   };
 
   const TRIPS = [
-    { place: 'losangeles', title: 'California',
+    { place: 'losangeles',
       route: ['cvg', 'losangeles', 'longbeach', 'bombaybeach'], by: ['air', 'road', 'road'], from: '2023-05-13', to: '2023-05-16',
       photos: [
         { src: 'gallery/travels/2023-california-01-sm.jpg', lg: 'gallery/travels/2023-california-01.jpg', cap: '四年了我还是能把环影喝破产', at: 'Three Broomsticks, Los Angeles', tall: true },
@@ -75,7 +74,7 @@
         { src: 'gallery/travels/2023-california-06-sm.jpg', lg: 'gallery/travels/2023-california-06.jpg', cap: '16 May', at: 'Ski Inn, Imperial County' },
         { src: 'gallery/travels/2023-california-07-sm.jpg', lg: 'gallery/travels/2023-california-07.jpg', cap: '16 May', at: 'California', tall: true, by: 'Mason Yu' },
       ] },
-    { place: 'shenyang', title: '沈阳 · Shenyang',
+    { place: 'shenyang',
       route: ['xian', 'shenyang'], by: 'air', from: '2023-06',
       photos: [
         { src: 'gallery/travels/2023-shenyang-01-sm.jpg', lg: 'gallery/travels/2023-shenyang-01.jpg', cap: '屋檐与阴天', at: 'Shenyang Imperial Palace' },
@@ -86,7 +85,7 @@
         { src: 'gallery/travels/2023-shenyang-06-sm.jpg', lg: 'gallery/travels/2023-shenyang-06.jpg', cap: '提梁壶', at: 'Shenyang Museum', tall: true },
         { src: 'gallery/travels/2023-shenyang-07-sm.jpg', lg: 'gallery/travels/2023-shenyang-07.jpg', cap: '花卉盆景', at: 'Shenyang Museum', tall: true },
       ] },
-    { place: 'seattle', title: 'Seattle',
+    { place: 'seattle',
       route: ['cvg', 'seattle', 'cvg'], by: 'air', from: '2023-10',
       photos: [
         { src: 'gallery/travels/2023-seattle-01-sm.jpg', lg: 'gallery/travels/2023-seattle-01.jpg', at: 'Seattle' },
@@ -106,7 +105,7 @@
         { src: 'gallery/travels/2023-seattle-15-sm.jpg', lg: 'gallery/travels/2023-seattle-15.jpg', at: 'Chihuly Garden and Glass', tall: true },
         { src: 'gallery/travels/2023-seattle-16-sm.jpg', lg: 'gallery/travels/2023-seattle-16.jpg', at: 'Chihuly Garden and Glass', tall: true },
       ] },
-    { place: 'orlando', title: 'Orlando',
+    { place: 'orlando',
       route: ['cvg', 'orlando', 'cvg'], by: 'air', from: '2024-03',
       photos: [
         { src: 'gallery/travels/2024-orlando-01-sm.jpg', lg: 'gallery/travels/2024-orlando-01.jpg', at: 'Universal Orlando' },
@@ -114,20 +113,20 @@
         { src: 'gallery/travels/2024-orlando-03-sm.jpg', lg: 'gallery/travels/2024-orlando-03.jpg', at: 'EPCOT', tall: true },
         { src: 'gallery/travels/2024-orlando-04-sm.jpg', lg: 'gallery/travels/2024-orlando-04.jpg', at: 'EPCOT', tall: true },
       ] },
-    { place: 'newhaven', title: 'Oxford to New Haven',
+    { place: 'newhaven',
       route: ['oxford', 'pittsburgh', 'newyork', 'newhaven', 'oxford'], by: 'road', from: '2024-06-21', to: '2024-06-25',
       photos: [
         { src: 'gallery/travels/2024-northeast-01-sm.jpg', lg: 'gallery/travels/2024-northeast-01.jpg', cap: 'Pittsburgh', at: 'Carnegie Mellon University, Pittsburgh', tall: true },
         { src: 'gallery/travels/2024-northeast-02-sm.jpg', lg: 'gallery/travels/2024-northeast-02.jpg', cap: 'New York', at: 'Manhattan, New York', tall: true },
         { src: 'gallery/travels/2024-northeast-03-sm.jpg', lg: 'gallery/travels/2024-northeast-03.jpg', cap: 'New York', at: 'The Met, New York', tall: true },
       ] },
-    { place: 'boston', title: 'Boston',
+    { place: 'boston',
       route: ['cvg', 'boston', 'cvg'], by: 'air', from: '2024-11-27',
       photos: [
         { src: 'gallery/travels/2024-boston-01-sm.jpg', lg: 'gallery/travels/2024-boston-01.jpg', cap: '从MFA出来就蹲在地铁上了', at: 'Boston', tall: true },
         { src: 'gallery/travels/2024-boston-02-sm.jpg', lg: 'gallery/travels/2024-boston-02.jpg', cap: '小向推荐的餐厅', at: 'Izakaya Ittoku, Cambridge', tall: true },
       ] },
-    { place: 'atlanta', title: 'Oxford to Atlanta',
+    { place: 'atlanta',
       route: ['oxford', 'winstonsalem', 'southcarolina', 'atlanta', 'alabama', 'tennessee', 'kentucky', 'bloomington', 'oxford'], by: 'road', from: '2024-12-22',
       note: '再次感慨2098这张专跟公路旅行的适配程度',
       photos: [
@@ -135,7 +134,7 @@
         { src: 'gallery/travels/2024-south-02-sm.jpg', lg: 'gallery/travels/2024-south-02.jpg', cap: '这个mochi奶茶非常非常非常好喝', at: 'Atlanta', tall: true },
         { src: 'gallery/travels/2024-south-03-sm.jpg', lg: 'gallery/travels/2024-south-03.jpg', cap: '真寂静岭啊 · 26 Dec', at: 'On the road', tall: true },
       ] },
-    { place: 'kona', title: 'Big Island, Hawaiʻi',
+    { place: 'kona',
       route: ['cvg', 'kona', 'hilo', 'cvg'], by: ['air', 'road', 'air'], from: '2026-06-16', to: '2026-06-22' },
   ];
 
@@ -172,6 +171,9 @@
     return m ? { y: +m[1], m: m[2] ? +m[2] : 0, d: m[3] ? +m[3] : 0 } : null;
   };
   const dm = (p) => [p.d || '', p.m ? MONTHS[p.m - 1] : ''].filter(Boolean).join(' ');
+  // The heading of an envelope is only the month: 'December 2024' · '2024'
+  const MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const roughly = (t) => { const a = parse(t.from); return a ? [a.m ? MONTH[a.m - 1] : '', a.y].filter(Boolean).join(' ') : ''; };
   // '16–19 JUL 2021' · '30 JUL – 2 AUG 2021' · 'MAR 2024' · '2024'
   function when(t) {
     const a = parse(t.from), b = parse(t.to);
@@ -361,9 +363,9 @@
     top.append(el('span', 'tv-no', `No. ${String(t.no).padStart(3, '0')}`), el('span', 'tv-by', modes.length ? `By ${modes.join(' & ')} · ${modes.map((m) => BY[m].split(' · ')[1]).join(' / ')}` : ''));
     paper.append(top);
 
-    paper.append(el('h2', 'tv-title', t.title ? t.title : placeName(t.main)));
+    paper.append(el('h2', 'tv-title', roughly(t) || placeName(t.main)));
     if (t.keys.length > 1) paper.append(el('p', 'tv-line', t.keys.map((k) => PLACES[k].zh || PLACES[k].name).join(' → ')));
-    paper.append(el('p', 'tv-when', [when(t), t.km ? `${km(t.km)} km` : ''].filter(Boolean).join(' · ')));
+    paper.append(el('p', 'tv-when', t.km ? `${km(t.km)} km` : ''));
     if (t.note) paper.append(el('p', 'tv-say', t.note));
 
     const stamps = el('div', 'tv-stamps');
