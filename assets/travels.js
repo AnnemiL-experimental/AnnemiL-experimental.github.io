@@ -51,6 +51,7 @@
     orlando:   { name: 'Orlando',   zh: '奥兰多', at: [28.54, -81.38] },
     pittsburgh: { name: 'Pittsburgh', zh: '匹兹堡', at: [40.44, -79.99] },
     newhaven:  { name: 'New Haven', zh: '纽黑文', at: [41.31, -72.93] },
+    boston:    { name: 'Boston',    zh: '波士顿', at: [42.36, -71.06] },
     hilo:      { name: 'Hilo',      zh: '希洛', at: [19.72, -155.08] },
   };
 
@@ -111,6 +112,12 @@
         { src: 'gallery/travels/2024-northeast-01-sm.jpg', lg: 'gallery/travels/2024-northeast-01.jpg', cap: '匹兹堡 · Pittsburgh', at: 'Carnegie Mellon University, Pittsburgh', tall: true },
         { src: 'gallery/travels/2024-northeast-02-sm.jpg', lg: 'gallery/travels/2024-northeast-02.jpg', cap: '纽约 · New York', at: 'Manhattan, New York', tall: true },
         { src: 'gallery/travels/2024-northeast-03-sm.jpg', lg: 'gallery/travels/2024-northeast-03.jpg', cap: '纽约 · New York', at: 'The Met, New York', tall: true },
+      ] },
+    { place: 'boston', title: '波士顿 · Boston',
+      route: ['cvg', 'boston', 'cvg'], by: 'air', from: '2024-11-27',
+      photos: [
+        { src: 'gallery/travels/2024-boston-01-sm.jpg', lg: 'gallery/travels/2024-boston-01.jpg', cap: '从MFA出来就蹲在地铁上了', at: 'Boston', tall: true },
+        { src: 'gallery/travels/2024-boston-02-sm.jpg', lg: 'gallery/travels/2024-boston-02.jpg', cap: '小向推荐的餐厅', at: 'Izakaya Ittoku, Cambridge', tall: true },
       ] },
     { place: 'kona', title: '夏威夷大岛 · Big Island, Hawaiʻi',
       route: ['cvg', 'kona', 'hilo', 'cvg'], by: ['air', 'road', 'air'], from: '2026-06-16', to: '2026-06-22' },
