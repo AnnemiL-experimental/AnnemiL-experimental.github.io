@@ -47,6 +47,7 @@
     losangeles:  { name: 'Los Angeles', at: [34.05, -118.24], label: 'left' },
     longbeach:   { name: 'Long Beach', at: [33.77, -118.19], label: 'left' },
     bombaybeach: { name: 'Bombay Beach', at: [33.35, -115.73] },
+    sanjose:   { name: 'San Jose',  at: [37.34, -121.89], label: 'left' },
     seattle:   { name: 'Seattle',   at: [47.61, -122.33] },
     orlando:   { name: 'Orlando',   at: [28.54, -81.38] },
     pittsburgh: { name: 'Pittsburgh', at: [40.44, -79.99] },
@@ -134,6 +135,8 @@
         { src: 'gallery/travels/2024-south-02-sm.jpg', lg: 'gallery/travels/2024-south-02.jpg', cap: '这个mochi奶茶非常非常非常好喝', at: 'Atlanta', tall: true },
         { src: 'gallery/travels/2024-south-03-sm.jpg', lg: 'gallery/travels/2024-south-03.jpg', cap: '真寂静岭啊 · 26 Dec', at: 'On the road', tall: true },
       ] },
+    { place: 'sanjose',
+      route: ['cvg', 'sanjose', 'cvg'], by: 'air', from: '2025-01' },
     { place: 'kona',
       route: ['cvg', 'kona', 'hilo', 'cvg'], by: ['air', 'road', 'air'], from: '2026-06-16', to: '2026-06-22' },
   ];
