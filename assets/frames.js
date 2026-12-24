@@ -400,7 +400,7 @@
     dlg.setAttribute('aria-label', 'Photo viewer');
     dlg.innerHTML =
       '<button type="button" class="lb-btn lb-close" aria-label="Close viewer">✕</button>' +
-      '<div class="lb-stage"><img class="lb-img" alt="" decoding="async"></div>' +
+      '<div class="lb-stage"><img class="lb-img" alt="" decoding="async"><video class="lb-img" controls playsinline hidden></video></div>' +
       '<div class="lb-bar">' +
         '<button type="button" class="lb-btn lb-prev" aria-label="Previous photograph">←</button>' +
         '<div class="lb-text" aria-live="polite"><p class="lb-count"></p><p class="lb-caption"></p><p class="lb-meta"></p></div>' +
@@ -408,15 +408,28 @@
       '</div>';
     document.body.appendChild(dlg);
     const $ = (s) => dlg.querySelector(s);
-    const img = $('.lb-img'), stage = $('.lb-stage');
+    const img = $('img.lb-img'), film = $('video.lb-img'), stage = $('.lb-stage');
     let set = [], idx = 0, opener = null, swiped = false;
     const pad = (v) => String(v).padStart(2, '0');
+    const isVideo = (a) => /\.(mp4|m4v)$/i.test(a.pathname);
 
     function show(i) {
       idx = (i + set.length) % set.length;
       const a = set[idx], fig = a.closest('figure'), thumb = a.querySelector('img');
       const d = (fig && fig.dataset) || {};
-      img.src = a.href;
+      // A link to a video plays in the viewer, with its thumbnail as the first picture.
+      const video = isVideo(a);
+      film.pause();
+      img.hidden = video; film.hidden = !video;
+      if (video) {
+        img.removeAttribute('src');
+        if (thumb) film.poster = thumb.src;
+        film.src = a.href;
+        film.setAttribute('aria-label', thumb ? thumb.alt : 'Video');
+      } else {
+        film.removeAttribute('src'); film.load();
+        img.src = a.href;
+      }
       img.alt = thumb ? thumb.alt : '';
       if (thumb) { img.setAttribute('width', thumb.getAttribute('width')); img.setAttribute('height', thumb.getAttribute('height')); }
       $('.lb-count').textContent = pad(idx + 1) + ' / ' + pad(set.length);
@@ -435,7 +448,7 @@
       }
       $('.lb-prev').hidden = $('.lb-next').hidden = set.length < 2;
       pulse(dlg, 'is-turn', FRAME * 2);
-      [set[idx + 1], set[idx - 1]].forEach((n) => { if (n) new Image().src = n.href; });
+      [set[idx + 1], set[idx - 1]].forEach((n) => { if (n && !isVideo(n)) new Image().src = n.href; });
     }
 
     links.forEach((a) => a.addEventListener('click', (e) => {
@@ -453,6 +466,7 @@
     $('.lb-next').addEventListener('click', () => show(idx + 1));
     $('.lb-close').addEventListener('click', () => dlg.close());
     dlg.addEventListener('keydown', (e) => {
+      if (e.target === film) return;             // the arrows wind the video
       if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
       if (e.key === 'ArrowRight') { e.preventDefault(); show(idx + 1); }
     });
@@ -464,13 +478,14 @@
     dlg.addEventListener('close', () => {
       root.classList.remove('lb-open');
       img.removeAttribute('src');
+      film.pause(); film.removeAttribute('src'); film.load();
       // Return focus to the photo last viewed, so the reader keeps their place.
       (set[idx] || opener)?.focus();
     });
 
     // Touch: horizontal swipe on the photo steps through the set.
     let x0 = null, y0 = 0;
-    stage.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { x0 = e.clientX; y0 = e.clientY; } });
+    stage.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' && e.target !== film) { x0 = e.clientX; y0 = e.clientY; } });
     stage.addEventListener('pointerup', (e) => {
       if (x0 === null) return;
       const dx = e.clientX - x0, dy = e.clientY - y0;

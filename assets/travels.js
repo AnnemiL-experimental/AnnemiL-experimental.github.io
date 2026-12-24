@@ -16,9 +16,11 @@
         from     'YYYY-MM-DD' (or 'YYYY-MM', or 'YYYY') — the day I left
         to       same format — the day I came back (optional)
         note     a line of my own
+        log      what I wrote on the way, in order (optional); each: { on: '17 May', at: 'Bloomington', say: '…' }
+                 (\n in say starts a new line)
         photos   my own photographs, shown as stamps; each one:
                    src   the small file (about 600px wide), e.g. 'gallery/travels/2026-chongqing-01-sm.jpg'
-                   lg    the large file for the viewer (optional; falls back to src)
+                   lg    the large file for the viewer (optional; falls back to src); an .mp4 here plays as a video
                    cap   caption (optional)
                    tall  true for a portrait photograph
                    at    where it was taken, when that is not the trip's main place (optional)
@@ -62,6 +64,14 @@
     tennessee: { name: 'Tennessee', at: [36.16, -86.78], label: 'left' },
     kentucky:  { name: 'Kentucky',  at: [38.25, -85.76], label: 'left' },
     bloomington: { name: 'Bloomington', at: [39.17, -86.53], label: 'left' },
+    indianapolis: { name: 'Indianapolis', at: [39.77, -86.16] },
+    madison:   { name: 'Madison',   at: [43.07, -89.40], label: 'left' },
+    stpaul:    { name: 'St. Paul',  at: [44.95, -93.09] },
+    rosebud:   { name: 'Rosebud',   at: [46.28, -106.44] },
+    billings:  { name: 'Billings',  at: [45.78, -108.50], label: 'left' },
+    yellowstone: { name: 'Yellowstone', at: [44.46, -110.83], label: 'left' },
+    denver:    { name: 'Denver',    at: [39.74, -104.99], label: 'left' },
+    stlouis:   { name: 'St. Louis', at: [38.63, -90.20], label: 'left' },
     hilo:      { name: 'Hilo',      at: [19.72, -155.08] },
   };
 
@@ -160,6 +170,33 @@
       photos: [
         { src: 'gallery/travels/2025-boston-01-sm.jpg', lg: 'gallery/travels/2025-boston-01.jpg', at: 'Brattle Book Shop, Boston', tall: true },
         { src: 'gallery/travels/2025-boston-02-sm.jpg', lg: 'gallery/travels/2025-boston-02.jpg', at: 'Izakaya Ittoku, Cambridge' },
+      ] },
+    { place: 'yellowstone',
+      route: ['oxford', 'bloomington', 'indianapolis', 'chicago', 'madison', 'stpaul', 'rosebud', 'billings', 'yellowstone', 'denver', 'stlouis', 'oxford'], by: 'road', from: '2025-05-17',
+      log: [
+        { on: '17 May', at: 'Bloomington', say: '西行第一站，回到了去年南行的最后一站。' },
+        { on: '18 May', at: 'Indianapolis → Chicago', say: '陈宇洋再不回我微信我人要到Madison了✊\n好好好Indianapolis开到芝加哥开了四个小时好好好\n好好好陈宇洋十天前就回国了好好好' },
+        { on: '18 May', at: 'Chicago', say: '本人的口吃日益严重，甚至会让朋友联想到陶神。不知道是否该欣慰，本人这辈子第一次和陶神比肩的竟是口吃程度。' },
+        { on: '18 May', at: 'Chicago', say: '吃到蹄花了，想念冬仔三秒钟。' },
+        { on: '19 May', at: 'Chicago', say: '回国了属于是' },
+        { on: '19 May', at: 'Chicago', say: '本人和陈某两个人在海底捞点了二百多刀并且全吃完了。。牛逼\n别吃了好吗孩子回家吧好吗\n四盘肉一盘牛肚黄喉鸭肠拼盘一盘虾滑一盘海鲜拼盘一份小酥肉一份贡菜一份油条一份冻豆腐一份蛋饺，我们全吃完了。。\n甚至又吃了一个冰淇淋。\n李长歌你有点太能吃了李长歌' },
+        { on: '20 May', at: 'Art Institute of Chicago', say: 'Frida这个厅的打光让人绝望\n嘉庆的审美也让人绝望' },
+        { on: '20 May', at: 'Madison', say: '吃崔崔推荐的餐厅\n好吃爱吃' },
+        { on: '21 May', at: 'St. Paul', say: '已经到圣保罗了才发现带了相机带了云台但没带快拆板\n幸好昨天陈某买了个GoPro' },
+        { on: '21 May', at: 'Master Noodle, St. Paul', say: '好好好\n对焦对哪儿去了小姐姐。。\n我的眼镜再配不好我真的要变瞎子了' },
+        { on: '21 May', at: 'Cathedral of St Paul', say: '买到了很好很好的意大利甜品' },
+        { on: '22 May', at: 'Rosebud', say: '黑云压境' },
+        { on: '23 May', at: 'Billings', say: '年纪大了吃巴西烤肉吃不完一轮' },
+        { on: '24 May', at: 'Yellowstone', say: '刚去old faithful就碰上喷发了，非常幸运。。\n取景器里的世界真的很漂亮' },
+        { on: '24 May', at: 'Yellowstone', say: '上次搭帐篷还是和关关\n陈某太过羸弱插不动地钉，旁边营区的哥们儿看不下去了给了块大石头' },
+        { on: '25 May', at: 'Yellowstone', say: '是桥梁，而不是目的。' },
+        { on: '25 May', at: 'Mammoth Hot Springs', say: '陈某要去看mammoth spring, 而本人因为下午爬了lower falls已经被吓死所以拒绝再爬山，于是陈某独自前往，但是陈某不会看地图，步行一个半小时途径三个停车场后又无奈原路返回，找到本人开始痛哭流涕。\n本人：为什么有人下了离线地图但不会看？' },
+        { on: '26 May', at: 'On the road', say: 'Midwest真是十年如一日得荒凉……' },
+        { on: '26 May', at: 'Tasty Pot, Denver', say: '本人今天一定要去美甲……' },
+        { on: '26 May', at: 'Denver', say: '突然意识到过去两年真的是除德州缅因以外的地方都去过了\n等什么时候能离开这里了我就去记录战争\n虽然一直没放假但是也一直在路上……真奇怪' },
+      ],
+      photos: [
+        { src: 'gallery/travels/2025-west-old-faithful-sm.jpg', lg: 'gallery/marginalia/2025/2025-05-29_1732.mp4', cap: 'Old Faithful', at: 'Yellowstone' },
       ] },
     { place: 'kona',
       route: ['cvg', 'kona', 'hilo', 'cvg'], by: ['air', 'road', 'air'], from: '2026-06-16', to: '2026-06-22' },
@@ -395,11 +432,22 @@
     paper.append(el('p', 'tv-when', t.km ? `${km(t.km)} km` : ''));
     if (t.note) paper.append(el('p', 'tv-say', t.note));
 
+    if (t.log) {
+      const log = el('ol', 'tv-log');
+      log.tabIndex = 0;                                                // it scrolls
+      t.log.forEach((g) => {
+        const it = el('li');
+        it.append(el('span', 'tv-log-at', [g.on, g.at].filter(Boolean).join(' · ')), el('p', 'tv-log-say', g.say));
+        log.append(it);
+      });
+      paper.append(log);
+    }
+
     const stamps = el('div', 'tv-stamps');
     stamps.dataset.credit = 'Photo: Annemi Li';
     const photos = t.photos || [];
     photos.forEach((ph, i) => {
-      const fig = el('figure', 'tv-stamp' + (ph.tall ? ' is-tall' : ''));
+      const fig = el('figure', 'tv-stamp' + (ph.tall ? ' is-tall' : '') + (/\.mp4$/i.test(ph.lg || '') ? ' is-video' : ''));
       fig.dataset.location = ph.at || t.main.name;
       if (ph.by) fig.dataset.credit = `Photo: ${ph.by}`;
       const d = parse(t.from);

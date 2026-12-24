@@ -163,6 +163,7 @@ html:not(.js) .bz-filter { display: none; }
 .bz-said > * + figure, .bz-said > * + .fig-row { margin-top: 0.9rem; }
 .bz-said figure a { display: block; cursor: zoom-in; }
 .bz-said figure img { display: block; max-width: 100%; max-height: 22rem; border: 2px solid var(--black); }
+.bz-said figure video { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 26rem; border: 2px solid var(--black); background: #0E0E10; }
 .long-strip { max-height: 26rem; overflow-y: auto; border: 2px solid var(--black); }
 .long-strip:focus-visible { outline: 3px solid var(--hot); outline-offset: 2px; }
 .bz-said figure .long-strip img, .post-body figure .long-strip img { width: 100%; max-height: none; border: 0; }
@@ -240,6 +241,7 @@ html:not(.js) .bz-filter { display: none; }
 .post-body figure { margin: 2.2em calc(clamp(0rem, 4vw, 2.6rem) * -1); }
 .post-body figure a { display: block; cursor: zoom-in; background: none; }
 .post-body figure img { display: block; max-width: 100%; max-height: 82vh; width: auto; height: auto; margin-inline: auto; border: 2px solid var(--ink); }
+.post-body figure video { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 82vh; border: 2px solid var(--ink); background: #0E0E10; }
 .post-body p img { max-width: 100%; height: auto; vertical-align: middle; }
 .post-body figcaption { font-family: var(--label), var(--serif); font-size: 0.74rem; line-height: 1.7; color: var(--graphite); margin-top: 0.7rem; text-align: center; }
 .fig-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 1rem; margin: 2.2em calc(clamp(0rem, 4vw, 2.6rem) * -1); }
