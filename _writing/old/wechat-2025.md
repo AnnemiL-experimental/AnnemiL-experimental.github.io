@@ -10,7 +10,8 @@ source: WeChat Moments
 
 感觉这会儿积雪起码有四十公分厚
 
-朋友：大城市铁岭。我：没平壤大
+朋友：大城市铁岭
+我：没平壤大
 
 想把自己埋在这里……
 
@@ -60,7 +61,7 @@ source: WeChat Moments
 
 ## 2025-01-23 22:18 {随笔}
 
-但是这部里面四个性场景都极其让人不适，性在这里完全成了痛苦的表现形式，尤其是Harrison强奸László的片段，他趁他醉得不省人事，一边说着“You are beautiful. You are educated. You are the lady of night. You are the lady of night”一边插入他的身体，看得我恶心，惊恐发作，呕吐失禁。
+但是《The Brutalist》这部里面四个性场景都极其让人不适，性在这里完全成了痛苦的表现形式，尤其是Harrison强奸László的片段，他趁他醉得不省人事，一边说着“You are beautiful. You are educated. You are the lady of night. You are the lady of night”一边插入他的身体，看得我恶心，惊恐发作，呕吐失禁。
 
 ## 2025-01-25 16:12
 
@@ -88,6 +89,8 @@ human physiology的教授是位老中女士，长相非常像我姥姥，姥姥�
 
 ![SMBC 漫画，悖悖论译：老人收到逝者生前安排好的包裹，里面是一盒糖果。我们之于彼此，本就是一些知觉。只要我还能微微触动你的感官，我就只是离开了我自己，而未曾离开你。但是下个月的那个包裹，我还会继续努力的](/gallery/marginalia/2025/2025-01-29_1314_long.jpg)
 
+一个月接着一个月，时间和我的悲伤都在不停止地流淌。
+
 ## 2025-01-29 17:49
 
 上实验的时候满脑子都是把这个锁撬了爬出去看看
@@ -102,7 +105,8 @@ human physiology的教授是位老中女士，长相非常像我姥姥，姥姥�
 
 同理其实没有被插入过的女的也没法和被插入过的女的感同身受……
 
-朋友：那四爱男算什么。我：其实这里插入并不是单纯指代physically插入，而是作为被凝视的对象被插入...四爱男如果是pay for others to fuck him的也是共情不了的
+朋友：那四爱男算什么
+我：其实这里插入并不是单纯指代physically插入，而是作为被凝视的对象被插入...四爱男如果是pay for others to fuck him的也是共情不了的
 
 想到babygirl里结尾的时候妮可基德曼说If I wanna be humiliated I would pay someone to do it
 
@@ -119,4 +123,5 @@ human physiology的教授是位老中女士，长相非常像我姥姥，姥姥�
 突发奇想想去moma看梵高，买了明天一大早的机票，联系了很久没联系的朋友，朋友果断地答应接待我，发给我list让我选去吃什么。
 好幸福，好自由，好像有点儿回到以前了。以前我就是很自由的人。
 
-朋友：现在也是。我：嗯嗯，现在也是
+朋友：现在也是
+我：嗯嗯，现在也是
