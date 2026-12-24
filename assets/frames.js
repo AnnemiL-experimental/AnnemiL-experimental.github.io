@@ -413,7 +413,13 @@
     const pad = (v) => String(v).padStart(2, '0');
     const isVideo = (a) => /\.(mp4|m4v)$/i.test(a.pathname);
 
+    img.addEventListener('load', () => {
+      stage.classList.toggle('is-long', !img.hidden && img.naturalHeight > img.naturalWidth * 2.4);
+      stage.scrollTop = 0;
+    });
+
     function show(i) {
+      stage.classList.remove('is-long');
       idx = (i + set.length) % set.length;
       const a = set[idx], fig = a.closest('figure'), thumb = a.querySelector('img');
       const d = (fig && fig.dataset) || {};
