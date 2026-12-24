@@ -144,10 +144,10 @@
     ['#C8410B', '#FF9A2E'], ['#5B34C9', '#B58CFF'], ['#0B7F56', '#3DDC97'],
   ];
   const BY = {
-    air:  'By air · 航空',
-    rail: 'By rail · 铁路',
-    road: 'By road · 公路',
-    sea:  'By sea · 海运',
+    air:  'By air',
+    rail: 'By rail',
+    road: 'By road',
+    sea:  'By sea',
   };
 
   // ─── Small helpers ───
@@ -360,7 +360,7 @@
 
     const top = el('p', 'tv-top');
     const modes = [...new Set(t.by)];
-    top.append(el('span', 'tv-no', `No. ${String(t.no).padStart(3, '0')}`), el('span', 'tv-by', modes.length ? `By ${modes.join(' & ')} · ${modes.map((m) => BY[m].split(' · ')[1]).join(' / ')}` : ''));
+    top.append(el('span', 'tv-no', `No. ${String(t.no).padStart(3, '0')}`), el('span', 'tv-by', modes.length ? `By ${modes.join(' & ')}` : ''));
     paper.append(top);
 
     paper.append(el('h2', 'tv-title', roughly(t) || placeName(t.main)));
@@ -393,7 +393,7 @@
     stamps.append(mark);
     paper.append(stamps);
 
-    const show = el('button', 'tv-show', '在地图上看 · Show on map');
+    const show = el('button', 'tv-show', 'Show on map');
     show.type = 'button';
     show.dataset.trip = t.id;
     show.setAttribute('aria-pressed', 'false');
@@ -576,7 +576,7 @@
       });
       readout.append(row);
     } else {
-      readout.append(el('span', 'tv-read-sub', 'Pick a place on the map, or an envelope · 点地图上的城市，或点一封信'));
+      readout.append(el('span', 'tv-read-sub', 'Pick a place on the map, or an envelope'));
     }
   }
   function select(next, opts) {
