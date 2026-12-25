@@ -1,0 +1,24 @@
+/* 画杯子: a stack of paper cups on a shiny counter; each drawing opens the post it belongs to. */
+body { background: #E9C46A; color: #2B1A0D; font: 400 1.06rem/1.9 'Noto Sans SC', 'PingFang SC', sans-serif; }
+.hero { position: relative; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 1rem; padding: 5rem clamp(1.2rem, 5vw, 5rem) 0; background: linear-gradient(#E9C46A 0 84%, #3A2413 84%); overflow: hidden; }
+.say { padding-bottom: 27svh; } .hero h1 { font: 400 clamp(6rem, 17vw, 16rem)/.9 'Long Cang', cursive; -webkit-text-stroke: .022em #2B1A0D; white-space: nowrap; margin-left: -.05em; }
+.epi { margin: 2.4rem 0 0 .4rem; } .epi p { font-size: 1.5rem; font-weight: 700; }
+.stacked { --w: min(8.4vw, 15svh); position: relative; z-index: 1; height: calc(100svh - 5rem); display: flex; flex-direction: column; justify-content: end; }
+.pyr { display: grid; justify-items: center; } .stacked .pyr:first-child { margin-bottom: calc(16svh - 1.1rem); }
+.tier { display: flex; margin-bottom: calc(var(--w) * -.045); position: relative; } .tier > * { width: var(--w); display: block; } .cup { display: block; width: 100%; overflow: visible; }
+.pyr a { transition: transform .2s; transform-origin: 50% 100%; } .pyr a:hover, .pyr a:focus-visible { transform: translateY(-7px) rotate(-4deg); z-index: 2; }
+.mirror { position: absolute; left: 0; right: 0; top: calc(100% - 16svh + 1rem); transform: scaleY(1); opacity: .3; pointer-events: none; } .mirror .cup { transform: scaleY(-1); } .mirror .tier { margin: 0 0 calc(var(--w) * -.045); }
+.posts { max-width: 66rem; margin: 0 auto; padding: 7rem 1.4rem 5rem; }
+.mon { font: 800 2.4rem/1 var(--ui); letter-spacing: -.04em; margin: 6rem 0 3rem; } .mon:first-child { margin-top: 0; }
+.post { display: grid; grid-template-columns: 15rem minmax(0, 36rem); gap: 0 3.4rem; margin-bottom: 4.4rem; align-items: start; } .text { grid-column: 2; }
+.has .mug { grid-column: 1; grid-row: 1; margin-top: -.6rem; rotate: -3deg; } .has.flip .mug { rotate: 4deg; }
+.said img { border: 7px solid #FFFDF8; } .fig-row img { border-width: 4px; }
+.yours { background: #3A2413; padding: 5rem 1.2rem 4.4rem; display: grid; justify-items: center; gap: 1.8rem; }
+.blank { position: relative; width: min(24rem, 80vw); } .blank canvas { position: absolute; left: 17%; top: 13%; width: 66%; height: 68%; touch-action: none; cursor: crosshair; }
+.pens { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; } .pens button { width: 44px; height: 44px; border-radius: 50%; border: 3px solid #FFFDF8; background: var(--c); cursor: pointer; } .pens [aria-pressed=true] { outline: 3px solid #E9C46A; outline-offset: 3px; } .pens .new { width: auto; border-radius: 22px; padding: 0 1.1rem; background: #FFFDF8; color: #2B1A0D; font: 600 1rem/1 var(--ui); }
+.yours :focus-visible { color: #FFFDF8; }
+.turn { background: #3A2413; color: #F6E3B0; border-top: 1px solid #6B4A2C; }
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; padding-top: 4.6rem; align-content: space-between; } .say { padding: 0; } .hero h1 { font-size: 31vw; } .epi { margin-top: 1rem; } .stacked { --w: min(17.6vw, 11svh); height: auto; margin-top: 2rem; align-items: center; } .mirror { width: 100%; }
+  .post { grid-template-columns: 1fr; } .text { grid-column: 1; } .has .mug { width: 8.6rem; margin: 0 0 1.1rem; grid-row: auto; }
+}

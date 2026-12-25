@@ -1,0 +1,25 @@
+/* 忘记了怎么走: scratch paper, a pencil maze, a ruler for the stack. Everything sits on the 28px grid. */
+body { --u: 28px; color: #30373D; font: 400 1.05rem/28px 'STIX Two Text', 'Noto Serif SC', 'Songti SC', serif; background: linear-gradient(#CBDDE4 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, #CBDDE4 1px, #F8F9F5 1px) 0 0 / 28px 28px; }
+.bar { height: 56px; padding: 18px 1.4rem 0; }
+.hero { position: relative; height: calc(round(down, 100svh, 56px) + 2px); display: grid; place-items: center; }
+.maze { position: absolute; left: 0; top: 0; }
+.hole { position: relative; padding: 1rem clamp(1rem, 4vw, 3.5rem); }
+.hole h1 { font: 400 clamp(5rem, 14vw, 12.5rem)/.92 'Liu Jian Mao Cao', 'Kaiti SC', cursive; color: #4A525A; white-space: nowrap; text-align: center; }
+.epi { max-width: 840px; margin: 112px auto 0; padding: 0 1.4rem 0 28px; } .epi p { font-size: 1.6rem; line-height: 56px; }
+.epi a { display: inline-block; line-height: 28px; }
+.posts { max-width: 840px; margin: 84px auto 112px; padding: 0 1.4rem 0 28px; }
+.mon { font: 400 4.6rem/112px 'Liu Jian Mao Cao', cursive; color: #4A525A; margin: 84px 0 28px; width: fit-content; background: linear-gradient(#F3B3BE, #F3B3BE) 0 78px / 100% 14px no-repeat; }
+.post { margin-bottom: 84px; max-width: 658px; }
+.post:nth-of-type(4n+2) { margin-left: 56px; } .post:nth-of-type(4n) { margin-left: 112px; }
+.post .meta { line-height: 28px; color: #5B646D; }
+.said > * + * { margin-top: 28px; } .said > .gap { margin-top: 56px; }
+.said img { max-height: 504px; border: 1px solid #30373D; } .long-strip { border: 1px solid #30373D; } .long-strip img { border: 0; }
+.essay { margin-left: 0 !important; max-width: none; outline: 2px solid #30373D; outline-offset: 0; background: rgba(255, 255, 255, .82); padding: 56px clamp(1.4rem, 8vw, 84px); }
+.ttl { font: 600 1.6rem/56px 'Noto Serif SC', serif; } .essay .said { margin-top: 28px; }
+.ruler { position: fixed; z-index: 5; right: 0; top: 50%; translate: 0 -50%; height: min(76svh, 660px); aspect-ratio: 56 / 660; background: #F2D58A; border: 1px solid #30373D; border-right: 0; font-family: var(--ui); }
+.ruler svg { display: block; width: 100%; height: 100%; }
+/* the pile of scratch paper reaches 7 cm by the last page */
+.stack { --t: 0; opacity: calc(var(--t) * 200); position: absolute; right: 100%; top: 1.51%; width: clamp(18px, 6vw, 96px); height: calc(84.85% * var(--t)); background: repeating-linear-gradient(#fff 0 2px, #9FB0B8 2px 3px); border-block: 1px solid #30373D; border-left: 1px solid #30373D; }
+.turn { background: #F8F9F5; border-top: 2px solid #30373D; }
+@media (max-width: 1080px) { .posts, .epi { margin-left: 0; margin-right: 70px; } .stack { width: 14px; } }
+@media (max-width: 800px) { .ruler { width: 26px; aspect-ratio: auto; } .ruler svg { width: 56px; } .stack { width: 9px; } .posts, .epi { margin-right: 32px; padding-inline: 14px 12px; } .post:nth-of-type(n) { margin-left: 0; } .epi p { font-size: 1.3rem; line-height: 42px; } .essay { padding: 28px 18px; } }

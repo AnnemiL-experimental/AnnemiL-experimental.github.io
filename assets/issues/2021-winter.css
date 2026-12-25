@@ -1,0 +1,30 @@
+/* 一篮茶叶: everything through the blue-grey glass of the ward window, except the tea */
+body { background: #A9BAC0; color: #14242A; font: 400 1.05rem/2.05 'Noto Serif SC', 'Songti SC', serif; }
+:lang(zh-Hant) { font-family: 'Noto Serif TC', 'Songti TC', serif; }
+.pane { position: fixed; inset: 0; z-index: 0; background:
+  repeating-linear-gradient(45deg, rgba(38, 62, 72, .13) 0 1px, transparent 1px 13px), repeating-linear-gradient(-45deg, rgba(38, 62, 72, .13) 0 1px, transparent 1px 13px),
+  linear-gradient(112deg, #9DB0B7, #C3D1D4 34%, #A9BAC0 36% 61%, #BCCBCF 78%, #98ACB4); }
+main { position: relative; z-index: 1; }
+.hero { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(14rem, 1fr); align-items: center; gap: 2rem clamp(2rem, 6vw, 6rem); padding: 5rem clamp(1.2rem, 7vw, 7rem) 3rem; }
+.parcel { position: relative; width: min(100%, 92svh); justify-self: center; padding-bottom: 3.5rem; }
+.basket { display: block; width: 100%; }
+.slip { position: absolute; right: -4%; bottom: 0; width: 56%; background: #fff; color: #1D3A78; border: 1px solid #1D3A78; rotate: -4deg; }
+.slip p { display: grid; grid-template-columns: 4.2em 1fr; align-items: center; min-height: 4.2rem; } .slip p + p { border-top: 1px solid #1D3A78; min-height: 5.4rem; }
+.slip span { font: 400 .9rem/1 var(--ui), 'PingFang SC', sans-serif; padding-left: 1rem; }
+.slip strong { font: 400 clamp(2.1rem, 4.2vw, 3.6rem)/1.15 'Zhi Mang Xing', 'Kaiti SC', cursive; border-left: 1px solid #1D3A78; padding: .25rem .5rem .1rem 1rem; white-space: nowrap; } .slip i { border-left: 1px solid #1D3A78; align-self: stretch; }
+.epi p { font-size: clamp(1.5rem, 2.6vw, 2.2rem); line-height: 1.8; margin-bottom: 1rem; }
+.posts { max-width: 60rem; margin: 0 auto; padding: 5rem 1.4rem 2rem; }
+.post { margin-bottom: 6.5rem; position: relative; }
+.crumbs { display: block; width: 130px; margin: 0 0 .5rem -6px; }
+.post .meta { margin-bottom: .4rem; color: #22363D; }
+.short .said { font-size: clamp(1.25rem, 2.3vw, 1.75rem); line-height: 1.85; }
+.long .said { max-width: 38rem; font-size: 1.12rem; }
+.post:nth-child(3n+2):not(.essay) { margin-left: clamp(0rem, 14vw, 13rem); }
+.post:nth-child(3n):not(.essay) { margin-left: clamp(0rem, 6vw, 5rem); }
+.essay { background: #F6F8F6; padding: clamp(1.6rem, 6vw, 5rem) clamp(1.3rem, 8vw, 8rem); }
+.ttl { font-weight: 600; font-size: clamp(1.4rem, 2.8vw, 2.1rem); line-height: 1.5; margin-bottom: .7rem; font-family: 'Noto Serif TC', 'Noto Serif SC', serif; text-wrap: balance; }
+.essay .said { margin-top: 2.2rem; } .essay .said > * + * { margin-top: 1.3em; } blockquote p + p { margin-top: 1.1em; }
+.essay strong { font-weight: 600; }
+.last { display: grid; justify-items: center; padding: 1rem 0 7rem; } .tart { width: min(300px, 62vw); }
+.turn { background: #14242A; color: #E4ECEE; }
+@media (max-width: 800px) { .hero { grid-template-columns: 1fr; align-content: center; } .slip { right: 0; width: 66%; } .slip p { min-height: 3.2rem; } .slip p + p { min-height: 3.8rem; } .post { margin-bottom: 4.5rem; } .essay { margin-inline: -1.4rem; } }

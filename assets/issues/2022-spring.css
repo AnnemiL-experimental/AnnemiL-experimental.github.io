@@ -1,0 +1,27 @@
+/* 国际小狗日: Li 42 at the top, her paw prints down the page, a yogurt lid at the bottom. */
+body { background: #BFE0EE; color: #3E2210; font: 400 1.06rem/1.95 'Noto Sans SC', 'PingFang SC', sans-serif; }
+.hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; }
+.hero h1 { position: absolute; left: clamp(1.2rem, 5vw, 5rem); bottom: 5svh; font: 400 clamp(5rem, 17.5vw, 17rem)/.98 'ZCOOL QingKe HuangYou', sans-serif; color: #5A3217; } .hero h1 span { display: block; }
+.dog { position: relative; aspect-ratio: 67 / 93; cursor: pointer; } .dog .body { position: relative; display: block; height: 100%; width: 100%; }
+.hero .dog { position: absolute; height: 92svh; right: 21vw; bottom: -1svh; }
+.tail { position: absolute; left: 87%; top: 56%; width: 60%; aspect-ratio: 4 / 3; transform-origin: 7.5% 56.6%; animation: wag .62s ease-in-out infinite alternate; } .tail img { position: absolute; inset: 0; width: 100%; } .tail img + img { opacity: 0; }
+@keyframes wag { from { transform: rotate(-34deg); } to { transform: rotate(10deg); } }
+@keyframes prop { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+.spin .tail { animation: prop .5s linear infinite; } .spin .tail img { transform-origin: 7.5% 56.6%; opacity: .55; } .spin .tail img:first-child { opacity: 1; } .spin .tail img:nth-child(2) { transform: rotate(-24deg); } .spin .tail img:nth-child(3) { transform: rotate(-48deg); opacity: .28; }
+.walk { position: relative; overflow-x: clip; padding: 7rem clamp(1.2rem, 5vw, 5rem) 6rem; }
+.prints { position: absolute; inset: 0 2vw 0 auto; width: calc(93vw - 44rem - clamp(1.2rem, 5vw, 5rem)); min-width: 200px; }
+.prints i { position: absolute; width: 54px; margin: -27px; opacity: 0; scale: .6; transition: opacity .25s, scale .25s; } .prints i.on { opacity: 1; scale: 1; } .prints path, .prints ellipse { fill: #5A3217; }
+.epi { max-width: 42rem; margin-bottom: 8rem; } .epi p { font: 400 clamp(2rem, 3.7vw, 3.2rem)/1.4 'ZCOOL QingKe HuangYou', sans-serif; margin-bottom: 1rem; }
+.posts { max-width: 40rem; }
+.mon { font: 800 2.4rem/1 var(--ui); letter-spacing: -.04em; margin: 7rem 0 3.4rem; } .mon:first-child { margin-top: 0; }
+.post { margin-bottom: 4.2rem; } .post .meta { margin-bottom: .4rem; }
+.short .said { font-size: 1.5rem; font-weight: 700; line-height: 1.6; }
+.story { background: #E9A64C; padding: clamp(1.4rem, 4vw, 3.4rem); margin-inline: calc(clamp(1.2rem, 4vw, 3.4rem) * -1); margin-block: 6rem; }
+.home { display: flex; justify-content: center; align-items: end; gap: 0; height: min(78svh, 42rem); overflow: hidden; } .home .dog { height: 92%; margin-bottom: -1.2rem; margin-right: 14vw; } .home .lid { width: clamp(110px, 17vw, 230px); margin: 0 -1.5rem 1.2rem 0; rotate: -14deg; position: relative; z-index: 1; }
+.turn { background: #5A3217; color: #EAF6FB; }
+@media (max-width: 800px) {
+  .hero { min-height: 0; } .hero h1 { font-size: 27vw; bottom: auto; top: 4.6rem; } .hero .dog { height: min(46svh, 98vw); right: 24vw; }
+  .walk { padding: 4rem 4.4rem 4rem 1.2rem; } .prints { width: 2.6rem; min-width: 0; right: .7rem; } .prints i { width: 25px; margin: -12px; }
+  .epi { margin-bottom: 5rem; } .story { margin-left: -1.2rem; margin-right: 0; } .short .said { font-size: 1.3rem; }
+  .home { height: 22rem; justify-content: start; padding-left: 1rem; } .home .dog { height: 86%; }
+}

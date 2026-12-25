@@ -1,0 +1,21 @@
+/* 下雨了，该跳tango了: wet asphalt; every post is a puddle with a film of colour on its rim. */
+body { background: #23282D; color: #F0F3F5; font: 400 1.06rem/2 'Noto Serif SC', 'Noto Serif TC', 'Songti SC', serif; }
+body::before { content: ''; position: fixed; inset: 0; z-index: -2; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .75 0 0 0 0 .8 0 0 0 0 .85 1.5 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23a)' opacity='.5'/%3E%3C/svg%3E"), linear-gradient(#2A3036, #20252A); }
+.rain { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; }
+.hero { position: relative; height: 100svh; overflow: hidden; }
+.dance { position: absolute; right: -9vw; top: 0; height: 140svh; aspect-ratio: 4 / 5; }
+.hero h1 { position: absolute; z-index: 1; left: clamp(1.2rem, 5vw, 5rem); bottom: 7svh; font: 900 clamp(3rem, min(9vw, 17svh), 9.4rem)/1.12 'Noto Serif SC', serif; letter-spacing: -.02em; } h1 i { font: italic 900 1.12em/1 'Playfair Display', serif; color: #FF3A4C; margin: 0 .06em; letter-spacing: -.02em; }
+.epi { max-width: 58rem; margin: 0 clamp(1.2rem, 5vw, 5rem); padding: 9rem 0 8rem; font: 400 clamp(1.4rem, 2.5vw, 2.1rem)/1.95 'Noto Serif TC', 'Songti TC', serif; } .epi::before { content: ''; display: block; height: 18px; width: 15rem; margin-bottom: 2.2rem; background: linear-gradient(#FF5C6C 0 3px, #FFB45C 3px 6px, #F5EE7A 6px 9px, #67E0B0 9px 12px, #6CB6FF 12px 15px, #B48CFF 15px); border-radius: 100% 100% 0 0 / 18px 18px 0 0; } .epi a { display: block; margin-top: 1.4rem; }
+.posts { padding: 0 clamp(.7rem, 5vw, 5rem) 4rem; overflow-x: clip; }
+.post { position: relative; width: fit-content; max-width: 43rem; margin-bottom: 5.6rem; }
+.s1 { margin-left: auto; } .s2 { margin-left: 14%; } .s3 { margin-left: auto; margin-right: 8%; }
+/* the film of oil on the water */
+.puddle { position: relative; border-radius: var(--r); padding: 2.2rem 3rem 2.6rem; background: linear-gradient(160deg, #3B4853, #161B20 58%, #2A343D); }
+.puddle::before { content: ''; position: absolute; z-index: -1; inset: -2px -9px -8px -3px; border-radius: var(--r); background: linear-gradient(115deg, #FF7A86, #FFC27A 14%, #F1EB8D 24%, #7FE0BC 36%, #7DBBF7 50%, #B79AF7 63%, #57646F 76%, #FF7A86); }
+.post .meta { color: #C3CFD8; margin-bottom: .3rem; }
+.short .said { font-size: 1.45rem; font-weight: 500; line-height: 1.75; }
+.swish { position: absolute; z-index: -1; width: min(26rem, 40vw); top: 30%; left: 100%; margin-left: 1rem; scale: var(--f) 1; } .s1 .swish, .s3 .swish { left: auto; right: 100%; margin: 0 1rem 0 0; }
+.swish path { stroke-dasharray: 1; stroke-dashoffset: 1; } .swish.cut path { stroke-dashoffset: 0; transition: stroke-dashoffset 1.3s cubic-bezier(.3, .1, .2, 1); } .swish.cut path + path { transition-delay: .12s; }
+.tango { width: 100%; max-width: none; text-align: center; margin: 11rem 0; } .tango .said { font: 900 clamp(2.2rem, 7.6vw, 7rem)/1.3 'Noto Serif SC', serif; }
+.turn { background: #E3192F; } .turn b { font-weight: 900; }
+@media (max-width: 800px) { .dance { height: auto; width: 128vw; right: -32vw; } .hero { height: auto; padding-bottom: 2rem; } .hero h1 { position: relative; left: 1.2rem; bottom: 0; margin-top: 104vw; font-size: 17vw; } .epi { padding: 5rem 0; } .post { max-width: 100%; margin-inline: 0; margin-bottom: 3.4rem; } .s1, .s3 { margin-left: auto; } .puddle { padding: 1.8rem 1.6rem 2rem; } .swish { display: none; } .short + .post .swish { display: none; } }

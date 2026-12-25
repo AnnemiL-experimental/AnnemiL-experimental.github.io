@@ -1,0 +1,28 @@
+/* 第一日: the bouquet burnt for her, and days counted again from her first birthday gone */
+body { background: #0C0D0F; color: #ECE9E0; font: 300 1.05rem/2 'Noto Serif SC', 'Songti SC', serif; }
+.hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding: 6rem clamp(1.2rem, 7vw, 7rem) 3.4rem; overflow: hidden; }
+.hero img { position: absolute; right: 0; top: 0; height: 100%; width: 64%; object-fit: cover; object-position: 50% 58%; -webkit-mask: linear-gradient(90deg, transparent, #000 32%), linear-gradient(#000 78%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 32%), linear-gradient(#000 78%, transparent); mask-composite: intersect; }
+.hero h1 { position: relative; font-weight: 200; font-size: clamp(5rem, 14.5vw, 14rem); line-height: 1; color: #F4CF2E; letter-spacing: -.02em; }
+.epi { position: relative; max-width: 24rem; } .epi p { font-size: 1.3rem; line-height: 1.95; margin-bottom: .9rem; }
+.posts { max-width: 68rem; margin: 0 auto; padding: 5rem 1.4rem 6rem; }
+.post { position: relative; display: grid; grid-template-columns: 120px minmax(6rem, 12rem) minmax(0, 1fr); padding-bottom: 4.6rem; }
+.stem { position: relative; }
+.stem::before { content: ''; position: absolute; left: 58.5px; top: 0; bottom: -4.6rem; width: 3px; background: #2B313B; }
+.after .stem::before { background: #5E8A3C; }
+.stem svg { position: relative; display: block; width: 120px; overflow: visible; }
+.day { font-weight: 200; font-size: clamp(3rem, 6.4vw, 5.6rem); line-height: .95; color: #7F8895; font-variant-numeric: tabular-nums; }
+.after .day { color: #F4CF2E; }
+.post .meta { color: #A9B0BB; margin-bottom: .6rem; }
+.said { max-width: 38rem; }
+.first { grid-template-columns: 120px 1fr; padding-block: 5rem 8rem; }
+.first .stem { grid-row: 1 / 3; } .first .stem::before { top: -5rem; bottom: -8rem; background: linear-gradient(#2B313B, #5E8A3C 24rem); }
+.first .day { font-size: clamp(9rem, 30vw, 27rem); line-height: .8; margin-bottom: 3rem; }
+.first .said { font-size: 1.22rem; line-height: 2.1; font-weight: 400; } .first .said > * + * { margin-top: 1.4em; }
+.ttl { font-weight: 600; font-size: 1.5rem; }
+.turn { border-top: 1px solid #2B313B; }
+@media (max-width: 800px) {
+  .hero img { width: 100%; -webkit-mask: linear-gradient(#000 60%, transparent); mask: linear-gradient(#000 60%, transparent); object-position: 60% 40%; }
+  .hero { justify-content: flex-end; gap: 2rem; } .posts { padding-inline: .6rem 1.2rem; }
+  .post { grid-template-columns: 78px minmax(0, 1fr); } .stem { grid-row: 1 / 3; } .stem svg { width: 78px; } .stem::before { left: 37.5px; }
+  .day { font-size: 2.8rem; margin-bottom: .6rem; } .first .day { font-size: 46vw; }
+}

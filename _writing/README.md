@@ -79,3 +79,10 @@ source: Weibo
 - 旧的长文、诗、游记如果值得单独一页，照上面的办法单独放
 - 先放 `_writing/drafts/old/` 里挑，用 `--drafts` 预览；确定公开的再移到 `_writing/old/`
 - 导出的原始文件不要放进会提交的文件夹
+
+## 封面墙
+
+- `/marginalia/` 是封面墙，一季一期；每期在 `/marginalia/2024-spring/` 这样的网址
+- 画它们的是 `_writing/issues/make.py`，样式、脚本和图在 `assets/issues/`；跑 `build.py` 时会一起生成
+- 新内容会自动进到它那一季里。还没画的季，点封面会去那一年的列表
+- 原来的首页在 `/marginalia/all/`

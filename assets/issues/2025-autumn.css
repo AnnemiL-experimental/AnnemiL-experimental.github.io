@@ -1,0 +1,34 @@
+/* 同一个月亮: one moon that stays, leaves going past it, a page that browns like toast */
+html { background: #F5E7CB; }
+body { color: #2A160C; font: 400 1.02rem/1.95 'Noto Serif SC', 'Songti SC', serif; background: linear-gradient(#EFD9B0, #E3B574 26%, #C98645 58%, #74401F 66%, #3A2015 90%, #24130B); }
+.sky { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.moon { position: absolute; right: clamp(-3rem, 5vw, 7rem); top: 50%; width: min(33vw, 62svh); translate: 0 -50%; clip-path: circle(47.4%); filter: sepia(.35) brightness(1.18) contrast(1.04); }
+.fall { position: absolute; inset: 0; width: 100%; height: 100%; }
+main { position: relative; z-index: 1; }
+.hero { min-height: 100svh; padding: 5.5rem clamp(1.2rem, 7vw, 7rem) 3rem; display: flex; flex-direction: row; align-items: center; gap: clamp(1.6rem, 5vw, 5rem); }
+.hero h1 { writing-mode: vertical-rl; font-weight: 900; font-size: min(15.2svh, 9rem); line-height: 1.05; letter-spacing: 0; color: #6A1F12; flex: none; }
+.epi { max-width: 22rem; align-self: end; } .epi p { font-size: 1.12rem; line-height: 2; margin-bottom: .8rem; }
+.jump { padding: 0 clamp(1.2rem, 7vw, 7rem) 2rem; display: flex; gap: 1.6rem; font: 600 1rem/1 var(--ui); }
+.posts { padding: 0 clamp(1rem, 7vw, 7rem); }
+.rail { position: relative; margin: 6rem calc(clamp(1rem, 7vw, 7rem) * -1) 3rem; scroll-margin-top: 4rem; }
+.rail svg, .ground > svg { overflow: visible; }
+.rail svg { display: block; width: 100%; height: 84px; }
+.rail h2 { position: absolute; left: clamp(1rem, 7vw, 7rem); top: 50%; translate: 0 -50%; font: 800 1.25rem/1 var(--ui); background: #F5E7CB; color: #2A160C; padding: .5rem .8rem; }
+.post { width: min(38rem, 100%); background: var(--bg); padding: 1.5rem 1.7rem 1.2rem; margin-bottom: 1.5rem; }
+.post:nth-of-type(3n+2) { margin-left: clamp(0rem, 5vw, 5rem); } .post:nth-of-type(5n) { margin-left: clamp(0rem, 2.5vw, 2.5rem); }
+.post.dark { color: #F6E8CF; }
+.post .meta { margin-top: 1rem; }
+/* anything about the moon is lit by it */
+.post.moonlit { background: #EDE8DC; color: #231A14; box-shadow: 0 0 70px 10px rgba(240, 232, 212, .55); }
+.post:target { outline: 4px solid #B4301F; }
+.ground { position: relative; margin-top: 8rem; }
+.ground > svg { display: block; width: 100%; height: 300px; }
+.slow { display: flex; align-items: center; gap: 1.4rem; width: fit-content; margin: 0 clamp(1.2rem, 7vw, 7rem) -30px; color: #F6E8CF; text-decoration: none; position: relative; z-index: 0; }
+.slow svg { width: 92px; rotate: 8deg; } .slow:hover span { text-decoration: underline; text-underline-offset: 5px; }
+.turn { background: #24130B; color: #F6E8CF; }
+.bar { transition: color .4s; } .darkpage .bar { color: #F6E8CF; }
+@media (max-width: 800px) {
+  .moon { width: 46vw; right: -7vw; top: 22svh; }
+  .hero { align-items: end; } .hero h1 { font-size: 13svh; } .epi p { font-size: 1.1rem; }
+  .post:nth-of-type(n) { margin-left: 0; }
+}

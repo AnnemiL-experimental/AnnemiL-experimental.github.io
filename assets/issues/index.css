@@ -1,0 +1,48 @@
+/* the wall: every issue face out */
+body { background: #DADDE2; color: #17181B; font: 400 1rem/1.6 var(--ui); padding: 0 clamp(1.2rem, 5vw, 5rem) 5rem; }
+.top { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0 2rem; padding: 2.2rem 0 1rem; }
+.top h1 { grid-column: 1 / -1; font-weight: 800; font-size: clamp(3.6rem, 17.4vw, 17rem); line-height: .86; letter-spacing: -.065em; margin-left: -.05em; }
+.word { margin-top: 2.6rem; font: 400 clamp(1.15rem, 2.1vw, 1.75rem)/1.9 'Noto Serif SC', 'Songti SC', serif; } .word span { display: block; }
+.shelf { display: grid; grid-template-columns: 5.5rem 1fr; padding-top: 2.6rem; }
+.shelf h2 { font-weight: 800; font-size: 1.5rem; letter-spacing: -.03em; line-height: 1; }
+.shelf ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem clamp(1rem, 2.4vw, 2.4rem); }
+.slot small { display: block; margin-top: .45rem; font-size: .8rem; color: #4C5058; }
+.cover { container-type: inline-size; position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: var(--bg); color: var(--ink); text-decoration: none; box-shadow: 0 1px 2px rgba(23, 24, 27, .35), 0 10px 18px -8px rgba(23, 24, 27, .45); transition: transform .25s, box-shadow .25s; }
+a.cover:hover, a.cover:focus-visible { transform: translateY(-8px) rotate(-.7deg); box-shadow: 0 2px 3px rgba(23, 24, 27, .3), 0 24px 26px -12px rgba(23, 24, 27, .5); }
+.cover > * { position: absolute; }
+.c-mast { z-index: 3; left: 5cqw; top: 4cqw; font-weight: 800; font-size: 13cqw; line-height: 1; letter-spacing: -.05em; }
+.c-date { z-index: 3; left: 5.6cqw; top: 18.5cqw; font-size: max(10px, 4.6cqw); line-height: 1; }
+.c-n { z-index: 3; left: 5.6cqw; bottom: 4.6cqw; font-size: max(10px, 4.6cqw); line-height: 1; }
+.cover b { z-index: 2; font-family: 'Noto Serif SC', 'Songti SC', serif; font-weight: 900; line-height: 1.12; }
+.c-type { font-size: max(12cqw, min(19cqw, 88cqw / var(--l))); }
+.c-type::before { content: ''; position: absolute; z-index: -1; background: var(--acc); }
+.c-type.p0 { writing-mode: vertical-rl; right: 8cqw; top: 30cqw; max-height: 97cqw; } .c-type.p0::before { width: 2.4cqw; top: 0; bottom: -100cqw; right: -3.6cqw; }
+.c-type.p1 { left: 5.6cqw; right: 5.6cqw; bottom: 17cqw; } .c-type.p1::before { height: 2.4cqw; left: 0; width: 30cqw; top: -7cqw; }
+.c-type.p2 { left: 5.6cqw; right: 5.6cqw; top: 46cqw; } .c-type.p2::before { height: 2.4cqw; left: -6cqw; right: -6cqw; bottom: -7cqw; }
+.c-bag { inset: 0; background: linear-gradient(130deg, #E7EDEC, #C3CECF 45%, #E1E8E8 60%, #BFCACC); }
+.c-bag svg { position: absolute; left: 32%; top: 9%; height: 104%; rotate: 13deg; }
+.c-2023-spring::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(118deg, transparent 20%, rgba(255, 255, 255, .6) 27%, transparent 36% 58%, rgba(255, 255, 255, .45) 66%, transparent 74%); }
+.cover .c-hand { left: 7cqw; bottom: 19cqw; font: 400 20cqw/1 'Long Cang', cursive; background: #fff; padding: 3cqw 4cqw 2cqw; rotate: -7deg; }
+.c-2025-autumn img { width: 62%; left: 26%; top: 20%; clip-path: circle(47.4%); filter: sepia(.35) brightness(1.3); }
+.c-2025-autumn svg { inset: 0; width: 100%; height: 100%; }
+.c-2025-autumn .c-n { background: #3A2015; padding: 1cqw 1.6cqw; left: 4cqw; }
+.cover .c-vert { writing-mode: vertical-rl; left: 6cqw; top: 31cqw; font-size: 15.5cqw; }
+.c-2024-autumn { background: repeating-linear-gradient(90deg, #F2F1EE 0 8cqw, #CFD4DE 8cqw 8.7cqw); }
+.c-sheet { inset: 0 50% 0 0; background: url(sheet.svg) 0 0 / 82cqw; border-right: 3cqw solid #F56A8E; }
+.cover .c-round { left: 0; right: 0; text-align: center; top: 50cqw; font: 400 31cqw/1 'ZCOOL KuaiLe', cursive; paint-order: stroke fill; -webkit-text-stroke: 5cqw #fff; }
+.c-2024-autumn .c-mast, .c-2024-autumn .c-date, .c-2024-autumn .c-n { background: #fff; padding: 1cqw 1.6cqw; } .c-2024-autumn .c-date { top: 21cqw; }
+.c-basket { left: 4%; right: 4%; top: 25%; } .c-basket svg { width: 100%; }
+.c-slip { left: 24cqw; bottom: 13cqw; width: 68cqw; background: #fff; color: #1D3A78; padding: 3cqw 4cqw 11cqw; rotate: -4deg; } .cover .c-slip b { font: 400 14.5cqw/1.2 'Zhi Mang Xing', cursive; } .c-slip i { position: absolute; left: 4cqw; right: 4cqw; bottom: 4cqw; border-bottom: 1px solid #1D3A78; }
+.c-2024-winter img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; } .cover .c-day { left: 5.6cqw; top: 30cqw; writing-mode: vertical-rl; font-weight: 200; font-size: 17cqw; color: #F4CF2E; }
+.c-2025-spring { background: linear-gradient(#C9DCE3 1px, transparent 1px) 0 0 / 5cqw 5cqw, linear-gradient(90deg, #C9DCE3 1px, #F8F9F5 1px) 0 0 / 5cqw 5cqw; } .c-maze { left: 6cqw; top: 25cqw; width: 88cqw; height: 94cqw; } .cover .c-pencil { left: 0; right: 0; text-align: center; top: 50cqw; font: 400 19cqw/1 'Liu Jian Mao Cao', cursive; }
+.c-temple { left: -5cqw; right: -5cqw; bottom: 13cqw; } .c-temple svg { width: 100%; display: block; } .cover .c-carved { left: 5.6cqw; right: 0; top: 29cqw; font: 400 14.6cqw/1 'ZCOOL XiaoWei', serif; white-space: nowrap; }
+.c-2024-summer { background: linear-gradient(#BFDDE3, #F3E9CF 60%) !important; color: #12382A !important; } .c-hills { inset: 0; } .c-hills svg { position: absolute; left: 0; bottom: 0; width: 200%; height: 82%; } .c-2024-summer .c-n { color: #fff; z-index: 2; }
+.c-sign { left: 6cqw; right: 6cqw; top: 40cqw; background: #0B6B43; border: 1cqw solid #fff; outline: 1.2cqw solid #0B6B43; border-radius: 3cqw; color: #fff; padding: 5cqw 4cqw 4cqw; text-align: center; } .cover .c-sign b { font: 900 18.5cqw/1.1 'Noto Sans SC', sans-serif; display: block; } .c-sign svg { width: 9cqw; margin-top: 3cqw; }
+.c-2025-winter canvas { inset: 0; width: 100%; height: 100%; } .cover .c-lily { right: 8cqw; bottom: 9cqw; writing-mode: vertical-rl; font-weight: 400; font-size: 24cqw; color: #FFF6EC; } .c-2025-winter .c-mast, .c-2025-winter .c-date, .c-2025-winter .c-n { color: #FFF6EC; }
+.loose { padding: 3.5rem 0 0 5.5rem; } .loose a { display: inline-block; background: #F7F5EE; padding: .9rem 1.6rem 1rem; text-decoration: none; rotate: -1.6deg; box-shadow: 0 1px 2px rgba(23, 24, 27, .35); } .loose span { display: block; font-size: .85rem; } .loose b { font: 600 1.3rem/1.5 'Noto Serif SC', serif; } .loose a:hover b { text-decoration: underline; text-underline-offset: 5px; }
+.open .cover { background: none; box-shadow: none; border: 2px dashed #7B818B; color: #4C5058; padding: 1rem; font-size: .95rem; }
+@media (max-width: 760px) { .shelf { grid-template-columns: 1fr; gap: .9rem; } .shelf ol { grid-template-columns: 1fr 1fr; } .loose { padding-left: 0; } .top { grid-template-columns: 1fr; gap: .8rem; } }
+.cover .c-pup { left: 5.6cqw; top: 28cqw; font: 400 23cqw/.98 'ZCOOL QingKe HuangYou', sans-serif; } .cover .dog { height: 62cqw; aspect-ratio: 67 / 93; left: 24cqw; bottom: -3cqw; } .cover .dog .body { height: 100%; position: relative; } .cover .tail { position: absolute; left: 87%; top: 56%; width: 60%; aspect-ratio: 4 / 3; transform-origin: 7.5% 56.6%; transform: rotate(-24deg); } .cover .tail img { position: absolute; width: 100%; } .cover .tail img + img { display: none; } a.cover:hover .tail { animation: wag .45s ease-in-out infinite alternate; } @keyframes wag { from { transform: rotate(-36deg); } to { transform: rotate(6deg); } }
+.cover.c-2021-summer { background: #262C31; } .c-dance { inset: 0; } .c-dance svg { position: absolute; width: 118%; right: -30%; top: 0; } .cover .c-rainy { left: 5.6cqw; bottom: 14cqw; font-size: 13.4cqw; line-height: 1.16; white-space: nowrap; } .c-rainy i { font: italic 900 1.1em/1 'Playfair Display', serif; color: #FF3A4C; }
+.c-cups { --w: 36cqw; left: 0; right: 0; bottom: 14cqw; } .c-cups .tier { display: flex; justify-content: center; margin-bottom: -2cqw; } .c-cups .tier > * { width: var(--w); } .c-cups .cup { display: block; } .c-2023-summer::after { content: ''; position: absolute; inset: auto 0 0; height: 17cqw; background: #3A2413; z-index: 0; } .c-cups { z-index: 1; } .c-2023-summer .c-n { color: #F6E3B0; } .cover .c-marker { left: 6cqw; top: 25cqw; font: 400 29cqw/1 'Long Cang', cursive; -webkit-text-stroke: .6cqw; }
+.rest { display: flex; flex-wrap: wrap; gap: .8rem 2rem; padding: 3.5rem 0 0 5.5rem; font-weight: 600; } @media (max-width: 760px) { .rest { padding-left: 0; } }

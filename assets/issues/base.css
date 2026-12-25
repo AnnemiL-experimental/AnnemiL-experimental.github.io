@@ -1,0 +1,38 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { --ui: 'Bricolage Grotesque', 'Helvetica Neue', sans-serif; min-height: 100svh; overflow-x: clip; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.bar { position: absolute; z-index: 20; left: 0; top: 0; padding: 1.1rem 1.4rem; display: flex; gap: .9rem; align-items: baseline; font: 400 .85rem/1 var(--ui); }
+.mast { font-weight: 800; font-size: 1.15rem; letter-spacing: -.03em; text-decoration: none; }
+.mast:hover { text-decoration: underline; }
+.meta { font: 400 .78rem/1.5 var(--ui); font-variant-numeric: tabular-nums; }
+.when { text-decoration: none; } .when:hover { text-decoration: underline; }
+.place { margin-left: .7em; }
+.post { scroll-margin-top: 5rem; }
+.said { overflow-wrap: anywhere; text-autospace: normal; }
+.said > * + * { margin-top: .75em; }
+.said > .gap { margin-top: 2em; }
+.said figure a { display: block; cursor: zoom-in; }
+.said img, .said video { display: block; max-width: 100%; max-height: 30rem; }
+.said video { width: 100%; }
+.fig-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+.fig-row:has(figure:nth-child(2):last-child), .fig-row:has(figure:nth-child(4):last-child) { grid-template-columns: repeat(2, 1fr); }
+.said .fig-row img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.long-strip { max-height: 28rem; overflow-y: auto; } .said .long-strip img { width: 100%; max-height: none; }
+figcaption { font-size: .8em; margin-top: .3em; }
+em.zh { font-style: normal; text-emphasis: filled dot; text-emphasis-position: under right; }
+.epi p { text-wrap: balance; }
+.epi a { font: 400 .8rem/1 var(--ui); }
+.turn { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 1.2rem 3rem; align-items: end; padding: 3rem clamp(1.2rem, 6vw, 6rem) 4rem; }
+.turn a { text-decoration: none; } .turn a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.turn span { display: block; font: 400 .8rem/1.6 var(--ui); } .turn b { font-size: 1.5rem; font-weight: 600; }
+.turn .all { margin-left: auto; font: 600 1rem/1 var(--ui); }
+dialog.view { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; background: rgba(12, 10, 10, .94); color: #fff; }
+dialog.view[open] { display: grid; place-items: center; }
+dialog.view .stage { max-width: 94vw; max-height: 88dvh; overflow: auto; }
+dialog.view img { display: block; max-width: 94vw; max-height: 86dvh; } dialog.view img.long { max-height: none; width: min(94vw, 640px); }
+dialog.view button { position: fixed; font: 600 1rem/1 var(--ui); color: #fff; background: #000; border: 1px solid #fff; padding: .8rem 1rem; cursor: pointer; }
+.v-x { right: 1rem; top: 1rem; } .v-p { left: 1rem; bottom: 1rem; } .v-n { right: 1rem; bottom: 1rem; }
+@media (max-width: 700px) { .bar { padding: .9rem 1.1rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }

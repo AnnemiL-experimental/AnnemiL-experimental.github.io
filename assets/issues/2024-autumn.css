@@ -1,0 +1,25 @@
+/* 阿贝贝: a loud pink sheet that covers half the bed, until the night the word is understood */
+body { color: #2A1B22; background: #F2F1EE; font: 400 1.08rem/1.9 'LXGW WenKai', 'Kaiti SC', serif; }
+.bed { position: fixed; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 46px, #D8DCE4 46px 48px, transparent 48px 54px, #D8DCE4 54px 55px); }
+.sheet { position: absolute; inset: 0 auto 0 0; width: 50%; background: url(sheet.svg) 0 0 / 420px; border-right: 16px solid #FF8FAB; box-shadow: 7px 0 0 -1px #F56A8E, 16px 0 22px rgba(70, 40, 60, .25); transition: width 2.4s cubic-bezier(.3, .8, .25, 1); }
+.covered .sheet { width: calc(100% + 40px); }
+.sheet::after { content: ''; position: absolute; top: 0; bottom: 0; right: -9px; border-right: 2px dashed #fff; }
+main { position: relative; z-index: 1; }
+.bar { left: 1rem; top: 1rem; padding: .7rem .9rem; background: #fff; }
+.hero { min-height: 100svh; display: grid; align-content: center; justify-items: center; }
+.hero h1 { font: 400 clamp(6rem, 23vw, 21rem)/1 'ZCOOL KuaiLe', 'Kaiti SC', cursive; color: #D81E3A; display: flex; paint-order: stroke fill; -webkit-text-stroke: clamp(10px, 1.6vw, 24px) #fff; }
+.hero h1 span:nth-child(2) { rotate: -5deg; translate: 0 5%; } .hero h1 span:nth-child(3) { rotate: 4deg; }
+.epi { background: #fff; padding: 1.1rem 1.4rem; margin-top: 2.5rem; } .epi p { font-size: 1.35rem; margin-bottom: .5rem; }
+.posts { max-width: 82rem; margin: 0 auto; padding: 2rem clamp(1rem, 3vw, 3rem) 8rem; }
+.mon { font: 800 clamp(2rem, 4vw, 3.2rem)/1 var(--ui); letter-spacing: -.03em; background: #fff; color: #D81E3A; width: fit-content; padding: .7rem 1rem; margin: 5rem 0 2rem; }
+.post { display: grid; grid-template-columns: 1fr 1fr; align-items: start; column-gap: 6rem; margin-bottom: 1.9rem; }
+.mine { background: #FFF; padding: 1.5rem 1.6rem 1.2rem; outline: 2px dashed #F56A8E; outline-offset: -9px; justify-self: end; width: 100%; max-width: 34rem; }
+.mine .said { padding-inline: .3rem; } .mine .meta { padding-inline: .3rem; margin-top: .9rem; color: #7A3A50; }
+.talk { background: #F2F1EE; padding: .6rem 1rem; align-self: end; max-width: 30rem; line-height: 1.8; transition: background 1.6s; }
+.covered .talk { background: #fff; }
+.post:target .mine { outline-color: #1F9A5B; outline-style: solid; }
+.turn { background: #fff; }
+@media (max-width: 800px) {
+  .posts { padding-inline: 1rem; } .post { grid-template-columns: 1fr; row-gap: 0; }
+  .mine { max-width: none; width: 88%; justify-self: start; } .talk { width: 78%; justify-self: end; margin-top: -4px; background: #F2F1EE; box-shadow: 0 0 0 1px #D8DCE4; }
+}

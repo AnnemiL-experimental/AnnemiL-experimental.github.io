@@ -14,6 +14,7 @@ import html
 import math
 import random
 import re
+import subprocess
 import sys
 from email.utils import format_datetime
 from pathlib import Path
@@ -562,7 +563,7 @@ def kind_links(items, base, here=''):
     if len(used) < 2:
         return ''
     link = lambda href, name, on: f'<a href="{href}"{" aria-current=" + chr(34) + "page" + chr(34) if on else ""}>{name}</a>'
-    return ('  <div class="view-switch" role="group" aria-label="Kinds of writing">' + link(base, 'All', not here)
+    return ('  <div class="view-switch" role="group" aria-label="Kinds of writing">' + link(f'{base}all/', 'All', not here)
             + ''.join(link(f'{base}{k}/', KINDS[k][1], k == here) for k in used) + '</div>')
 
 
@@ -646,7 +647,7 @@ def main():
     for f, is_draft in files:
         try:
             p = Post(f, is_draft)
-            if p.slug in KINDS or re.fullmatch(r'\d{4}', p.slug):
+            if p.slug in KINDS or p.slug == 'all' or re.fullmatch(r'\d{4}(-(winter|spring|summer|autumn))?', p.slug):
                 raise Problem(f'网址「{p.slug}」留给分类和年份了，换个文件名')
             if p.slug in seen:
                 raise Problem(f'网址「{p.slug}」和 {seen[p.slug]} 重复了，改一下文件名')
@@ -699,11 +700,12 @@ def main():
 
     home = f'  <p class="archive-note films-back"><a href="{base}">← back to Marginalia</a></p>'
     years = year_links(everything, base) if old or len(posts) > FRONT else ''
-    sheet('', listing(newest[:FRONT], base, 'Marginalia', 'poems, stray thoughts, travels, notes, long posts', kind_links(everything, base) + '\n' + years,
-                      foot=f'  <p class="archive-note films-back"><a href="/">← back to the cover</a> · <a href="{base}feed.xml">RSS</a></p>'),
+    # The front of Marginalia is the wall of issues (issues/make.py); this plain list sits behind it.
+    sheet('all', listing(newest[:FRONT], base, 'Marginalia', 'poems, stray thoughts, travels, notes, long posts', kind_links(everything, base) + '\n' + years,
+                      foot=f'  <p class="archive-note films-back"><a href="{base}">← back to Marginalia</a> · <a href="{base}feed.xml">RSS</a></p>'),
           'Marginalia — Annemi Li', 'Annemi Li — poems, stray thoughts, travels, notes, and long posts.')
 
-    made = set(seen)
+    made = set(seen) | {'all'}
     for k, (_, en, _) in KINDS.items():
         mine = [p for p in everything if p.kind == k]
         if not mine or not kind_links(everything, base):
@@ -736,6 +738,9 @@ def main():
             if not any(f.parent.iterdir()):
                 f.parent.rmdir()
             print(f'移除 {f.parent.relative_to(ROOT)}')
+
+    if not drafts:
+        subprocess.run([sys.executable, str(HERE / 'issues' / 'make.py')], check=True)
 
     for w in warnings:
         print('注意  ' + w)

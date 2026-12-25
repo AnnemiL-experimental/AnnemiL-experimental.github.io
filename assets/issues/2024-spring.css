@@ -1,0 +1,23 @@
+/* 掌管揉面的神: a temple held up by rolling pins; one noodle is pulled from its steps down to the bowl */
+body { background: #B92D1C; color: #FFF3DF; font: 400 1.05rem/1.95 'Noto Sans SC', 'PingFang SC', sans-serif; }
+.hero { position: relative; z-index: 2; min-height: 100svh; display: flex; flex-direction: column-reverse; justify-content: flex-start; align-items: center; padding-top: 5rem; }
+.temple { display: block; width: min(96vw, 1180px, 104svh); margin-top: auto; }
+.hero h1 { font: 400 clamp(3.2rem, 11.4vw, 10.5rem)/1 'ZCOOL XiaoWei', 'Songti SC', serif; white-space: nowrap; padding: 0 0 1.4rem; }
+.run { position: relative; max-width: 1240px; margin: 0 auto; padding: 0 clamp(1.2rem, 4vw, 4rem); }
+.noodle { position: absolute; left: 0; top: 0; width: 100%; overflow: visible; pointer-events: none; }
+.noodle path { fill: none; stroke-linejoin: round; } .n1 { stroke: #C99A55; stroke-width: 40; } .n2 { stroke: #FBE6BE; stroke-width: 34; } .n3 { stroke: #FFF6E2; stroke-width: 9; }
+.epi { position: relative; width: 46%; padding: 8rem 0 9rem; } .epi p { font: 400 clamp(1.7rem, 3.3vw, 2.9rem)/1.5 'ZCOOL XiaoWei', serif; margin-bottom: .8rem; }
+.post { position: relative; width: 48%; margin-bottom: 8.5rem; } .post.r { margin-left: auto; }
+.meta { margin-bottom: .5rem; color: #FFD9B8; }
+.post:not(.slab) .said { font-size: 1.18rem; }
+.slab { background: #FFF3DF; color: #33160F; padding: 2.4rem clamp(1.3rem, 2.8vw, 2.4rem) 2.2rem; border-top: 14px solid #F3DDB6; border-bottom: 14px solid #F3DDB6; } .slab .meta { color: #8E2416; }
+.bowl { position: relative; display: block; width: min(560px, 90%); margin: 7rem auto 5rem; }
+.turn { background: #7E1A10; }
+@media (max-width: 800px) {
+  .hero { min-height: 0; } .temple { width: 100vw; margin-top: 2.4rem; } .hero h1 { font-size: 14.6vw; }
+  .n1 { stroke-width: 21; } .n2 { stroke-width: 17; } .n3 { stroke-width: 5; }
+  .run { padding: 0 1rem 0 3.9rem; } .epi, .post { width: 100%; } .epi { padding: 4.5rem 0 5rem; } .post { margin-bottom: 4rem; } .slab { padding: 1.5rem 1.1rem; } .bowl { width: calc(100% + 2rem); margin-left: -2.4rem; }
+}
+.bowl { overflow: visible; }
+.n3 { stroke-width: 16; opacity: .7; }
+@media (max-width: 800px) { .n3 { stroke-width: 7; } }

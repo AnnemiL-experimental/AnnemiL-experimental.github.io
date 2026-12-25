@@ -1,0 +1,33 @@
+/* 美国秦岭: road signs along one long drive, morning to night. --t is how far down the page you are. */
+body { --t: 0; background: #BFDDE3; color: #fff; font: 500 1.06rem/1.85 'Overpass', 'Noto Sans SC', 'PingFang SC', sans-serif; }
+.scene { position: fixed; inset: 0; overflow: hidden; background: linear-gradient(#A9D3DF, #F4EBD2 62%); }
+.scene > i { position: absolute; inset: 0; }
+.dusk { background: linear-gradient(#54628F, #E58A5A 46%, #FBCF86 64%); opacity: clamp(0, (var(--t) - .38) * 4, 1); }
+.night { background: linear-gradient(#070C1C, #17254A 62%); opacity: clamp(0, (var(--t) - .66) * 5, 1); }
+.dark { background: #060B18; opacity: calc(clamp(0, (var(--t) - .45) * 2.6, 1) * .68); }
+.ridge { position: absolute; left: 0; bottom: 9svh; height: 74svh; width: max(420vw, 3600px); will-change: transform; }
+.r0 { transform: translateX(calc(var(--t) * -40vw)); } .r1 { transform: translateX(calc(var(--t) * -90vw)); } .r2 { transform: translateX(calc(var(--t) * -170vw)); } .r3 { transform: translateX(calc(var(--t) * -300vw)); }
+.road { position: absolute; inset: auto 0 0; height: 10svh; background: #3A3F43; border-top: 5px solid #C9CCC8; }
+.road i { position: absolute; left: 0; right: 0; top: 52%; height: 5px; background: repeating-linear-gradient(90deg, #F6C83C 0 70px, transparent 70px 150px) calc(var(--t) * -60000px) 0; }
+.car { position: absolute; left: 12vw; bottom: 5svh; width: clamp(110px, 13vw, 190px); overflow: visible; }
+.beam { opacity: calc(clamp(0, (var(--t) - .5) * 5, 1) * .42); }
+main { position: relative; z-index: 1; }
+.bar { color: #12382A; }
+.plate { position: relative; border-radius: 16px; border: 3px solid currentColor; outline: 6px solid var(--c); background: var(--c); }
+.hero { min-height: 100svh; padding: 0 clamp(1rem, 5vw, 5rem); overflow-x: clip; }
+.gantry { position: relative; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2.6rem; align-items: end; padding-top: 17svh; }
+.gantry::before { content: ''; position: absolute; z-index: -1; left: -100vw; right: -100vw; top: calc(17svh + 5rem); height: 46px; border: solid #8D9698; border-width: 8px 0; background: repeating-linear-gradient(58deg, #8D9698 0 6px, transparent 6px 46px); }
+.big { --c: #0B6B43; text-align: center; padding: 1.6rem 1rem 1.5rem; } .big h1 { font: 900 clamp(3.6rem, 11.6vw, 11rem)/1.1 'Noto Sans SC', sans-serif; white-space: nowrap; }
+.arrows { display: flex; justify-content: space-around; margin-top: 1rem; } .arrows svg { width: clamp(28px, 4vw, 54px); }
+.epi.post { margin: 0; width: auto; } .epi .plate p { font-size: clamp(1.15rem, 1.85vw, 1.6rem); font-weight: 700; line-height: 1.75; }
+.posts { padding: 6rem clamp(1rem, 7vw, 8rem) 34svh; }
+.post { width: fit-content; min-width: 17rem; max-width: min(100%, 37rem); margin-bottom: 6rem; }
+.wide { max-width: min(100%, 48rem); }
+.s1 { margin-left: auto; } .s2 { margin-left: 16%; } .s3 { margin-left: auto; margin-right: 12%; }
+.green { --c: #0B6B43; } .brown { --c: #6B3F20; } .yellow { --c: #F6C425; }
+.post .plate { padding: 1.3rem 1.6rem 1.4rem; } .yellow .plate { color: #16181A; font-size: 1.35rem; font-weight: 700; }
+/* the exit tab carries the date */
+.post > .meta { width: fit-content; margin: 0 1.4rem 8px auto; background: var(--c); color: #fff; font: 700 .86rem/1 'Overpass', sans-serif; padding: .62rem .9rem .45rem; border-radius: 9px 9px 0 0; border: 2px solid #fff; border-bottom: 0; outline: 4px solid var(--c); } .yellow > .meta { color: #16181A; border-color: #16181A; }
+.said img { border-radius: 6px; }
+.turn { background: #0B6B43; border-top: 3px solid #fff; outline: 6px solid #0B6B43; }
+@media (max-width: 800px) { .gantry { grid-template-columns: 1fr; padding-top: 12svh; } .gantry::before { top: calc(12svh + 3.4rem); } .big h1 { font-size: 20vw; } .post { min-width: 0; margin-bottom: 4rem; } .s2 { margin-left: 0; } .s3 { margin-right: 0; } .posts { padding-inline: 1.1rem; } .post .plate { padding: 1.1rem 1.1rem 1.2rem; } }
