@@ -7,7 +7,7 @@
      year      release year
      director
      seen      'YYYY-MM-DD' — the day I watched it (the reel sorts newest first);
-               'YYYY' alone when only the year is remembered
+               'YYYY-MM' or 'YYYY' alone when only the month or year is remembered
      venue     cinema
      img       landscape still (TMDB backdrop URL or a local path under gallery/films/)
      url       page the frame links to
@@ -71,6 +71,33 @@
       img: IMG + 'c3N1tHx6cKmhbv7Gt8M4cwHWPUZ.jpg', url: TMDB + '1240889-teenage-sex-and-death-at-camp-miasma', poster: 'jcGvB76v8p1sqYXXkBetWASV0uM.jpg', note: '第一次看到如此牛逼的床戏' },
     { title: 'Resident Evil', year: 2026, director: 'Zach Cregger', seen: '2026-09-22', venue: 'Regal',
       img: IMG + 'vqNSvCFknXObgqn7nOFrJVEeGht.jpg', url: TMDB + '1423191-resident-evil', poster: 'gAgWJhUSQWCgtKR8170nMkYlBda.jpg', note: '还能这么拍啊' },
+    // 2021–2025 — gathered from old Moments posts; the notes are lines from those posts.
+    { title: '狂野时代', year: 2025, director: 'Bi Gan', seen: '2025-12-13', venue: "Laemmle's Royal Theatre",
+      img: IMG + 'gry8VX2ssomFFv0ogcmlv3ZGUWd.jpg', url: TMDB + '878608', poster: 'n4YEPanrb976XfPKjSsHaIrlSt9.jpg' },
+    { title: 'Bugonia', year: 2025, director: 'Yorgos Lanthimos', seen: '2025-11-14',
+      img: IMG + 'tN3pTxkQoP96wtaEahYuRVdUWb2.jpg', url: TMDB + '701387-bugonia', poster: 'rSdOua3wKMEaFWDcKAYWRjXQWOt.jpg' },
+    { title: 'Frankenstein', year: 2025, director: 'Guillermo del Toro', seen: '2025-11-02',
+      img: IMG + 'hpXBJxLD2SEf8l2CspmSeiHrBKX.jpg', url: TMDB + '1062722-frankenstein', poster: 'g4JtvGlQO7DByTI6frUobqvSL3R.jpg', note: '艺术品' },
+    { title: 'Blue Moon', year: 2025, director: 'Richard Linklater', seen: '2025-10-24', venue: 'AMC',
+      img: IMG + '28PLbMHktbX8TnuEWSiTrRbI4p8.jpg', url: TMDB + '1299655-blue-moon', poster: 'dVU7SNc6dgStTVdtbPLQncWxsyZ.jpg', note: '伊桑霍克这个造型都不让人讨厌真的是牛逼' },
+    { title: 'The Roses', year: 2025, director: 'Jay Roach', seen: '2025-10-21',
+      img: IMG + '3CPQc1pgYu0iWr1UNk2nwy2ylDE.jpg', url: TMDB + '1267905-the-roses', poster: '99O8HLHklXGzvF2TqiRqr7WddzT.jpg', note: '吗的笑得快死过去了才想起来不应该笑这么大力' },
+    { title: 'The Life of Chuck', year: 2024, director: 'Mike Flanagan', seen: '2025-10-20',
+      img: IMG + '1SgD8XMa6dDSBKbPU4TDe2cmfGK.jpg', url: TMDB + '842924-the-life-of-chuck', poster: 'reMosvnsgjXk1fU40KYx5vKjzGS.jpg', note: '怪浪漫的' },
+    { title: 'A Complete Unknown', year: 2024, director: 'James Mangold', seen: '2025-01-25',
+      img: IMG + 'otugS74HEHdca4aTCtt8HtXvPYV.jpg', url: TMDB + '661539-a-complete-unknown', poster: 'llWl3GtNoXosbvYboelmoT459NM.jpg', note: '印象最深刻的镜头是甜茶努嘴去够口琴，嘴唇微张，有种湿漉漉的性感。' },
+    { title: 'The Brutalist', year: 2024, director: 'Brady Corbet', seen: '2025-01-23',
+      img: IMG + 'hmZnqijPaaACjenDkrbWcCmcADI.jpg', url: TMDB + '549509-the-brutalist', poster: 'vP7Yd6couiAaw9jgMd5cjMRj3hQ.jpg' },
+    { title: 'Interstellar', year: 2014, director: 'Christopher Nolan', seen: '2024-12-18',
+      img: IMG + '8sNiAPPYU14PUepFNeSNGUTiHW.jpg', url: TMDB + '157336-interstellar', poster: 'yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg', note: '小时候光觉得超立方好牛逼，现在觉得这个故事特别特别特别孤独。' },
+    { title: 'Beetlejuice Beetlejuice', year: 2024, director: 'Tim Burton', seen: '2024-09-09',
+      img: IMG + 'A1dZ6faTjg0e6HYftBmEKujuXGQ.jpg', url: TMDB + '917496-beetlejuice-beetlejuice', poster: 'kKgQzkUCnQmeTPkyIwHly2t6ZFI.jpg', note: '那他妈可是莫妮卡贝鲁奇！' },
+    { title: '宇宙探索编辑部', year: 2023, director: 'Kong Dashan', seen: '2024-06',
+      img: IMG + 'A8vw3lIdgXj79p0AuXs5miH54B6.jpg', url: TMDB + '851977', poster: 'fNob8lLujDY06LRhBO2wWNvXZUj.jpg', note: '我也不理解，我也不原谅。' },
+    { title: 'Love Actually', year: 2003, director: 'Richard Curtis', seen: '2022-04-03',
+      img: IMG + 'xUWf5xX0AnZgAnYXAMk03zTbsef.jpg', url: TMDB + '508-love-actually', poster: '7QPeVsr9rcFU9Gl90yg0gTOTpVv.jpg', note: '今天也很开心，晚安世界。' },
+    { title: 'Love Letter', year: 1995, director: 'Shunji Iwai', seen: '2021-05-28',
+      img: IMG + 'j0H799tVVLesjskDbL5FKcV5Nfr.jpg', url: TMDB + '47002-love-letter', poster: 'ux1pNQKM3MP2mdOENEXf41UU08b.jpg', note: '你好吗？我很好。' },
     // Seen at some point; the dates are lost.
     { title: 'The Lighthouse', year: 2019, director: 'Robert Eggers',
       img: IMG + 'sYLzRuEcwSz0L1Z92wQNrETHU9O.jpg', url: TMDB + '503919-the-lighthouse', poster: 'dwXmOYJVM1VIkkSXHY5zYSaLJLC.jpg' },
@@ -209,10 +236,13 @@
   };
   const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
   const parts = (iso) => /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+  const monthOnly = (iso) => /^(\d{4})-(\d{2})$/.exec(iso || '');
   const yearOnly = (iso) => /^\d{4}$/.test(iso || '');
   const stamp = (iso) => {
     const m = parts(iso);
     if (m) return `${+m[3]} ${MONTHS[+m[2] - 1]} ${m[1]}`;
+    const my = monthOnly(iso);
+    if (my) return `${MONTHS[+my[2] - 1]} ${my[1]}`;
     return yearOnly(iso) ? iso : '';
   };
   const fullName = (f) => (f.zh ? `${f.zh} · ${f.title}` : f.title);
@@ -347,7 +377,7 @@
       const when = el('div', 'stub-when');
       const d = parts(f.seen);
       when.append(el('span', 'stub-day', d ? d[3] : '??'));
-      when.append(el('span', 'stub-my', d ? `${MONTHS[+d[2] - 1]} ${d[1]}` : yearOnly(f.seen) ? f.seen : 'date lost'));
+      when.append(el('span', 'stub-my', d ? `${MONTHS[+d[2] - 1]} ${d[1]}` : stamp(f.seen) || 'date lost'));
       const bar = el('span', 'stub-bar'); bar.setAttribute('aria-hidden', 'true');
       tear.append(when, bar, el('span', 'stub-no', `No. ${String(films.length - i).padStart(3, '0')}`));
 
