@@ -90,6 +90,8 @@
       img: IMG + 'hmZnqijPaaACjenDkrbWcCmcADI.jpg', url: TMDB + '549509-the-brutalist', poster: 'vP7Yd6couiAaw9jgMd5cjMRj3hQ.jpg' },
     { title: 'Interstellar', year: 2014, director: 'Christopher Nolan', seen: '2024-12-18',
       img: IMG + '8sNiAPPYU14PUepFNeSNGUTiHW.jpg', url: TMDB + '157336-interstellar', poster: 'yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg', note: '小时候光觉得超立方好牛逼，现在觉得这个故事特别特别特别孤独。' },
+    { title: 'Terrifier 3', year: 2024, director: 'Damien Leone', seen: '2024-10-14',
+      img: IMG + '18TSJF1WLA4CkymvVUcKDBwUJ9F.jpg', url: TMDB + '1034541-terrifier-3', poster: 'ju10W5gl3PPK3b7TjEmVOZap51I.jpg', note: '陈某说我一边喝羽衣甘蓝生姜菠菜汁一边要在晚上十点去看杀人魔电影的行为非常反社会，我说我觉得我非常健康。' },
     { title: 'Beetlejuice Beetlejuice', year: 2024, director: 'Tim Burton', seen: '2024-09-09',
       img: IMG + 'A1dZ6faTjg0e6HYftBmEKujuXGQ.jpg', url: TMDB + '917496-beetlejuice-beetlejuice', poster: 'kKgQzkUCnQmeTPkyIwHly2t6ZFI.jpg', note: '那他妈可是莫妮卡贝鲁奇！' },
     { title: '宇宙探索编辑部', year: 2023, director: 'Kong Dashan', seen: '2024-06',
