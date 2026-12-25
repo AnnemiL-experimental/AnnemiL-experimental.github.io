@@ -12,7 +12,8 @@
         place    key of the place the postmark is from
         route    keys in the order travelled, e.g. ['xian', 'chongqing', 'xian'] — drawn on the map
         by       'air' (dashed great-circle line) · 'rail' · 'road' · 'sea' (solid line); default 'air'.
-                 One word for the whole trip, or a list with one per leg: ['air', 'road', 'air']
+                 One word for the whole trip, or a list with one per leg: ['air', 'road', 'air'].
+                 '' when I don't say how (a plain line, and no 'By …')
         from     'YYYY-MM-DD' (or 'YYYY-MM', or 'YYYY') — the day I left
         to       same format — the day I came back (optional)
         note     a line of my own
@@ -43,6 +44,19 @@
     chengdu:   { name: 'Chengdu',   zh: '成都', at: [30.66, 104.07] },
     shenyang:  { name: 'Shenyang',  zh: '沈阳', at: [41.80, 123.43] },
     shanghai:  { name: 'Shanghai',  zh: '上海', at: [31.23, 121.47] },
+    nanjing:   { name: 'Nanjing',   zh: '南京', at: [32.06, 118.80], label: 'left' },
+    zhenjiang: { name: 'Zhenjiang', zh: '镇江', at: [32.19, 119.42] },
+    suzhou:    { name: 'Suzhou',    zh: '苏州', at: [31.30, 120.58], label: 'left' },
+    xiamen:    { name: 'Xiamen',    zh: '厦门', at: [24.48, 118.09] },
+    qinhuangdao: { name: 'Qinhuangdao', zh: '秦皇岛', at: [39.94, 119.60] },
+    guangzhou: { name: 'Guangzhou', zh: '广州', at: [23.13, 113.26] },
+    nanning:   { name: 'Nanning',   zh: '南宁', at: [22.82, 108.37], label: 'left' },
+    beihai:    { name: 'Beihai',    zh: '北海', at: [21.48, 109.12] },
+    otaru:     { name: 'Otaru',     at: [43.19, 140.99] },
+    hakodate:  { name: 'Hakodate',  at: [41.77, 140.73] },
+    tokyo:     { name: 'Tokyo',     at: [35.71, 139.80] },
+    kyoto:     { name: 'Kyoto',     at: [35.01, 135.77], label: 'left' },
+    azusa:     { name: 'Azusa',     at: [34.13, -117.91] },
     newyork:   { name: 'New York',  at: [40.71, -74.01], label: 'left' },
     oxford:    { name: 'Oxford, Ohio', at: [39.51, -84.74], label: 'left' },
     cvg:       { name: 'Cincinnati', at: [39.05, -84.66] },
@@ -75,10 +89,32 @@
     stlouis:   { name: 'St. Louis', at: [38.63, -90.20], label: 'left' },
     washington: { name: 'Washington, D.C.', at: [38.91, -77.04] },
     santabarbara: { name: 'Santa Barbara', at: [34.42, -119.70], label: 'left' },
+    keaau:     { name: 'Keaʻau',    at: [19.62, -155.04] },
     hilo:      { name: 'Hilo',      at: [19.72, -155.08] },
   };
 
   const TRIPS = [
+    // 2019–2022: the dates are the nights I stayed there.
+    { place: 'nanjing',
+      route: ['nanjing', 'zhenjiang', 'suzhou', 'xiamen'], by: '', from: '2019-01-06', to: '2019-01-18' },
+    { place: 'tokyo',
+      route: ['otaru', 'hakodate', 'tokyo', 'kyoto'], by: ['', 'rail', ''], from: '2019-05-02', to: '2019-05-14' },
+    { place: 'chongqing', from: '2019-07-04', to: '2019-07-06' },
+    { place: 'qinhuangdao', from: '2019-07-23', to: '2019-07-25' },
+    { place: 'shanghai', from: '2019-08-03', to: '2019-08-07' },
+    { place: 'azusa', from: '2019-11-22', to: '2019-11-26' },
+    { place: 'chengdu', from: '2020-07-10', to: '2020-07-13' },
+    { place: 'shanghai', from: '2020-09-03', to: '2020-09-10' },
+    { place: 'guangzhou', from: '2020-11-07', to: '2020-11-08' },
+    { place: 'beihai',
+      route: ['nanning', 'beihai'], by: '', from: '2020-11-27', to: '2020-12-02' },
+    { place: 'chongqing',
+      route: ['chengdu', 'chongqing'], by: '', from: '2020-12-23', to: '2020-12-26' },
+    { place: 'chengdu', from: '2021-02-22', to: '2021-02-24' },
+    { place: 'chengdu', from: '2021-03-10', to: '2021-03-17' },
+    { place: 'chengdu', from: '2021-04-18', to: '2021-04-19' },
+    { place: 'chengdu', from: '2021-05-13', to: '2021-05-16' },
+    { place: 'chicago', from: '2022-09-04', to: '2022-09-06' },
     { place: 'losangeles',
       route: ['cvg', 'losangeles', 'longbeach', 'bombaybeach'], by: ['air', 'road', 'road'], from: '2023-05-13', to: '2023-05-16',
       photos: [
@@ -151,7 +187,7 @@
         { src: 'gallery/travels/2024-south-03-sm.jpg', lg: 'gallery/travels/2024-south-03.jpg', cap: '真寂静岭啊 · 26 Dec', at: 'On the road', tall: true },
       ] },
     { place: 'sanjose',
-      route: ['cvg', 'sanjose', 'cvg'], by: 'air', from: '2025-01' },
+      route: ['cvg', 'sanjose', 'cvg'], by: 'air', from: '2025-01-21', to: '2025-01-26' },
     { place: 'newyork',
       route: ['cvg', 'newyork', 'cvg'], by: 'air', from: '2025-02',
       photos: [
@@ -167,7 +203,7 @@
         { src: 'gallery/travels/2025-ithaca-01-sm.jpg', lg: 'gallery/travels/2025-ithaca-01.jpg', at: 'Ithaca' },
       ] },
     { place: 'chicago',
-      route: ['oxford', 'chicago', 'oxford'], by: 'road', from: '2025-03' },
+      route: ['oxford', 'chicago', 'oxford'], by: 'road', from: '2025-03-08', to: '2025-03-09' },
     { place: 'boston',
       route: ['cvg', 'boston', 'cvg'], by: 'air', from: '2025-04',
       photos: [
@@ -242,7 +278,7 @@
         { on: '1 Aug', at: 'Saijo, Los Angeles', say: '毫赤', pics: ['60', '61', '62', '63', '64', '65', '66', '67', '68'] },
       ] },
     { place: 'kona',
-      route: ['cvg', 'kona', 'hilo', 'cvg'], by: ['air', 'road', 'air'], from: '2026-06-16', to: '2026-06-22' },
+      route: ['cvg', 'kona', 'keaau', 'hilo', 'cvg'], by: ['air', 'road', 'road', 'air'], from: '2026-06-16', to: '2026-06-22' },
   ];
 
   // Postmark inks: [on paper, on the night map]. One per trip, in turn.
@@ -388,7 +424,7 @@
         id: `trip-${t.from || 'undated'}-${t.place}`,
         no: i + 1,
         ink: INKS[i % INKS.length],
-        by: keys.slice(1).map((_, j) => { const m = Array.isArray(t.by) ? t.by[j] : t.by; return BY[m] ? m : 'air'; }),
+        by: keys.slice(1).map((_, j) => { const m = Array.isArray(t.by) ? t.by[j] : t.by; return m === '' || BY[m] ? m : 'air'; }),
         keys,
         legs,
         km: Math.round(legs.reduce((s, l) => s + l.km, 0)),
@@ -466,12 +502,12 @@
     const paper = el('div', 'tv-paper');
 
     const top = el('p', 'tv-top');
-    const modes = [...new Set(t.by)];
+    const modes = [...new Set(t.by)].filter(Boolean);
     top.append(el('span', 'tv-no', `No. ${String(t.no).padStart(3, '0')}`), el('span', 'tv-by', modes.length ? `By ${modes.join(' & ')}` : ''));
     paper.append(top);
 
     paper.append(el('h2', 'tv-title', roughly(t) || placeName(t.main)));
-    if (t.keys.length > 1) paper.append(el('p', 'tv-line', t.keys.map((k) => PLACES[k].zh || PLACES[k].name).join(' → ')));
+    paper.append(el('p', 'tv-line', t.keys.map((k) => PLACES[k].zh || PLACES[k].name).join(' → ')));
     paper.append(el('p', 'tv-when', t.km ? `${km(t.km)} km` : ''));
     if (t.note) paper.append(el('p', 'tv-say', t.note));
 
