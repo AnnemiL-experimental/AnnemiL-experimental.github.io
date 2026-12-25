@@ -347,7 +347,62 @@
     let then = 0; const fall = (ms) => { const dt = Math.min(.05, (ms - then) / 1000); then = ms; f.setTransform(r, 0, 0, r, 0, 0); f.clearRect(0, 0, FW, FH); f.fillStyle = '#fff'; for (const o of P) { o.y += (26 + o.z * 46) * dt; o.x += Math.sin(ms / 1700 + o.p) * 14 * dt - 10 * dt; if (o.y > FH + 6) { o.y = -6; o.x = Math.random() * FW; } if (o.x < -6) o.x = FW + 5; f.globalAlpha = .55 + o.z * .3; f.beginPath(); f.arc(o.x, o.y, 1.1 + o.z * 1.9, 0, 7); f.fill(); } if (!still) requestAnimationFrame(fall); }; requestAnimationFrame(fall);
   }
 
-  const mark = marks[body.className.split(' ')[0]];
+  // the ward: pull the cord and the blind comes down on the day and goes up on the moon
+const grow = document.querySelector('.arm');
+if (grow) new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { grow.classList.add('bloom'); o.disconnect(); } }, { threshold: .35 }).observe(grow);
+const cord = document.querySelector('.i-ward .cord');
+if (cord) {
+  const room = cord.parentElement, duck = room.querySelector('.duck');
+  cord.addEventListener('click', () => {
+    if (room.classList.contains('pull')) return;
+    room.classList.add('pull'); room.classList.toggle('night');
+    setTimeout(() => room.classList.remove('pull'), 2700);
+  });
+  duck.addEventListener('click', () => { duck.classList.add('nod'); setTimeout(() => duck.classList.remove('nod'), 950); });
+}
+// the coat: touch a butterfly and it goes for a turn, then comes back to where it was pinned
+document.querySelectorAll('.i-dream .fly').forEach((x) => x.addEventListener('click', () => {
+  if (x.classList.contains('off') || !x.animate) return;
+  x.classList.add('off'); const R = (n) => (Math.random() * 2 - 1) * n, at = [[0, 0, 0]]; for (let i = 0; i < 5; i++) at.push([R(420), -80 - Math.random() * 380, R(70)]); at.push([0, 0, 0]);
+  x.animate(at.map(([a, b, c]) => ({ transform: `translate(${a}px, ${b}px) rotate(${c}deg)`, easing: 'ease-in-out' })), { duration: 5600 }).onfinish = () => x.classList.remove('off');
+}));
+// the wind: loud at the top of the page, almost gone at the end; it never stops completely
+const air = document.querySelector('.i-breeze .air');
+if (air) {
+  const g = air.getContext('2d'), r = Math.min(2, devicePixelRatio || 1), root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W, H, w = 1, last = 0, gust = 0, vol = null, ac, bits = [];
+  const size = () => { W = innerWidth; H = innerHeight; air.width = W * r; air.height = H * r; };
+  const blow = () => { const m = Math.max(1, root.scrollHeight - innerHeight * 1.6), p = Math.min(1, Math.max(0, scrollY / m)); w = Math.max(.05, 1 - Math.pow(p, .85) * .97); root.style.setProperty('--w', w.toFixed(3)); if (vol) vol.gain.setTargetAtTime(.02 + w * w * .5, ac.currentTime, .4); };
+  size(); blow(); addEventListener('resize', size); addEventListener('scroll', blow, { passive: true });
+  for (let i = 0; i < 90; i++) bits.push({ x: Math.random() * W, y: Math.random() * H, s: .5 + Math.random(), q: Math.random() * 7 });
+  const step = (t) => {
+    const d = Math.min(50, t - last) / 16; last = t; g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, W, H); g.lineCap = 'round';
+    gust = .75 + .35 * Math.sin(t / 1900) + .2 * Math.sin(t / 730);
+    const v = w * w * 13 * gust;
+    for (const b of bits) {
+      const vx = (v + .18) * b.s, vy = Math.sin(t / 1100 + b.q) * (.22 + w * .9);
+      b.x += vx * d; b.y += vy * d; if (b.x > W + 60) { b.x = -40; b.y = Math.random() * H; } if (b.y > H) b.y = 0; if (b.y < 0) b.y = H;
+      g.strokeStyle = 'rgba(255,253,240,' + (.35 + .4 * b.s / 1.5) + ')'; g.lineWidth = 1 + b.s * (1.3 - w * .5); g.beginPath(); g.moveTo(b.x, b.y); g.lineTo(b.x - vx * 3.2 - .01, b.y - vy * 3.2); g.stroke();
+    }
+    if (!still) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+  const eye = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('on', e.isIntersecting))); document.querySelectorAll('.post').forEach((x) => eye.observe(x));
+  const btn = document.querySelector('.hear');
+  btn.addEventListener('click', () => {
+    if (!ac) {
+      ac = new AudioContext(); const n = ac.sampleRate * 6, buf = ac.createBuffer(1, n, ac.sampleRate), x = buf.getChannelData(0); let y = 0;
+      for (let i = 0; i < n; i++) { y = (y + .02 * (Math.random() * 2 - 1)) / 1.02; x[i] = y * 3.5; }
+      for (let i = 0; i < 9000; i++) { const k = i / 9000; x[i] = x[i] * k + x[n - 9000 + i] * (1 - k); }
+      const src = ac.createBufferSource(), low = ac.createBiquadFilter(), sway = ac.createOscillator(), deep = ac.createGain(); src.buffer = buf; src.loop = true; src.loopEnd = (n - 9000) / ac.sampleRate;
+      low.type = 'bandpass'; low.frequency.value = 420; low.Q.value = .8; sway.frequency.value = .13; deep.gain.value = 210; sway.connect(deep).connect(low.frequency);
+      vol = ac.createGain(); vol.gain.value = 0; src.connect(low).connect(vol).connect(ac.destination); src.start(); sway.start(); blow();
+      btn.setAttribute('aria-pressed', 'true'); btn.textContent = 'Mute the wind'; return;
+    }
+    const on = ac.state === 'running'; on ? ac.suspend() : ac.resume(); btn.setAttribute('aria-pressed', String(!on)); btn.textContent = on ? 'Hear the wind' : 'Mute the wind';
+  });
+}
+const mark = marks[body.className.split(' ')[0]];
   if (mark) { mark(); addEventListener('scroll', mark, { passive: true }); }
 
   // Leaves going past the moon.

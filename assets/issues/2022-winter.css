@@ -1,0 +1,33 @@
+/* 非常精彩的一年: a hospital bed under a pink window. Posts lie in the light it throws on the floor, in the colour of the hour. */
+body { background: #857867; color: #2B2422; font: 400 1.06rem/2 'Noto Serif SC', 'Noto Serif TC', 'Songti SC', serif; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.bar { color: #4A2230; transition: color 1s; } .bar:has(+ main .room.night) { color: #F3E6EA; }
+.hero { position: relative; height: 100svh; overflow: hidden; } .room, .ward { position: absolute; inset: 0; width: 100%; height: 100%; }
+.title { font: 400 172px/1 'ZCOOL XiaoWei', serif; fill: #8A2F4B; letter-spacing: .02em; transition: fill .3s 1s; }
+.nightsky, .dim { opacity: 0; transition: opacity .3s 1s; } .dim { mix-blend-mode: multiply; pointer-events: none; transition: opacity 1.6s .3s; }
+.room.night .nightsky { opacity: 1; } .room.night .dim { opacity: .78; } .room.night .title { fill: #F6E7EC; }
+.room.pull .blind { animation: blind 2.6s ease-in-out; } @keyframes blind { 0%, 100% { transform: none; } 42%, 58% { transform: translateY(730px); } }
+.cord { position: absolute; right: 5.2vw; top: -2vh; width: 3.4rem; height: 62vh; background: none; border: 0; cursor: grab; } .cord svg { display: block; margin: auto; height: 100%; filter: drop-shadow(1px 1px 1px rgba(40, 20, 20, .55)); transition: transform .3s; } .cord:hover svg { transform: translateY(8px); } .room.pull .cord svg { transform: translateY(34px); }
+.duck { transform-origin: 0 60px; cursor: pointer; } .duck.nod { animation: nod .9s ease-in-out; } @keyframes nod { 25% { transform: translateY(46px); } 60% { transform: translateY(-8px) rotate(5deg); } }
+/* little red flowers */
+.grow { overflow: hidden; padding-top: 7rem; } .arm { display: block; width: 100%; overflow: visible; filter: drop-shadow(0 26px 22px rgba(40, 26, 14, .45)); } .sprig { transform: scale(0); transition: transform .9s var(--d) cubic-bezier(.3, 1.5, .5, 1); } .bloom .sprig { transform: none; }
+.epi { padding: 6rem clamp(1.2rem, 9vw, 10rem) 8rem; color: #FFF6EC; font: 400 clamp(1.8rem, 4.2vw, 3.6rem)/1.6 'ZCOOL XiaoWei', 'Noto Serif TC', serif; } .epi a { display: block; margin-top: 1.4rem; }
+.posts { padding: 0 clamp(.6rem, 5vw, 5rem) 7rem; overflow-x: clip; }
+.mon { font: 800 2.4rem/1 var(--ui); letter-spacing: -.04em; color: #FFF6EC; margin: 8rem 0 4rem; } .mon:first-child { margin-top: 0; }
+/* a side pane, the big pane, a side pane: the shape of the window, leaning */
+.post { --d: 2.4rem; --gap: .55rem; --l: #FBF4E2; position: relative; display: grid; grid-template-columns: 6.4rem minmax(0, 1fr) 6.4rem; width: fit-content; max-width: 58rem; margin-bottom: 5.5rem; filter: drop-shadow(0 0 16px color-mix(in srgb, var(--l) 45%, transparent)); }
+.post > i { grid-row: 1; background: linear-gradient(195deg, var(--l) 45%, color-mix(in srgb, var(--l) 80%, #857867)); clip-path: polygon(var(--d) 0, 100% 0, calc(100% - var(--d)) 100%, 0 100%); } .pl { grid-column: 1; opacity: .72; } .pm { grid-column: 2; margin-inline: calc(var(--gap) - var(--d)); } .pr { grid-column: 3; opacity: .5; }
+.in { grid-column: 2; grid-row: 1; position: relative; padding: 2rem 1.4rem 2.4rem 1rem; } .post .meta { color: #57493F; margin-bottom: .3rem; }
+.night { --l: #C4D2EC; } .dawn { --l: #F7D3CC; } .day { --l: #FDF8E8; } .dusk { --l: #F6C98C; }
+.s1, .s3 { margin-left: auto; } .s2 { margin-left: 9%; } .s3 { margin-right: 6%; } .short .said { font-size: 1.5rem; line-height: 1.75; }
+/* 31 December */
+.year { display: block; width: 100%; max-width: 66rem; margin: 10rem auto; color: #FFF6EC; filter: none; } .post.year .meta { color: #FFF6EC; } .year .said > * + * { margin-top: 0; }
+.yr { font: 400 2.4rem/1.6 'ZCOOL XiaoWei', serif; }
+.band { display: flex; align-items: stretch; width: 86%; margin: 0 0 1.5rem var(--x) !important; rotate: var(--r); min-height: 4.1rem; background: #1F6FD6; border-radius: 1.5rem .5rem .5rem 1.5rem; box-shadow: 0 2px 0 #134C98, 0 10px 16px -8px rgba(30, 18, 10, .6); }
+.band i { flex: none; width: 5.4rem; background: radial-gradient(circle at 34% 50%, #A9CBF3 0 .3rem, #6FA5E8 .34rem 1rem, transparent 1.05rem), radial-gradient(circle at 68% 50%, #A9CBF3 0 .3rem, #6FA5E8 .34rem 1rem, transparent 1.05rem); }
+.band span { background: #FBFAF5; color: #22262E; padding: .8rem 1.4rem; font-size: 1.2rem; line-height: 1.7; align-self: stretch; display: flex; align-items: center; }
+.band u { flex: 1; min-width: 4rem; margin: 0 1.2rem; background: radial-gradient(circle at 50% 50%, #5D5145 0 .42rem, #134C98 .45rem .52rem, transparent .55rem) 0 50% / 3.6rem 100% space; }
+.band.open { background: none; box-shadow: none; outline: 2px dashed #A9CBF3; } .band.open i { background: radial-gradient(circle at 34% 50%, transparent 0 .9rem, #A9CBF3 .95rem 1.05rem, transparent 1.1rem), radial-gradient(circle at 68% 50%, transparent 0 .9rem, #A9CBF3 .95rem 1.05rem, transparent 1.1rem); } .band.open span { background: none; color: #FFF6EC; } .band.open u { background-image: radial-gradient(circle at 50% 50%, transparent 0 .42rem, #A9CBF3 .45rem .52rem, transparent .55rem); }
+.wow { font: 400 clamp(3rem, 11.5vw, 10.5rem)/1.2 'ZCOOL XiaoWei', serif; margin-top: 3.4rem !important; white-space: nowrap; }
+.turn { background: #C9788F; color: #2B1019; }
+@media (max-width: 800px) { .hero { height: 133vw; } .room { width: 190vw; left: -43vw; right: auto; } .title { font-size: 148px; } .cord { right: auto; left: 133vw; width: 2.6rem; height: 74vw; top: 0; } .grow { padding-top: 4rem; } .arm { width: 170vw; margin-left: -45vw; } .epi { padding-block: 4rem 5rem; } .post { --d: 1rem; --gap: .3rem; grid-template-columns: 1.7rem minmax(0, 1fr) 1.7rem; margin-bottom: 3.4rem; } .in { padding: 1.5rem .4rem 1.8rem .7rem; } .s2 { margin-left: 0; } .s3 { margin-right: 0; } .short .said { font-size: 1.3rem; } .year { display: block; margin-block: 6rem; } .band { width: 100%; margin-left: 0 !important; } .band i { width: 2.4rem; background: radial-gradient(circle at 50% 50%, #A9CBF3 0 .25rem, #6FA5E8 .3rem .75rem, transparent .8rem); } .band.open i { background: radial-gradient(circle at 50% 50%, transparent 0 .7rem, #A9CBF3 .75rem .82rem, transparent .86rem); } .band span { font-size: 1.05rem; padding: .7rem .8rem; } .band u { min-width: 2rem; margin: 0 .3rem; background-size: 2rem 100%; } }
