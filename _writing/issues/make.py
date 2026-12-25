@@ -151,17 +151,17 @@ def sheet_svg():
 
 # ─── the issues ───
 ISSUES = [  # year, season, slug, theme, ground, ink, accent
-    (2021, 'Winter', '2021-winter', '一篮茶叶', '#A9BAC0', '#16262C', '#4F7A3A'), (2021, 'Spring', '', '见信如晤', '#F3EFE3', '#1D3A78', '#D8372B'),
+    (2021, 'Winter', '2021-winter', '一篮茶叶', '#A9BAC0', '#16262C', '#4F7A3A'), (2021, 'Spring', '2021-spring', '见信如晤', '#F3EFE3', '#1D3A78', '#D8372B'),
     (2021, 'Summer', '2021-summer', '下雨了，该跳tango了', '#2E3338', '#F2F4F5', '#E3192F'), (2021, 'Autumn', '', '世纪末烟火', '#12233F', '#FFE3A6', '#C98645'),
     (2022, 'Winter', '', '非常精彩的一年', '#E9EDF2', '#20395C', '#C33A32'), (2022, 'Spring', '2022-spring', '国际小狗日', '#BFE0EE', '#5A3217', '#E5432D'),
     (2022, 'Summer', '', '红橙蓝白', '#F2542D', '#FFFFFF', '#1D5FD1'), (2022, 'Autumn', '', '做梦梦见', '#FBFBF7', '#2B49A0', '#D7263D'),
     (2023, 'Winter', '', '北方一片苍茫', '#E6ECEE', '#3B4A50', '#8FAE6B'), (2023, 'Spring', '2023-spring', '表还在走', '#CFD8D9', '#1C2327', '#1F3FD0'),
-    (2023, 'Summer', '2023-summer', '画杯子', '#E9C46A', '#3A2413', '#1B3C8C'), (2023, 'Autumn', '', '挂机的海鸥', '#8E9AA3', '#FFFFFF', '#F6C945'),
+    (2023, 'Summer', '2023-summer', '画杯子', '#E9C46A', '#3A2413', '#1B3C8C'), (2023, 'Autumn', '2023-autumn', '挂机的海鸥', '#8E9AA3', '#FFFFFF', '#F6C945'),
     (2024, 'Winter', '2024-winter', '第一日', '#14161A', '#F4CF2E', '#2F55E0'), (2024, 'Spring', '2024-spring', '掌管揉面的神', '#B92D1C', '#FFF3DF', '#F7C548'),
     (2024, 'Summer', '2024-summer', '美国秦岭', '#0E6B45', '#FFFFFF', '#FFD23F'), (2024, 'Autumn', '2024-autumn', '阿贝贝', '#FFB3C6', '#D81E3A', '#1F9A5B'),
     (2025, 'Winter', '2025-winter', '睡莲', '#7E93B8', '#FBE9EE', '#4E7F68'), (2025, 'Spring', '2025-spring', '忘记了怎么走', '#F5F7F2', '#3A4148', '#E88A9A'),
     (2025, 'Summer', '', '风声小了很多', '#DDE6D8', '#3E5A46', '#E07B39'), (2025, 'Autumn', '2025-autumn', '同一个月亮', '#3A2015', '#F3E3C4', '#D56A27'),
-    (2026, 'Winter', '', '猫一直响', '#F7D774', '#17171A', '#F08A24'),
+    (2026, 'Winter', '2026-winter', '猫一直响', '#F7D774', '#17171A', '#F08A24'),
 ]
 DRAWN = [i for i in ISSUES if i[2]]
 
@@ -637,6 +637,135 @@ page('2023-summer', '画杯子 — Marginalia', bar(2023, 'Summer') + f"""
 {turn('2023-summer')}
 </main>""", 'family=Long+Cang&family=Noto+Sans+SC:wght@400;500;700&family=Bricolage+Grotesque:wght@400;600;800', 'i-cups')
 
+# ─── 2026 winter: the cat with the duck (gallery 2026-01-07_0212), and the noise it makes ───
+def cat():
+    rnd = random.Random(26)
+    edge = [(0, 845), (130, 790), (240, 682), (320, 660), (385, 590), (415, 480), (440, 380), (482, 300)]
+    low = [(1030, 900), (1062, 1060), (985, 1240), (830, 1320), (760, 1440), (700, 1600)]
+    def fringe(pts, sign, n):
+        out = ''
+        for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+            L = math.hypot(bx - ax, by - ay)
+            for _ in range(int(L / n)):
+                t = rnd.random(); x, y = ax + (bx - ax) * t, ay + (by - ay) * t; nx, ny = (by - ay) / L * sign, -(bx - ax) / L * sign
+                k = rnd.uniform(12, 34); s = rnd.uniform(-.7, .7)
+                out += f'M{x-nx*14:.0f} {y-ny*14:.0f}l{nx*k+(bx-ax)/L*k*s+nx*14:.0f} {ny*k+(by-ay)/L*k*s+ny*14:.0f}'
+        return out
+    fluff = ''.join(f'M{x:.0f} {y:.0f}q{rnd.uniform(-8,8):.0f} {rnd.uniform(16,30):.0f} {rnd.uniform(-30,30):.0f} {rnd.uniform(34,64):.0f}' for x, y in ((rnd.uniform(300, 950), rnd.uniform(960, 1300)) for _ in range(90)))
+    return ('<svg class="cat" viewBox="0 40 1300 1160" role="img" aria-label="A white cat with a black patch by one eye and a black chin, lying on a chair and hugging a white toy duck">'
+            '<path d="M-40 150Q500 120 1010 190Q1110 200 1140 330L1260 1200H-40Z" fill="#3A3A40"/><path d="M1000 205Q1075 205 1085 300L1130 1200H1010L950 440Q960 260 1000 205Z" fill="#7FBF4D"/><path d="M1105 300L1155 1200" stroke="#7FBF4D" stroke-width="4" stroke-dasharray="16 12" fill="none"/>'
+            f'<g class="hum"><path d="{fringe(edge, 1, 3.2)}{fringe(low, 1, 3.2)}" stroke="#fff" stroke-width="7" stroke-linecap="round"/>'
+            '<path d="M0 845L130 790Q200 690 320 660Q390 610 415 480Q420 370 482 300C474 220 470 110 492 74Q506 54 540 88Q588 140 602 246Q700 214 812 268L905 345Q950 410 945 490L1040 760L1030 900Q1080 980 1062 1060Q1040 1200 830 1320L700 1600H0Z" fill="#fff"/>'
+            '<path d="M492 268C486 190 486 120 502 90Q520 80 544 122Q576 172 584 238Q530 250 492 268Z" fill="#F0B9B4"/><path d="M802 262Q850 214 922 172Q950 184 964 208Q950 290 906 350Q860 300 802 262Z" fill="#17171A"/><path d="M858 262Q900 220 946 210Q936 270 904 316Q884 284 858 262Z" fill="#D99C9A"/>'
+            f'<path d="{fluff}" stroke="#D9D5CE" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M400 790Q560 850 790 830M330 700Q300 800 380 900M480 980Q520 1040 560 1050" stroke="#DDD8D0" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M0 1040Q90 1080 110 1200H0Z" fill="#F5CFC9"/>'
+            '<path d="M746 338Q752 306 782 310Q808 318 802 346L786 372Q800 400 790 414Q762 424 752 388Q744 362 746 338Z" fill="#17171A"/>'
+            '<g class="eyes"><path d="M578 352Q606 326 640 342Q660 362 656 384Q626 404 594 386Q582 372 578 352Z" fill="#17171A"/><ellipse cx="620" cy="366" rx="29" ry="23" fill="#8C9C6A"/><ellipse cx="622" cy="366" rx="21" ry="21" fill="#0B0B0D"/><circle cx="612" cy="357" r="6.5" fill="#fff"/>'
+            '<path d="M776 384Q790 362 820 368Q840 378 840 396Q820 416 790 408Q778 398 776 384Z" fill="#17171A"/><ellipse cx="808" cy="389" rx="24" ry="17" fill="#8C9C6A"/><ellipse cx="808" cy="389" rx="17" ry="17" fill="#0B0B0D"/><circle cx="800" cy="382" r="5.5" fill="#fff"/></g>'
+            '<g class="shut" fill="none" stroke="#17171A" stroke-width="9" stroke-linecap="round"><path d="M582 362Q618 396 656 370M778 392Q808 416 840 390"/></g>'
+            '<path d="M676 460Q710 440 748 460Q742 488 714 506Q688 490 676 460Z" fill="#E8A0A0"/><path d="M674 458Q692 446 706 456Q704 474 692 480Q680 472 674 458ZM726 452Q742 450 750 460Q744 474 732 474Q724 464 726 452ZM700 486Q716 478 728 486Q726 502 714 508Q704 500 700 486Z" fill="#17171A"/>'
+            '<path d="M714 508V530M714 530Q690 552 650 536M714 530Q744 550 790 538" stroke="#17171A" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M645 546Q712 546 792 546Q770 576 716 576Q668 574 645 546Z" fill="#17171A"/>'
+            '<path d="M560 470Q470 470 390 500M566 494Q470 510 410 548M850 470Q900 470 960 456" stroke="#17171A" stroke-width="3" stroke-linecap="round" fill="none" opacity=".55"/>'
+            '<path d="M838 560Q880 476 990 474Q1110 490 1130 600Q1132 690 1106 772L820 760Q880 720 868 690Q812 668 800 628Q806 590 838 560Z" fill="#FBF3DF"/><path d="M838 560Q806 590 800 628Q812 668 868 690Q900 640 880 600Q866 570 838 560Z" fill="#F6B73C"/><path d="M804 632Q840 640 876 640" stroke="#C98A1E" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="957" cy="622" r="21" fill="#17171A"/><circle cx="950" cy="615" r="6" fill="#fff"/><path d="M1000 520Q1080 540 1090 640" stroke="#E6DABD" stroke-width="8" stroke-linecap="round" fill="none"/>'
+            '<path d="M690 780Q820 726 1000 736Q1130 764 1216 890Q1240 980 1180 1004Q1130 1000 1070 940Q960 880 800 890Q700 880 690 780Z" fill="#fff"/><path d="M806 884Q860 836 960 852Q1020 884 1064 934Q960 886 890 908Q826 916 806 884Z" fill="#17171A"/><path d="M1168 996Q1176 968 1206 960M1146 984Q1150 958 1178 944" stroke="#D9D5CE" stroke-width="6" stroke-linecap="round" fill="none"/></g></svg>')
+
+def purr(text, w=1200, h=64):
+    """The words of a post, turned into the sound under it."""
+    ks = [ord(c) for c in re.sub(r'\s', '', text)] or [1]
+    n = 110; d = f'M0 {h//2}'
+    size = min(1, .22 + len(ks) / 260)
+    for i in range(1, n):
+        k = ks[i * len(ks) // n if len(ks) > n else i % len(ks)]
+        a = (.25 + (k * 37 % 97) / 97 * .75) * size * math.sin(math.pi * i / n) ** .7 * (.35 + .65 * abs(math.sin(i * .19)))
+        d += f'L{i*w/n:.0f} {h/2 + (1 if i % 2 else -1) * a * h * .48:.0f}'
+    return f'<svg class="purr" viewBox="0 0 {w} {h}" preserveAspectRatio="none" aria-hidden="true"><path d="{d}L{w} {h//2}"/></svg>'
+
+items = season(2026, 'Winter'); rows = []
+for what, p in months(items):
+    if what == 'month':
+        rows.append(f'<h2 class="mon" id="m{p}">{ {12: "December", 1: "January", 2: "February"}[p] }</h2>')
+        continue
+    n = len(b.plain(p.html)); size = 'essay' if n > 500 else 'short' if n < 30 and 'fig' not in p.html and '<img' not in p.html else ''
+    rows.append(f'<article class="post k-{p.kind} {size}" id="{p.id}"><p class="meta">{when(p)}</p><div class="said" lang="{p.lang}">{said(p)}</div></article>{purr(b.plain(p.html))}')
+page('2026-winter', '猫一直响 — Marginalia', bar(2026, 'Winter') + f"""
+<main>
+<section class="hero"><canvas class="rings" aria-hidden="true"></canvas><h1 lang="zh"><span>猫</span><span>一</span><span>直</span><span>响</span></h1><button class="pet" aria-pressed="false" aria-label="Pet the cat: it purrs, with sound">{cat()}</button></section>
+<blockquote class="epi" lang="zh"><p>小猫到底谁发明的呢？毛茸茸，臭烘烘，还会响。</p><a href="#{next(p.id for p in items if '小猫到底谁发明的呢' in p.html)}">{(lambda p: f'{p.date.day} {b.MONTHS[p.date.month-1].title()} {p.date.year}')(next(p for p in items if '小猫到底谁发明的呢' in p.html))}</a></blockquote>
+<section class="posts">{"".join(rows)}</section>
+{turn('2026-winter')}
+</main>""", 'family=Noto+Sans+SC:wght@400;500;900&family=Bricolage+Grotesque:wght@400;600;800', 'i-cat')
+
+# ─── 2023 autumn: the seagull that stayed forty-five minutes ───
+def gull(cls=''):
+    return (f'<svg class="gull {cls}" viewBox="0 0 250 226" aria-hidden="true"><g class="legs" stroke="#E79A92" stroke-width="7" stroke-linecap="round" fill="none"><path class="l1" d="M112 146L116 208M116 209L138 213M116 209L128 217M116 209H104"/><path class="l2" d="M134 144L140 208M140 209L162 213M140 209L152 217M140 209H128"/></g>'
+            '<path d="M8 118L46 104L70 138L20 132Z" fill="#fff"/><path d="M36 116Q70 78 130 70Q160 62 172 40L206 58Q212 104 186 132Q158 160 108 156Q62 152 36 116Z" fill="#fff"/><path d="M60 142Q110 168 162 148Q190 134 200 104Q184 128 150 134Q100 142 60 142Z" fill="#D7DEE2"/>'
+            '<path d="M4 128Q36 104 84 86Q126 70 152 88Q160 116 120 130Q74 142 30 134L4 128Z" fill="#8995A0"/><path d="M4 128Q30 116 62 112Q58 126 30 134Z" fill="#23282D"/><path d="M60 118Q100 118 140 100M52 128Q96 130 132 116" stroke="#6E7A85" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M12 126L24 122M24 130L36 125" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'
+            '<g class="head"><path d="M164 52Q162 18 192 14Q220 16 222 42Q220 66 200 74Q172 78 164 52Z" fill="#fff"/><path d="M216 34Q236 34 246 44Q250 52 243 57Q240 50 218 52Z" fill="#F6C945"/><path d="M218 45L243 48" stroke="#C99A1E" stroke-width="2"/><circle cx="236" cy="51" r="3.6" fill="#D8372B"/><circle class="eye" cx="203" cy="36" r="5.4" fill="#F1E3A0"/><circle class="eye" cx="203.5" cy="36" r="3.2" fill="#17181B"/><path class="lid" d="M196 36Q203 41 210 36" stroke="#6E7A85" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg>')
+
+def roof(uid='rf'):
+    """The brick end wall and the parking structure from the photo, with the title painted on the bricks."""
+    rnd = random.Random(1013); bricks = ''
+    for r_ in range(40):
+        for c_ in range(28):
+            x, y = c_ * 46 - (r_ % 2) * 23, 250 + r_ * 20
+            if y < 250 + (x - 20) * .3 - 30: continue
+            bricks += f'<rect x="{x}" y="{y}" width="43" height="17" fill="{rnd.choice(["#A8584A", "#B5675A", "#9A4E42", "#BC7468", "#A8584A", "#8B463C"])}"/>'
+    lots = ''.join(f'<path d="M0 {y}H1600V{y+150}H0Z" fill="#A9B2B6"/><path d="M0 {y}H1600V{y+16}H0Z" fill="#C2C9CC"/><path d="M0 {y+150}H1600V{y+262}H0Z" fill="#20272C"/><path d="M0 {y+222}H1600" stroke="#7C878D" stroke-width="6"/>' + ''.join(f'<path d="M{x} {y+222}V{y+262}" stroke="#7C878D" stroke-width="6"/>' for x in range(60, 1600, 170)) for y in (-190, 72, 334, 596, 858)).replace('<path d="M0 32H1600" stroke="#7C878D" stroke-width="6"/>', "")
+    return (f'<svg class="roof" viewBox="0 0 1600 1000" preserveAspectRatio="xMinYMin slice" aria-hidden="true"><defs><clipPath id="{uid}"><path d="M0 262L1180 616V1000H0Z"/></clipPath></defs>{lots}<path d="M1240 0H1390V1000H1240Z" fill="#B7BFC2"/><path d="M1370 0H1390V1000H1370Z" fill="#949EA3"/>'
+            f'<g clip-path="url(#{uid})"><path d="M0 0H1200V1000H0Z" fill="#D3BDB2"/>{bricks}<path d="M1100 0H1180V1000H1100Z" fill="#3A1D18" opacity=".18"/></g><path d="M-10 238L1204 602V642L-10 278Z" fill="#D5DDE0"/><path d="M-10 270L1204 634V648L-10 284Z" fill="#7D8990"/></svg>')
+
+items = season(2023, 'Autumn'); rows = []
+for what, p in months(items):
+    if what == 'month':
+        rows.append(f'<h2 class="mon" id="m{p}">{ {9: "September", 10: "October", 11: "November"}[p] }</h2>')
+        continue
+    n = len(b.plain(p.html))
+    rows.append(f'<article class="post k-{p.kind} {"short" if n < 36 and "<img" not in p.html else ""}" id="{p.id}"><p class="meta">{when(p)}</p><div class="said" lang="{p.lang}">{said(p)}</div></article>')
+SAN = re.search(r'<p>四十五分钟了.*?</p>', next(p for p in items if p.id == 't1013-1350').html, re.S)[0]
+FERRY = '<svg class="ferry" viewBox="0 0 320 90"><path d="M8 58H312L298 84H24Z" fill="#fff"/><path d="M30 38H290V58H30Z" fill="#fff"/><path d="M70 22H250V38H70Z" fill="#fff"/><path d="M140 6H176V22H140Z" fill="#2F6B57"/><path d="M8 62H312L308 70H14Z" fill="#2F6B57"/><path d="M40 44H280" stroke="#4A5A63" stroke-width="7" stroke-dasharray="10 6"/><path d="M82 28H240" stroke="#4A5A63" stroke-width="5" stroke-dasharray="7 6"/></svg>'
+page('2023-autumn', '挂机的海鸥 — Marginalia', bar(2023, 'Autumn') + f"""
+<div class="pier" aria-hidden="true"><div class="far"></div>{FERRY}<div class="water"></div><div class="rail"></div><div class="stand">{gull()}</div></div>
+<main>
+<section class="hero">{roof()}<div class="sit">{gull()}</div><h1 lang="zh">挂机的<br>海鸥</h1></section>
+<blockquote class="epi" lang="zh">{SAN}<a href="#t1013-1350">13 Oct 2023</a></blockquote>
+<section class="posts">{"".join(rows)}</section>
+{turn('2023-autumn')}
+</main>""", 'family=Noto+Sans+SC:wght@400;500;900&family=Bricolage+Grotesque:wght@400;600;800', 'i-gull')
+
+# ─── 2021 spring: letters, and the lights of Hakodate at dusk ───
+STAMPS = [
+    ('#F3C6CF', '<circle cx="40" cy="42" r="19" fill="#FFF3D6"/><path d="M0 74Q20 58 40 70T80 66V100H0Z" fill="#1D3A78"/><path d="M0 84Q20 74 40 82T80 80" stroke="#F3C6CF" stroke-width="2" fill="none"/>'),
+    ('#C9DCEB', '<path d="M14 62Q22 40 44 42Q50 30 60 34Q66 38 72 40L62 44Q62 60 46 68L30 70Z" fill="#fff"/><path d="M24 58Q36 44 48 56Q40 68 24 70Z" fill="#8FA3B8"/><circle cx="59" cy="39" r="1.8" fill="#17181B"/><path d="M42 69V80M48 67V80" stroke="#D8372B" stroke-width="2.5"/><path d="M0 81H80V100H0Z" fill="#D8372B"/>'),
+    ('#1D3A78', '<path d="M0 66L22 44L40 60L58 38L80 60V100H0Z" fill="#0F2148"/><g fill="#FFD98A"><circle cx="16" cy="74" r="1.8"/><circle cx="26" cy="80" r="1.8"/><circle cx="36" cy="74" r="1.8"/><circle cx="46" cy="82" r="1.8"/><circle cx="56" cy="74" r="1.8"/><circle cx="66" cy="80" r="1.8"/><circle cx="30" cy="88" r="1.8"/><circle cx="52" cy="90" r="1.8"/></g><circle cx="58" cy="22" r="8" fill="#F3EFE3"/>'),
+    ('#F6D58A', '<path d="M26 34H54L50 82H30Z" fill="#fff"/><path d="M28 48H52L49 80H31Z" fill="#C98645"/><path d="M42 34L48 14" stroke="#D8372B" stroke-width="4"/><g fill="#3A2413"><circle cx="35" cy="75" r="3"/><circle cx="43" cy="76" r="3"/><circle cx="39" cy="69" r="3"/><circle cx="46" cy="69" r="3"/></g>'),
+    ('#DDE6D8', '<path d="M0 78H80V100H0Z" fill="#C9A24C"/><path d="M8 58H58Q64 58 64 66V78H8Z" fill="#F6C425"/><path d="M12 62H56V69H12Z" fill="#3E5A66"/><circle cx="20" cy="79" r="5" fill="#17181B"/><circle cx="52" cy="79" r="5" fill="#17181B"/><g stroke="#17181B" stroke-width="2.5" fill="none"><path d="M12 24Q17 18 22 24Q27 18 32 24M36 36Q41 30 46 36Q51 30 56 36M46 16Q51 10 56 16Q61 10 66 16M58 48Q62 43 66 48Q70 43 74 48"/></g>'),
+    ('#E9DFF0', '<path d="M40 92Q38 60 40 40" stroke="#5E8A3C" stroke-width="3" fill="none"/><path d="M40 70Q56 60 62 66Q54 78 40 76" fill="#5E8A3C"/><g fill="#D8372B"><path d="M40 42Q22 40 24 24Q34 22 40 34Q46 22 56 24Q58 40 40 42Z"/><path d="M40 42Q30 30 40 14Q50 30 40 42Z" fill="#F0705F"/></g>'),
+]
+def stamp(i):
+    bg, art_ = STAMPS[i % len(STAMPS)]
+    holes = ''.join(f'<circle cx="{x}" cy="{y}" r="3.2"/>' for x in range(0, 97, 8) for y in (0, 116)) + ''.join(f'<circle cx="{x}" cy="{y}" r="3.2"/>' for y in range(4, 116, 8) for x in (0, 96))
+    return f'<svg class="stamp" viewBox="0 0 96 116" aria-hidden="true"><mask id="sm{i}"><rect width="96" height="116" fill="#fff"/><g fill="#000">{holes}</g></mask><g mask="url(#sm{i})"><rect width="96" height="116" fill="#FFFEFA"/><g transform="translate(8 8)"><rect width="80" height="100" fill="{bg}"/>{art_}</g></g></svg>'
+def mark_(p, i):
+    t = f'{p.date.day:02d} {b.MONTHS[p.date.month-1].upper()} {p.date.year}'
+    return f'<svg class="mark" viewBox="0 0 260 110" aria-hidden="true"><g fill="none" stroke="#1B2A4A" stroke-width="2.6"><circle cx="56" cy="55" r="46"/><circle cx="56" cy="55" r="30"/><path d="M10 44H102M10 66H102" stroke-width="2"/>' + ''.join(f'<path d="M108 {y}q18-9 36 0t36 0t36 0t36 0"/>' for y in (22, 38, 54, 70, 86)) + f'</g><rect x="8" y="45" width="96" height="20" fill="#F3EFE3"/><text x="56" y="60" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1B2A4A">{t}</text></svg>'
+
+items = season(2021, 'Spring'); rows = []
+LAST = 't0528-2122'
+for i, p in enumerate(items):
+    n = len(b.plain(p.html))
+    if p.id == LAST:
+        final = f'<article class="post" id="{p.id}"><p class="meta">{when(p)}</p><div class="said" lang="{p.lang}">{said(p)}</div></article>'
+        continue
+    kind = 'letter' if n > 90 or p.kind == 'poem' else 'envelope'
+    rows.append(f'<article class="post k-{p.kind} {kind} t{i % 3}" id="{p.id}">' + (stamp(i) + mark_(p, i) if kind == 'envelope' else '') + f'<p class="meta">{when(p)}</p><div class="said" lang="{p.lang}">{said(p)}</div></article>')
+assert items[-1].id == LAST
+page('2021-spring', '见信如晤 — Marginalia', bar(2021, 'Spring') + f"""
+<main>
+<section class="hero"><canvas class="city" role="img" aria-label="Hakodate from the mountain at dusk: the city lights, with the harbour on the left and the strait curving in on the right"></canvas><h1 lang="zh">见信如晤</h1></section>
+<section class="posts">{"".join(rows)}</section>
+<section class="post-last"><canvas class="city" data-night aria-hidden="true"></canvas><div class="sheet">{final}</div></section>
+{turn('2021-spring')}
+</main>""", 'family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600&family=Noto+Serif+TC:wght@400;600&family=Bricolage+Grotesque:wght@400;600;800', 'i-mail')
+
 def cover(i):
     y, s, slug, t, bg, ink, acc = i
     n = len(season(y, s))
@@ -658,6 +787,12 @@ def cover(i):
         pic = f'<div class="c-hills">{ridges(1400)}</div><div class="c-sign"><b lang="zh">{t}</b>{ARROW}</div>'
     elif slug == '2025-winter':
         pic = f'<canvas data-lilies data-from=".13" aria-hidden="true"></canvas><b class="c-lily" lang="zh">{t}</b>'
+    elif slug == '2026-winter':
+        pic = f'<b class="c-loud" lang="zh">猫一直响</b><div class="c-cat">{cat()}</div>'
+    elif slug == '2023-autumn':
+        pic = f'<div class="c-roof">{roof("rfc")}</div><div class="c-gull">{gull()}</div><b class="c-paint" lang="zh">挂机的<br>海鸥</b>'
+    elif slug == '2021-spring':
+        pic = f'<canvas class="city" aria-hidden="true"></canvas><b class="c-letter" lang="zh">{t}</b>{stamp(2).replace("sm2", "smc")}'
     elif slug == '2022-spring':
         pic = f'<b class="c-pup" lang="zh">国际<br>小狗日</b>{dog()}'
     elif slug == '2021-summer':
@@ -682,5 +817,5 @@ for y in range(2026, 2020, -1):
     shelves += f'<section class="shelf"><h2>{y}</h2><ol>{li}</ol></section>'
 loose = f'<p class="loose"><a href="/marginalia/{undated[0].slug}/"><span>Undated, {undated[0].when}</span><b lang="zh">{undated[0].title}</b></a></p>'
 page('index', 'Marginalia — Annemi Li', f'''<main><header class="top"><h1>Marginalia</h1><p class="word" lang="zh"><span>写下的每个字都是我的个人历史，我的碑铭。</span><span>在我的身后，所有人都逐渐忘记我，</span><span>但只要还有人读到我的文字，就是在与我相识。</span></p><a href="/">annemi.studio</a></header>{shelves}{loose}<p class="rest"><a href="/marginalia/all/">Everything, by kind and by year</a><a href="/marginalia/feed.xml">RSS</a></p></main>''',
-     'family=Bricolage+Grotesque:wght@400;600;800&family=Long+Cang&family=Zhi+Mang+Xing&family=Liu+Jian+Mao+Cao&family=ZCOOL+KuaiLe&family=ZCOOL+QingKe+HuangYou&family=Playfair+Display:ital,wght@1,900&family=ZCOOL+XiaoWei&family=Noto+Sans+SC:wght@900&family=Noto+Serif+SC:wght@200;400;600;900', 'i-wall')
+     'family=Bricolage+Grotesque:wght@400;600;800&family=Long+Cang&family=Zhi+Mang+Xing&family=Liu+Jian+Mao+Cao&family=ZCOOL+KuaiLe&family=ZCOOL+QingKe+HuangYou&family=Ma+Shan+Zheng&family=Playfair+Display:ital,wght@1,900&family=ZCOOL+XiaoWei&family=Noto+Sans+SC:wght@900&family=Noto+Serif+SC:wght@200;400;600;900', 'i-wall')
 print(f'封面墙：{len(DRAWN)} 季')

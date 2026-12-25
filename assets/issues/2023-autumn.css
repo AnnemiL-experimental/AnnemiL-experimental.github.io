@@ -1,0 +1,25 @@
+/* 挂机的海鸥: fog, a pier rail, and one bird that is not going anywhere. */
+body { --t: 0; --p: 19svh; background: #D3DADD; color: #1E272D; font: 400 1.06rem/1.95 'Noto Sans SC', 'PingFang SC', sans-serif; }
+.hero { position: relative; z-index: 4; height: 100svh; overflow: hidden; background: #A9B2B6; }
+.bar { color: #fff; } .roof { position: absolute; left: 0; top: 0; height: 100svh; width: 160svh; min-width: 100vw; }
+.hero h1 { position: absolute; left: clamp(1.4rem, 6svh, 5rem); bottom: 4.5svh; font: 900 23svh/1.02 'Noto Sans SC', sans-serif; color: #fff; }
+.sit { position: absolute; left: 100svh; top: 30.5svh; width: 34svh; } .gull { display: block; width: 100%; overflow: visible; }
+.lid { opacity: 0; } .gull .lid { animation: blink 4.7s infinite; } @keyframes blink { 0%, 95% { opacity: 0; } 96%, 99% { opacity: 1; } } .gull .eye { animation: open 4.7s infinite; } @keyframes open { 0%, 95% { opacity: 1; } 96%, 99% { opacity: 0; } }
+.head { transform-box: fill-box; transform-origin: 40% 95%; animation: look 9s ease-in-out infinite; } @keyframes look { 0%, 40% { transform: none; } 46%, 62% { transform: rotate(-9deg); } 68%, 84% { transform: rotate(7deg); } 90% { transform: none; } }
+.epi { max-width: 60rem; padding: 8rem clamp(1.2rem, 7vw, 8rem) 6rem; } .epi p { font-size: clamp(1.7rem, 3.3vw, 2.9rem); font-weight: 900; line-height: 1.55; margin-bottom: 1.2rem; }
+.posts { padding: 0 clamp(1.2rem, 7vw, 8rem) calc(var(--p) + 9rem); }
+.mon { font: 800 2.4rem/1 var(--ui); letter-spacing: -.04em; margin: 6rem 0 3rem; } .mon:first-child { margin-top: 0; }
+.post { display: grid; grid-template-columns: 9rem minmax(0, 38rem); margin-bottom: 3.6rem; } .post .meta { padding-top: .45rem; } .place { display: block; margin: 0; }
+.short .said { font-size: 1.5rem; font-weight: 900; line-height: 1.6; }
+/* the pier stands still at the foot of the window */
+.pier { position: fixed; z-index: 3; inset: auto 0 0; height: var(--p); background: linear-gradient(#D3DADD, #BCC7CB 30%); transform: translateY(101%); transition: transform .5s; } .down .pier { transform: none; }
+.far { position: absolute; inset: 14% 0 auto; height: 24%; background: #9DAAB0; clip-path: polygon(0 70%, 9% 40%, 18% 62%, 30% 22%, 41% 55%, 55% 34%, 66% 60%, 79% 12%, 90% 48%, 100% 30%, 100% 100%, 0 100%); }
+.water { position: absolute; inset: 38% 0 0; background: repeating-linear-gradient(#6E8089 0 5px, #7B8D95 5px 8px, #64767F 8px 14px); }
+.ferry { position: absolute; top: 21%; height: 24%; left: 0; transform: translateX(calc(var(--t) * 86vw)); }
+.rail { position: absolute; inset: auto 0 0; height: 24%; background: #4B3B30; border-top: 6px solid #7A6352; } .rail::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, #31261F 0 4px, transparent 4px 190px); }
+.stand { position: absolute; left: 0; bottom: calc(24% - 5px); width: calc(var(--p) * .92); transition: transform linear; } .left .gull { transform: scaleX(-1); }
+.legs path { transform-box: fill-box; transform-origin: 40% 0; } .walk .l1 { animation: step .26s linear infinite alternate; } .walk .l2 { animation: step .26s linear infinite alternate-reverse; } @keyframes step { from { transform: rotate(-20deg); } to { transform: rotate(20deg); } } .walk .gull { animation: bob .26s ease-in-out infinite alternate; } .walk.left .gull { animation-name: bobl; } @keyframes bob { to { transform: translateY(-3px); } } @keyframes bobl { from { transform: scaleX(-1); } to { transform: scaleX(-1) translateY(-3px); } }
+.eat .head { animation: peck .4s ease-in-out 2; } @keyframes peck { 50% { transform: translate(6px, 74px) rotate(62deg); } }
+.chip { position: absolute; width: 34px; height: 9px; margin-left: -17px; background: #F6C945; border: 1.5px solid #C48D1C; border-radius: 2px; bottom: calc(24% + 2px); rotate: var(--r); animation: fall .5s cubic-bezier(.5, 0, .9, .6) backwards; } @keyframes fall { from { bottom: auto; top: var(--from); rotate: 180deg; } to { bottom: auto; top: calc(76% - 14px); rotate: var(--r); } }
+.turn { z-index: 5; background: #1E272D; color: #E8EDEF; }
+@media (max-width: 800px) { body { --p: 15svh; } .post { grid-template-columns: 1fr; } .post .meta { padding: 0 0 .2rem; } .place { display: inline; margin-left: .7em; } .roof { left: -8svh; } .hero h1 { font-size: 25vw; left: 1.2rem; bottom: 12svh; } .sit { left: 21svh; top: 13svh; width: 24svh; } .epi { padding-block: 5rem 4rem; } }

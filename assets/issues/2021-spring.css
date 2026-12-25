@@ -1,0 +1,17 @@
+/* 见信如晤: letters on a desk; Hakodate's lights before the first and behind the last. */
+body { background: #DCD3BE; color: #1B2A4A; font: 400 1.06rem/2 'Noto Serif SC', 'Noto Serif TC', 'Songti SC', serif; }
+.bar { color: #fff; }
+.hero { position: relative; height: 100svh; overflow: hidden; } .city { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero h1 { position: absolute; left: 0; right: 0; top: 9svh; text-align: center; font: 400 clamp(5rem, 19vw, 19rem)/1 'Ma Shan Zheng', cursive; color: #FFF6E2; }
+.posts { display: grid; gap: 4.4rem; padding: 6rem clamp(.9rem, 6vw, 6rem); }
+.post { position: relative; }
+.posts .post { width: min(100%, 43rem); } .posts .t1 { justify-self: end; } .posts .t2 { margin-left: 16%; }
+.envelope { background: #FBF8EF; border: 11px solid; border-image: repeating-linear-gradient(-52deg, #D8372B 0 16px, #FBF8EF 16px 30px, #1D4FA0 30px 46px, #FBF8EF 46px 60px) 11; padding: 7.4rem 2rem 1.9rem; min-height: 15rem; display: flex; flex-direction: column; justify-content: end; box-shadow: 0 1px 2px rgba(60, 45, 20, .35); }
+.envelope .said { font-weight: 600; font-size: 1.12rem; } .t0.envelope { rotate: -.7deg; } .t1.envelope { rotate: .6deg; }
+.stamp { position: absolute; right: 1.1rem; top: 1rem; width: 5.6rem; } .mark { position: absolute; right: 3.4rem; top: 1.7rem; width: 12.5rem; rotate: -8deg; mix-blend-mode: multiply; } .mark text { font-family: var(--ui); }
+.letter { padding: 2.6rem clamp(1.3rem, 4vw, 3.2rem) 3rem; background: #F8F4E8; box-shadow: 0 1px 2px rgba(60, 45, 20, .35); --l: 2.12rem; } .letter .said { line-height: var(--l); background: repeating-linear-gradient(transparent 0 calc(var(--l) - 1px), #B9C8DE calc(var(--l) - 1px) var(--l)); } .letter .said > * + * { margin-top: var(--l); }
+.letter::before { content: ''; position: absolute; inset: 0 0 auto; height: 9px; background: repeating-linear-gradient(-52deg, #D8372B 0 16px, #F8F4E8 16px 30px, #1D4FA0 30px 46px, #F8F4E8 46px 60px); }
+.post .meta { margin-bottom: .5rem; }
+.post-last { position: relative; padding: 24svh 1rem 16svh; overflow: hidden; } .post-last .sheet { position: relative; max-width: 45rem; margin: 0 auto; background: #FBF8EF; padding: clamp(1.8rem, 6vw, 4.6rem); font-size: 1.16rem; box-shadow: 0 12px 40px rgba(0, 0, 0, .4); } .post-last .said { line-height: 2.2; }
+.turn { background: #0B1734; color: #F3EFE3; }
+@media (max-width: 800px) { .hero h1 { font-size: 24vw; top: 14svh; } .posts { gap: 2.4rem; padding-block: 3.5rem; } .posts .t2 { margin-left: 0; } .envelope { padding: 8.6rem 1.1rem 1.4rem; min-height: 0; } .envelope .said { max-width: none; } .stamp { width: 4.8rem; } .mark { width: 10.5rem; right: 2.6rem; } .post-last { padding-top: 78svh; background: #050A1A; } .post-last .city { height: 100svh; } }

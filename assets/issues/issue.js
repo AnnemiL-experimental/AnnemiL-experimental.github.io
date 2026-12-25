@@ -159,6 +159,120 @@
     document.querySelector('.new').addEventListener('click', () => g.clearRect(0, 0, 800, 640));
   }
 
+  // The cat: rings of sound go out from its throat. Pet it and it purrs out loud.
+  const pet = document.querySelector('.pet');
+  if (pet) {
+    const cv = document.querySelector('.rings'), g = cv.getContext('2d'), r = Math.min(2, devicePixelRatio || 1); let W, H, loud = 0, on = false, ac, vol;
+    const size = () => { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * r; cv.height = H * r; };
+    const draw = (t) => {
+      const c = pet.getBoundingClientRect(), o = cv.getBoundingClientRect(), x0 = c.left - o.left + c.width * .55, y0 = c.top - o.top + c.height * .5, gap = 30, breath = .5 + .5 * Math.sin(t * 2.6);
+      g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, W, H); g.strokeStyle = '#17171A'; g.lineWidth = 3;
+      const far = Math.hypot(W, H);
+      for (let i = 0, R = c.width * .34 + (t * 26) % gap; R < far; R += gap, i++) {
+        const amp = (1.6 + loud * 5) * (.4 + .6 * breath) * Math.max(.25, 1 - R / far); g.globalAlpha = Math.max(0, .9 - R / far); g.beginPath();
+        for (let a = Math.PI; a <= Math.PI * 2.5; a += .012) { const q = R + Math.sin(a * 90 + t * 60) * amp; g.lineTo(x0 + Math.cos(a) * q, y0 + Math.sin(a) * q); }
+        g.stroke();
+      }
+      g.globalAlpha = 1;
+    };
+    const sound = () => {
+      if (!ac) {
+        ac = new AudioContext(); const n = ac.sampleRate * 2, buf = ac.createBuffer(1, n, ac.sampleRate), d = buf.getChannelData(0); let l = 0;
+        for (let i = 0; i < n; i++) { l = l * .96 + (Math.random() * 2 - 1) * .04; d[i] = l * 6; }
+        const src = ac.createBufferSource(); src.buffer = buf; src.loop = true;
+        const low = ac.createBiquadFilter(); low.type = 'lowpass'; low.frequency.value = 420;
+        const beat = ac.createGain(); beat.gain.value = .5; const lfo = ac.createOscillator(); lfo.type = 'sawtooth'; lfo.frequency.value = 25; const deep = ac.createGain(); deep.gain.value = .5; lfo.connect(deep).connect(beat.gain);
+        const air = ac.createGain(); air.gain.value = .6; const br = ac.createOscillator(); br.frequency.value = .42; const bd = ac.createGain(); bd.gain.value = .35; br.connect(bd).connect(air.gain);
+        vol = ac.createGain(); vol.gain.value = 0; src.connect(low).connect(beat).connect(air).connect(vol).connect(ac.destination); src.start(); lfo.start(); br.start();
+      }
+      ac.resume(); vol.gain.setTargetAtTime(on ? .55 : 0, ac.currentTime, .25);
+    };
+    pet.addEventListener('click', () => { on = !on; pet.setAttribute('aria-pressed', on); body.classList.toggle('loud', on); sound(); if (still) { loud = +on; draw(1); } });
+    document.addEventListener('visibilitychange', () => { if (vol && document.hidden) { on = false; pet.setAttribute('aria-pressed', false); body.classList.remove('loud'); vol.gain.setTargetAtTime(0, ac.currentTime, .1); } });
+    size(); addEventListener('resize', () => { size(); if (still) draw(1); });
+    const run = (ms) => { loud += ((on ? 1 : 0) - loud) * .05; if (cv.getBoundingClientRect().bottom > 0) draw(ms / 1000); requestAnimationFrame(run); };
+    still ? draw(1) : requestAnimationFrame(run);
+    const eye = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('on', e.isIntersecting))); $$('.purr').forEach((x) => eye.observe(x));
+  }
+
+  // The seagull is idling. Touch the page and a chip falls on the rail; it goes and eats it.
+  const stand = document.querySelector('.stand');
+  if (stand) {
+    const pier = document.querySelector('.pier'), chips = []; let x = innerWidth * .72, busy = false;
+    const put = () => { x = Math.max(0, Math.min(innerWidth - stand.offsetWidth, x)); stand.style.transform = `translateX(${x}px)`; };
+    marks['i-gull'] = () => { body.classList.toggle('down', scrollY > innerHeight * .75); body.style.setProperty('--t', frac().toFixed(4)); };
+    put(); addEventListener('resize', put);
+    const go = () => {
+      const c = chips[0]; if (!c || busy) return; busy = true;
+      const w = stand.offsetWidth, right = c.x > x + w / 2, to = right ? c.x - w * .93 : c.x - w * .07, d = Math.abs(to - x), ms = still ? 0 : Math.max(250, d * 4.2);
+      stand.classList.toggle('left', !right); stand.classList.add('walk'); stand.style.transitionDuration = ms + 'ms'; x = to; stand.style.transform = `translateX(${x}px)`;
+      setTimeout(() => { stand.classList.remove('walk'); stand.classList.add('eat'); setTimeout(() => { c.el.remove(); chips.shift(); }, 330); setTimeout(() => { stand.classList.remove('eat'); busy = false; go(); }, 800); }, ms);
+    };
+    addEventListener('click', (e) => {
+      if (!body.classList.contains('down') || e.target.closest('a, button, dialog, video, .turn') || String(getSelection())) return;
+      const el = document.createElement('i'); el.className = 'chip'; el.style.left = e.clientX + 'px'; el.style.setProperty('--from', (e.clientY - pier.getBoundingClientRect().top) + 'px'); el.style.setProperty('--r', (Math.random() * 50 - 25) + 'deg'); pier.append(el);
+      const c = { x: e.clientX, el }; setTimeout(() => { chips.push(c); go(); }, still ? 0 : 520);
+    });
+  }
+
+  // Hakodate from the mountain: the harbour on the left, the strait curving in on the right.
+  // Points are [across, down from the horizon], both 0 to 1.
+  const round = (P, n) => { for (; n; n--) P = P.flatMap((a, i) => i === P.length - 1 ? [a] : [...(i ? [] : [a]), [a[0] * .75 + P[i + 1][0] * .25, a[1] * .75 + P[i + 1][1] * .25], [a[0] * .25 + P[i + 1][0] * .75, a[1] * .25 + P[i + 1][1] * .75]]); return P; };
+  const HARBOUR = round([[-1, .13], [0, .145], [.09, .16], [.135, .163], [.15, .198], [.2, .222], [.205, .205], [.25, .218], [.3, .21], [.316, .188], [.37, .19], [.395, .225], [.402, .3], [.398, .345], [.415, .35], [.415, .37], [.398, .372], [.402, .42], [.44, .425], [.436, .455], [.4, .485], [.34, .495], [.292, .485], [.272, .43], [.252, .36], [.245, .35], [.165, .352], [.155, .362], [.1, .45], [.05, .462], [0, .47], [-1, .5]], 1);
+  const STRAIT = round([[2, .02], [1, .035], [.9, .04], [.84, .047], [.785, .066], [.747, .095], [.73, .13], [.734, .17], [.755, .21], [.8, .25], [.89, .3], [1, .37], [2, .8]], 3);
+  const SLOPE = round([[-1, .66], [0, .73], [.1, .715], [.2, .735], [.3, .78], [.42, .845], [.53, .875], [.62, .87], [.71, .82], [.8, .785], [.9, .78], [1, .8], [2, .76]], 3);
+  const ROADS = [[[-.1, .6], [.1, .565], [.25, .55], [.38, .53], [.455, .47], [.455, .36], [.425, .25], [.405, .15], [.4, .06], [.405, .01]], [[.5, .9], [.53, .7], [.56, .5], [.55, .36], [.52, .24], [.5, .13], [.49, .03]], [[1.1, .62], [.94, .47], [.83, .345], [.75, .25], [.708, .18], [.705, .125], [.735, .075], [.8, .045], [.9, .03]], [[.25, .78], [.36, .63], [.455, .47], [.53, .36], [.6, .24], [.65, .13], [.67, .05]], [[.95, .8], [.8, .6], [.68, .45], [.55, .36]]].map((P) => round(P, 3));
+  const within = (P, x, y) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i][1] > y) !== (P[j][1] > y) && x < (P[j][0] - P[i][0]) * (y - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) c = !c; return c; };
+  const slope = (x) => { let i = 1; while (i < SLOPE.length - 1 && SLOPE[i][0] < x) i++; const [p, q] = [SLOPE[i - 1], SLOPE[i]]; return p[1] + (q[1] - p[1]) * (x - p[0]) / (q[0] - p[0]); };
+  const land = (x, y) => y > 0 && y < slope(x) && !within(HARBOUR, x, y) && !within(STRAIT, x, y);
+  $$('canvas.city').forEach((cv) => {
+    const g = cv.getContext('2d'), r = Math.min(2, devicePixelRatio || 1), night = cv.hasAttribute('data-night'); let W, H, hz, X, Y, u, L = [], trees = [], haze = [], dot;
+    const lay = () => {
+      W = cv.clientWidth; H = cv.clientHeight; if (!W) return; cv.width = W * r; cv.height = H * r; hz = H * .4;
+      let s = 822; const R = () => (s = (s * 16807) % 2147483647) / 2147483647, pick = (c) => c[Math.floor(R() * c.length)];
+      const wide = Math.max(W, H * .74), off = (W - wide) * .57; X = (x) => off + x * wide; Y = (y) => hz + y * (H - hz); u = Math.max(.5, Math.min(1.25, H / 800)); L = []; haze = [];
+      const warm = ['#FFB054', '#FFC46B', '#FFA040', '#FFD98A'], mixed = ['#FFD98A', '#FFE9B8', '#FFF1CE', '#FFC46B', '#FFB054', '#DCEBFF'];
+      const put = (x, y, c, k, b = 1) => { const px = X(x); if (px > -4 && px < W + 4) L.push([px, Y(y), (.55 + y * 1.35) * (.45 + R() * R() * 1.3) * u * b, c, k]); };
+      // Streets run on a grid laid flat on the ground, so they close up toward the horizon.
+      const N = Math.min(13000, W * H / 75 + 900), T = .52, co = Math.cos(T), si = Math.sin(T);
+      for (let i = 0, n = 0; n < N && i < N * 6; i++) {
+        let y = Math.pow(R(), 1.75) * .84 + .004, x = (R() * W - off) / wide; const m = R();
+        if (m < .6) {
+          const z = .5 / (y + .06), gx = (x - .5) * z * 2; let p = gx * co + z * si, q = z * co - gx * si; const st = .055;
+          if (m < .36) p = (Math.round(p / st) + (R() - .5) * .16) * st; else q = (Math.round(q / st) + (R() - .5) * .16) * st;
+          const gz = p * si + q * co, g2 = p * co - q * si; if (gz <= .3) continue; y = .5 / gz - .06; x = .5 + g2 / gz / 2;
+        }
+        if (!land(x, y) || y > slope(x) - .01) continue; n++; if (R() < .4 * Math.min(1, Math.hypot(x - .52, (y - .4) * .6) * 2.6)) continue; put(x, y, pick(R() < .4 ? warm : mixed), .1 + R() * .9); if (n % 40 === 0) haze.push([X(x), Y(y), (60 + y * 190) * u, .045]);
+      }
+      const along = (P, step, fn) => { for (let i = 1; i < P.length; i++) { const [ax, ay] = P[i - 1], [bx, by] = P[i], len = Math.hypot((bx - ax) * wide, (by - ay) * (H - hz)); for (let t = 0; t < len; t += step * (.35 + (ay + by) * .9)) fn(ax + (bx - ax) * t / len, ay + (by - ay) * t / len); } };
+      ROADS.forEach((P) => along(P, 3.4 * u, (x, y) => { if (y > slope(x) || !land(x, y)) return; put(x + (R() - .5) * .007 * (y + .12), y + (R() - .5) * .005, pick(warm), R() * .35, 1.15); if (R() < .6) put(x + (R() - .5) * .04 * (y + .1), y + (R() - .5) * .03 * (y + .1), pick(warm), R() * .5); if (R() < .3) haze.push([X(x), Y(y), (5 + y * 26) * u, .16]); }));
+      [HARBOUR, STRAIT].forEach((P) => along(P, 6 * u, (x, y) => { if (y < slope(x) && R() < .75) put(x, y, pick(R() < .6 ? warm : mixed), R() * .5, 1.05); }));
+      trees = []; for (let px = 0; px <= W + 6; px += 5 * u) trees.push([px, Y(slope((px - off) / wide)) - R() * 7 * u]);
+      draw(1);
+    };
+    dot = document.createElement('canvas'); dot.width = dot.height = 64; { const d = dot.getContext('2d'), b = d.createRadialGradient(32, 32, 0, 32, 32, 32); b.addColorStop(0, 'rgba(255,150,60,1)'); b.addColorStop(.4, 'rgba(255,140,60,.35)'); b.addColorStop(1, 'rgba(255,130,60,0)'); d.fillStyle = b; d.fillRect(0, 0, 64, 64); }
+    const shape = (P) => { g.beginPath(); P.forEach(([x, y]) => g.lineTo(X(x), Y(y))); g.closePath(); };
+    const draw = (q) => {
+      if (!L.length) return; g.setTransform(r, 0, 0, r, 0, 0); g.lineJoin = g.lineCap = 'round';
+      const fill = (y0, y1, st) => { const b = g.createLinearGradient(0, y0, 0, y1); st.forEach((c) => b.addColorStop(...c)); return b; };
+      g.fillStyle = fill(0, hz, night ? [[0, '#060D22'], [.7, '#14264E'], [1, '#33406A']] : [[0, '#152C5E'], [.5, '#4A5C93'], [.8, '#C98A90'], [1, '#F6B27A']]); g.fillRect(0, 0, W, hz + 2);
+      const hill = (h, c, p) => { g.fillStyle = c; g.beginPath(); g.moveTo(0, hz + 2); for (let x = 0; x <= W + 8; x += 8) { const v = (x - W / 2) / Math.max(W, H * .74) + .5; g.lineTo(x, hz + 2 - h * H * (.55 - .25 * v + .16 * Math.sin(v * 6 + p) + .1 * Math.sin(v * 15 + p * 2) + .04 * Math.sin(v * 43))); } g.lineTo(W + 8, hz + 2); g.fill(); };
+      hill(.09, night ? '#18244A' : '#4B4F7E', 1); hill(.045, night ? '#0E1836' : '#2C3563', 4);
+      g.fillStyle = night ? '#0A1128' : '#1A2448'; g.fillRect(0, hz, W, H - hz);
+      g.fillStyle = fill(hz, Y(.55), night ? [[0, '#1C2A50'], [1, '#0B1634']] : [[0, '#7A7299'], [.3, '#4A5990'], [1, '#2B4077']]); shape(HARBOUR); g.fill(); shape(STRAIT); g.fill();
+      g.globalCompositeOperation = 'lighter'; g.save(); g.beginPath(); g.rect(0, hz, W, H); g.clip();
+      for (const [x, y, w, al] of haze) { g.globalAlpha = al * q; g.drawImage(dot, x - w, y - w * .5, w * 2, w); }
+      g.globalAlpha = 1;
+      g.restore();
+      for (const [x, y, s, c, k] of L) if (k < q) { g.fillStyle = c; g.globalAlpha = .6 + k * .4; g.fillRect(x - s / 2, y - s / 2, s, s); if (k < .03) { g.globalAlpha = .5; g.drawImage(dot, x - s * 4, y - s * 4, s * 8, s * 8); } }
+      g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+      g.fillStyle = night ? '#040814' : '#0A1129'; g.beginPath(); g.moveTo(0, H); trees.forEach(([x, y]) => g.lineTo(x, y)); g.lineTo(W, H); g.fill();
+    };
+    lay(); let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; lay(); } });
+    if (night || cv.closest('.cover') || still) return;
+    let q = 0, at = 0; const run = (ms) => { at = at || ms; q = Math.min(1, .12 + (ms - at) / 5200); draw(q); if (q < 1) requestAnimationFrame(run); }; requestAnimationFrame(run);
+  });
+
   const mark = marks[body.className.split(' ')[0]];
   if (mark) { mark(); addEventListener('scroll', mark, { passive: true }); }
 
