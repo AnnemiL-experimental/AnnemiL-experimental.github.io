@@ -124,24 +124,34 @@
     $$('.dog').forEach((d) => d.addEventListener('click', () => d.classList.toggle('spin')));
   }
 
-  // Rain on the asphalt. It comes down properly once they say it is raining.
+  // Rain on the asphalt: near and far, with splashes. It pours once they say it is raining.
   const wet = document.querySelector('.rain');
   if (wet) {
-    const g = wet.getContext('2d'), r = Math.min(2, devicePixelRatio || 1), hue = ['#FF5C6C', '#FFB45C', '#F5EE7A', '#67E0B0', '#6CB6FF', '#B48CFF']; let W, H, rings = [], hard = 0, trail = [];
-    const size = () => { W = innerWidth; H = innerHeight; wet.width = W * r; wet.height = H * r; }; size(); addEventListener('resize', size);
+    const g = wet.getContext('2d'), r = Math.min(2, devicePixelRatio || 1), hue = ['#FF5C6C', '#FFB45C', '#F5EE7A', '#67E0B0', '#6CB6FF', '#B48CFF']; let W, H, rings = [], hard = 0, trail = [], falls = [], spray = [];
+    const hero = document.querySelector('.hero'), fore = document.createElement('canvas'), f = fore.getContext('2d'); fore.className = 'fore'; hero.append(fore);
+    const size = () => { W = innerWidth; H = innerHeight; wet.width = W * r; wet.height = H * r; fore.width = W * r; fore.height = hero.clientHeight * r; }; size(); addEventListener('resize', size);
     marks['i-rain'] = () => { hard = top(document.getElementById('t0812-1735')) < innerHeight * .8 ? 1 : 0; };
     const drop = (x = Math.random() * W, y = Math.random() * H, m = 18 + Math.random() * 46) => rings.push({ x, y, m, t: 0 });
     const draw = (dt) => {
       g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, W, H);
       rings = rings.filter((o) => (o.t += dt * .9) < 1);
       for (const o of rings) for (const k of [0, .3]) { const q = o.t - k; if (q <= 0) continue; g.globalAlpha = (1 - q) * .55; g.strokeStyle = '#A9BAC6'; g.lineWidth = 1.4; g.beginPath(); g.ellipse(o.x, o.y, o.m * q, o.m * q * .42, 0, 0, 7); g.stroke(); }
-      if (hard) { g.globalAlpha = .3; g.strokeStyle = '#C6D3DC'; g.lineWidth = 1; g.beginPath(); for (let i = 0; i < W / 16; i++) { const x = Math.random() * W, y = Math.random() * H; g.moveTo(x, y); g.lineTo(x - 5, y + 30); } g.stroke(); }
+      // z: 0 far, 1 near. The nearest third falls in front of the legs.
+      const want = W * H / 1e6 * (hard ? 1250 : 820), seen = scrollY < fore.clientHeight;
+      while (falls.length < want) { const z = Math.random(), y1 = H * (.12 + Math.random() * .95); falls.push({ z, x: Math.random() * W * 1.15, y: still ? Math.random() * y1 : -Math.random() * H, y1 }); }
+      if (falls.length > want) falls.length = Math.floor(want);
+      f.setTransform(r, 0, 0, r, 0, 0); if (seen) f.clearRect(0, 0, W, fore.clientHeight);
+      const lines = [[g, 0, .34, .16, .8], [g, .34, .67, .24, 1.1], [seen ? f : g, .67, 1.01, .62, 1.7]];
+      for (const p of falls) { const v = (900 + p.z * 1300) * dt; p.y += v; p.x -= v * .13; if (p.y > p.y1) { if (Math.random() < .2) drop(p.x, p.y1, 7 + p.z * 26); for (let i = 0; i < 1 + p.z * 3; i++) spray.push({ x: p.x, y: p.y1, u: (Math.random() - .5) * 130, v: -60 - Math.random() * 150 * (.4 + p.z), t: 0 }); p.y = -40 - Math.random() * H * .35; p.x = Math.random() * W * 1.15; p.y1 = H * (.12 + Math.random() * .95); } }
+      for (const [k, lo, hi, a, w] of lines) { const dy = k === f ? scrollY : 0; k.globalAlpha = a; k.strokeStyle = k === f ? '#A9BCC9' : '#D3E0E8'; k.lineWidth = w; k.lineCap = 'round'; k.beginPath(); for (const p of falls) if (p.z >= lo && p.z < hi) { const l = 16 + p.z * 44; k.moveTo(p.x, p.y + dy); k.lineTo(p.x + l * .13, p.y - l + dy); } k.stroke(); }
+      spray = spray.filter((p) => (p.t += dt * 3.2) < 1); g.fillStyle = '#DCE7EE';
+      for (const p of spray) { p.v += 620 * dt; p.x += p.u * dt; p.y += p.v * dt; g.globalAlpha = (1 - p.t) * .7; g.fillRect(p.x, p.y, 1.7, 1.7); }
       trail = trail.filter((p) => (p.t += dt * .7) < 1); g.lineCap = 'round';
       for (let i = 1; i < trail.length; i++) { const a = trail[i - 1], b = trail[i]; if (b.cut) continue; hue.forEach((c, k) => { g.globalAlpha = (1 - b.t) * .5; g.strokeStyle = c; g.lineWidth = 3; g.beginPath(); g.moveTo(a.x, a.y + k * 3); g.lineTo(b.x, b.y + k * 3); g.stroke(); }); }
       g.globalAlpha = 1;
     };
     addEventListener('pointermove', (e) => { const l = trail[trail.length - 1]; trail.push({ x: e.clientX, y: e.clientY, t: 0, cut: !l || Math.hypot(l.x - e.clientX, l.y - e.clientY) > 160 }); if (Math.random() < .12) drop(e.clientX, e.clientY, 50); }, { passive: true });
-    let then = 0; const run = (ms) => { const dt = Math.min(.05, (ms - then) / 1000); then = ms; if (Math.random() < dt * (hard ? 46 : 9)) drop(); draw(dt); requestAnimationFrame(run); };
+    let then = 0; const run = (ms) => { const dt = Math.min(.05, (ms - then) / 1000); then = ms; if (Math.random() < dt * (hard ? 26 : 12)) drop(); draw(dt); requestAnimationFrame(run); };
     if (still) { for (let i = 0; i < 14; i++) { drop(); rings[i].t = .2 + Math.random() * .5; } draw(0); } else requestAnimationFrame(run);
     const eye = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add('cut')), { threshold: .5 }); $$('.swish').forEach((x) => eye.observe(x));
   }

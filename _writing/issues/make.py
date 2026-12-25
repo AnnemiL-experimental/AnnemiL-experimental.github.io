@@ -549,25 +549,27 @@ page('2022-spring', '国际小狗日 — Marginalia', bar(2022, 'Spring') + f"""
 
 # ─── 2021 summer: two people dancing on wet asphalt ───
 def dancers(uid='d'):
-    """Four legs, cut by the top of the frame, and the same four in the water."""
-    heel = ('<path d="M14 200C2 200 0 188 10 180C34 162 58 158 84 146C96 160 150 154 188 122C208 104 222 70 240 56C255 74 254 98 246 116L238 198H229L222 128C196 128 172 142 154 164C136 188 122 200 98 200Z" fill="#E3192F"/>'
-            '<path d="M246 116L238 198H229L222 128Q236 126 246 116Z" fill="#A10F20"/><path d="M14 200H98C122 200 136 188 154 164C172 142 196 128 222 128L222 134C198 135 176 148 160 168C142 194 126 206 98 206H22Q12 206 14 200Z" fill="#6E0A16"/>'
-            '<path d="M30 182C48 172 66 168 82 160" stroke="#FF8A93" stroke-width="7" stroke-linecap="round" fill="none"/>')
-    leg = '<path d="M82 150C124 130 158 92 172 50C180 0 160-60 148-130C140-190 150-250 146-330L156-560H300L262-330C262-270 284-200 268-120C254-50 232 0 236 50C240 90 236 130 180 150Z" fill="#7C3A33"/><path d="M240 90C230 40 236-10 254-60C278-130 280-200 262-270L262-330L300-560H270L234-330C236-260 252-200 238-130C226-60 204 10 216 60Q222 90 240 90Z" fill="#B7604C"/>'
-    strap = '<path d="M168 48Q206 68 242 44M236 58Q226 84 222 112" stroke="#E3192F" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="196" cy="58" r="6" fill="#F7D9A0"/>'
-    shoe = ('<path d="M-6 186C-10 150-2 110 18 96L104 92C120 120 150 140 186 150C222 158 236 172 234 192L-4 194Z" fill="#101418"/><path d="M-6 188H236V200H60L56 206H-4Z" fill="#2B333B"/><path d="M128 134Q172 158 216 164" stroke="#5E6C78" stroke-width="7" stroke-linecap="round" fill="none"/>'
-            '<path d="M-14 124L-26-560H168L134 122Q60 146-14 124Z" fill="#1A2027"/><path d="M96 134L124-560H168L134 122Q116 130 96 134Z" fill="#333F4A"/><path d="M40 128L46-560" stroke="#101418" stroke-width="5"/>')
-    g = (f'<g transform="translate(690 322)">{shoe}</g><g transform="translate(470 326)">{shoe}</g>'
-         f'<g transform="translate(250 322)">{leg}{heel}{strap}</g>'
-         f'<g transform="translate(470 112) rotate(-38 200 40)">{leg}{heel}{strap}</g>')
-    return (f'<svg class="dance" viewBox="230 -40 800 1000" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Two people dancing the tango, seen from the knees down: red heels and black shoes on wet asphalt"><defs><g id="{uid}">{g}</g>'
+    """One person, barefoot, up on the toes, and the same in the water. Nobody else."""
+    skin, dark, deep = '#F8E6DC', '#DDB5A6', '#B07A6C'
+    back = (f'<g transform="translate(752 318) rotate(-24)"><path d="M-70-560C-80-470-66-420-62-400C-70-370-62-330-56-300C-60-200-42-110-34-50C-40 0-62 40-60 90C-58 130-46 160-37 185C-31 210-17 226-5 224C7 222 10 206 12 188C22 160 26 130 22 100C22 70 34 50 46 30C60 10 56-20 44-44C36-90 44-150 70-230C88-300 66-360 72-400C80-460 100-520 110-560Z" fill="#EACFC3"/>'
+            f'<path d="M72-400C66-360 88-300 70-230C44-150 36-90 44-44C56-20 60 10 46 30C34 50 22 70 22 100C26 130 22 160 12 188C10 206 7 222-5 224C2 190 4 150-2 110C-4 60 18 20 14-40C8-110 20-190 36-260C44-320 28-380 40-560H110C100-520 80-460 72-400Z" fill="{deep}" opacity=".62"/>'
+            f'<path d="M-22 222Q-16 206-18 192M-9 224Q-3 210-5 198" stroke="{deep}" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M6-8Q18-2 14 14" stroke="{deep}" stroke-width="5" stroke-linecap="round" fill="none"/></g>')
+    front = (f'<path d="M440-400C425-250 430-150 432-90C424-60 428-30 440 0C436 90 452 190 458 262C452 310 420 350 409 410C403 440 402 464 392 484C374 494 346 500 339 514C335 526 346 530 360 530H452C470 527 475 508 474 490C478 455 500 430 520 408C548 402 566 380 560 350C552 322 532 300 528 262C530 190 566 120 572 40C576-20 556-60 560-100C572-200 590-300 600-400Z" fill="{skin}"/>'
+             f'<path d="M600-400C590-300 572-200 560-100C556-60 576-20 572 40C566 120 530 190 528 262C532 300 552 322 560 350C566 380 548 402 520 408C500 430 478 455 474 490C475 508 470 527 452 530H400C430 522 440 500 444 470C450 425 480 390 502 366C512 340 500 300 500 256C500 180 524 110 526 40C528-20 512-60 520-120L548-400Z" fill="{dark}"/>'
+             f'<path d="M524 398C546 396 558 376 553 352" stroke="#FFFAF6" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M482 318Q498 312 502 330" stroke="{deep}" stroke-width="6" stroke-linecap="round" fill="none"/>'
+             f'<path d="M340 513Q350 504 363 505L361 516Q350 518 340 517Z" fill="#F3B9B4"/><path d="M392 486Q404 492 408 504M382 528Q392 518 408 516" stroke="{deep}" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M444-52Q466-34 486-50M452 40C450 110 462 180 468 240" stroke="#FFFAF6" stroke-width="7" stroke-linecap="round" fill="none"/>')
+    g = f'<g transform="translate(122 105.2) scale(.8)">{back}{front}</g>'
+    # The one step between the two feet, drawn on the water.
+    step = ('<g fill="none"><path d="M797 529C774 580 652 588 588 558C536 533 498 542 470 568C440 595 374 588 366 552" stroke="#E3192F" stroke-width="5" stroke-linecap="round"/><g class="ring" stroke="#C9D6DE" stroke-width="2.5"><ellipse cx="440" cy="529" rx="62" ry="13"/><ellipse cx="440" cy="529" rx="104" ry="23" opacity=".55"/><ellipse cx="440" cy="529" rx="150" ry="34" opacity=".25"/><ellipse cx="797" cy="526" rx="34" ry="8"/><ellipse cx="797" cy="526" rx="64" ry="15" opacity=".5"/></g></g>'
+            '<g fill="#DCE7EE"><path d="M838 488q9 10 2 17q-9 3-10-6zM862 462q8 9 2 15q-8 3-9-5zM872 500q7 7 2 12q-7 2-8-4zM376 498q-8 6-4 12q6 4 9-3zM352 476q-7 6-3 11q6 3 8-3z"/></g>')
+    return (f'<svg class="dance" viewBox="230 -40 800 1000" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Someone dancing the tango alone in the rain, seen from the knees down: bare legs, bare feet up on the toes, one step apart on wet asphalt"><defs><g id="{uid}">{g}</g>'
             f'<linearGradient id="{uid}m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="{uid}k"><rect x="0" y="526" width="1200" height="430" fill="url(#{uid}m)"/></mask>'
             f'<filter id="{uid}w" x="0" y="0" width="1" height="1"><feTurbulence type="turbulence" baseFrequency=".004 .035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="34" xChannelSelector="R" yChannelSelector="G"/></filter></defs>'
-            f'<g mask="url(#{uid}k)"><g filter="url(#{uid}w)" opacity=".7"><use href="#{uid}" transform="translate(0 1052) scale(1 -1)"/></g></g>'
+            f'<g mask="url(#{uid}k)"><g filter="url(#{uid}w)" opacity=".6"><use href="#{uid}" transform="translate(0 1056) scale(1 -1)"/></g></g>{step}'
             f'<use href="#{uid}"/></svg>')
 
 def swish(rnd):
-    """The line a heel cuts in a puddle."""
+    """The line a toe draws in a puddle."""
     k, f = rnd.randrange(3), rnd.choice([-1, 1])
     d = ['M20 150C60 30 230 0 330 70C400 122 330 190 250 160C190 136 230 80 300 96', 'M10 60C120 190 300 190 390 40', 'M30 30C10 150 170 200 260 130C330 74 250 20 200 66C150 114 260 190 390 150'][k]
     lines = ''.join(f'<path pathLength="1" d="{d}" transform="translate({i*7} {i*8})" stroke="{c}" stroke-width="{w}"/>' for i, (c, w) in enumerate((('#E3192F', 7), ('#8FA1AD', 2), ('#66757F', 1.5))))
@@ -796,7 +798,9 @@ def cover(i):
     elif slug == '2022-spring':
         pic = f'<b class="c-pup" lang="zh">国际<br>小狗日</b>{dog()}'
     elif slug == '2021-summer':
-        pic = f'<div class="c-dance">{dancers("cd")}</div><b class="c-rainy" lang="zh">下雨了，<br>该跳<i>tango</i>了</b>'
+        rd = random.Random(81)
+        wet = ''.join(f'M{x:.0f} {y:.0f}l{-l*.13:.1f} {l:.0f}' for x, y, l in ((rd.uniform(0, 330), rd.uniform(-20, 400), rd.uniform(12, 34)) for _ in range(150)))
+        pic = f'<div class="c-dance">{dancers("cd")}<svg class="c-wet" viewBox="0 0 300 400" preserveAspectRatio="none"><path d="{wet}" stroke="#D3E0E8" stroke-width=".9" opacity=".42" fill="none"/></svg></div><b class="c-rainy" lang="zh">下雨了，<br>该跳<i>tango</i>了</b>'
     elif slug == '2023-summer':
         pic = f'<div class="c-cups">{pyramid([KEYS[2:3], KEYS[1:2] + KEYS[5:6]], False)}</div><b class="c-marker" lang="zh">{t}</b>'
     else:
