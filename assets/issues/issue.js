@@ -283,6 +283,70 @@
     let q = 0, at = 0; const run = (ms) => { at = at || ms; q = Math.min(1, .12 + (ms - at) / 5200); draw(q); if (q < 1) requestAnimationFrame(run); }; requestAnimationFrame(run);
   });
 
+  // The island. There are no fireworks; touch the sky and one goes up.
+  const sky = document.querySelector('.sky');
+  if (sky) {
+    const g = sky.getContext('2d'), r = Math.min(2, devicePixelRatio || 1), inks = [['#FFE3A6', '#FFC96B'], ['#FFF4DC', '#F2B8A0'], ['#FFB45C', '#E8663C'], ['#FFF1C2', '#8FC7E8']]; let W, H, sea, up = [], bits = [], on = false, then = 0;
+    const size = () => { W = sky.clientWidth; H = sky.clientHeight; sky.width = W * r; sky.height = H * r; const s = Math.max(W / 1600, H / 1000); sea = H - 440 * s; }; size(); addEventListener('resize', size);
+    const burst = (x, y) => { const c = inks[Math.floor(Math.random() * inks.length)], n = 110, R = 150 + Math.random() * 130; for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, v = R * (i % 3 ? .82 + Math.random() * .2 : Math.random() * .6); bits.push({ x, y, u: Math.cos(a) * v, v: Math.sin(a) * v, t: 0, l: 1.5 + Math.random() * .9, c: c[i % 3 ? 0 : 1], p: [] }); } };
+    const draw = (ms) => {
+      const dt = Math.min(.04, (ms - then) / 1000 || .016); then = ms; g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, W, H); g.lineCap = 'round';
+      up = up.filter((o) => { o.t += dt / .9; const q = 1 - (1 - Math.min(1, o.t)) ** 2, y = sea + (o.y - sea) * q; g.strokeStyle = '#FFE3A6'; g.lineWidth = 2.4; g.globalAlpha = .9; g.beginPath(); g.moveTo(o.x, y); g.lineTo(o.x, Math.min(sea, y + 34 * (1 - o.t) + 4)); g.stroke(); if (o.t >= 1) burst(o.x, o.y); return o.t < 1; });
+      bits = bits.filter((o) => (o.t += dt) < o.l);
+      for (const o of bits) { const k = Math.exp(-2.1 * dt); o.u *= k; o.v = o.v * k + 46 * dt; o.p.push([o.x, o.y]); if (o.p.length > 9) o.p.shift(); o.x += o.u * dt; o.y += o.v * dt; const a = 1 - (o.t / o.l) ** 2, [x, y] = o.p[0]; g.strokeStyle = o.c; g.lineWidth = 2.2; if (o.y < sea) { g.globalAlpha = a; g.beginPath(); g.moveTo(x, y); g.lineTo(o.x, o.y); g.stroke(); } const m = sea + (sea - o.y) * .55; if (m < H && o.y < sea) { g.globalAlpha = a * .22; g.beginPath(); g.moveTo(o.x - 7, m); g.lineTo(o.x + 7, m); g.stroke(); } }
+      g.globalAlpha = 1; if (up.length || bits.length) requestAnimationFrame(draw); else { on = false; g.clearRect(0, 0, W, H); }
+    };
+    document.querySelector('.hero').addEventListener('click', (e) => { if (e.target.closest('a')) return; const o = sky.getBoundingClientRect(), y = Math.min(e.clientY - o.top, sea - 60); up.push({ x: e.clientX - o.left, y, t: still ? .99 : 0 }); if (!on) { on = true; then = performance.now(); requestAnimationFrame(draw); } });
+    marks['i-isle'] = () => { const e = document.querySelector('.posts').getBoundingClientRect(); body.style.setProperty('--t', Math.max(0, Math.min(1, (innerHeight * .5 - e.top) / e.height)).toFixed(4)); };
+  }
+
+  // Pull-back cars.
+  $$('.lane').forEach((lane) => {
+    const b = lane.querySelector('.go'), wheels = $$('.wheel', b); let x = 0, from = null, id = 0, moved = 0;
+    const put = (v) => { x = v; b.style.transform = `translateX(${v}px)`; const k = b.offsetWidth / 304; wheels.forEach((w) => { w.style.transform = `rotate(${v / (27 * k) * 57.3}deg)`; }); };
+    const run = (pull) => {
+      const n = ++id, w = lane.clientWidth, home = b.offsetLeft, out = w - home + 20, back = -(home + b.offsetWidth + 20); if (still) return put(0);
+      let v = 500 + pull * 9, last = performance.now(), wrapped = false;
+      const go = (ms) => { if (n !== id) return; const dt = Math.min(.04, (ms - last) / 1000); last = ms; if (!wrapped) { v += 900 * dt; if (x + v * dt > out) { put(back); wrapped = true; } else put(x + v * dt); } else { const left = -x; v = Math.max(26, Math.min(v, left * 3.2)); if (left < 1.5) return put(0); put(x + Math.min(left, v * dt)); } requestAnimationFrame(go); };
+      requestAnimationFrame(go);
+    };
+    b.addEventListener('pointerdown', (e) => { id++; from = e.clientX - x; moved = 0; b.setPointerCapture(e.pointerId); });
+    b.addEventListener('pointermove', (e) => { if (from === null) return; const d = e.clientX - from; moved = Math.max(moved, Math.abs(d)); put(Math.max(-b.offsetLeft * .9, Math.min(60, d))); });
+    const up = () => { if (from === null) return; from = null; const pull = Math.max(0, -x); if (moved > 6) run(pull); };
+    b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up);
+    b.addEventListener('click', () => { if (moved > 6) { moved = 0; return; } let t = 0; const n = ++id, wind = () => { if (n !== id) return; t += .06; put(-46 * Math.sin(Math.min(1, t) * 1.57)); t < 1 ? requestAnimationFrame(wind) : run(80); }; still ? put(0) : wind(); });
+  });
+
+  // Snow over the cabbages. Brush it off; it comes back.
+  const snow = document.querySelector('.cover-snow');
+  if (snow) {
+    const g = snow.getContext('2d'), k = .5, base = document.createElement('canvas'), hero = document.querySelector('.hero'); let W, H, at = null, wake = 0;
+    const lay = () => {
+      W = snow.clientWidth; H = snow.clientHeight; snow.width = base.width = W * k; snow.height = base.height = H * k; const c = base.getContext('2d'); let s = 114; const R = () => (s = (s * 16807) % 2147483647) / 2147483647;
+      c.scale(k, k); const small = W < 800;
+      [[.02, .16, '#EEF3F4'], [.24, .2, '#F3F7F8'], [.52, .24, '#F9FBFB']].forEach(([y, amp, col], n) => { c.fillStyle = col; c.beginPath(); c.moveTo(0, H); const f = (small ? 5 : 9) - n; for (let x = 0; x <= W + 6; x += 6) { const v = x / W; c.lineTo(x, H * (y + amp * (.62 + .16 * Math.sin(v * f + n * 2) + .1 * Math.sin(v * f * 2.7 + n) + .03 * Math.sin(v * 71)))); } c.lineTo(W, H); c.fill(); });
+      c.fillStyle = '#DCE5E8'; for (let i = 0; i < W * H / 900; i++) { const y = H * (.3 + R() * .7); c.globalAlpha = .5 * R(); c.fillRect(R() * W, y, 2, 1.5); } c.globalAlpha = 1;
+      // Here and there the tops show through.
+      const o = snow.getBoundingClientRect(); c.globalCompositeOperation = 'destination-out';
+      $$('.patch i', hero).forEach((el, n) => { const q = el.getBoundingClientRect(), row = el.parentNode.classList; if (row.contains('p1') ? n % 4 : row.contains('p2') ? n % 3 : n % 3 === 2) return; const x = q.left - o.left + q.width / 2, y = q.top - o.top + q.height * .2, R2 = q.width * .54, e = c.createRadialGradient(x, y, 0, x, y, R2); e.addColorStop(0, 'rgba(0,0,0,.95)'); e.addColorStop(.55, 'rgba(0,0,0,.8)'); e.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = e; c.fillRect(x - R2, y - R2, R2 * 2, R2 * 2); });
+      c.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, snow.width, snow.height); g.drawImage(base, 0, 0);
+    };
+    lay(); let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; lay(); } });
+    const wipe = (x, y) => { const n = at ? Math.ceil(Math.hypot(x - at[0], y - at[1]) / 12) : 1, rad = Math.max(46, Math.min(90, W * .07)); g.globalCompositeOperation = 'destination-out'; for (let i = 1; i <= n; i++) { const px = (at ? at[0] + (x - at[0]) * i / n : x) * k, py = (at ? at[1] + (y - at[1]) * i / n : y) * k, b = g.createRadialGradient(px, py, 0, px, py, rad * k); b.addColorStop(0, 'rgba(0,0,0,.55)'); b.addColorStop(.6, 'rgba(0,0,0,.3)'); b.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = b; g.fillRect(px - rad * k, py - rad * k, rad * 2 * k, rad * 2 * k); } g.globalCompositeOperation = 'source-over'; at = [x, y]; if (!wake) { wake = 1; requestAnimationFrame(heal); } wake = performance.now(); };
+    let tick2 = 0; const heal = (ms) => { if (performance.now() - wake > 26000) { wake = 0; g.clearRect(0, 0, snow.width, snow.height); g.drawImage(base, 0, 0); return; } if (ms - wake > 1600 && ++tick2 % 8 === 0) { g.globalAlpha = .035; g.drawImage(base, 0, 0); g.globalAlpha = 1; } requestAnimationFrame(heal); };
+    hero.addEventListener('pointermove', (e) => { const o = snow.getBoundingClientRect(); wipe(e.clientX - o.left, e.clientY - o.top); }, { passive: true }); hero.addEventListener('pointerleave', () => { at = null; }); hero.addEventListener('pointerdown', () => { at = null; });
+    // Round and round the rink.
+    const ice = document.querySelector('.hero .rink');
+    if (ice && !still) {
+      const [cx, cy, rx, ry] = ice.dataset.o.split(' ').map(Number), folk = ice.querySelector('.folk'), P2 = $$('.sk', ice).map((el) => ({ el, a: +el.dataset.a, r: +el.dataset.r, v: +el.dataset.v })); let was = 0, order = '';
+      const round = (ms) => { const dt = Math.min(.05, (ms - was) / 1000); was = ms; if (scrollY < innerHeight) { P2.forEach((o) => { o.a = (o.a + o.v * dt * .42) % 6.2832; const n = Math.sin(o.a), k = .86 + .2 * n * o.r, q = Math.max(.4, Math.min(1, Math.abs(n) * 1.8)) * (n > 0 ? 1 : -1); o.y = cy + n * ry * o.r; o.el.setAttribute('transform', `translate(${(cx + Math.cos(o.a) * rx * o.r).toFixed(1)} ${(o.y + Math.sin(ms / 260 + o.r * 9) * .8).toFixed(1)}) scale(${(k * q).toFixed(3)} ${k.toFixed(3)})`); }); const s = [...P2].sort((a, b) => a.y - b.y), key = s.map((o) => P2.indexOf(o)).join(); if (key !== order) { order = key; s.forEach((o) => folk.append(o.el)); } } requestAnimationFrame(round); };
+      requestAnimationFrame(round);
+    }
+    const fl = document.querySelector('.flakes'), f = fl.getContext('2d'), r = Math.min(2, devicePixelRatio || 1); let FW, FH, P = [];
+    const fit = () => { FW = innerWidth; FH = innerHeight; fl.width = FW * r; fl.height = FH * r; P = Array.from({ length: Math.min(190, FW * FH / 6000) }, () => ({ x: Math.random() * FW, y: Math.random() * FH, z: .4 + Math.random(), p: Math.random() * 6 })); }; fit(); addEventListener('resize', fit);
+    let then = 0; const fall = (ms) => { const dt = Math.min(.05, (ms - then) / 1000); then = ms; f.setTransform(r, 0, 0, r, 0, 0); f.clearRect(0, 0, FW, FH); f.fillStyle = '#fff'; for (const o of P) { o.y += (26 + o.z * 46) * dt; o.x += Math.sin(ms / 1700 + o.p) * 14 * dt - 10 * dt; if (o.y > FH + 6) { o.y = -6; o.x = Math.random() * FW; } if (o.x < -6) o.x = FW + 5; f.globalAlpha = .55 + o.z * .3; f.beginPath(); f.arc(o.x, o.y, 1.1 + o.z * 1.9, 0, 7); f.fill(); } if (!still) requestAnimationFrame(fall); }; requestAnimationFrame(fall);
+  }
+
   const mark = marks[body.className.split(' ')[0]];
   if (mark) { mark(); addEventListener('scroll', mark, { passive: true }); }
 

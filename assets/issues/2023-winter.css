@@ -1,0 +1,18 @@
+/* 北方一片苍茫: mostly white. */
+body { background: #EAF0F2; color: #2F3D43; font: 400 1.06rem/2.05 'Noto Serif SC', 'Noto Serif TC', 'Songti SC', serif; }
+.flakes { position: fixed; inset: 0; z-index: 4; width: 100%; height: 100%; pointer-events: none; }
+.hero { position: relative; height: 100svh; overflow: hidden; background: linear-gradient(#D3DEE2, #EAF0F2 46%); touch-action: pan-y; }
+.hero h1 { position: absolute; z-index: 1; left: clamp(1.2rem, 6vw, 7rem); top: 11svh; font: 200 clamp(3.6rem, min(12.5vw, 20svh), 13rem)/1.14 'Noto Serif SC', serif; letter-spacing: .02em; color: #3B4A50; pointer-events: none; }
+.field { position: absolute; inset: auto 0 0; height: 23svh; background: linear-gradient(transparent 14%, #E9EFF1 24%); } .cover-snow { position: absolute; inset: 0; width: 100%; height: 100%; }
+.patch { position: absolute; left: -3%; right: -3%; display: flex; justify-content: space-between; } .patch i { display: block; flex: none; transform: translateY(var(--y)) rotate(var(--r)); transform-origin: 50% 100%; } .cabbage { display: block; width: 100%; overflow: visible; }
+.p1 { bottom: 56%; } .p1 i { width: 5svh; } .p2 { bottom: 25%; } .p2 i { width: 8.4svh; } .p3 { bottom: -9%; } .p3 i { width: 13svh; }
+.genhe { position: absolute; inset: 0; width: 100%; height: 100%; }
+.steam { position: absolute; inset: 0; pointer-events: none; } .steam i { position: absolute; bottom: 31svh; width: var(--w); height: calc(var(--w) * .5); border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.85), rgba(255,255,255,0)); opacity: .4; animation: steam var(--l) var(--d) linear infinite; } @keyframes steam { 0% { transform: translate(0, 20%) scale(.6); opacity: 0; } 25% { opacity: .8; } 100% { transform: translate(-6svh, -110%) scale(1.5); opacity: 0; } }
+.skater { position: absolute; width: 8.4svh; bottom: 35.4svh; left: 0; animation: skate 46s linear infinite; } @keyframes skate { from { transform: translateX(100vw); } to { transform: translateX(-4rem); } }
+.epi { max-width: 62rem; margin-left: auto; padding: 9rem clamp(1.2rem, 6vw, 7rem) 8rem; } .epi p { font-size: clamp(1.5rem, 2.9vw, 2.5rem); font-weight: 200; line-height: 1.85; margin-bottom: 1.2rem; }
+.posts { padding: 0 clamp(1.2rem, 6vw, 7rem) 9rem; }
+.mon { font: 800 2.4rem/1 var(--ui); letter-spacing: -.04em; margin: 9rem 0 4rem; } .mon:first-child { margin-top: 0; }
+.post { width: min(100%, 38rem); margin: 0 0 6rem auto; } .post .meta { margin-bottom: .4rem; } .short .said { font-size: 1.5rem; font-weight: 400; line-height: 1.8; }
+.north { width: 100%; margin-block: 14rem; } .north .said { font-size: clamp(1.5rem, 3.4vw, 3rem); font-weight: 200; line-height: 1.8; }
+.turn { background: #FDFEFE; }
+@media (max-width: 800px) { .hero h1 { font-size: 19vw; top: 13svh; } .patch { left: -46%; right: -46%; } .epi { padding-block: 5rem; } .post { margin-bottom: 4rem; } .north { margin-block: 7rem; } }

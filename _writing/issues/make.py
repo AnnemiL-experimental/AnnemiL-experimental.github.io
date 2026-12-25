@@ -152,10 +152,10 @@ def sheet_svg():
 # ─── the issues ───
 ISSUES = [  # year, season, slug, theme, ground, ink, accent
     (2021, 'Winter', '2021-winter', '一篮茶叶', '#A9BAC0', '#16262C', '#4F7A3A'), (2021, 'Spring', '2021-spring', '见信如晤', '#F3EFE3', '#1D3A78', '#D8372B'),
-    (2021, 'Summer', '2021-summer', '下雨了，该跳tango了', '#2E3338', '#F2F4F5', '#E3192F'), (2021, 'Autumn', '', '世纪末烟火', '#12233F', '#FFE3A6', '#C98645'),
+    (2021, 'Summer', '2021-summer', '下雨了，该跳tango了', '#2E3338', '#F2F4F5', '#E3192F'), (2021, 'Autumn', '2021-autumn', '世纪末烟火', '#12233F', '#FFE3A6', '#C98645'),
     (2022, 'Winter', '', '非常精彩的一年', '#E9EDF2', '#20395C', '#C33A32'), (2022, 'Spring', '2022-spring', '国际小狗日', '#BFE0EE', '#5A3217', '#E5432D'),
-    (2022, 'Summer', '', '红橙蓝白', '#F2542D', '#FFFFFF', '#1D5FD1'), (2022, 'Autumn', '', '做梦梦见', '#FBFBF7', '#2B49A0', '#D7263D'),
-    (2023, 'Winter', '', '北方一片苍茫', '#E6ECEE', '#3B4A50', '#8FAE6B'), (2023, 'Spring', '2023-spring', '表还在走', '#CFD8D9', '#1C2327', '#1F3FD0'),
+    (2022, 'Summer', '2022-summer', '红橙蓝白', '#F2542D', '#FFFFFF', '#1D5FD1'), (2022, 'Autumn', '', '做梦梦见', '#FBFBF7', '#2B49A0', '#D7263D'),
+    (2023, 'Winter', '2023-winter', '北方一片苍茫', '#E6ECEE', '#3B4A50', '#8FAE6B'), (2023, 'Spring', '2023-spring', '表还在走', '#CFD8D9', '#1C2327', '#1F3FD0'),
     (2023, 'Summer', '2023-summer', '画杯子', '#E9C46A', '#3A2413', '#1B3C8C'), (2023, 'Autumn', '2023-autumn', '挂机的海鸥', '#8E9AA3', '#FFFFFF', '#F6C945'),
     (2024, 'Winter', '2024-winter', '第一日', '#14161A', '#F4CF2E', '#2F55E0'), (2024, 'Spring', '2024-spring', '掌管揉面的神', '#B92D1C', '#FFF3DF', '#F7C548'),
     (2024, 'Summer', '2024-summer', '美国秦岭', '#0E6B45', '#FFFFFF', '#FFD23F'), (2024, 'Autumn', '2024-autumn', '阿贝贝', '#FFB3C6', '#D81E3A', '#1F9A5B'),
@@ -768,6 +768,208 @@ page('2021-spring', '见信如晤 — Marginalia', bar(2021, 'Spring') + f"""
 {turn('2021-spring')}
 </main>""", 'family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600&family=Noto+Serif+TC:wght@400;600&family=Bricolage+Grotesque:wght@400;600;800', 'i-mail')
 
+# ─── 2021 autumn: the milk-tea shop on the island, and no fireworks ───
+def isle(uid='is'):
+    """The night shop, after Gulangyu: a red-brick house with an arched verandah, a banyan, round granite, Xiamen dark across the water."""
+    rnd = random.Random(1117)
+    far, x = 'M0 560', 0
+    while x < 1600:
+        w = rnd.randrange(16, 46); h = rnd.choice([18, 26, 34, 44, 58, 74]) + (34 if 560 < x < 900 and rnd.random() < .4 else 0); far += f'V{560-h}H{x+w}'; x += w
+    far += 'V560H0Z M640 560V404H652V384H660V404H676V560Z M716 560V446H764V560Z M860 560V420Q872 408 884 420V560Z'
+    twins = '<path d="M986 560C982 490 986 420 1012 376Q1023 372 1023 390V560ZM1033 560V416Q1034 398 1045 404C1066 444 1068 500 1064 560Z" fill="#0A1526"/><path d="M1012 376Q1023 372 1023 390V560M1033 560V416Q1034 398 1045 404" stroke="#22395A" stroke-width="2.5" fill="none"/>'
+    glim = ''.join(f'<path d="M{975+rnd.uniform(-1,1)*(26+i*7):.0f} {590+i*13}h{rnd.uniform(26,96):.0f}" opacity="{max(.1,.75-i*.038):.2f}"/>' for i in range(16) for _ in range(2))
+    waves = ''.join(f'<path d="M{rnd.uniform(-60,1500):.0f} {rnd.uniform(572,860):.0f}q30-6 60 0t60 0"/>' for _ in range(60))
+    glass = lambda x, c, h: f'<path d="M{x} {746-h}h20l-3 {h}h-14z" fill="{c}"/>'
+    bricks = ''.join(f'M1100 {y}H1480' + ''.join(f'M{x+(y//9%2)*13} {y}v9' for x in range(1104, 1478, 26)) for y in range(446, 826, 9))
+    arch = lambda x, w, top, bot: f'M{x} {bot}V{top+w/2:.0f}A{w/2} {w/2} 0 0 1 {x+w} {top+w/2:.0f}V{bot}Z'
+    up = [1122, 1242, 1362]
+    leaves = ''.join(f'<circle cx="{1530+math.cos(a)*r*1.25:.0f}" cy="{452+math.sin(a)*r*.62:.0f}" r="{rnd.uniform(26,46):.0f}" fill="{rnd.choice(["#12261F", "#16302A", "#0F2020"])}"/>' for a, r in ((rnd.uniform(0, 6.28), rnd.uniform(10, 92)) for _ in range(46)))
+    roots = ''.join(f'M{x:.0f} {rnd.uniform(470,500):.0f}q{rnd.uniform(-7,7):.0f} 60 {rnd.uniform(-4,4):.0f} {rnd.uniform(80,240):.0f}' for x in (rnd.uniform(1492, 1600) for _ in range(20)))
+    rock = lambda x, y, w, h: f'<path d="M{x} {y}C{x-w*.02:.0f} {y-h*.7:.0f} {x+w*.24:.0f} {y-h} {x+w*.52:.0f} {y-h}C{x+w*.86:.0f} {y-h*.98:.0f} {x+w:.0f} {y-h*.55:.0f} {x+w} {y}Z" fill="#232C3B"/><path d="M{x+w*.4:.0f} {y-h*.94:.0f}C{x+w*.8:.0f} {y-h*1.02:.0f} {x+w*.97:.0f} {y-h*.6:.0f} {x+w*.99:.0f} {y-h*.1:.0f}C{x+w*.84:.0f} {y-h*.5:.0f} {x+w*.7:.0f} {y-h*.74:.0f} {x+w*.4:.0f} {y-h*.94:.0f}Z" fill="#5D5148"/><path d="M{x-12} {y+3}H{x+w+14}" stroke="#3A5273" stroke-width="3" stroke-linecap="round"/>'
+    return (f'<svg class="isle" viewBox="0 0 1600 1000" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Night on Gulangyu: a red-brick house with an arched verandah and a milk-tea shop at street level, one lamp on, under a banyan; Xiamen dark across the water; no stars, no moon, no fireworks">'
+            f'<path d="{far}" fill="#0B182C"/>{twins}<path d="M0 560H1600V1000H0Z" fill="#0D1C34"/><g stroke="#1E3556" stroke-width="3" fill="none" stroke-linecap="round">{waves}</g><g stroke="#FFC96B" stroke-width="4" stroke-linecap="round">{glim}</g>'
+            f'{rock(664, 858, 128, 62)}{rock(770, 884, 176, 96)}{rock(604, 890, 86, 34)}'
+            '<path d="M640 1000C760 900 900 872 1010 846C1130 812 1290 800 1600 792V1000Z" fill="#2B2A33"/><path d="M930 1000C1000 900 1080 842 1180 826C1330 806 1480 812 1600 806V1000Z" fill="#8A6236"/><path d="M1050 1000C1080 910 1130 856 1200 840C1320 826 1420 840 1500 1000Z" fill="#D69A4E"/>'
+            f'<path d="M1540 830C1552 720 1530 640 1520 520L1566 510C1572 620 1580 720 1600 800V830Z" fill="#1D1A1A"/>{leaves}<path d="{roots}" stroke="#1F2A25" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
+            # the house
+            f'<path d="M1096 440H1484V836H1096Z" fill="#8F3F2B"/><path d="{bricks}" stroke="#6F2D20" stroke-width="1.6" fill="none"/>'
+            f'<path d="{"".join(arch(x-7, 110, 465, 612) for x in up)}" fill="#D8BE95"/><path d="{"".join(arch(x, 96, 472, 612) for x in up)}" fill="#1B1518"/>'
+            + ''.join(f'<path d="M{x+28} 520h18v72h-18zM{x+50} 520h18v72h-18z" fill="#2C4A40"/><path d="M{x+44} 459h8l4 20h-16z" fill="#F0DCB6"/>' for x in up) +
+            '<path d="M1110 590H1470V597H1110ZM1110 612H1470V620H1110Z" fill="#D8BE95"/>' + ''.join(f'<path d="M{x} 597h8q4 8 0 15h-8q-4-7 0-15z" fill="#C9AE88"/>' for x in range(1116, 1466, 16)) +
+            '<path d="M1086 622H1494V640H1086Z" fill="#E3CBA2"/><path d="M1086 640H1494V645H1086Z" fill="#5A2318"/><path d="M1084 430H1496V448H1084Z" fill="#E3CBA2"/><path d="M1096 448H1484V453H1096Z" fill="#5A2318"/>'
+            '<path d="M1104 430V414H1226Q1236 402 1290 400Q1344 402 1354 414H1476V430Z" fill="#C9AE88"/><circle cx="1290" cy="417" r="8" fill="#8F3F2B"/><path d="M1096 453H1108V836H1096ZM1472 453H1484V836H1472Z" fill="#D8BE95"/>'
+            '<path d="M1124 664H1354V780H1124Z" fill="#FFD98A"/><path d="M1124 664H1354V694L1124 730Z" fill="#FFE9B4"/><path d="M1124 746H1354V751H1124Z" fill="#8A5230"/>'
+            + glass(1138, '#6B3F28', 34) + glass(1170, '#B9572F', 44) + glass(1202, '#FFF6E2', 30) + glass(1234, '#3F5B49', 46) + glass(1266, '#C98645', 38) + glass(1298, '#7A3324', 42) + glass(1328, '#FFF6E2', 32) +
+            '<path d="M1112 780H1366V800H1112Z" fill="#C98645"/>'
+            f'<path d="{arch(1378, 84, 656, 836)}" fill="#E3CBA2"/><path d="{arch(1386, 68, 664, 836)}" fill="#2E1A12"/><path d="M1394 722H1446V778H1394Z" fill="#FFC96B"/><circle cx="1442" cy="796" r="4.5" fill="#C98645"/>'
+            + ''.join(f'<path d="M{1112+i*42.5} 646h42.5l-6 38q-15 11-30 0z" fill="{"#FFF1D2" if i % 2 else "#C98645"}"/>' for i in range(6)) +
+            '<path d="M1096 664H1080V676" stroke="#2A1710" stroke-width="5" fill="none"/><circle cx="1080" cy="690" r="34" fill="#FFD98A" opacity=".28"/><circle cx="1080" cy="690" r="15" fill="#FFF1C2"/>'
+            '<path d="M1000 846V812M1050 838V806M992 808H1058M1018 860V832M990 868V788" stroke="#1C1210" stroke-width="7" stroke-linecap="round" fill="none"/></svg>')
+
+def bottle(x, full, uid):
+    """Shoulders, neck, and what is left in it."""
+    shape = 'M34 0H58V58C58 78 82 84 82 116V286Q82 300 68 300H24Q10 300 10 286V116C10 84 34 78 34 58Z'
+    return f'<g transform="translate({x} 300)"><clipPath id="{uid}"><path d="{shape}"/></clipPath><path d="{shape}" fill="#1C3550"/><g clip-path="url(#{uid})"><rect class="fill" style="--full:{full}" x="0" y="70" width="92" height="230" fill="#C9822F"/><path d="M22 0V300" stroke="#fff" stroke-width="7" opacity=".22"/></g><path d="M18 156H74V232H18Z" fill="#FFF1D2"/><path d="M28 176H64M28 192H64M28 208H50" stroke="#C98645" stroke-width="5"/><path d="M31-10H61V12H31Z" fill="#FFE3A6"/></g>'
+
+GLASS = '''<svg class="russian" viewBox="0 0 260 300" aria-hidden="true"><path d="M30 24H230L212 270Q210 284 196 284H64Q50 284 48 270Z" fill="#2B4566"/><path d="M40 92H220L208 262Q206 272 196 272H64Q54 272 52 262Z" fill="#3B2015"/><path d="M40 92H220L217 134C196 152 190 128 172 146C158 162 166 196 150 206C138 212 142 176 126 160C112 148 104 186 90 184C76 180 88 148 70 140C60 136 50 146 43 134Z" fill="#FFF4DC"/><path d="M92 74L138 60L158 100L112 114ZM150 82L190 72L204 108L166 120Z" fill="#DCE9F2" opacity=".85"/><path d="M46 40L62 262" stroke="#fff" stroke-width="7" opacity=".35" stroke-linecap="round"/></svg>'''
+
+items = season(2021, 'Autumn'); rows = []
+SONG = 't1117-1040'
+for what, p in months(items):
+    if what == 'month':
+        rows.append(f'<h2 class="mon" id="m{p}">{ {9: "September", 10: "October", 11: "November"}[p] }</h2>')
+        continue
+    n = len(b.plain(p.html))
+    if p.id == SONG:
+        rows.append(f'<article class="post song" id="{p.id}">{GLASS}<div><p class="meta">{when(p)}</p><div class="said" lang="{p.lang}">{said(p)}</div></div></article>')
+        continue
+    rows.append(f'<article class="post k-{p.kind} {"short" if n < 48 else ""}" id="{p.id}"><p class="meta">{when(p)}</p><div class="said" lang="{p.lang}">{said(p)}</div></article>')
+song = next(p for p in items if p.id == SONG)
+LAST_LINE = re.search(r'晚上遛到海邊.*?沒有煙火的世紀末。', song.html, re.S)[0]
+SHELF = f'<svg viewBox="0 0 340 640" class="shelf" aria-hidden="true"><path d="M170 0V84" stroke="#C98645" stroke-width="4"/><path d="M112 146Q116 86 170 84Q224 86 228 146Z" fill="#C98645"/><path d="M140 146a30 24 0 0 0 60 0Z" fill="#FFF1C2"/><path d="M112 146H228L330 604H10Z" fill="#FFC96B" opacity=".13"/>{bottle(26, 1, "b1")}{bottle(124, .5, "b2")}{bottle(222, 0, "b3")}<path d="M0 602H340V614H0Z" fill="#C98645"/></svg>'
+page('2021-autumn', '世纪末烟火 — Marginalia', bar(2021, 'Autumn') + f"""
+<main>
+<section class="hero">{isle()}<canvas class="sky" aria-hidden="true"></canvas><h1 lang="zh">世纪末<br>烟火</h1></section>
+<blockquote class="epi" lang="zh-Hant"><p>{LAST_LINE}</p><a href="#{SONG}">17 Nov 2021</a></blockquote>
+<div class="bench"><section class="posts">{"".join(rows)}</section><aside>{SHELF}</aside></div>
+{turn('2021-autumn')}
+</main>""", 'family=Zhi+Mang+Xing&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Bricolage+Grotesque:wght@400;600;800', 'i-isle')
+
+# ─── 2022 summer: four plastic cars, and the four that went back ───
+PAINT = {'red': ('#E3262E', '#A3121C', '#FF8A86'), 'orange': ('#F58A1F', '#B95C0B', '#FFC98A'), 'blue': ('#1D5FD1', '#103A86', '#86B4FF'), 'white': ('#FBFAF6', '#C4C9D0', '#FFFFFF')}
+CAR = 'M8 100V76Q8 68 17 67L62 65L88 34Q92 30 99 30H170Q177 30 182 35L212 65L286 70Q296 71 296 80V102Q296 112 286 112H18Q8 112 8 100Z'
+def car(c, cls=''):
+    a, d, l = PAINT[c]
+    wheel = lambda x: f'<g transform="translate({x} 114)"><circle r="27" fill="#17181B"/><g class="wheel"><circle r="15" fill="{a if c != "white" else "#E3262E"}"/><path d="M0-15V15M-13-7.5L13 7.5M-13 7.5L13-7.5" stroke="{d if c != "white" else "#A3121C"}" stroke-width="4"/></g><circle r="4.5" fill="#fff"/></g>'
+    return (f'<svg class="car {cls}" viewBox="0 0 304 146" aria-hidden="true"><path d="{CAR}" fill="{a}"/><path d="M8 94H296V102Q296 112 286 112H18Q8 112 8 102Z" fill="{d}"/><path d="M96 40H130V65H75ZM138 40H171L196 65H138Z" fill="{d}"/><path d="M92 57L102 47M149 57V48H161" stroke="{l}" stroke-width="5" stroke-linecap="round" fill="none"/>'
+            f'<path d="M24 76H62M218 77H270" stroke="{l}" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M134 68V106M78 68V84" stroke="{d}" stroke-width="3"/><path d="M142 78H156M84 78H98" stroke="{d}" stroke-width="5" stroke-linecap="round"/><rect x="283" y="75" width="13" height="13" rx="2" fill="#FFF3B8"/><path d="M8 76H16V89H8Z" fill="{d}"/><path d="M280 94H302V103H280ZM2 94H24V103H2Z" fill="#17181B"/>{wheel(74)}{wheel(230)}</svg>')
+def gone(cls=''):
+    return f'<svg class="car gone {cls}" viewBox="0 0 304 146" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-dasharray="11 9" stroke-linecap="round"><path d="{CAR}"/><circle cx="74" cy="114" r="27"/><circle cx="230" cy="114" r="27"/></g></svg>'
+LANES = [('红', 'red', 'white'), ('橙', 'orange', 'blue'), ('蓝', 'blue', 'orange'), ('白', 'white', 'red')]
+
+items = season(2022, 'Summer'); rows, band = [], ''
+CARS = 't0818-2333'
+for what, p in months(items):
+    if what == 'month':
+        rows.append(('</section>' if rows else '') + f'<section class="band m{p}" id="m{p}"><h2 class="mon">{ {6: "June", 7: "July", 8: "August"}[p] }</h2>')
+        continue
+    if p is items[-1]:
+        last = f'<section class="band end"><article class="post" id="{p.id}"><p class="meta">{when(p)}</p><div class="said" lang="{p.lang}">{said(p)}</div></article></section>'
+        continue
+    n = len(b.plain(p.html)); extra = ''
+    if p.id == CARS:
+        extra = '<div class="four">' + ''.join(car(c) for _, c, _ in LANES) + ''.join(gone() for _ in LANES) + '</div>'
+    rows.append(f'<article class="post k-{p.kind} {"cars" if extra else "short" if n < 60 else "long" if n > 230 else ""}" id="{p.id}">{extra}<div><p class="meta">{when(p)}</p><div class="said" lang="{p.lang}">{said(p)}</div></div></article>')
+KEEP = re.search(r'關關去年兒童節.*?明晃晃的私心。', next(p for p in items if p.id == CARS).html, re.S)[0]
+page('2022-summer', '红橙蓝白 — Marginalia', bar(2022, 'Summer') + f"""
+<main>
+<section class="hero"><h1 class="lanes" lang="zh">{"".join(f'<span class="lane on-{g}"><b class="is-{c}">{z}</b><button class="go" aria-label="The {c} car: pull it back and let go">{car(c)}</button>{gone()}</span>' for z, c, g in LANES)}</h1></section>
+<blockquote class="epi" lang="zh-Hant"><p>{KEEP}</p><a href="#{CARS}">18 Aug 2022</a></blockquote>
+{"".join(rows)}</section>{last}
+{turn('2022-summer')}
+</main>""", 'family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Bricolage+Grotesque:wght@400;600;800', 'i-cars')
+
+# ─── 2023 winter: cabbages under the snow ───
+def cabbage(seed, cls=''):
+    rnd = random.Random(seed); out = ''
+    def leaf(cx, tilt, w, h, fill, rib):
+        pts = []; n = 26
+        for i in range(n + 1):
+            t = i / n; a = math.pi * (1 - t); r = 1 + (.055 if i % 2 else -.03) + rnd.uniform(-.025, .025)
+            k = math.sin(a); wide = w * (.62 + .38 * k)
+            pts.append((cx + math.cos(a) * wide * r, -h * .42 - k * h * .58 * r))
+        edge = f'M{cx-w*.34:.0f} 0Q{cx-w*.66:.0f} {-h*.2:.0f} {pts[0][0]:.0f} {pts[0][1]:.0f}' + ''.join(f'Q{(p[0]+q[0])/2+rnd.uniform(-4,4):.0f} {(p[1]+q[1])/2-5:.0f} {q[0]:.0f} {q[1]:.0f}' for p, q in zip(pts, pts[1:]))
+        body = edge + f'Q{cx+w*.66:.0f} {-h*.2:.0f} {cx+w*.34:.0f} 0Z'
+        veins = ''.join(f'M{cx:.0f} {-h*(.3+j*.13):.0f}Q{cx+s*w*.34:.0f} {-h*(.42+j*.13):.0f} {cx+s*w*(.74-j*.1):.0f} {-h*(.5+j*.12):.0f}' for j in range(4) for s in (-1, 1))
+        frost = ''.join(f'M{x:.0f} {y:.0f}l{(x-cx)*.05+rnd.uniform(-3,3):.0f} {-rnd.uniform(4,11):.0f}' for x, y in pts for _ in range(2))
+        return f'<g transform="rotate({tilt})"><path d="{body}" fill="{fill}"/><path d="{veins}" stroke="{rib}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75"/><path d="M{cx-w*.3:.0f} 0Q{cx-w*.16:.0f} {-h*.4:.0f} {cx:.0f} {-h*.8:.0f}Q{cx+w*.16:.0f} {-h*.4:.0f} {cx+w*.3:.0f} 0Z" fill="{rib}"/><path d="{edge}" fill="none" stroke="#F7FBFB" stroke-width="5" stroke-linejoin="round"/><path d="{frost}" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></g>'
+    out += leaf(0, -24, 66, 214, '#6F9460', '#CFDDC0') + leaf(0, 23, 66, 208, '#789C66', '#CFDDC0') + leaf(0, -11, 70, 240, '#8FB076', '#DFE8D0') + leaf(0, 12, 68, 234, '#9ABA7E', '#E6EDD8') + leaf(0, rnd.uniform(-3, 3), 62, 206, '#B9D097', '#F4F6EA')
+    return f'<svg class="cabbage {cls}" viewBox="-150 -262 300 266" aria-hidden="true">{out}</svg>'
+def rowof(seed, n, cls):
+    rnd = random.Random(seed)
+    return f'<div class="patch {cls}">' + ''.join(f'<i style="--r:{rnd.uniform(-9, 9):.0f}deg;--y:{rnd.uniform(-6, 10):.0f}%">{cabbage(seed * 10 + k)}</i>' for k in range(n)) + '</div>'
+def larch(x, y, h, seed):
+    """A bare larch, thin and open, with rime on every twig."""
+    rnd = random.Random(seed); br = tw = ''; lean = rnd.uniform(-.02, .02) * h
+    n = int(h / 6)
+    for i in range(n):
+        if rnd.random() < .12: continue
+        t = i / n; s = -1 if i % 2 else 1; yy = y - h * (.2 + .77 * t); cx = x + lean * (.2 + .77 * t)
+        l = (h * .17 * (1 - t) ** .75 + 4) * rnd.uniform(.5, 1.15); up = l * rnd.uniform(.02, .34)
+        br += f'M{cx:.0f} {yy:.0f}q{s*l*.55:.0f} {up*.5:.0f} {s*l:.0f} {-up*.6:.0f}'
+        for k in (.35, .6, .82):
+            tw += f'M{cx+s*l*k:.0f} {yy+up*.12:.0f}l{s*rnd.uniform(1, 5):.0f} {rnd.uniform(.04, .1)*h**.8+3:.0f}'
+    return (f'<path d="M{x-h*.012-1:.1f} {y}L{x+lean:.1f} {y-h}L{x+h*.012+1:.1f} {y}Z" fill="#5F6F77"/><path d="{br}" stroke="#7F919A" stroke-width="{h*.006+1.4:.1f}" fill="none" stroke-linecap="round"/>'
+            f'<path d="{br}" stroke="#fff" stroke-width="{h*.007+1:.1f}" fill="none" stroke-linecap="round" transform="translate(0 -1.8)"/><path d="{tw}" stroke="#fff" stroke-width="{h*.006+1:.1f}" stroke-linecap="round" opacity=".9"/>')
+def rink():
+    """The open-air rink every northern town has: boards, flags, people going round, a child on an ice sledge."""
+    cx, cy, rx, ry = 1230, 752, 330, 38
+    def body(c, hat, pose):
+        legs = ('M1-24L-6-12L-3 0M1-24L13-14L25-13', 'M0-24L-3-12L-1 0M0-24L7-13L12-3')[pose]
+        arms = ('M-3-39L-15-33L-22-37M0-39L11-37L19-43', 'M-3-38L-12-30L-17-34M1-38L9-30L15-28')[pose]
+        return (f'<path d="{legs}" stroke="#34424A" stroke-width="4.6"/><path d="M-9 1H4{("M20-9L30-15", "M7-1H18")[pose]}" stroke="#74868F" stroke-width="2"/><path d="{arms}" stroke="{c}" stroke-width="4.6"/>'
+                f'<path d="M-6-42Q0-46 5-41L7-20H-5Z" fill="{c}" stroke="{c}" stroke-width="2"/><circle cx="-4" cy="-50" r="5.6" fill="#F1D3BE"/><path d="M-10-51Q-9-59-3-59T3-50Z" fill="{hat}"/><circle cx="-3" cy="-60" r="2.3" fill="#fff"/><path d="M-7-44H4M3-43L13-40" stroke="{hat}" stroke-width="3.4"/>')
+    sled = '<path d="M-15-6H15M-13 0H15M-11-6V0M11-6V0" stroke="#7B5745" stroke-width="3.4"/><path d="M-3-18L-13-9H-17" stroke="#34424A" stroke-width="5"/><path d="M-6-34Q0-38 5-33L6-8H-5Z" fill="#F0B429" stroke="#F0B429" stroke-width="2"/><path d="M-2-29L-11-22M-11-24L-19-2" stroke="#F0B429" stroke-width="4"/><path d="M-11-26L-20-1" stroke="#34424A" stroke-width="2"/><circle cx="-2" cy="-41" r="5.4" fill="#F1D3BE"/><path d="M-8-42Q-7-50-1-50T5-41Z" fill="#D7362B"/><circle cx="-1" cy="-51" r="2.3" fill="#fff"/>'
+    who = [(.5, .86, 1, body('#D7362B', '#F0B429', 0)), (1.35, .6, .8, body('#2F62B8', '#D7362B', 1)), (2.3, .84, 1.12, body('#2E7D5B', '#EDE4D0', 0)), (3.5, .8, .92, body('#7A4C93', '#F0B429', 1)), (4.4, .62, 1.05, body('#E07A2F', '#2F62B8', 0)), (5.5, .88, .86, body('#34424A', '#D7362B', 1)), (1.95, .3, .34, sled)]
+    def put(a, r, v, art):
+        x, y, k = cx + math.cos(a) * rx * r, cy + math.sin(a) * ry * r, .86 + .2 * math.sin(a) * r
+        return y, f'<g class="sk" data-a="{a}" data-r="{r}" data-v="{v}" transform="translate({x:.0f} {y:.0f}) scale({k if math.sin(a) > 0 else -k:.2f} {k:.2f})" fill="none" stroke-linecap="round" stroke-linejoin="round">{art}</g>'
+    folk = ''.join(g for _, g in sorted(put(*w) for w in who))
+    arc = lambda up, d: f'M{cx-rx} {cy+d}A{rx} {ry} 0 0 {1 if up else 0} {cx+rx} {cy+d}'
+    posts = lambda s: ''.join(f'M{cx+math.cos(t)*rx:.0f} {cy+s*math.sin(t)*ry:.0f}v-16' for t in (math.pi * i / 14 for i in range(15)))
+    poles = [(930, 737), (1130, 716), (1330, 716), (1530, 737)]; flags = ''; tops = [(x, y - 74) for x, y in poles]
+    for n, ((x1, y1), (x2, y2)) in enumerate(zip(tops, tops[1:])):
+        flags += f'<path d="M{x1} {y1}Q{(x1+x2)/2} {(y1+y2)/2+34} {x2} {y2}" stroke="#5F6F77" stroke-width="1.8" fill="none"/>'
+        for i in range(1, 11):
+            t = i / 11; x = (1-t)**2*x1 + 2*t*(1-t)*(x1+x2)/2 + t*t*x2; y = (1-t)**2*y1 + 2*t*(1-t)*((y1+y2)/2+34) + t*t*y2
+            flags += f'<path d="M{x-6:.0f} {y:.0f}h12l-6 13z" fill="{["#D7362B", "#F0B429", "#2F62B8", "#2E7D5B"][(i + n) % 4]}"/>'
+    return (f'<g class="rink" data-o="{cx} {cy} {rx} {ry}"><path d="M0 716C300 694 560 706 800 704S1300 682 1600 694V1000H0Z" fill="#EEF3F4"/><ellipse cx="{cx}" cy="{cy+4}" rx="{rx+22}" ry="{ry+13}" fill="#fff"/><ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="#BFD8E2"/><ellipse cx="{cx-20}" cy="{cy-5}" rx="{rx*.8:.0f}" ry="{ry*.66:.0f}" fill="#D3E6ED"/>'
+            '<path d="M1010 752q90 26 220 24M1070 738q120-18 260-10M1290 770q90-4 150-20M1120 758q80 10 170 2" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+            '<path d="' + ''.join(f'M{x} {y}V{y-76}' for x, y in poles) + f'" stroke="#5F6F77" stroke-width="4" stroke-linecap="round"/>{flags}'
+            f'<path d="{posts(-1)}" stroke="#8FA3AC" stroke-width="3"/><path d="{arc(True, -14)}" stroke="#D7362B" stroke-width="6" fill="none"/><path d="{arc(True, -7)}" stroke="#fff" stroke-width="7" fill="none"/>'
+            '<path d="M1186 676H1274V706H1186Z" fill="#D7362B"/><path d="M1190 676V662M1270 676V662" stroke="#5F6F77" stroke-width="2"/><text x="1230" y="699" text-anchor="middle" font-family="\'Noto Serif SC\', serif" font-weight="900" font-size="23" letter-spacing="5" fill="#fff" lang="zh">冰场</text>'
+            f'<g class="folk">{folk}</g><path d="{posts(1)}" stroke="#8FA3AC" stroke-width="3"/><path d="{arc(False, -14)}" stroke="#D7362B" stroke-width="6" fill="none"/><path d="{arc(False, -5)}" stroke="#fff" stroke-width="11" fill="none"/><path d="{arc(False, 1)}" stroke="#A9BCC5" stroke-width="2" fill="none"/></g>')
+def genhe():
+    """After Genhe: low hills of larch under rime, and the river that steams because it never freezes."""
+    rnd = random.Random(114)
+    ridge = lambda x, y, a, p: y - a * math.sin(x / 1600 * math.pi * 1.35 + p) - a * .25 * math.sin(x / 190 + p)
+    hill = lambda y, a, p, c: f'<path d="M0 640' + ''.join(f'L{x} {ridge(x, y, a, p):.0f}' for x in range(0, 1601, 40)) + f'L1600 640Z" fill="{c}"/>'
+    wood = lambda y, a, p, h, c, w: '<path d="' + ''.join(f'M{x} {ridge(x, y, a, p)+12:.0f}v{-rnd.uniform(.55, 1)*h:.0f}' for x in range(0, 1601, w)) + f'" stroke="{c}" stroke-width="{w*.62:.1f}" stroke-linecap="round"/>'
+    near = [(1118, 604, 150), (1068, 600, 112), (1392, 606, 214), (1446, 610, 290), (1508, 606, 240), (1562, 612, 330), (1596, 604, 220), (1022, 598, 84), (1418, 604, 170), (1478, 602, 200), (1534, 606, 260)]
+    logs = ''.join(f'M1176 {y}H1348' for y in range(534, 606, 9))
+    win = lambda x, y: f'<path d="M{x} {y}h22v26h-22z" fill="#FFD98A"/><path d="M{x+11} {y}v26M{x} {y+12}h22" stroke="#6B4A38" stroke-width="2.5"/>'
+    return ('<svg class="genhe" viewBox="0 0 1600 1000" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Genhe in winter: low hills of rimed larch, an inn on the bank with the Empire State Building in its window, a river steaming because it never freezes, and an ice rink with flags and people going round">'
+            + hill(486, 34, .3, '#CBD7DC') + wood(486, 34, .3, 30, '#D9E3E7', 8) + hill(536, 26, 1.7, '#B7C6CD') + wood(536, 26, 1.7, 46, '#E3EBEE', 9) + wood(552, 24, 1.7, 40, '#F2F6F7', 11) +
+            '<path d="M0 576C300 560 700 592 1000 584S1400 600 1600 590V1000H0Z" fill="#F1F5F6"/>'
+            + ''.join(larch(*t, i) for i, t in enumerate(near[:2])) +
+            # the inn on the bank
+            f'<path d="M1322 500V462H1338V506Z" fill="#7B5A49"/><path class="smoke" d="M1330 456C1322 436 1344 424 1334 402S1352 372 1342 350" stroke="#fff" stroke-width="13" fill="none" stroke-linecap="round" opacity=".75"/><path d="M1176 530H1348V606H1176Z" fill="#8A6350"/><path d="{logs}" stroke="#6B4A38" stroke-width="2"/><path d="M1222 606V502L1262 466L1302 502V606Z" fill="#7B5745"/>'
+            '<path d="M1238 596V520Q1238 498 1262 498T1286 520V596Z" fill="#FFD98A"/><path d="M1246 596V562H1250V546H1254V532H1258V522L1261 517V503H1263V517L1266 522V532H1270V546H1274V562H1278V596Z" fill="#6B4A38"/>'
+            + win(1188, 552) + win(1314, 552) + '<path d="M1162 536Q1170 512 1190 508L1226 506L1262 462L1298 506L1336 508Q1356 512 1362 536Q1330 528 1304 530L1262 484L1220 530Q1190 528 1162 536Z" fill="#fff"/><path d="M1162 606Q1260 594 1364 606Z" fill="#fff"/>'
+            + ''.join(larch(*t, i + 5) for i, t in enumerate(near[2:])) +
+            '<path d="M0 640C260 606 520 612 800 626S1300 606 1600 618V720H0Z" fill="#FBFDFD"/><path d="M0 664C240 630 520 632 800 644S1290 622 1600 634V690C1300 676 1060 700 800 700S300 690 0 716Z" fill="#7F99A5"/><path d="M0 676C240 646 520 648 800 658S1290 636 1600 646V666C1300 654 1060 676 800 676S300 668 0 694Z" fill="#69858F"/>'
+            '<path d="M120 668q70-12 150-10M420 664h110M690 668q80 6 170 2M980 662q80-8 150-8M1250 650h120M1440 654h90" stroke="#C6D6DC" stroke-width="3" fill="none" stroke-linecap="round"/>' + ''.join(f'<ellipse cx="{x}" cy="{y}" rx="{r}" ry="{r*.2:.0f}" fill="#F7FBFC"/><ellipse cx="{x}" cy="{y}" rx="{r*.7:.0f}" ry="{r*.12:.0f}" fill="#E1EAEE"/>' for x, y, r in ((330, 672, 40), (610, 674, 24), (905, 680, 46), (1180, 668, 30), (1410, 664, 40), (1530, 668, 20))) + rink() + '</svg>'
+            '<div class="steam" aria-hidden="true">' + ''.join(f'<i style="left:{rnd.uniform(-6, 98):.0f}%;--w:{rnd.uniform(16, 34):.0f}svh;--d:{-rnd.uniform(0, 14):.1f}s;--l:{rnd.uniform(10, 17):.1f}s"></i>' for _ in range(16)) + '</div>')
+
+SKATER = '<svg class="skater" viewBox="0 0 96 74" aria-hidden="true"><g stroke="#3B4A50" stroke-width="4.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="15" r="5.5" fill="#3B4A50" stroke="none"/><path d="M27 22L46 34" stroke-width="7"/><path d="M46 34L37 48L42 64M46 34L66 38L86 30M29 24L14 33L5 29M31 24L45 18L56 12"/><path d="M42 32L58 44L40 43Z" fill="#3B4A50" stroke-width="2"/><path d="M30 67H49M80 25L92 34" stroke-width="2.2"/></g><path d="M50 68.5H96" stroke="#fff" stroke-width="2"/></svg>'
+
+items = season(2023, 'Winter'); rows = []
+NORTH = 't0114-1637'
+for what, p in months(items):
+    if what == 'month':
+        rows.append(f'<h2 class="mon" id="m{p}">{ {12: "December", 1: "January", 2: "February"}[p] }</h2>')
+        continue
+    n = len(b.plain(p.html))
+    rows.append(f'<article class="post k-{p.kind} {"north" if p.id == NORTH else "short" if n < 48 else ""}" id="{p.id}"><p class="meta">{when(p)}</p><div class="said" lang="{p.lang}">{said(p)}</div></article>')
+SNOW = re.search(r'河岸旅馆.*?冬日的白。', next(p for p in items if p.id == NORTH).html, re.S)[0]
+page('2023-winter', '北方一片苍茫 — Marginalia', '<canvas class="flakes" aria-hidden="true"></canvas>' + bar(2023, 'Winter') + f"""
+<main>
+<section class="hero">{genhe()}<h1 lang="zh">北方<br>一片苍茫</h1>{SKATER}<div class="field">{rowof(1, 13, "p1")}{rowof(2, 10, "p2")}{rowof(3, 8, "p3")}<canvas class="cover-snow" role="img" aria-label="A field of frosted cabbages under snow. Brush the snow away and it slowly comes back."></canvas></div></section>
+<blockquote class="epi" lang="zh"><p>{SNOW}</p><a href="#{NORTH}">14 Jan 2023</a></blockquote>
+<section class="posts">{"".join(rows)}</section>
+{turn('2023-winter')}
+</main>""", 'family=Noto+Serif+SC:wght@200;400;600;900&family=Noto+Serif+TC:wght@200;400;600&family=Bricolage+Grotesque:wght@400;600;800', 'i-north')
+
 def cover(i):
     y, s, slug, t, bg, ink, acc = i
     n = len(season(y, s))
@@ -789,6 +991,13 @@ def cover(i):
         pic = f'<div class="c-hills">{ridges(1400)}</div><div class="c-sign"><b lang="zh">{t}</b>{ARROW}</div>'
     elif slug == '2025-winter':
         pic = f'<canvas data-lilies data-from=".13" aria-hidden="true"></canvas><b class="c-lily" lang="zh">{t}</b>'
+    elif slug == '2021-autumn':
+        pic = f'<div class="c-isle">{isle("isc")}</div><b class="c-fire" lang="zh">世纪末<br>烟火</b>'
+    elif slug == '2022-summer':
+        pic = '<div class="c-lanes" lang="zh">' + ''.join(f'<span class="on-{g}"><b class="is-{c}">{z}</b>{car(c)}</span>' for z, c, g in LANES) + '</div>'
+    elif slug == '2023-winter':
+        drift = '<svg viewBox="0 0 300 200"><path d="M0 150Q50 128 110 142T220 136T300 146V200H0Z" fill="#fff"/></svg>'
+        pic = f'<div class="c-field">{genhe().split("<div")[0]}{drift}</div><b class="c-vast" lang="zh">北方<br>一片苍茫</b>'
     elif slug == '2026-winter':
         pic = f'<b class="c-loud" lang="zh">猫一直响</b><div class="c-cat">{cat()}</div>'
     elif slug == '2023-autumn':

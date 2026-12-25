@@ -1,0 +1,14 @@
+/* 世纪末烟火: one lamp, three bottles, and the sea. */
+body { --t: 0; background: #12233F; color: #F6EAD0; font: 400 1.06rem/2 'Noto Sans SC', 'Noto Sans TC', 'PingFang SC', sans-serif; }
+.hero { position: relative; height: 100svh; overflow: hidden; background: #0F1E37; cursor: pointer; }
+.isle, .sky { position: absolute; inset: 0; width: 100%; height: 100%; } .sky { pointer-events: none; }
+.hero h1 { position: absolute; z-index: 1; left: clamp(1.2rem, 5vw, 5rem); top: 9svh; font: 400 clamp(6rem, min(17vw, 31svh), 19rem)/.92 'Zhi Mang Xing', cursive; color: #FFE3A6; pointer-events: none; }
+.epi { max-width: 66rem; padding: 8rem clamp(1.2rem, 5vw, 5rem) 7rem; } .epi p { font-size: clamp(1.6rem, 3.1vw, 2.7rem); font-weight: 500; line-height: 1.7; margin-bottom: 1.2rem; color: #FFE3A6; }
+.bench { display: grid; grid-template-columns: minmax(0, 42rem) minmax(0, 1fr); gap: 0 clamp(2rem, 7vw, 8rem); padding: 0 clamp(1.2rem, 5vw, 5rem) 7rem; }
+.mon { font: 800 2.4rem/1 var(--ui); letter-spacing: -.04em; margin: 6rem 0 3rem; color: #FFC96B; } .mon:first-child { margin-top: 0; }
+.post { margin-bottom: 4rem; } .post .meta { color: #C9B68C; margin-bottom: .3rem; } .short .said { font-size: 1.4rem; font-weight: 500; line-height: 1.75; }
+aside { position: relative; } .shelf { position: sticky; top: 0; display: block; margin: 0 auto; height: min(100svh, 50rem); max-width: 100%; }
+.fill { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(max(0, calc(var(--full) - var(--t)))); }
+.song { background: #FFC96B; color: #2B1A10; padding: clamp(1.6rem, 4vw, 3rem); margin-block: 6rem; display: grid; grid-template-columns: 9rem 1fr; gap: 2rem; align-items: end; } .song .meta { color: inherit; } .song .said { font-size: 1.16rem; font-weight: 500; } .russian { width: 100%; }
+.turn { background: #0B182C; color: #FFE3A6; }
+@media (max-width: 800px) { .hero h1 { font-size: 34vw; top: 12svh; } .isle { width: calc(100% + 17svh); } .epi { padding-block: 5rem 4rem; } .bench { grid-template-columns: 1fr; } aside { position: fixed; right: .5rem; top: 0; width: 3.6rem; z-index: 3; pointer-events: none; opacity: 0; } .song { grid-template-columns: 1fr; } .russian { width: 7.5rem; } }
