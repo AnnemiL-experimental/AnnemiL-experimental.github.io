@@ -2386,10 +2386,6 @@ please please set me free.
 
 ![网上流传的长图：有人统计了《全宋词》里最常见的词，排出前一百位，随便一串数字都能拼成一首宋词](/gallery/marginalia/2025/2025-10-10_2032_long.jpg)
 
-## 2025-10-13 14:03
-
-![工作台上的电路板和一把杜邦线，旁边是一本蓝色活页夹](/gallery/marginalia/2025/2025-10-13_1403.jpg)
-
 ## 2025-10-13 15:59 {随笔}
 
 三年来第一次开会迟到，Nick问是有啥情况吗，我说有一些health conditions I just haven’t thought I would be facing at this age哈，Nick问still manageable? 我说我不知道啊目前来看I have some probabilities to have certain cancers like skin cancer and cervical cancer I’m like wtf is going on here i really don’t know but I think it’s still manageable
@@ -2624,7 +2620,7 @@ Shawn Game我会记住你的
 
 在湖边坐着喝酒，我说这真的很像望平街。
 栈桥边停了一艘小船，船主人悄悄出现又慢慢悠悠把船开走，黑色的湖水和红色的左舷灯。
-我问陈宇洋有没有看过海边的曼彻斯特，目前来说我最喜欢的死法就是〔略〕。陈宇洋说你知道这样并不是在致敬你喜欢的电影。我说我知道的，而且我也不是很在意真的这么做会不会给我喜欢的电影带来什么不好的影响，只是觉得这个死法很好。
+我问陈宇洋有没有看过海边的曼彻斯特，目前来说我最喜欢的死法就是跑去Manchester by the sea整一把p365自杀。陈宇洋说你知道这样并不是在致敬你喜欢的电影。我说我知道的，而且我也不是很在意真的这么做会不会给我喜欢的电影带来什么不好的影响，只是觉得这个死法很好。
 陈宇洋说去年这个时候他跳湖了。我说你现在想跳也行，我不会游泳，但是我肯定会把你捞上来的。
 陈宇洋说他又不想死，他跳下去他也会自己游到岸边的。
 我说没关系，你随时可以跳下去，我也肯定会把你捞上来的，我妹之前跳海就是被我抓上来的。
