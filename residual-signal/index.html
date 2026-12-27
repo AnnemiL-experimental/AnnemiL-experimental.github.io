@@ -147,6 +147,7 @@ input.line::placeholder { color: var(--dim); font-style: italic; }
 .reply { font-style: italic; }
 .grow { color: #fff; text-shadow: 0 0 8px rgba(255, 255, 255, .35); font-family: var(--mono); font-size: 12px; margin-top: 8px; }
 .tools { display: flex; gap: 22px; margin-top: 30px; }
+.menu-hint { color: var(--ash); opacity: .7; font-size: 11px; letter-spacing: .08em; }
 .past { margin-top: 26px; border-left: 1px solid var(--line); padding-left: 14px; }
 .resp { margin: 4px 0; }
 .speck { display: block; width: 18px; height: 18px; margin: -18px 0 0 auto; position: relative; }
@@ -5868,7 +5869,12 @@ section.end.over-end { position: relative; z-index: 1; }
       go.focus({ preventScroll: true });
     }
     /* Hint, I don't know, Skip: kept in the menu (Esc, or the arrow), not on the page. */
-    function renderTools() {}
+    function renderTools() {
+      /* until the menu has been opened once, one faint line says how to reach it */
+      if (state.prefs.menuSeen || local.locked || tools.querySelector('.menu-hint')) return;
+      var touch = window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches;
+      tools.appendChild(el('span', 'menu-hint', touch ? 'double tap \u00b7 menu' : 'esc \u00b7 menu'));
+    }
     view.actions = function () {
       if (local.locked) return [];
       var list = [];
@@ -6598,6 +6604,10 @@ section.end.over-end { position: relative; z-index: 1; }
      Esc opens it; Esc or a touch outside closes it. There is no button for it. */
   var menuEl = document.getElementById('menu'), menuFocus = null;
   function openMenu() {
+    if (!state.prefs.menuSeen) {
+      state.prefs.menuSeen = true; save();
+      var tip = document.querySelector('.menu-hint'); if (tip) tip.remove();
+    }
     menuFocus = document.activeElement;
     menuEl.innerHTML = '';
     var box = el('div', 'menu-box');
