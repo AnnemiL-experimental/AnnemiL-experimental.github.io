@@ -74,6 +74,8 @@
     { title: 'Resident Evil', year: 2026, director: 'Zach Cregger', seen: '2026-09-22', venue: 'Regal',
       img: IMG + 'vqNSvCFknXObgqn7nOFrJVEeGht.jpg', url: TMDB + '1423191-resident-evil', poster: 'gAgWJhUSQWCgtKR8170nMkYlBda.jpg', note: '还能这么拍啊' },
     // 2021–2025 — gathered from old Moments posts; the notes are lines from those posts.
+    { title: 'Mercy', year: 2026, director: 'Timur Bekmambetov', seen: '2026-02-05',
+      img: IMG + 'gIClklFGYBe0uiOoiP2vtocJbss.jpg', url: TMDB + '1236153-mercy', poster: 'pyok1kZJCfyuFapYXzHcy7BLlQa.jpg' },
     { title: 'Marty Supreme', year: 2025, director: 'Josh Safdie', seen: '2026-01-19',
       img: IMG + 'qKWDHofjMHPSEOTLaixkC9ZmjTT.jpg', url: TMDB + '1317288-marty-supreme', poster: 'lYWEXbQgRTR4ZQleSXAgRbxAjvq.jpg' },
     { title: '狂野时代', year: 2025, director: 'Bi Gan', seen: '2025-12-13', venue: "Laemmle's Royal Theatre",
