@@ -74,6 +74,8 @@
     { title: 'Resident Evil', year: 2026, director: 'Zach Cregger', seen: '2026-09-22', venue: 'Regal',
       img: IMG + 'vqNSvCFknXObgqn7nOFrJVEeGht.jpg', url: TMDB + '1423191-resident-evil', poster: 'gAgWJhUSQWCgtKR8170nMkYlBda.jpg', note: '还能这么拍啊' },
     // 2021–2025 — gathered from old Moments posts; the notes are lines from those posts.
+    { title: 'The Devil Wears Prada 2', year: 2026, director: 'David Frankel', seen: '2026-05-01',
+      img: IMG + 'dRoFlUbH1l51ACmx5oPCI3jfvZq.jpg', url: TMDB + '1314481-the-devil-wears-prada-2', poster: 'fCAURTUx3YfsJ8k9I0UamjSILiR.jpg' },
     { title: 'Fight Club', year: 1999, director: 'David Fincher', seen: '2026-04-26', venue: '4K',
       img: IMG + 'c6OLXfKAk5BKeR6broC8pYiCquX.jpg', url: TMDB + '550-fight-club', poster: 'jSziioSwPVrOy9Yow3XhWIBDjq1.jpg' },
     { title: 'Project Hail Mary', year: 2026, director: 'Phil Lord & Christopher Miller', seen: '2026',
