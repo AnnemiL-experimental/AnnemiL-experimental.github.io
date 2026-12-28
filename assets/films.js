@@ -74,6 +74,10 @@
     { title: 'Resident Evil', year: 2026, director: 'Zach Cregger', seen: '2026-09-22', venue: 'Regal',
       img: IMG + 'vqNSvCFknXObgqn7nOFrJVEeGht.jpg', url: TMDB + '1423191-resident-evil', poster: 'gAgWJhUSQWCgtKR8170nMkYlBda.jpg', note: '还能这么拍啊' },
     // 2021–2025 — gathered from old Moments posts; the notes are lines from those posts.
+    { title: 'Fight Club', year: 1999, director: 'David Fincher', seen: '2026-04-26', venue: '4K',
+      img: IMG + 'c6OLXfKAk5BKeR6broC8pYiCquX.jpg', url: TMDB + '550-fight-club', poster: 'jSziioSwPVrOy9Yow3XhWIBDjq1.jpg' },
+    { title: 'Project Hail Mary', year: 2026, director: 'Phil Lord & Christopher Miller', seen: '2026',
+      img: IMG + 'x8b8YeTtLk7uLgUQmxJzpwEU2Ux.jpg', url: TMDB + '687163-project-hail-mary', poster: 'kWZ7RkvFqxjgmSzveIF4NwOG9qW.jpg' },
     { title: 'Mercy', year: 2026, director: 'Timur Bekmambetov', seen: '2026-02-05',
       img: IMG + 'gIClklFGYBe0uiOoiP2vtocJbss.jpg', url: TMDB + '1236153-mercy', poster: 'pyok1kZJCfyuFapYXzHcy7BLlQa.jpg' },
     { title: 'Marty Supreme', year: 2025, director: 'Josh Safdie', seen: '2026-01-19',
