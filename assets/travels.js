@@ -91,6 +91,8 @@
     santabarbara: { name: 'Santa Barbara', at: [34.42, -119.70], label: 'left' },
     keaau:     { name: 'Keaʻau',    at: [19.62, -155.04] },
     hilo:      { name: 'Hilo',      at: [19.72, -155.08] },
+    honolulu:  { name: 'Honolulu',  at: [21.31, -157.86], label: 'left' },
+    minneapolis: { name: 'Minneapolis', at: [44.98, -93.27] },
   };
 
   const TRIPS = [
@@ -278,7 +280,38 @@
         { on: '1 Aug', at: 'Saijo, Los Angeles', say: '毫赤', pics: ['60', '61', '62', '63', '64', '65', '66', '67', '68'] },
       ] },
     { place: 'kona',
-      route: ['cvg', 'kona', 'keaau', 'hilo', 'cvg'], by: ['air', 'road', 'road', 'air'], from: '2026-06-16', to: '2026-06-22' },
+      route: ['cvg', 'seattle', 'kona', 'keaau', 'hilo', 'honolulu', 'minneapolis', 'cvg'], by: ['air', 'air', 'road', 'road', 'air', 'air', 'air'], from: '2026-06-17', to: '2026-06-23',
+      shots: 'gallery/travels/2026-hawaii-',
+      log: [
+        { on: '17 Jun', at: 'Seattle', say: '小作文没憋出来，但是已经在西雅图了。\n我：没关系我还可以在去大岛的路上憋' },
+        { on: '17 Jun', at: 'Din Tai Fung, Seattle', say: '为啥每次来西雅图都在吃鼎泰丰。。\n朋友：当地特色美食👍\n另一位朋友：想吃\n我：吃', pics: ['01'] },
+        { on: '17 Jun', at: 'Big Island', say: '我天感觉我一落地海岛整个人气色都变好了' },
+        { on: '17 Jun', at: 'My Hawaii Hostel', say: '刚进来就被塞了个菠萝。。\n朋友：淳朴', pics: ['02'] },
+        { on: '18 Jun', at: 'Big Island', say: '啥意思\n我：这是一只小瞎子', pics: ['03', '04'] },
+        { on: '18 Jun', at: 'Big Island', say: '我靠人生第一次涂防晒霜为啥这玩意儿又黏腻又觉得拔干啊' },
+        { on: '18 Jun', at: 'Punaluʻu Black Sand Beach', say: '这真的很阴啊兄弟', pics: ['05'] },
+        { on: '18 Jun', at: 'Big Island', say: '好', pics: ['06'] },
+        { on: '18 Jun', at: 'Big Island', say: '想到st Barbara了', pics: ['07', '08', '09', '10'] },
+        { on: '18 Jun', at: 'Big Island', say: '爽！', pics: ['11'] },
+        { on: '18 Jun', at: 'Big Island', pics: ['12', '13', '14', '15', '16', '17', '18', '19', '20'] },
+        { on: '19 Jun', at: 'Big Island', say: '两个发现：\n1. 好像年纪大了以后真的住不了青旅了，睡了一晚上铺后仓皇逃窜至临时找的Airbnb;\n2. 夏威夷人也吃酸嘢。\n我：3. 他们会把成串的菊花放在冰箱里作为空气清新剂使用，还挺好闻的……\n我：4. 本人在超市便当区精挑细选最终购入一碗蔬菜炒面的时候我意识到了什么。', pics: ['21'] },
+        { on: '19 Jun', at: 'Big Island', say: '开到south point的时候突然意识到：这可能是我过去几年与未来几年里能抵达的最南端了。\n我：但其实并没有人真的想生活在南方……在此地户外行动十分钟以上我就会呼吸不畅。' },
+        { on: '19 Jun', at: 'Big Island', say: '感觉在海岛上生活穿泳衣比穿其它衣服更加方便舒适，随时随地冷水搓洗泡一下拧干就好了。' },
+        { on: '19 Jun', at: 'Big Island', say: '吃着吃着就笑出声来了', pics: ['22'] },
+        { on: '19 Jun', at: 'Big Island', say: '扣1支持主播明天去海边看日出\n朋友：1\n另一位朋友：1\n第三位朋友：1' },
+        { on: '19 Jun', at: 'Big Island', say: '香死了。。\n朋友：真的', pics: ['23'] },
+        { on: '20 Jun', at: 'Hawaiian Paradise Park', say: '彳亍\n我：此地竟然叫Hawaiian paradise……确实很paradise', pics: ['24'] },
+        { on: '20 Jun', at: 'Big Island', say: '两天开了四百迈🐧\n我：路上蛮多地方还挺好看的……可惜没法拍' },
+        { on: '20 Jun', at: 'Big Island', say: '记录一下……经历了人生第一场事故，没有伤亡，不小心把餐厅停车场的bollard撞坏了一根，餐厅老板还安慰了我半天……\n我：私密马赛这位哦吉桑……' },
+        { on: '20 Jun', at: 'Big Island', say: '房东的妈妈给我狂塞冰淇淋和玛芬', pics: ['25'] },
+        { on: '20 Jun', at: 'Big Island', pics: ['26'] },
+        { on: '21 Jun', at: 'Hilo', say: '哦买噶此地的dt看起来竟然和dtla不相上下\n我：下午五点来觅食给我吓半死' },
+        { on: '21 Jun', at: 'Hilo', say: '跑去市区打野，啥也没捞上，只能去超市整了点儿零食回来。这个金枪鱼是我这辈子吃过最好吃的金枪鱼，难以想象这个部位竟然完全没有血味酸味而且q得像果冻。\n我：此地开去市区半小时，开去火山也半小时……\n我：还有房东的妈妈给我留了一杯西瓜汁', pics: ['27'] },
+        { on: '21 Jun', at: 'Big Island', say: '这北斗七星也太低了我天我感觉伸手就能抓到\n朋友：看看\n我：拍不清，没带三脚架' },
+        { on: '22 Jun', at: 'Big Island', say: '许愿能养活', pics: ['28'] },
+        { on: '22 Jun', at: 'Hawaii', say: '哦买噶突然意识到我从檀香山回美东和飞到霓虹所需时间是几乎一样的\n我：要是2024年以前任何时刻的我都会立刻飞京都嗯嗯嗯嗯嗯\n朋友：为什么现在不！\n我：老了' },
+        { on: '22 Jun', at: 'On the plane', say: '这趟航班上WiFi不知道为什么动不动拉闸……本人秉持着有啥读啥的原则一会儿看简中一会儿看繁中一会儿看英文一会儿看德文……感觉自己像个语言模型……\n我：啥时候我才能够流畅自如地阅读德文……\n我：而且我发现我现在哪怕是读简中也没法读大片大片不分段的文字了……' },
+      ] },
   ];
 
   // Postmark inks: [on paper, on the night map]. One per trip, in turn.
