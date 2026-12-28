@@ -23,6 +23,8 @@
   const POSTER = 'https://image.tmdb.org/t/p/w342/';
 
   const FILMS = [
+    { title: '千禧曼波', year: 2001, director: 'Hou Hsiao-hsien', seen: '2026-12-27', venue: 'Metrograph',
+      img: IMG + 'k603HQRxzlSnYAtyz9wNZndaAzg.jpg', url: TMDB + '11553', poster: 'wSc6tOp1yoAFbZqxG5XVGHcFvRN.jpg', note: '配乐真牛逼啊' },
     { title: 'Elsinore', year: 2026, director: 'Simon Stone', seen: '2026-12-22', venue: 'Village East by Angelika',
       img: IMG + 'AlUUcnCiPbZUcAKoiS7GyXN7y6Z.jpg', url: TMDB + '1599230-elsinore', poster: 'kohUtEueIVyDXC30MaOdi36aAwn.jpg', note: 'Remember me. --Ian' },
     { title: 'A Clockwork Orange', year: 1971, director: 'Stanley Kubrick', seen: '2026-12-02', venue: 'Metrograph',
