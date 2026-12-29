@@ -27,7 +27,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Jacquard+24&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=Noto+Serif+SC:wght@200;300;400;600&family=Marcellus+SC&display=swap">
-<link rel="stylesheet" href="assets/frames.css?v=20261230c">
+<link rel="stylesheet" href="assets/frames.css?v=20261231p">
+<link rel="stylesheet" href="assets/boards.css?v=20261231p">
 </head>
 <body>
 
@@ -401,15 +402,22 @@
         <h3 class="series-title">Research Posters</h3>
         <p class="series-desc">as you see</p>
       </div>
-      <div class="series-scroll">
-        <a class="series-item" style="width:480px;height:270px;" href="gallery/defensive-behavior-poster.png" target="_blank"><img src="gallery/defensive-behavior-poster.png" alt="Internal State-Dependent Modulation of Defensive Behavior in Mice poster" loading="lazy"><div class="s-overlay"><h4>Defensive Behavior in Mice</h4><p>Poster</p></div></a>
-        <a class="series-item" style="width:480px;height:270px;" href="gallery/pip-poster.png" target="_blank"><img src="gallery/pip-poster.png" alt="P.I.P. Personal Insulin Pal poster" loading="lazy"><div class="s-overlay"><h4>P.I.P. Personal Insulin Pal</h4><p>Poster</p></div></a>
+      <div class="board">
+        <div class="board-face">
+          <figure class="pinned">
+            <a href="gallery/defensive-behavior-poster.png" target="_blank" rel="noopener"><img src="gallery/defensive-behavior-poster.png" width="2048" height="1536" alt="Internal State-Dependent Modulation of Defensive Behavior in Mice poster" loading="lazy" decoding="async"></a>
+            <figcaption>Defensive Behavior in Mice</figcaption>
+          </figure>
+          <figure class="pinned">
+            <a href="gallery/pip-poster.png" target="_blank" rel="noopener"><img src="gallery/pip-poster.png" width="2048" height="1536" alt="P.I.P. Personal Insulin Pal poster" loading="lazy" decoding="async"></a>
+            <figcaption>P.I.P. Personal Insulin Pal</figcaption>
+          </figure>
+        </div>
       </div>
-      <p class="series-hint">scroll →</p>
     </div>
 
     <!-- ─── Ruguo Youth · Community Archive ───────────────────────────
-         One <figure class="ra-panel"> per photograph; display order = source order.
+         One <figure class="ra-panel"> per photograph; -sm.jpg on the page, whole, never cropped.
          To remove a photo, delete its <figure> and its files in gallery/ruguo-youth/.
          Optional metadata (omit any attribute that isn't verified):
            id               unique id, e.g. ry-11
@@ -418,91 +426,34 @@
            data-event       e.g. 13th 36hrs Life Lab
            data-credit      photographer, e.g. Photo: Name
            data-source      URL of the original publication
-         Layout: ra-wN = width in 12-col grid; ra-cN = start column; ra-drop = offset down.
+         Two lines of five, pegged to twine: see assets/boards.css.
          Images: -sm.jpg (≤960px) for the page, -lg.jpg (≤1600px) for the viewer.
          Never name participants or describe anyone's health in captions or alt text. -->
-    <div class="archive" id="ruguo-youth" role="region" aria-labelledby="ruguo-title" data-credit="Photo: Annemi Li">
-      <div class="archive-grid">
-        <header class="archive-head">
-          <span class="halftone" aria-hidden="true"></span>
-          <p class="archive-label">Archive</p>
-          <h3 class="series-title" id="ruguo-title">Ruguo Youth</h3>
-          <p class="archive-sub">Community Archive · 2020–2023</p>
-          <p class="archive-intro">From 2020 to 2023 I volunteered with Ruguo Youth, a Shanghai-based youth organization, and organized its gatherings in Chengdu, Chongqing, and Xi'an. We talked about the philosophy of life, the philosophy of love, and how we want to live — and we drew, meditated, did yoga, and danced together.</p>
-          <p class="archive-intro">These are fragments from those gatherings.</p>
-        </header>
-
-        <figure class="ra-panel ra-w8" id="ry-01">
-          <a class="ra-frame" href="gallery/ruguo-youth/ry-01-window-lg.jpg" data-lightbox="ruguo" aria-haspopup="dialog">
-            <img src="gallery/ruguo-youth/ry-01-window-sm.jpg" srcset="gallery/ruguo-youth/ry-01-window-sm.jpg 960w, gallery/ruguo-youth/ry-01-window-lg.jpg 1600w" sizes="(max-width: 720px) 92vw, (max-width: 960px) 90vw, 720px" width="960" height="640" alt="Seen through a café window: two people talking at a small round table with papers and a pencil case; one, in a cream knit sweater, faces away." loading="lazy" decoding="async">
-          </a>
-          <figcaption><span class="ra-no">№ 01</span><span class="ra-cap">(this is actually one of my exes ;D)</span></figcaption>
-        </figure>
-
-        <figure class="ra-panel ra-w5 ra-drop" id="ry-02">
-          <a class="ra-frame" href="gallery/ruguo-youth/ry-02-candles-lg.jpg" data-lightbox="ruguo" aria-haspopup="dialog">
-            <img src="gallery/ruguo-youth/ry-02-candles-sm.jpg" srcset="gallery/ruguo-youth/ry-02-candles-sm.jpg 960w, gallery/ruguo-youth/ry-02-candles-lg.jpg 1080w" sizes="(max-width: 720px) 92vw, (max-width: 960px) 45vw, 460px" width="960" height="720" alt="A dark room lit by small electric candles; a group sits on the floor facing a screen that shows a campfire on a beach." loading="lazy" decoding="async">
-          </a>
-          <figcaption><span class="ra-no">№ 02</span><span class="ra-cap">hum cozy candlelight night</span></figcaption>
-        </figure>
-
-        <figure class="ra-panel ra-w6 ra-c7" id="ry-03">
-          <a class="ra-frame" href="gallery/ruguo-youth/ry-03-watercolour-lg.jpg" data-lightbox="ruguo" aria-haspopup="dialog">
-            <img src="gallery/ruguo-youth/ry-03-watercolour-sm.jpg" srcset="gallery/ruguo-youth/ry-03-watercolour-sm.jpg 960w, gallery/ruguo-youth/ry-03-watercolour-lg.jpg 1080w" sizes="(max-width: 720px) 92vw, (max-width: 960px) 45vw, 540px" width="960" height="640" alt="A sheet of watercolour circles in many colours, most drawn with simple faces in black pen, taped to a window." loading="lazy" decoding="async">
-          </a>
-          <figcaption><span class="ra-no">№ 03</span><span class="ra-cap">guess which one is mine</span></figcaption>
-        </figure>
-
-        <figure class="ra-panel ra-w5 ra-c2 ra-drop" id="ry-04">
-          <a class="ra-frame" href="gallery/ruguo-youth/ry-04-screening-room-lg.jpg" data-lightbox="ruguo" aria-haspopup="dialog">
-            <img src="gallery/ruguo-youth/ry-04-screening-room-sm.jpg" srcset="gallery/ruguo-youth/ry-04-screening-room-sm.jpg 960w, gallery/ruguo-youth/ry-04-screening-room-lg.jpg 1600w" sizes="(max-width: 720px) 92vw, (max-width: 960px) 45vw, 460px" width="960" height="640" alt="Nine people posing on grey sofa seating in a dark screening room; two at the back hold a sign reading Ruguo Youth." loading="lazy" decoding="async">
-          </a>
-          <figcaption><span class="ra-no">№ 04</span><span class="ra-cap">the smallest 36hrs lab i've ever held</span></figcaption>
-        </figure>
-
-        <!-- Event and city below are taken from the title printed on the photograph itself. -->
-        <figure class="ra-panel ra-w6 ra-c7" id="ry-05" data-event="13th 36hrs Life Lab" data-location="Chongqing">
-          <a class="ra-frame" href="gallery/ruguo-youth/ry-05-chongqing-lg.jpg" data-lightbox="ruguo" aria-haspopup="dialog">
-            <img src="gallery/ruguo-youth/ry-05-chongqing-sm.jpg" srcset="gallery/ruguo-youth/ry-05-chongqing-sm.jpg 960w, gallery/ruguo-youth/ry-05-chongqing-lg.jpg 1080w" sizes="(max-width: 720px) 92vw, (max-width: 960px) 45vw, 540px" width="960" height="640" alt="About twenty people in winter coats on a low tiled wall in front of a painted map mural, several holding certificates. Text over the photo reads: Ruguo Youth, The 13th 36hrs Life Lab in Chongqing." loading="lazy" decoding="async">
-          </a>
-          <figcaption><span class="ra-no">№ 05</span><span class="ra-cap">36hrs Life Lab, Chongqing</span></figcaption>
-        </figure>
-
-        <figure class="ra-panel ra-w5" id="ry-06">
-          <a class="ra-frame" href="gallery/ruguo-youth/ry-06-pumpkin-lg.jpg" data-lightbox="ruguo" aria-haspopup="dialog">
-            <img src="gallery/ruguo-youth/ry-06-pumpkin-sm.jpg" srcset="gallery/ruguo-youth/ry-06-pumpkin-sm.jpg 960w, gallery/ruguo-youth/ry-06-pumpkin-lg.jpg 1600w" sizes="(max-width: 720px) 92vw, (max-width: 960px) 45vw, 460px" width="960" height="659" alt="Film photograph: hands holding a small carved pumpkin, beside a person in a denim jacket making a peace sign." loading="lazy" decoding="async">
-          </a>
-          <figcaption><span class="ra-no">№ 06</span><span class="ra-cap">hallowinnnnn</span></figcaption>
-        </figure>
-
-        <figure class="ra-panel ra-w6 ra-c7 ra-drop" id="ry-07">
-          <a class="ra-frame" href="gallery/ruguo-youth/ry-07-resting-lg.jpg" data-lightbox="ruguo" aria-haspopup="dialog">
-            <img src="gallery/ruguo-youth/ry-07-resting-sm.jpg" srcset="gallery/ruguo-youth/ry-07-resting-sm.jpg 960w, gallery/ruguo-youth/ry-07-resting-lg.jpg 1600w" sizes="(max-width: 720px) 92vw, (max-width: 960px) 45vw, 540px" width="960" height="659" alt="Film photograph: four people lying on a large blue floor cushion, one with an open book resting over their face." loading="lazy" decoding="async">
-          </a>
-          <figcaption><span class="ra-no">№ 07</span><span class="ra-cap">so tired that fell asleep during the 36hrs lab</span></figcaption>
-        </figure>
-
-        <!-- Event and city below are taken from the title printed on the photograph itself. -->
-        <figure class="ra-panel ra-w4" id="ry-08" data-event="15th 36hrs Life Lab" data-location="Chengdu">
-          <a class="ra-frame" href="gallery/ruguo-youth/ry-08-chengdu-lg.jpg" data-lightbox="ruguo" aria-haspopup="dialog">
-            <img src="gallery/ruguo-youth/ry-08-chengdu-sm.jpg" width="811" height="608" sizes="(max-width: 720px) 92vw, (max-width: 960px) 45vw, 360px" alt="A group on a fenced rooftop holding light-blue certificates, some sitting on tyres. Text over the photo reads: Ruguo Youth, The 15th 36hrs Life Lab in Chengdu." loading="lazy" decoding="async">
-          </a>
-          <figcaption><span class="ra-no">№ 08</span><span class="ra-cap">36hrs Life Lab, Chengdu</span></figcaption>
-        </figure>
-
-        <figure class="ra-panel ra-w4 ra-drop" id="ry-09">
-          <a class="ra-frame" href="gallery/ruguo-youth/ry-09-rooftop-lg.jpg" data-lightbox="ruguo" aria-haspopup="dialog">
-            <img src="gallery/ruguo-youth/ry-09-rooftop-sm.jpg" srcset="gallery/ruguo-youth/ry-09-rooftop-sm.jpg 960w, gallery/ruguo-youth/ry-09-rooftop-lg.jpg 1600w" sizes="(max-width: 720px) 92vw, (max-width: 960px) 45vw, 360px" width="960" height="641" alt="About eighteen people posing among pink-painted tyres on a rooftop, apartment towers behind them and a red telephone box at the right; one holds a Ruguo Youth sign." loading="lazy" decoding="async">
-          </a>
-          <figcaption><span class="ra-no">№ 09</span><span class="ra-cap">bad weather tho</span></figcaption>
-        </figure>
-
-        <figure class="ra-panel ra-w4" id="ry-10">
-          <a class="ra-frame" href="gallery/ruguo-youth/ry-10-bamboo-lg.jpg" data-lightbox="ruguo" aria-haspopup="dialog">
-            <img src="gallery/ruguo-youth/ry-10-bamboo-sm.jpg" srcset="gallery/ruguo-youth/ry-10-bamboo-sm.jpg 960w, gallery/ruguo-youth/ry-10-bamboo-lg.jpg 1025w" sizes="(max-width: 720px) 92vw, (max-width: 960px) 45vw, 360px" width="960" height="640" alt="Around twenty-five people in two rows in front of a bamboo screen; one in the centre holds a Ruguo Youth sign and another at the front holds a camera." loading="lazy" decoding="async">
-          </a>
-          <figcaption><span class="ra-no">№ 10</span><span class="ra-cap">actually the best one</span></figcaption>
-        </figure>
+    <div class="ruguo" id="ruguo-youth" role="region" aria-labelledby="ruguo-title" data-credit="Photo: Annemi Li">
+      <header class="archive-head">
+        <h3 class="series-title" id="ruguo-title">Ruguo Youth</h3>
+        <p class="archive-intro">From 2020 to 2023 I volunteered with Ruguo Youth, a Shanghai-based youth organization, and organized its gatherings in Chengdu, Chongqing, and Xi'an. We talked about the philosophy of life, the philosophy of love, and how we want to live — and we drew, meditated, did yoga, and danced together.</p>
+        <p class="archive-intro">These are fragments from those gatherings.</p>
+      </header>
+      <!-- Events and cities in data-* are taken from the titles printed on the photographs themselves.
+           --x = place along the twine, in widths of a print. boards.js hangs them and lets you pull the twine. -->
+      <div class="lines">
+        <div class="line archive-grid">
+          <svg class="twine" aria-hidden="true"><path/><path/><path/><path class="grip"/></svg>
+          <figure class="ra-panel" id="ry-01" style="--x:0;--tilt:-3deg"><div class="print"><a class="ra-frame" href="gallery/ruguo-youth/ry-01-window-lg.jpg" data-lightbox="ruguo" aria-haspopup="dialog"><img src="gallery/ruguo-youth/ry-01-window-sm.jpg" srcset="gallery/ruguo-youth/ry-01-window-sm.jpg 960w, gallery/ruguo-youth/ry-01-window-lg.jpg 1600w" sizes="220px" width="960" height="640" alt="Seen through a café window: two people talking at a small round table with papers and a pencil case; one, in a cream knit sweater, faces away." loading="lazy" decoding="async"></a><figcaption><span class="ra-cap">(this is actually one of my exes ;D)</span></figcaption></div></figure>
+          <figure class="ra-panel" id="ry-02" style="--x:0.85;--tilt:2.4deg"><div class="print"><a class="ra-frame" href="gallery/ruguo-youth/ry-02-candles-lg.jpg" data-lightbox="ruguo" aria-haspopup="dialog"><img src="gallery/ruguo-youth/ry-02-candles-sm.jpg" srcset="gallery/ruguo-youth/ry-02-candles-sm.jpg 960w, gallery/ruguo-youth/ry-02-candles-lg.jpg 1080w" sizes="220px" width="960" height="720" alt="A dark room lit by small electric candles; a group sits on the floor facing a screen that shows a campfire on a beach." loading="lazy" decoding="async"></a><figcaption><span class="ra-cap">hum cozy candlelight night</span></figcaption></div></figure>
+          <figure class="ra-panel" id="ry-03" style="--x:1.6;--tilt:-1.6deg"><div class="print"><a class="ra-frame" href="gallery/ruguo-youth/ry-03-watercolour-lg.jpg" data-lightbox="ruguo" aria-haspopup="dialog"><img src="gallery/ruguo-youth/ry-03-watercolour-sm.jpg" srcset="gallery/ruguo-youth/ry-03-watercolour-sm.jpg 960w, gallery/ruguo-youth/ry-03-watercolour-lg.jpg 1080w" sizes="220px" width="960" height="640" alt="A sheet of watercolour circles in many colours, most drawn with simple faces in black pen, taped to a window." loading="lazy" decoding="async"></a><figcaption><span class="ra-cap">guess which one is mine</span></figcaption></div></figure>
+          <figure class="ra-panel" id="ry-04" style="--x:2.5;--tilt:3.2deg"><div class="print"><a class="ra-frame" href="gallery/ruguo-youth/ry-04-screening-room-lg.jpg" data-lightbox="ruguo" aria-haspopup="dialog"><img src="gallery/ruguo-youth/ry-04-screening-room-sm.jpg" srcset="gallery/ruguo-youth/ry-04-screening-room-sm.jpg 960w, gallery/ruguo-youth/ry-04-screening-room-lg.jpg 1600w" sizes="220px" width="960" height="640" alt="Nine people posing on grey sofa seating in a dark screening room; two at the back hold a sign reading Ruguo Youth." loading="lazy" decoding="async"></a><figcaption><span class="ra-cap">the smallest 36hrs lab i've ever held</span></figcaption></div></figure>
+          <figure class="ra-panel" id="ry-05" data-event="13th 36hrs Life Lab" data-location="Chongqing" style="--x:3.3;--tilt:-2.2deg"><div class="print"><a class="ra-frame" href="gallery/ruguo-youth/ry-05-chongqing-lg.jpg" data-lightbox="ruguo" aria-haspopup="dialog"><img src="gallery/ruguo-youth/ry-05-chongqing-sm.jpg" srcset="gallery/ruguo-youth/ry-05-chongqing-sm.jpg 960w, gallery/ruguo-youth/ry-05-chongqing-lg.jpg 1080w" sizes="220px" width="960" height="640" alt="About twenty people in winter coats on a low tiled wall in front of a painted map mural, several holding certificates. Text over the photo reads: Ruguo Youth, The 13th 36hrs Life Lab in Chongqing." loading="lazy" decoding="async"></a><figcaption><span class="ra-cap">36hrs Life Lab, Chongqing</span></figcaption></div></figure>
+        </div>
+        <div class="line archive-grid">
+          <svg class="twine" aria-hidden="true"><path/><path/><path/><path class="grip"/></svg>
+          <figure class="ra-panel" id="ry-06" style="--x:0;--tilt:2.2deg"><div class="print"><a class="ra-frame" href="gallery/ruguo-youth/ry-06-pumpkin-lg.jpg" data-lightbox="ruguo" aria-haspopup="dialog"><img src="gallery/ruguo-youth/ry-06-pumpkin-sm.jpg" srcset="gallery/ruguo-youth/ry-06-pumpkin-sm.jpg 960w, gallery/ruguo-youth/ry-06-pumpkin-lg.jpg 1600w" sizes="220px" width="960" height="659" alt="Film photograph: hands holding a small carved pumpkin, beside a person in a denim jacket making a peace sign." loading="lazy" decoding="async"></a><figcaption><span class="ra-cap">hallowinnnnn</span></figcaption></div></figure>
+          <figure class="ra-panel" id="ry-07" style="--x:0.76;--tilt:-3.4deg"><div class="print"><a class="ra-frame" href="gallery/ruguo-youth/ry-07-resting-lg.jpg" data-lightbox="ruguo" aria-haspopup="dialog"><img src="gallery/ruguo-youth/ry-07-resting-sm.jpg" srcset="gallery/ruguo-youth/ry-07-resting-sm.jpg 960w, gallery/ruguo-youth/ry-07-resting-lg.jpg 1600w" sizes="220px" width="960" height="659" alt="Film photograph: four people lying on a large blue floor cushion, one with an open book resting over their face." loading="lazy" decoding="async"></a><figcaption><span class="ra-cap">so tired that fell asleep during the 36hrs lab</span></figcaption></div></figure>
+          <figure class="ra-panel" id="ry-08" data-event="15th 36hrs Life Lab" data-location="Chengdu" style="--x:1.66;--tilt:1.8deg"><div class="print"><a class="ra-frame" href="gallery/ruguo-youth/ry-08-chengdu-lg.jpg" data-lightbox="ruguo" aria-haspopup="dialog"><img src="gallery/ruguo-youth/ry-08-chengdu-sm.jpg" width="811" height="608" sizes="220px" alt="A group on a fenced rooftop holding light-blue certificates, some sitting on tyres. Text over the photo reads: Ruguo Youth, The 15th 36hrs Life Lab in Chengdu." loading="lazy" decoding="async"></a><figcaption><span class="ra-cap">36hrs Life Lab, Chengdu</span></figcaption></div></figure>
+          <figure class="ra-panel" id="ry-09" style="--x:2.42;--tilt:-1.4deg"><div class="print"><a class="ra-frame" href="gallery/ruguo-youth/ry-09-rooftop-lg.jpg" data-lightbox="ruguo" aria-haspopup="dialog"><img src="gallery/ruguo-youth/ry-09-rooftop-sm.jpg" srcset="gallery/ruguo-youth/ry-09-rooftop-sm.jpg 960w, gallery/ruguo-youth/ry-09-rooftop-lg.jpg 1600w" sizes="220px" width="960" height="641" alt="About eighteen people posing among pink-painted tyres on a rooftop, apartment towers behind them and a red telephone box at the right; one holds a Ruguo Youth sign." loading="lazy" decoding="async"></a><figcaption><span class="ra-cap">bad weather tho</span></figcaption></div></figure>
+          <figure class="ra-panel" id="ry-10" style="--x:3.3;--tilt:3deg"><div class="print"><a class="ra-frame" href="gallery/ruguo-youth/ry-10-bamboo-lg.jpg" data-lightbox="ruguo" aria-haspopup="dialog"><img src="gallery/ruguo-youth/ry-10-bamboo-sm.jpg" srcset="gallery/ruguo-youth/ry-10-bamboo-sm.jpg 960w, gallery/ruguo-youth/ry-10-bamboo-lg.jpg 1025w" sizes="220px" width="960" height="640" alt="Around twenty-five people in two rows in front of a bamboo screen; one in the centre holds a Ruguo Youth sign and another at the front holds a camera." loading="lazy" decoding="async"></a><figcaption><span class="ra-cap">actually the best one</span></figcaption></div></figure>
+        </div>
       </div>
 
       <p class="archive-note">
@@ -619,6 +570,7 @@
 <script src="assets/travels.js?v=20261230c"></script>
 <script src="assets/shards.js?v=20261229e"></script>
 <script src="assets/frames.js?v=20261224b"></script>
+<script src="assets/boards.js?v=20261231p"></script>
 
 </body>
 </html>

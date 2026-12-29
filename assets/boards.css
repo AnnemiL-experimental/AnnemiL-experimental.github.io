@@ -1,0 +1,103 @@
+/* ═══ Research posters: a board at a poster session ═══════════════
+   The posters are shown whole and in their own colours. */
+.board { position: relative; padding-bottom: 4.6rem; }
+.board::before, .board::after {            /* the legs */
+  content: ''; position: absolute; bottom: 0; width: 5.2rem; height: 5rem;
+  background: linear-gradient(var(--ink), var(--ink)) 50% 0 / 8px 100% no-repeat, linear-gradient(var(--ink), var(--ink)) 0 100% / 100% 8px no-repeat;
+}
+.board::before { left: 9%; }
+.board::after { right: 9%; }
+.board-face {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.4rem, 3vw, 2.6rem);
+  padding: clamp(1.3rem, 3vw, 2.4rem) clamp(1.1rem, 3vw, 2.4rem) 1.5rem;
+  border: var(--edge) solid var(--ink);
+  background: radial-gradient(rgba(14, 14, 16, 0.2) 1.3px, transparent 1.7px) 0 0 / 8px 8px, #8FD0E4;
+  box-shadow: 8px 8px 0 var(--hot);
+}
+.pinned { position: relative; margin: 0; }
+.pinned a { position: relative; display: block; border: 2px solid #0E0E10; box-shadow: 5px 5px 0 rgba(14, 14, 16, 0.32); cursor: zoom-in; }
+.pinned:nth-child(1) a { transform: rotate(-0.35deg); }
+.pinned:nth-child(2) a { transform: rotate(0.45deg); }
+.pinned img { display: block; width: 100%; height: auto; }
+.pinned a:focus-visible { outline: 4px solid var(--acid); outline-offset: 4px; }
+.pinned a::before, .pinned a::after {      /* one pin in each upper corner */
+  content: ''; position: absolute; top: -9px; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #fff 0 14%, var(--pin) 18%); border: 2px solid #0E0E10;
+}
+.pinned a::before { left: -4px; }
+.pinned a::after { right: -4px; }
+.pinned:nth-child(1) { --pin: #D8324A; }
+.pinned:nth-child(2) { --pin: #2E9B4B; }
+.pinned figcaption {
+  width: fit-content; max-width: 100%; margin: 1.1rem auto 0; padding: 0.4rem 0.9rem;
+  background: #FFFCF1; color: #0E0E10; border: 2px solid #0E0E10;
+  font: 600 0.8rem/1.45 var(--serif); letter-spacing: 0.03em; text-align: center;
+}
+/* The reading glass (boards.js), only where there is a mouse */
+.glass {
+  position: fixed; left: 0; top: 0; z-index: 60; width: 250px; height: 250px; margin: -125px 0 0 -125px;
+  border-radius: 50%; border: 6px solid #0E0E10; background-color: #fff; background-repeat: no-repeat;
+  box-shadow: 6px 6px 0 var(--acid);
+  pointer-events: none; opacity: 0; transition: opacity 120ms;
+}
+.glass.is-on { opacity: 1; }
+@media (max-width: 720px) {
+  .board-face { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
+  .board { padding-bottom: 3.4rem; }
+  .board::before, .board::after { height: 3.8rem; width: 4rem; }
+}
+
+/* ═══ Ruguo Youth ═════════════════════════════════════════════════
+   Instant prints pegged to two lengths of twine. The photographs are whole. */
+.ruguo { position: relative; margin-top: 4.5rem; }
+.ruguo .series-title { margin-bottom: 0.9rem; }
+.archive-intro { font-size: 0.8rem; line-height: 1.85; max-width: 92ch; }
+.archive-intro + .archive-intro { margin-top: 0.5rem; color: var(--graphite); }
+
+.lines { --w: 205px; margin-top: 1.4rem; user-select: none; -webkit-user-select: none; }
+.line { position: relative; z-index: 0; height: calc(var(--w) + 80px); touch-action: pan-y; }
+.line + .line { margin-top: -4.3rem; }     /* the second line hangs over the first */
+.line:hover, .line:focus-within { z-index: 1; }
+.nail { position: absolute; z-index: 3; width: 11px; height: 11px; margin: -6px; border-radius: 50%; background: var(--acid); border: 2px solid var(--ink); pointer-events: none; }
+.twine { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.twine path { fill: none; stroke-linejoin: round; }
+.twine .grip { stroke: transparent; stroke-width: 26px; pointer-events: stroke; cursor: grab; touch-action: none; }
+.lines.is-held, .lines.is-held * { cursor: grabbing !important; }
+.twine path:nth-child(1) { stroke: #0E0E10; stroke-width: 6px; }
+.twine path:nth-child(2) { stroke: #D8B57C; stroke-width: 3.4px; }
+.twine path:nth-child(3) { stroke: #8F6632; stroke-width: 3.4px; stroke-dasharray: 1.6px 4.4px; }
+
+.ra-panel { position: absolute; left: calc(var(--x) * var(--w)); top: 24px; width: var(--w); margin: 0; }
+.ra-panel:nth-of-type(odd) { z-index: 1; }
+.lines.is-live .ra-panel { left: 0; top: 0; will-change: transform; }
+.ra-frame { display: block; color: inherit; cursor: zoom-in; }
+.ra-frame img { display: block; width: 100%; height: auto; outline: 1px solid rgba(14, 14, 16, 0.5); }
+.print {
+  position: relative; padding: 17px 10px 0;
+  background: #FFFDF6; color: #0E0E10; border: 2px solid #0E0E10; box-shadow: 4px 4px 0 var(--print);
+  transform-origin: 50% -6px; transform: rotate(calc(var(--tilt) + var(--a, 0deg)));
+  animation: sway 5.2s ease-in-out infinite alternate; animation-delay: calc(var(--i, 0) * -1.3s);
+}
+@keyframes sway { from { rotate: -0.7deg; } to { rotate: 0.7deg; } }
+.print::before {                           /* the peg */
+  content: ''; position: absolute; z-index: 1; left: 50%; top: -21px; width: 14px; height: 34px; margin-left: -7px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 44'%3E%3Cg stroke='%230E0E10' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M2 2h6.2v40H4.4L2 35z' fill='%23E3B06C'/%3E%3Cpath d='M16 2H9.8v40h3.8L16 35z' fill='%23CF9550'/%3E%3Cpath d='M1.2 17h15.6v5.4H1.2z' fill='%23C9CED2'/%3E%3C/g%3E%3Cpath d='M4.4 5.5v8M4.6 26v9M13 6v7M12.8 26v8' stroke='%238A5A26' stroke-width='.9' fill='none'/%3E%3C/svg%3E") 50% / contain no-repeat;
+}
+.print figcaption { display: grid; align-content: center; min-height: 3.1rem; padding: 0.35rem 0; font: 400 0.64rem/1.45 var(--label); text-align: center; }
+.ra-panel:nth-of-type(3n+1) { --print: var(--hot); }
+.ra-panel:nth-of-type(3n+2) { --print: var(--cyan); }
+.ra-panel:nth-of-type(3n) { --print: var(--acid); }
+.ra-panel:hover, .ra-panel:focus-within { z-index: 2; }
+.ruguo .archive-note { margin-top: 0.4rem; padding-top: 0.8rem; max-width: none; line-height: 1.7; }
+
+.js .ruguo .ra-panel { opacity: 0; }
+.js .ruguo .ra-panel.visible { opacity: 1; transition: opacity 400ms var(--ease-out) calc(var(--i, 0) * 90ms); }
+
+@media (max-width: 760px) {
+  /* the twine runs off both sides; a finger pushes it along */
+  .lines { --w: 164px; margin-inline: -1.1rem; overflow-x: clip; }
+  .line + .line { margin-top: -3rem; }
+  .nail { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .print { animation: none; } .js .ruguo .ra-panel.visible { transition: none; } }
