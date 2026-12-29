@@ -1519,10 +1519,12 @@ for y in range(2021, open_year + 1):
     case += f'<li class="yr" style="--o:{open_year - y}"><ol>{li}</ol><h2>{y}</h2></li>'
 nav = '<nav class="ways" aria-label="Marginalia">{}<a href="/marginalia/' + undated[0].slug + '/">Undated</a><a href="/marginalia/feed.xml">RSS</a><a href="/">annemi.studio</a></nav>'
 FACES = 'family=Bricolage+Grotesque:wght@400;600;800&family=Noto+Serif+SC:wght@200;400;600;900'
+import room
 under = '<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 11C40 4 88 6 132 9S236 15 297 6"/></svg>'
 page('index', 'Marginalia — Annemi Li', f"""<main><header class="top"><h1>Marginalia</h1>{nav.format('<a href="/marginalia/all/">Everything</a>')}</header>
-<p class="word" lang="zh"><span><i>写下的每个字都是我的个人历史，</i><i>我的碑铭。</i></span><span><i>在我的身后，</i><i>所有人都逐渐忘记我，</i></span><span><i>但只要还有人<em>读到我的文字{under}</em>，</i><i>就是在与我相识。</i></span></p>
+<div class="shelf"><div class="top-board">{room.TOP}<p class="word" lang="zh"><span><i>写下的每个字都是我的个人历史，</i><i>我的碑铭。</i></span><span><i>在我的身后，</i><i>所有人都逐渐忘记我，</i></span><span><i>但只要还有人<em>读到我的文字{under}</em>，</i><i>就是在与我相识。</i></span></p></div>
 <ol class="case">{case}</ol>
+<div class="low-board">{room.LOW}</div>{room.CORDS}{room.BADGE}</div>
 <a class="nights" href="/marginalia/all/"><span class="sky">{sky()}</span><b>Everything</b><span>All {len(everything):,} pieces, by the day and the hour they were written</span></a></main>""",
      FACES + '&family=Long+Cang&family=Zhi+Mang+Xing&family=Liu+Jian+Mao+Cao&family=ZCOOL+KuaiLe&family=ZCOOL+QingKe+HuangYou&family=Ma+Shan+Zheng&family=Playfair+Display:ital,wght@1,900&family=ZCOOL+XiaoWei&family=Noto+Sans+SC:wght@900', 'i-wall')
 
