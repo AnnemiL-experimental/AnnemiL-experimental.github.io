@@ -10,6 +10,8 @@ ART = ROOT / 'assets' / 'issues'
 OUT = ROOT / 'marginalia'
 sys.path.insert(0, str(ROOT / '_writing'))
 import build as b
+sys.path.insert(0, str(HERE))
+from decor import DECOR, SCENES, decor, used
 
 FONT = 'https://fonts.googleapis.com/css2?'
 SEASON = {1: 'Winter', 2: 'Winter', 3: 'Spring', 4: 'Spring', 5: 'Spring', 6: 'Summer', 7: 'Summer', 8: 'Summer', 9: 'Autumn', 10: 'Autumn', 11: 'Autumn', 12: 'Winter'}
@@ -32,7 +34,7 @@ def season(year, name):
     return [p for p in everything if SEASON[p.date.month] == name and p.date.year + (p.date.month == 12) == year]
 
 def said(p):
-    return p.html.replace('data-lightbox="post"', f'data-lightbox="{p.id}"')
+    return p.html.replace('data-lightbox="post"', f'data-lightbox="{p.id}"') + decor(p)
 
 def when(p):
     if not p.clock:
@@ -161,7 +163,7 @@ ISSUES = [  # year, season, slug, theme, ground, ink, accent
     (2024, 'Summer', '2024-summer', '美国秦岭', '#0E6B45', '#FFFFFF', '#FFD23F'), (2024, 'Autumn', '2024-autumn', '阿贝贝', '#FFB3C6', '#D81E3A', '#1F9A5B'),
     (2025, 'Winter', '2025-winter', '睡莲', '#7E93B8', '#FBE9EE', '#4E7F68'), (2025, 'Spring', '2025-spring', '忘记了怎么走', '#F5F7F2', '#3A4148', '#E88A9A'),
     (2025, 'Summer', '2025-summer', '风声小了很多', '#CDBE9F', '#2F4C8F', '#6E2F33'), (2025, 'Autumn', '2025-autumn', '同一个月亮', '#3A2015', '#F3E3C4', '#D56A27'),
-    (2026, 'Winter', '2026-winter', '猫一直响', '#F7D774', '#17171A', '#F08A24'),
+    (2026, 'Winter', '2026-winter', '始终涓涓', '#EEF1EF', '#0C3F59', '#2B8496'), (2026, 'Spring', '2026-spring', '抢救回来了一点点', '#24211E', '#F3EEE4', '#2BE36B'),
 ]
 DRAWN = [i for i in ISSUES if i[2]]
 
@@ -669,7 +671,7 @@ page('2023-summer', '画杯子 — Marginalia', bar(2023, 'Summer') + f"""
 {turn('2023-summer')}
 </main>""", 'family=Long+Cang&family=Noto+Sans+SC:wght@400;500;700&family=Bricolage+Grotesque:wght@400;600;800', 'i-cups')
 
-# ─── 2026 winter: the cat with the duck (gallery 2026-01-07_0212), and the noise it makes ───
+# ─── 2026 winter: small waters that reach the sea; the cat with the duck (gallery 2026-01-07_0212) naps by its own post ───
 def cat():
     rnd = random.Random(26)
     edge = [(0, 845), (130, 790), (240, 682), (320, 660), (385, 590), (415, 480), (440, 380), (482, 300)]
@@ -700,31 +702,76 @@ def cat():
             '<path d="M838 560Q880 476 990 474Q1110 490 1130 600Q1132 690 1106 772L820 760Q880 720 868 690Q812 668 800 628Q806 590 838 560Z" fill="#FBF3DF"/><path d="M838 560Q806 590 800 628Q812 668 868 690Q900 640 880 600Q866 570 838 560Z" fill="#F6B73C"/><path d="M804 632Q840 640 876 640" stroke="#C98A1E" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="957" cy="622" r="21" fill="#17171A"/><circle cx="950" cy="615" r="6" fill="#fff"/><path d="M1000 520Q1080 540 1090 640" stroke="#E6DABD" stroke-width="8" stroke-linecap="round" fill="none"/>'
             '<path d="M690 780Q820 726 1000 736Q1130 764 1216 890Q1240 980 1180 1004Q1130 1000 1070 940Q960 880 800 890Q700 880 690 780Z" fill="#fff"/><path d="M806 884Q860 836 960 852Q1020 884 1064 934Q960 886 890 908Q826 916 806 884Z" fill="#17171A"/><path d="M1168 996Q1176 968 1206 960M1146 984Q1150 958 1178 944" stroke="#D9D5CE" stroke-width="6" stroke-linecap="round" fill="none"/></g></svg>')
 
-def purr(text, w=1200, h=64):
-    """The words of a post, turned into the sound under it."""
-    ks = [ord(c) for c in re.sub(r'\s', '', text)] or [1]
-    n = 110; d = f'M0 {h//2}'
-    size = min(1, .22 + len(ks) / 260)
-    for i in range(1, n):
-        k = ks[i * len(ks) // n if len(ks) > n else i % len(ks)]
-        a = (.25 + (k * 37 % 97) / 97 * .75) * size * math.sin(math.pi * i / n) ** .7 * (.35 + .65 * abs(math.sin(i * .19)))
-        d += f'L{i*w/n:.0f} {h/2 + (1 if i % 2 else -1) * a * h * .48:.0f}'
-    return f'<svg class="purr" viewBox="0 0 {w} {h}" preserveAspectRatio="none" aria-hidden="true"><path d="{d}L{w} {h//2}"/></svg>'
+def adelie(cls='adl', pos=''):
+    """The Adelie penguin that left the others (Moments, 2021-01-23 and 2023-08-17). White ring round the eye, flippers held out, long tail."""
+    return (f'<svg class="{cls}" viewBox="0 0 70 100" {pos} aria-hidden="true"><g class="waddle">'
+            '<path d="M20 80L9 95L27 88Z" fill="#14181C"/><g class="f1"><path d="M27 90Q25 97 21 98H35L36 90Z" fill="#E39A8B"/></g><g class="f2"><path d="M39 90Q38 97 36 98H50L48 89Z" fill="#E39A8B"/></g>'
+            '<path d="M36 5C47 4 52 12 51 21C51 28 55 33 57 45C60 64 56 84 45 92Q34 96 25 91C14 82 13 60 18 44C21 33 24 29 24 20C24 11 28 6 36 5Z" fill="#14181C"/>'
+            '<path d="M50 28C54 34 56 40 56.500 50C58 68 54 83 45 89Q38 92 34 88C28 78 29 58 34 45C37 36 41 30 50 28Z" fill="#fff"/>'
+            '<path d="M49 14L61 19Q57 22 50 21.500Z" fill="#7A3B2C"/><circle cx="44" cy="14.500" r="3.700" fill="#fff"/><circle cx="44.400" cy="14.500" r="2" fill="#14181C"/>'
+            '<path class="w1" d="M22 38C12 44 5 54 2 65C10 63 19 57 25 50Z" fill="#14181C"/><path class="w2" d="M54 38C61 43 66 51 68 61C62 60 57 56 53 50Z" fill="#14181C"/></g></svg>')
+
+def peaks(w, top, base, seed, wide):
+    """The range the water comes from, drawn over the springs."""
+    rnd = random.Random(seed); out = ''
+    for row, (lift, face, dark) in enumerate(((0, '#DCE6E9', '#B4C8D0'), (.34, '#FBFDFD', '#8FAFBC'))):
+        x = -wide * (.5 + .3 * row)
+        while x < w + wide:
+            h = (base - top) * (1 - lift) * rnd.uniform(.62, 1); y = base - h; r = wide * rnd.uniform(.62, .9); foot = base + 16 * row + rnd.uniform(-6, 10)
+            ridge = [(x + r * .1 * (k % 2 * 2 - 1) * rnd.uniform(.3, 1) + r * .05 * k, y + (foot - y) * k / 5) for k in range(1, 6)]
+            left = [(x - r * k / 5 + rnd.uniform(-.05, .05) * r, y + (foot - y) * (k / 5) ** .92) for k in range(1, 6)]; right = [(x + r * k / 5 + rnd.uniform(-.05, .05) * r, y + (foot - y) * (k / 5) ** .92) for k in range(1, 6)]
+            j = lambda P: 'L'.join(f'{a:.0f} {c:.0f}' for a, c in P)
+            out += f'<path d="M{x:.0f} {y:.0f}L{j(left)}L{j(right[::-1])}Z" fill="{face}"/><path d="M{x:.0f} {y:.0f}L{j(ridge)}L{j(right[::-1])}Z" fill="{dark}"/>'
+            x += wide * rnd.uniform(.6, .95)
+    snow = 'L'.join(f'{x} {base - 12 + 14 * math.sin(x / 47) + 11 * math.sin(x / 19 + 1):.0f}' for x in range(-20, w + 30, 9))
+    return f'<g><rect x="-20" y="-20" width="{w + 40}" height="{base + 10}" fill="#CFE0E6"/>{out}<path d="M{snow}L{w + 20} {base + 44}H-20Z" fill="#F3F6F5"/></g>'
+
+def leaving(x, y, h, shore, others=()):
+    """It walks away from the water, toward the mountains; seen from behind, as in the film still."""
+    k = h / 100; n = max(3, int((shore - y - h) / (h * .16)))
+    tracks = ''.join(f'<ellipse cx="{x + (h*.07 if i % 2 else -h*.07) + math.sin(i / 3) * h * .1:.0f}" cy="{y + h + 4 + i * h * .16:.0f}" rx="{h*.035:.1f}" ry="{h*.05:.1f}" fill="#5F8492"/>' for i in range(n))
+    body = ('<path d="M-17 92Q-20 99 -9 98L-5 90ZM17 92Q20 99 9 98L5 90Z" fill="#E39A8B"/><path d="M0 3C10 3 14 11 13 20C13 28 21 35 23 50C25 70 21 86 8 92L0 100L-8 92C-21 86 -25 70 -23 50C-21 35 -13 28 -13 20C-14 11 -10 3 0 3Z" fill="#14181C"/>'
+            '<path d="M-19 38C-30 45 -37 55 -40 67C-32 65 -25 59 -20 52ZM19 38C30 45 37 55 40 67C32 65 25 59 20 52Z" fill="#14181C"/>')
+    rest = ''.join(adelie('other', f'x="{a}" y="{c}" width="{h*.42:.0f}" height="{h*.6:.0f}"') for a, c in others)
+    return f'{tracks}<g class="lone" transform="translate({x} {y}) scale({k:.3f})">{body}</g>{rest}'
+
+def coast(w, h, base, sea, mx, amp, top, wide, seed, k=1.0, more=''):
+    """One river comes down from the snow mountains, winding, and opens into the sea."""
+    smooth = lambda v: (lambda x: x * x * (3 - 2 * x))(max(0, min(1, v)))
+    shore = lambda x: sea + 12 * math.sin(x / 140 + 1) + 5 * math.sin(x / 47)
+    mid = lambda u: mx + amp * u ** .8 * math.sin(11 * u ** .5 + 2.2) * (1 - .8 * smooth((u - .7) / .3))
+    half = lambda u: (2 + 46 * u ** 1.7) * k + 150 * k * smooth((u - .8) / .22) ** 2
+    U = [i / 70 for i in range(74)]; Y = lambda u: base + (sea - base) * u
+    def ribbon(grow, dx=0):
+        L = 'L'.join(f'{mid(u) - half(u) - grow * u + dx * u:.1f} {Y(u):.1f}' for u in U); R = 'L'.join(f'{mid(u) + half(u) + grow * u + dx * u:.1f} {Y(u):.1f}' for u in reversed(U))
+        return f'M{L}L{R}Z'
+    line = 'L'.join(f'{x} {shore(x):.0f}' for x in range(-20, int(w) + 30, 10))
+    glints = ''.join(f'<path class="glint" style="--d:{-i * 1.7:.1f}s" stroke-width="{(1.2 + abs(o)) * k:.1f}" d="M' + 'L'.join(f'{mid(u) + half(u) * o:.1f} {Y(u):.1f}' for u in U[8:62]) + '"/>' for i, o in enumerate((-.45, .1, .5)))
+    drifts = ''.join(f'<path d="M{x} {y}q{l * .5:.0f} {-l * .09:.0f} {l} 0" stroke="#D3DFE2" stroke-width="{2.4 * k:.1f}"/>' for x, y, l in ((w * a, base + (sea - base) * c, w * d) for a, c, d in ((.04, .34, .13), (.2, .62, .1), (.72, .3, .1), (.82, .5, .15), (.02, .84, .12), (.9, .8, .12), (.28, .22, .07))))
+    waves = ''.join(f'<path d="M{(i * 211) % w} {sea + 60 * k + (i * 53) % max(1, h - sea - 60 * k):.0f}q{14 * k:.0f} {-4 * k:.0f} {28 * k:.0f} 0" stroke="#5FA9B4" stroke-width="{1.8 * k:.1f}" opacity=".55"/>' for i in range(26))
+    return (f'<svg class="land" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="{seed}-r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9D3D8"/><stop offset=".55" stop-color="#4FA3B0"/><stop offset="1" stop-color="#1F7488"/></linearGradient><linearGradient id="{seed}-o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F7488"/><stop offset=".5" stop-color="#0C3F59"/></linearGradient></defs>'
+            f'<rect width="{w}" height="{h}" fill="#F3F6F5"/>{peaks(w, top, base, seed, wide)}<g fill="none" stroke-linecap="round">{drifts}</g>'
+            f'<path d="{ribbon(9 * k, -5 * k)}" fill="#BCD0D6"/><path d="{ribbon(0)}" fill="url(#{seed}-r)"/><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">{glints}</g>'
+            f'<path d="M{line}V{h + 20}H-20Z" fill="url(#{seed}-o)" stroke="#CFE8E8" stroke-width="{7 * k:.0f}"/><g fill="none" stroke-linecap="round">{waves}</g>'
+            f'{more}</svg>')
 
 items = season(2026, 'Winter'); rows = []
 for what, p in months(items):
     if what == 'month':
         rows.append(f'<h2 class="mon" id="m{p}">{ {12: "December", 1: "January", 2: "February"}[p] }</h2>')
         continue
-    n = len(b.plain(p.html)); size = 'essay' if n > 500 else 'short' if n < 30 and 'fig' not in p.html and '<img' not in p.html else ''
-    rows.append(f'<article class="post k-{p.kind} {size}" id="{p.id}"><p class="meta">{when(p)}</p><div class="said" lang="{p.lang}">{said(p)}</div></article>{purr(b.plain(p.html))}')
-page('2026-winter', '猫一直响 — Marginalia', bar(2026, 'Winter') + f"""
+    n = len(b.plain(p.html)); size = 'short' if n < 30 and '<img' not in p.html and '<video' not in p.html else ''
+    here = f'<div class="nap"><canvas class="rings" aria-hidden="true"></canvas><button class="pet" aria-pressed="false" aria-label="Pet the cat: it purrs, with sound">{cat()}</button></div>' if p.id == 't0105-1439' else ''
+    rows.append(f'<article class="post k-{p.kind} {size}" id="{p.id}" data-n="{n + 40 * p.html.count("<img")}"><p class="meta">{when(p)}</p><div class="said" lang="{p.lang}">{said(p)}</div>{here}</article>')
+assert 'class="pet"' in ''.join(rows)
+land = coast(1600, 1000, 400, 690, 930, 150, 90, 360, 4, more=leaving(655, 470, 120, 676, ((1210, 580), (1262, 594), (1330, 574), (1405, 588))))
+page('2026-winter', '始终涓涓 — Marginalia', bar(2026, 'Winter') + f"""
 <main>
-<section class="hero"><canvas class="rings" aria-hidden="true"></canvas><h1 lang="zh"><span>猫</span><span>一</span><span>直</span><span>响</span></h1><button class="pet" aria-pressed="false" aria-label="Pet the cat: it purrs, with sound">{cat()}</button></section>
-<blockquote class="epi" lang="zh"><p>小猫到底谁发明的呢？毛茸茸，臭烘烘，还会响。</p><a href="#{next(p.id for p in items if '小猫到底谁发明的呢' in p.html)}">{(lambda p: f'{p.date.day} {b.MONTHS[p.date.month-1].title()} {p.date.year}')(next(p for p in items if '小猫到底谁发明的呢' in p.html))}</a></blockquote>
-<section class="posts">{"".join(rows)}</section>
+<section class="hero">{land}<h1 lang="zh">始终涓涓</h1></section>
+<div class="run"><blockquote class="epi" lang="zh"><p>其实怎么样都是我。</p><p>我始终涓涓。</p><a href="#t0110-1437">10 Jan 2026</a></blockquote>
+<section class="posts">{"".join(rows)}</section><div class="mouth"></div><canvas class="way" role="img" aria-label="An Adélie penguin crosses thirteen mountains, one for each week, and comes to the sea"></canvas></div>
 {turn('2026-winter')}
-</main>""", 'family=Noto+Sans+SC:wght@400;500;900&family=Bricolage+Grotesque:wght@400;600;800', 'i-cat')
+</main>""", 'family=Zhi+Mang+Xing&family=Noto+Serif+SC:wght@400;600;900&family=Bricolage+Grotesque:wght@400;600;800', 'i-river')
 
 # ─── 2023 autumn: the seagull that stayed forty-five minutes ───
 def gull(cls=''):
@@ -1263,6 +1310,107 @@ page('2022-autumn', '做梦梦见 — Marginalia', garden() + bar(2022, 'Autumn'
 {turn('2022-autumn')}
 </main>""", 'family=Noto+Serif+SC:wght@400;500;900&family=Noto+Serif+TC:wght@400;500;600;900&family=Bricolage+Grotesque:wght@400;600;800', 'i-dream')
 
+# ─── 2026 spring: the opal ring that came back out of the robot vacuum (gallery 2026-03-23, 2026-03-25) ───
+def band(uid, w=1600, h=1000, n=2300, stone=None, seed=33, top=110, low=890, sag=46, k=1):
+    """Blackened silver, bark-cut, with a twisted rope along each edge. stone: (cx, cy, r) draws a still one."""
+    rnd = random.Random(seed)
+    y = lambda x, y0: y0 + sag * ((x - w / 2) / (w / 2)) ** 2
+    cuts = ['', '', '']
+    for _ in range(n):
+        x, q = rnd.uniform(-20, w), rnd.uniform(top + 34 * k, low - 34 * k); l, d = rnd.uniform(16, 54) * k, rnd.uniform(2, 7) * k; y0 = y(x, q); s = 2 * sag * (x - w / 2) / (w / 2) ** 2 * l
+        cuts[rnd.choice([0, 0, 0, 1, 2])] += f'M{x:.0f} {y0:.0f}q{l/2:.0f} {s/2-d:.1f} {l:.0f} {s:.1f}q{-l/2:.0f} {d-s/2:.1f} {-l:.0f} {-s:.1f}'
+    rope = ''
+    for y0, lean in ((top, 34), (low, 34)):
+        x = -30
+        while x < w + 40:
+            rope += f'<use href="#{uid}-t" transform="translate({x:.0f} {y(x, y0):.0f}) rotate({lean + math.degrees(math.atan(2 * sag * (x - w/2) / (w/2)**2)):.0f}) scale({k})"/>'; x += 41 * k
+    line = lambda y0: f'M-40 {y(-40, y0):.0f}Q{w/2} {2 * y0 - y(-40, y0):.0f} {w+40} {y(w+40, y0):.0f}'
+    body = f'{line(top)}L{w+40} {y(w+40, low):.0f}Q{w/2} {2 * low - y(-40, low):.0f} -40 {y(-40, low):.0f}Z'
+    gem = ''
+    if stone:
+        cx, cy, r = stone; f = random.Random(5); fire = ''
+        for _ in range(54):
+            a, q = f.uniform(0, math.tau), r * .88 * f.random() ** .6; c = f.choice(['#2BE36B', '#2BE36B', '#5CF29A', '#19C8A0', '#B8F04A', '#FFA23A', '#FF7A3C'])
+            fx, fy, z = cx + q * math.cos(a), cy + q * math.sin(a), r * f.uniform(.07, .2); pts = [(fx + z * f.uniform(.6, 1.5) * math.cos(b), fy + z * f.uniform(.35, .9) * math.sin(b)) for b in (0, 1.1, 2.2, 3.2, 4.3, 5.3)]
+            fire += f'<path d="M{"L".join(f"{u:.0f} {v_:.0f}" for u, v_ in pts)}Z" fill="{c}" opacity="{f.uniform(.35, .95):.2f}"/>'
+        gem = (f'<ellipse cx="{cx}" cy="{cy + r*.1:.0f}" rx="{r*1.24:.0f}" ry="{r*1.24:.0f}" fill="#0C0B0A" opacity=".55"/><circle cx="{cx}" cy="{cy}" r="{r*1.13:.0f}" fill="url(#{uid}-rim)"/><circle cx="{cx}" cy="{cy}" r="{r*1.02:.0f}" fill="#191512"/>'
+               f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#{uid}-dry)"/><g class="wet" mask="url(#{uid}-m)"><circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#{uid}-wet)"/><g clip-path="url(#{uid}-c)">{fire}</g></g>'
+               f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#{uid}-dome)"/><path d="M{cx-r*.42:.0f} {cy-r*.62:.0f}l{r*.3:.0f} {-r*.1:.0f} {r*.05:.0f} {r*.16:.0f} {-r*.3:.0f} {r*.12:.0f}Z" fill="#fff" opacity=".9"/>')
+    clip = f'<clipPath id="{uid}-c"><circle cx="{stone[0]}" cy="{stone[1]}" r="{stone[2]}"/></clipPath><radialGradient id="{uid}-mg"><stop offset=".3" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="{uid}-m"><circle cx="{stone[0] + stone[2]*.3:.0f}" cy="{stone[1] - stone[2]*.1:.0f}" r="{stone[2]*.62:.0f}" fill="url(#{uid}-mg)"/></mask>' if stone else ''
+    return (f'<svg class="band" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>{clip}'
+            f'<linearGradient id="{uid}-ag"><stop offset="0" stop-color="#1B1917"/><stop offset=".2" stop-color="#5C5752"/><stop offset=".34" stop-color="#8F8882"/><stop offset=".5" stop-color="#6D6761"/><stop offset=".72" stop-color="#7F7770"/><stop offset="1" stop-color="#171513"/></linearGradient>'
+            f'<linearGradient id="{uid}-tw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1A1816"/><stop offset=".3" stop-color="#F4F0EA"/><stop offset=".55" stop-color="#9C958D"/><stop offset="1" stop-color="#161412"/></linearGradient>'
+            f'<linearGradient id="{uid}-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBF8F2"/><stop offset=".4" stop-color="#8D867E"/><stop offset=".65" stop-color="#2B2825"/><stop offset="1" stop-color="#D9D3CA"/></linearGradient>'
+            f'<radialGradient id="{uid}-dry" cx=".42" cy=".4" r=".7"><stop offset="0" stop-color="#D3A552"/><stop offset=".55" stop-color="#B07C2A"/><stop offset="1" stop-color="#6E4712"/></radialGradient>'
+            f'<linearGradient id="{uid}-wet" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#F6B98C"/><stop offset=".45" stop-color="#F3E6D6"/><stop offset="1" stop-color="#A9E6C4"/></linearGradient>'
+            f'<radialGradient id="{uid}-dome" cx=".4" cy=".36" r=".68"><stop offset=".6" stop-color="#201000" stop-opacity="0"/><stop offset="1" stop-color="#201000" stop-opacity=".5"/></radialGradient>'
+            f'<g id="{uid}-t"><ellipse rx="19" ry="38" fill="#0F0D0C"/><ellipse rx="16" ry="35" fill="url(#{uid}-tw)"/></g></defs>'
+            f'<path d="{body}" fill="url(#{uid}-ag)"/><path d="{cuts[0]}" fill="#14110F" opacity=".82"/><path d="{cuts[1]}" fill="#DAD0C8" opacity=".5"/><path d="{cuts[2]}" fill="#C08E7C" opacity=".34"/>{rope}{gem}</svg>')
+
+def persimmons():
+    """A persimmon branch let down from the corner of the page; the fruit ripens on the way to the poem."""
+    def leaf(x, y, turn, k, c='#5E7443', v='#465A30'):
+        return f'<g transform="translate({x} {y}) rotate({turn}) scale({k})"><path d="M0 0C14 -26 44 -34 92 -4C56 24 20 24 0 0Z" fill="{c}"/><path d="M0 0C26 4 58 4 92 -4C56 24 20 24 0 0Z" fill="{v}"/></g>'
+    def fruit(x, y, r, i, tilt):
+        k = r / 40
+        return (f'<path d="M{x} {y - r * 1.5:.0f}Q{x + 3} {y - r:.0f} {x} {y - r * .7:.0f}" stroke="#4B3423" stroke-width="{5 * k + 1:.1f}" fill="none"/><g transform="translate({x} {y}) rotate({tilt}) scale({k:.2f})" class="fruit" style="--n:{i}">'
+                '<path class="skin" d="M0 -31C22 -38 45 -24 45 3C45 28 24 38 0 38C-24 38 -45 28 -45 3C-45 -24 -22 -38 0 -31Z"/><path class="dusk" d="M20 -33C36 -29 45 -16 45 3C45 28 24 38 0 38C-13 38 -26 35 -34 28C10 32 34 10 20 -33Z"/>'
+                '<path d="M-33 -4C-32 -14 -26 -20 -19 -22" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".55"/><path d="M0 -28C-8 -40 -24 -38 -30 -28C-22 -26 -20 -18 -12 -17C-8 -12 -4 -10 0 -14C4 -10 8 -12 12 -17C20 -18 22 -26 30 -28C24 -38 8 -40 0 -28Z" fill="#6E7A45"/><circle cy="-28" r="5" fill="#4B3423"/></g>')
+    return ('<svg class="kaki" viewBox="0 0 340 430" aria-hidden="true"><g class="sway"><g fill="none" stroke="#4B3423" stroke-linecap="round"><path d="M352 -14C300 30 262 44 214 92C176 130 150 168 118 200" stroke-width="13"/><path d="M262 48C268 96 260 150 238 203" stroke-width="8"/><path d="M196 110C160 108 120 104 84 120" stroke-width="6"/><path d="M252 150C274 180 288 212 290 250" stroke-width="5"/></g>'
+            f'{leaf(300, 26, 150, .8)}{leaf(92, 118, 196, .85, "#71884F", "#566B3B")}{leaf(182, 128, 74, .72)}{leaf(250, 166, 24, .8, "#71884F", "#566B3B")}{leaf(136, 184, 172, .7)}{leaf(268, 88, -8, .62)}'
+            f'{fruit(84, 184, 38, 0, -5)}{fruit(118, 270, 46, 1, 4)}{fruit(238, 262, 42, 2, -3)}{fruit(290, 300, 36, 3, 6)}{leaf(122, 206, 128, .5, "#71884F", "#566B3B")}</g></svg>')
+
+def vacuum():
+    """The robot vacuum on its back, not run for three years: gearbox open, brush roller snapped, the ring caught between two gears."""
+    rnd = random.Random(21)
+    def gear(name, x, y, n, turn, c, dark):
+        r = n * 5; pts = []
+        for i in range(n):
+            for a, q in ((-.27, r - 6), (-.15, r + 6), (.15, r + 6), (.27, r - 6)): t = (i + a) * math.tau / n + math.radians(turn); pts.append(f'{q * math.cos(t):.1f} {q * math.sin(t):.1f}')
+        holes = ''.join(f'<circle cx="{r * .56 * math.cos(k * math.tau / 5):.0f}" cy="{r * .56 * math.sin(k * math.tau / 5):.0f}" r="{r * .15:.0f}" fill="#17181A"/>' for k in range(5)) if n > 12 else ''
+        return f'<g transform="translate({x} {y})"><g class="gear {name}"><path d="M{"L".join(pts)}Z" fill="{dark}" transform="translate(3 5)"/><path d="M{"L".join(pts)}Z" fill="{c}"/><circle r="{r * .8:.0f}" fill="none" stroke="{dark}" stroke-width="3"/>{holes}<circle r="{r * .2:.0f}" fill="#C9C5BC"/><circle r="{r * .09:.0f}" fill="#4A4844"/></g></g>'
+    screw = lambda x, y: f'<g transform="translate({x} {y}) rotate({rnd.randint(0, 90)})"><circle r="11" fill="#17181A"/><circle r="8.500" fill="#A9A6A0"/><path d="M-6 0H6M0-6V6" stroke="#3A3936" stroke-width="2.500"/></g>'
+    def roll(l, ragged):
+        """Half of the roller, drawn from its axle at 0 to the break at l."""
+        tear = f'L{l + 8} -34L{l - 12} -20L{l + 14} -6L{l - 8} 8L{l + 10} 20L{l - 6} 36' if ragged else f'L{l} -36V36'
+        tufts = ''.join(f'<path d="M{x} -36L{x + rnd.uniform(-7, 7):.0f} {-52 - rnd.uniform(0, 9):.0f}M{x + 5} 36L{x + 5 + rnd.uniform(-7, 7):.0f} {52 + rnd.uniform(0, 9):.0f}"/>' for x in range(22, l - 8, 7))
+        fins = ''.join(f'<path d="M{x} -36Q{x + 26} 0 {x + 6} 36" stroke="#F08A4B" stroke-width="9"/>' for x in range(26, l - 34, 38))
+        hair = ''.join(f'<path d="M{x:.0f} -39Q{x + rnd.uniform(-16, 16):.0f} 0 {x + rnd.uniform(-9, 9):.0f} 39" stroke="{rnd.choice(["#17120F", "#2A1E17", "#3C2C20"])}" stroke-width="{rnd.uniform(1.2, 2.4):.1f}"/>' for x in (rnd.uniform(18, l * .62) for _ in range(46)))
+        return f'<rect x="-22" y="-11" width="40" height="22" rx="4" fill="#B9B5AC"/><g stroke="#6B6A66" stroke-width="3" stroke-linecap="round">{tufts}</g><path d="M12 -36{tear}H12Z" fill="#C9502A"/><g fill="none" stroke-linecap="round">{fins}{hair}</g><path d="M12 -36H{l - 6}V-24H12Z" fill="#fff" opacity=".16"/>'
+    wheel = lambda x: f'<rect x="{x - 58}" y="372" width="116" height="256" rx="26" fill="#131416"/><rect x="{x - 40}" y="392" width="80" height="216" rx="22" fill="#4A4B4F"/>' + ''.join(f'<path d="M{x - 40} {y}l40 -13 40 13" stroke="#26272A" stroke-width="9" fill="none"/>' for y in range(418, 606, 23))
+    arms = ''.join(f'<g transform="rotate({a})"><path d="M0 0L6 -62" stroke="#D9D5CC" stroke-width="9"/>' + ''.join(f'<path d="M6 -58Q{4 + d} -96 {d * 2.2 + 22} -142" stroke="#8A8882" stroke-width="2.200" fill="none"/>' for d in range(-12, 15, 4)) + '</g>' for a in (20, 146, 262))
+    fluff = lambda x, y, r, n: '<g fill="none" stroke-width="1.700" opacity=".85">' + ''.join(f'<path d="M{x + rnd.uniform(-r, r):.0f} {y + rnd.uniform(-r, r) * .6:.0f}Q{x + rnd.uniform(-r, r) * 1.6:.0f} {y + rnd.uniform(-r, r):.0f} {x + rnd.uniform(-r, r):.0f} {y + rnd.uniform(-r, r) * .6:.0f}" stroke="{rnd.choice(["#A7A298", "#8B867C", "#C4BFB4", "#3A2E26"])}"/>' for _ in range(n)) + '</g>'
+    ring = ('<g class="lost"><circle cy="14" r="41" fill="none" stroke="#1A1816" stroke-width="21"/><circle cy="14" r="41" fill="none" stroke="#8F8882" stroke-width="16"/><circle cy="14" r="41" fill="none" stroke="#26221F" stroke-width="9" stroke-dasharray="7 5 3 6 10 4"/><path d="M-39 26A41 41 0 0 1 -30 -14" fill="none" stroke="#F4F0EA" stroke-width="4"/>'
+            '<circle cy="-34" r="25" fill="#1A1816"/><circle cy="-34" r="23" fill="#D9D3CA"/><circle cy="-34" r="19.500" fill="#B07C2A"/><path d="M-14 -40A16 16 0 0 1 6 -50Q-2 -36 -14 -40Z" fill="#E2BC72"/><g class="spark"><path d="M2 -40L11 -43 14 -34 6 -30Z" fill="#2BE36B"/><path d="M-3 -29L4 -26 0 -20 -7 -23Z" fill="#5CF29A"/><path d="M8 -27L13 -28 11 -22Z" fill="#FFA23A"/></g></g>')
+    return ('<svg viewBox="0 0 1000 1000" aria-hidden="true"><ellipse cx="506" cy="522" rx="478" ry="474" fill="#211E1B" opacity=".22"/><circle cx="500" cy="500" r="470" fill="#17181A"/><circle cx="500" cy="500" r="456" fill="#3A3C40"/><circle cx="500" cy="500" r="430" fill="#2E3034"/>'
+            '<path d="M92 400A420 420 0 0 1 908 400" fill="none" stroke="#1C1D20" stroke-width="9"/><path d="M120 340A415 415 0 0 1 470 86" fill="none" stroke="#6B6E74" stroke-width="5" stroke-linecap="round"/>'
+            f'<rect x="446" y="96" width="108" height="120" rx="30" fill="#131416"/><circle cx="500" cy="156" r="42" fill="#D9D5CC"/><path d="M458 156A42 42 0 0 1 542 156Z" fill="#6B6A66"/>{wheel(140)}{wheel(860)}'
+            f'<rect x="232" y="336" width="536" height="140" rx="20" fill="#0E0F10"/><g transform="translate(262 406)">{roll(262, True)}</g>'
+            f'<rect x="282" y="548" width="436" height="300" rx="26" fill="#0E0F10"/><rect x="296" y="562" width="408" height="272" rx="18" fill="#1E2023"/>{fluff(360, 800, 54, 34)}{fluff(650, 606, 40, 24)}'
+            f'{gear("g1", 432, 690, 18, 0, "#E9E3D4", "#9C9585")}{gear("g2", 582, 690, 12, 15, "#D8A93E", "#8A6518")}{gear("g3", 582, 790, 8, 22.5, "#E9E3D4", "#9C9585")}'
+            f'{screw(318, 520)}{screw(682, 520)}{screw(318, 876)}{screw(682, 876)}{screw(300, 250)}{screw(700, 250)}<g transform="translate(262 236)" stroke-linecap="round">{arms}<circle r="24" fill="#D9D5CC"/><circle r="9" fill="#4A4844"/></g>'
+            f'<g transform="translate(948 262) rotate(154)">{roll(250, True)}</g>{fluff(700, 300, 60, 30)}<g transform="translate(522 676)">{ring}</g></svg>')
+
+items = season(2026, 'Spring'); rows = []
+for what, p in months(items):
+    if what == 'month':
+        rows.append(f'<h2 class="mon" id="m{p}">{ {3: "March", 4: "April", 5: "May"}[p] }</h2>')
+        continue
+    n = len(b.plain(p.html)); size = 'poem' if not p.clock else 'short' if n < 26 and '<img' not in p.html and '<video' not in p.html else ''
+    rows.append(f'<article class="post k-{p.kind} {size}" id="{p.id}"><div class="meta">{when(p)}</div><div class="said" lang="{p.lang}">{said(p)}</div></article>')
+page('2026-spring', '抢救回来了一点点 — Marginalia', bar(2026, 'Spring') + f"""
+<main>
+<section class="hero">{band('rh', n=3600)}
+<button class="opal" aria-label="A dried-out opal in a silver ring. Rub it and the colour comes back."><canvas width="900" height="900"></canvas></button>
+<h1 lang="zh"><span>抢救</span><span>回来了</span><span>一点点</span></h1></section>
+<section class="found"><blockquote class="epi" lang="zh"><p>谁在大扫除时从三年没开过的扫地机器人的齿轮里翻出来了此失踪物品</p><a href="#t0323-2157">23 Mar 2026</a></blockquote>
+<button class="bot" aria-label="A robot vacuum on its back, its brush roller snapped, a ring stuck in the gears. Press to get the ring out.">{vacuum()}</button></section>
+<section class="posts">{persimmons()}{"".join(rows)}</section>
+{turn('2026-spring')}
+</main>""", 'family=Noto+Serif+SC:wght@400;600;900&family=Noto+Sans+SC:wght@400;500&family=Bricolage+Grotesque:wght@400;600;800', 'i-opal')
+
+assert not {*DECOR, *SCENES} - used, f'no such post for a drawing: { {*DECOR, *SCENES} - used}'
+
 def cover(i):
     y, s, slug, t, bg, ink, acc = i
     n = len(season(y, s))
@@ -1292,7 +1440,9 @@ def cover(i):
         drift = '<svg viewBox="0 0 300 200"><path d="M0 150Q50 128 110 142T220 136T300 146V200H0Z" fill="#fff"/></svg>'
         pic = f'<div class="c-field">{genhe().split("<div")[0]}{drift}</div><b class="c-vast" lang="zh">北方<br>一片苍茫</b>'
     elif slug == '2026-winter':
-        pic = f'<b class="c-loud" lang="zh">猫一直响</b><div class="c-cat">{cat()}</div>'
+        pic = f'<div class="c-river">{coast(600, 800, 372, 560, 390, 84, 170, 210, 9, .62, more=leaving(150, 404, 92, 548))}</div><b class="c-flow" lang="zh">{t}</b>'
+    elif slug == '2026-spring':
+        pic = f'<div class="c-ring">{band("rc", 600, 800, 460, (300, 342, 128), 9, 186, 498, 18, .85)}</div><b class="c-saved" lang="zh">抢救回来了<br>一点点</b>'
     elif slug == '2023-autumn':
         pic = f'<div class="c-roof">{roof("rfc")}</div><div class="c-gull">{gull()}</div><b class="c-paint" lang="zh">挂机的<br>海鸥</b>'
     elif slug == '2021-spring':
@@ -1325,7 +1475,7 @@ shelves = ''
 for y in range(2026, 2020, -1):
     li = ''.join(cover(i) for i in ISSUES if i[0] == y)
     if y == 2026:
-        li += '<li class="slot open"><div class="cover">Spring<br>still being gathered</div></li><li class="slot open"><div class="cover">Summer<br>still being gathered</div></li>'
+        li += '<li class="slot open"><div class="cover">Summer<br>still being gathered</div></li>'
     shelves += f'<section class="shelf"><h2>{y}</h2><ol>{li}</ol></section>'
 loose = f'<p class="loose"><a href="/marginalia/{undated[0].slug}/"><span>Undated, {undated[0].when}</span><b lang="zh">{undated[0].title}</b></a></p>'
 page('index', 'Marginalia — Annemi Li', f'''<main><header class="top"><h1>Marginalia</h1><p class="word" lang="zh"><span>写下的每个字都是我的个人历史，我的碑铭。</span><span>在我的身后，所有人都逐渐忘记我，</span><span>但只要还有人读到我的文字，就是在与我相识。</span></p><a href="/">annemi.studio</a></header>{shelves}{loose}<p class="rest"><a href="/marginalia/all/">Everything, by kind and by year</a><a href="/marginalia/feed.xml">RSS</a></p></main>''',

@@ -22,6 +22,61 @@ a { color: inherit; }
 .long-strip { max-height: 28rem; overflow-y: auto; } .said .long-strip img { width: 100%; max-height: none; }
 figcaption { font-size: .8em; margin-top: .3em; }
 em.zh { font-style: normal; text-emphasis: filled dot; text-emphasis-position: under right; }
+.said > .decor { display: block; width: min(var(--dw), 100%); height: auto; margin-top: 1.4rem; overflow: visible; }
+@media (min-width: 900px) { .said > .decor { width: min(var(--dw) * 1.5, 100%); margin-top: 1.8rem; } }
+.said > .decor.tableau { width: min(38rem, 100%); overflow: hidden; margin-top: 1.8rem; }
+.decor * { animation-timing-function: ease-in-out; } .decor.off * { animation-play-state: paused !important; }
+.v-swing { animation: v-swing 3.4s infinite alternate; } @keyframes v-swing { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+/* --d how long, --w when it starts, --x --y where to, --fx --fy where from, --q how far it turns */
+:is(.v-mv, .v-bob, .v-rise, .v-shed, .v-scatter, .v-push, .v-roll, .v-rock, .v-spin, .v-along, .v-ride, .v-climb, .v-leap, .v-dash, .v-tw, .v-glow, .v-blink, .v-flow, .v-sway, .v-swapa, .v-swapb, .v-mend, .v-seam, .v-fog, .v-night, .v-appear, .v-breathe, .v-smooth, .v-ember, .v-gone, .v-drop, .v-billow, .v-ring, .v-bloom, .v-flash, .v-jolt, .v-catdrop, .v-puff, .v-peek, .v-lampon, .v-flick) { animation-duration: var(--d); animation-delay: var(--w, 0s); animation-iteration-count: infinite; }
+.decor .v-mv { animation-name: v-mv; animation-timing-function: linear; } @keyframes v-mv { from { transform: translate(var(--fx), var(--fy)); } to { transform: translate(var(--x), var(--y)); } }
+.v-bob { animation-name: v-bob; animation-direction: alternate; } @keyframes v-bob { to { transform: translate(var(--x), var(--y)); } }
+.v-rise { animation-name: v-rise; } @keyframes v-rise { from { transform: none; opacity: 0; } 15%, 60% { opacity: 1; } to { transform: translate(var(--x), var(--y)); opacity: 0; } }
+.v-shed { animation-name: v-shed; } @keyframes v-shed { 0%, 25% { transform: none; opacity: 1; } 85% { opacity: 1; } to { transform: translate(var(--x), var(--y)); opacity: 0; } }
+.decor .v-scatter { animation-name: v-scatter; animation-timing-function: linear; transform: translate(calc((var(--x) + var(--fx)) / 2), calc((var(--y) + var(--fy)) / 2)); } @keyframes v-scatter { from { transform: translate(var(--fx), var(--fy)); opacity: 0; } 15% { opacity: 1; } to { transform: translate(var(--x), var(--y)); opacity: .2; } }
+.v-push { animation-name: v-push; } @keyframes v-push { 0%, 6% { transform: none; } 70%, 76% { transform: translate(var(--x), var(--y)); } 100% { transform: none; } }
+.v-roll { animation-name: v-roll; } @keyframes v-roll { 0%, 6% { transform: none; } 70%, 76% { transform: rotate(320deg); } 100% { transform: none; } }
+.v-rock { animation-name: v-rock; animation-direction: alternate; } @keyframes v-rock { from { transform: rotate(calc(var(--q) * -1)); } to { transform: rotate(var(--q)); } }
+.decor .v-spin { animation-name: v-spin; animation-timing-function: linear; } @keyframes v-spin { to { transform: rotate(360deg); } }
+.v-along, .v-ride, .v-climb, .v-leap, .v-dash { offset-rotate: 0deg; offset-distance: 45%; } .v-ride, .v-dash { offset-rotate: auto; }
+.decor .v-along { animation-name: v-along; animation-timing-function: linear; } .v-ride { animation-name: v-along; } @keyframes v-along { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+.v-climb { animation-name: v-climb; } @keyframes v-climb { 0% { offset-distance: 0%; opacity: 0; } 5% { opacity: 1; } 88% { offset-distance: 100%; opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+.v-leap { offset-rotate: auto; animation-name: v-leap; } @keyframes v-leap { 0%, 30% { offset-distance: 0%; } 80%, 100% { offset-distance: 100%; } }
+.v-dash { animation-name: v-dash; } @keyframes v-dash { 0% { offset-distance: 0%; } 70%, 100% { offset-distance: 104%; } }
+.v-tw { animation-name: v-tw; animation-direction: alternate; } @keyframes v-tw { from { opacity: .12; } to { opacity: 1; } }
+.v-glow { opacity: var(--o); animation-name: v-glow; animation-direction: alternate; } @keyframes v-glow { from { opacity: calc(var(--o) * .5); } to { opacity: var(--o); } }
+.v-blink { animation-name: v-blink; } @keyframes v-blink { 0%, 92%, 100% { transform: none; } 96% { transform: scaleY(.08); } }
+.decor .v-flow path { stroke-dasharray: 14 22; animation: v-flow var(--d) linear infinite; } @keyframes v-flow { to { stroke-dashoffset: -36; } }
+.v-sway { animation-name: v-sway; animation-direction: alternate; } @keyframes v-sway { from { transform: translate(-14px, 0) skewX(-5deg); opacity: .55; } to { transform: translate(14px, 6px) skewX(5deg); opacity: 1; } }
+.v-swapa { animation-name: v-swapa; } .v-swapb { opacity: 0; animation-name: v-swapb; } @keyframes v-swapa { 0%, 40%, 100% { opacity: 1; } 52%, 88% { opacity: 0; } } @keyframes v-swapb { 0%, 46%, 94%, 100% { opacity: 0; } 58%, 82% { opacity: 1; } }
+.v-mend { transform-box: fill-box; transform-origin: center; animation-name: v-mend; } @keyframes v-mend { 0%, 8% { transform: translate(var(--x), var(--y)) rotate(var(--q)); } 45%, 85% { transform: none; } 100% { transform: translate(var(--x), var(--y)) rotate(var(--q)); } }
+.v-seam { animation-name: v-seam; } @keyframes v-seam { 0%, 44%, 90%, 100% { opacity: 0; } 58%, 84% { opacity: 1; } }
+.v-fog { opacity: .4; filter: blur(2.5px); animation-name: v-fog; animation-direction: alternate; } @keyframes v-fog { from { opacity: .12; } to { opacity: .6; } }
+.v-night { opacity: var(--o, .5); animation-name: v-night; animation-direction: alternate; } @keyframes v-night { from { opacity: 0; } to { opacity: var(--o, .85); } } .v-lampon { animation-name: v-tw; animation-direction: alternate; animation-duration: 32s; }
+.decor .v-appear { animation-name: v-appear; animation-iteration-count: 1; animation-fill-mode: both; } @keyframes v-appear { from { opacity: 0; } to { opacity: 1; } }
+.v-breathe { animation-name: v-breathe; animation-direction: alternate; } @keyframes v-breathe { to { transform: scale(.72); } }
+.v-smooth { animation-name: v-smooth; } @keyframes v-smooth { 0%, 8%, 100% { opacity: 1; } 70%, 90% { opacity: .08; } }
+.v-ember { animation-name: v-ember; animation-direction: alternate; } @keyframes v-ember { from { opacity: .5; } to { opacity: 1; } } .v-gone { animation-name: v-gone; animation-duration: 12s; } @keyframes v-gone { 0%, 45%, 100% { opacity: 1; } 65%, 92% { opacity: .08; } }
+.v-drop, .v-ring { animation-name: v-ring; } @keyframes v-ring { from { transform: scale(.1); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+.v-billow { animation-name: v-billow; animation-direction: alternate; } @keyframes v-billow { from { transform: skewX(0) scaleX(1); } to { transform: skewX(-13deg) scaleX(1.06); } }
+.v-bloom { animation-name: v-bloomin; animation-direction: alternate; } @keyframes v-bloomin { 0%, 15% { transform: scale(.35) rotate(-50deg); } 70%, 100% { transform: none; } }
+.v-flash { opacity: 0; animation-name: v-flash; } @keyframes v-flash { 0%, 13%, 24%, 100% { opacity: 0; } 15%, 19%, 22% { opacity: 1; } 17% { opacity: .2; } }
+.v-catdrop { animation-name: v-catdrop; } @keyframes v-catdrop { 0%, 8% { transform: translate(90px, -170px) rotate(40deg); } 20% { transform: none; } 24% { transform: translateY(-15px); } 29%, 94% { transform: none; opacity: 1; } 100% { transform: none; opacity: 0; } }
+.v-jolt { animation-name: v-jolt; } @keyframes v-jolt { 0%, 18%, 34%, 100% { transform: none; } 21% { transform: scaleY(.8); } 25% { transform: scaleY(1.14); } }
+.v-puff { animation-name: v-puff; } @keyframes v-puff { 0%, 46% { transform: scale(0); opacity: 0; } 52% { opacity: 1; } 80% { transform: scale(1.5) translateX(-6px); opacity: .9; } 94%, 100% { transform: scale(1.9) translateX(-12px); opacity: 0; } }
+.v-peek { animation-name: v-peek; } @keyframes v-peek { 0%, 20%, 62%, 100% { opacity: 0; } 25%, 38%, 42%, 56% { opacity: 1; } 40% { opacity: 0; } }
+.v-flick { animation-name: v-flick; animation-direction: alternate; } @keyframes v-flick { from { transform: scale(.86, 1.08) rotate(-4deg); } to { transform: scale(1.06, .88) rotate(5deg); } }
+.v-steam { animation: v-steam 3s infinite alternate; } @keyframes v-steam { from { transform: translateY(3px) skewX(-7deg); opacity: .45; } to { transform: translateY(-4px) skewX(7deg); opacity: 1; } }
+:is(.v-shake, .v-shiver, .v-chug, .v-tap, .v-patrol, .v-swim, .v-nod, .v-hop, .v-scuttle) { transform-box: fill-box; transform-origin: 50% 100%; animation: v-chug var(--d) infinite alternate; }
+@keyframes v-chug { from { transform: none; } to { transform: translateY(-1.6px); } }
+.v-shake { animation: v-shake 4s infinite; } @keyframes v-shake { 0%, 60%, 100% { transform: none; } 64%, 72%, 80%, 88% { transform: rotate(-6deg); } 68%, 76%, 84%, 92% { transform: rotate(6deg); } }
+.v-shiver { animation-name: v-shiver; } @keyframes v-shiver { from { transform: translateX(-.7px); } to { transform: translateX(.7px); } }
+.v-tap { animation-name: v-tap; } @keyframes v-tap { 0%, 50% { transform: rotate(-5deg); } 100% { transform: rotate(5deg) translateY(-3px); } }
+.v-patrol { animation-name: v-patrol; } @keyframes v-patrol { from { transform: translateX(0); } to { transform: translateX(46px); } }
+.v-swim { animation-name: v-swim; } @keyframes v-swim { from { transform: rotate(-3deg); } to { transform: translate(9px, -5px) rotate(4deg); } }
+.v-nod { animation-name: v-nod; } @keyframes v-nod { from { transform: rotate(-2.6deg); } to { transform: rotate(2.6deg); } }
+.v-hop { animation-name: v-hop; } @keyframes v-hop { 0%, 60% { transform: none; } 80% { transform: translateY(-9px); } 100% { transform: none; } }
+.v-scuttle { animation-name: v-scuttle; } @keyframes v-scuttle { from { transform: translateX(-3px) rotate(-3deg); } to { transform: translateX(7px) rotate(4deg); } }
 .epi p { text-wrap: balance; }
 .epi a { font: 400 .8rem/1 var(--ui); }
 .turn { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 1.2rem 3rem; align-items: end; padding: 3rem clamp(1.2rem, 6vw, 6rem) 4rem; }
