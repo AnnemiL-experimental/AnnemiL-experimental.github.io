@@ -7,7 +7,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.dont_write_bytecode = True
 ART = ROOT / 'assets' / 'issues'
-OUT = ROOT / 'marginalia'
+DRAFTS = '--drafts' in sys.argv  # the same pages, with the drafts in them, under _preview/
+OUT = ROOT / ('_preview' if DRAFTS else 'marginalia')
+WROTE = set()
 sys.path.insert(0, str(ROOT / '_writing'))
 import build as b
 sys.path.insert(0, str(HERE))
@@ -17,6 +19,7 @@ FONT = 'https://fonts.googleapis.com/css2?'
 SEASON = {1: 'Winter', 2: 'Winter', 3: 'Spring', 4: 'Spring', 5: 'Spring', 6: 'Summer', 7: 'Summer', 8: 'Summer', 9: 'Autumn', 10: 'Autumn', 11: 'Autumn', 12: 'Winter'}
 
 old = [p for f in sorted((b.HERE / 'old').glob('*.md')) for p in b.read_old(f, False)]
+if DRAFTS: old += [p for f in sorted((b.HERE / 'drafts' / 'old').glob('*.md')) for p in b.read_old(f, True)]
 old.sort(key=lambda p: (p.date, p.clock))
 ids = {}
 for p in old:
@@ -25,6 +28,7 @@ for p in old:
     p.id = f't{stem}' + (f'-{n}' if n > 1 else '')
 
 essays = [b.Post(f) for f in sorted(b.HERE.glob('*.md')) if f.name != 'README.md']
+if DRAFTS: essays += [b.Post(f, True) for f in sorted((b.HERE / 'drafts').glob('*.md'))]
 undated = [p for p in essays if p.when]
 for p in essays:
     p.clock, p.id = '', p.slug
@@ -172,15 +176,17 @@ WENKAI = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-
 def v(name):
     return f'/assets/issues/{name}?v={hashlib.sha256((ART / name).read_bytes()).hexdigest()[:8]}'
 
-def page(slug, title, body, fonts, cls):
+SKY = f'<link rel="stylesheet" href="{v("sky.css")}">'
+
+def page(slug, title, body, fonts, cls, css=None, about=None, lang='en', kind='website', image='/assets/og.png'):
     path = '' if slug == 'index' else f'{slug}/'
     url = f'{b.SITE}/marginalia/{path}'
     title = title if slug == 'index' else f'{title} — Annemi Li'
-    about = 'Annemi Li — Marginalia, one issue for every season.' if slug == 'index' else f'Annemi Li — Marginalia, {slug[5:]} {slug[:4]}.'
+    about = b.esc(about) if about else 'Annemi Li — Marginalia, one issue for every season.' if slug == 'index' else 'Annemi Li — Marginalia, every piece by day and by hour.' if slug == 'all' else f'Annemi Li — Marginalia, {slug[5:]} {slug[:4]}.'
     for f in ('dog.svg', 'tail.svg', 'moon.jpg'):
         body = body.replace(f'src="{f}"', f'src="{v(f)}"')
     html = f'''<!DOCTYPE html>
-<html lang="en">
+<html lang="{lang}">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Written by _writing/issues/make.py: edit that, not this file. -->
@@ -188,18 +194,20 @@ def page(slug, title, body, fonts, cls):
 <meta name="description" content="{about}">
 <link rel="canonical" href="{url}">
 <link rel="alternate" type="application/rss+xml" title="Annemi Li — Marginalia" href="/marginalia/feed.xml">
-<meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{about}"><meta property="og:url" content="{url}"><meta property="og:image" content="{b.SITE}/assets/og.png">
+<meta property="og:type" content="{kind}"><meta property="og:title" content="{title}"><meta property="og:description" content="{about}"><meta property="og:url" content="{url}"><meta property="og:image" content="{image if image.startswith("http") else b.SITE + image}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONT}{fonts}&display=swap">
-{WENKAI if cls == "i-bed" else ""}<link rel="stylesheet" href="{v("base.css")}"><link rel="stylesheet" href="{v(slug + ".css")}">
+{WENKAI if cls == "i-bed" else ""}<link rel="stylesheet" href="{v("base.css")}">{SKY if (css or slug) in ("index", "all", "read") else ""}<link rel="stylesheet" href="{v((css or slug) + ".css")}">
 </head>
 <body class="{cls}">
 {body}
-<script src="{v("issue.js")}"></script>
+<script src="{v("issue.js")}"></script>{f'<script src="{v("wall.js")}"></script>' if (css or slug) in ("index", "all", "read") else ""}
 </body>
 </html>
 '''
+    if DRAFTS: html = html.replace('"/marginalia/', '"/_preview/').replace('url=/marginalia/', 'url=/_preview/')
+    WROTE.add(slug)
     f = OUT / path / 'index.html'
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(html, encoding='utf-8')
@@ -1464,20 +1472,190 @@ def cover(i):
     else:
         k = (y * 4 + 'WinterSpringSummerAutumn'.index(s)) % 3
         pic = f'<b class="c-type p{k}" lang="zh" style="--l:{len(t)}">{t}</b>'
-    head = f'<span class="c-mast">Marginalia</span><span class="c-date">{s} {y}</span>'
-    foot = f'<span class="c-n">{n} pieces</span>'
-    first = season(y, s)[0]
-    tag = 'a'
-    href = f' href="/marginalia/{slug}/"' if slug else f' href="/marginalia/{first.date.year}/#{first.id}"'
-    return f'<li class="slot"><{tag} class="cover {"c-" + slug if slug else "todo"}"{href} style="--bg:{bg};--ink:{ink};--acc:{acc}">{head}{pic}{foot}</{tag}>{"" if slug else "<small>not drawn yet</small>"}</li>'
+    name = b.plain(t)
+    tidy = lambda x: x.replace('<div', '<span').replace('</div>', '</span>')
+    return (f'<li class="bk" style="--n:{n};--l:{len(name)};--bg:{bg};--ink:{ink};--acc:{acc}"><a href="/marginalia/{slug}/" aria-label="{name}, {s} {y}, {n} pieces">'
+            f'<span class="spine s-{slug}" aria-hidden="true"><b lang="zh">{name}</b><i>{s}</i></span>'
+            f'<span class="cover c-{slug}" aria-hidden="true"><span class="c-mast">Marginalia</span><span class="c-date">{s} {y}</span>{tidy(pic)}<span class="c-n">{n} pieces</span></span></a></li>')
 
-shelves = ''
-for y in range(2026, 2020, -1):
-    li = ''.join(cover(i) for i in ISSUES if i[0] == y)
-    if y == 2026:
-        li += '<li class="slot open"><div class="cover">Summer<br>still being gathered</div></li>'
-    shelves += f'<section class="shelf"><h2>{y}</h2><ol>{li}</ol></section>'
-loose = f'<p class="loose"><a href="/marginalia/{undated[0].slug}/"><span>Undated, {undated[0].when}</span><b lang="zh">{undated[0].title}</b></a></p>'
-page('index', 'Marginalia — Annemi Li', f'''<main><header class="top"><h1>Marginalia</h1><p class="word" lang="zh"><span>写下的每个字都是我的个人历史，我的碑铭。</span><span>在我的身后，所有人都逐渐忘记我，</span><span>但只要还有人读到我的文字，就是在与我相识。</span></p><a href="/">annemi.studio</a></header>{shelves}{loose}<p class="rest"><a href="/marginalia/all/">Everything, by kind and by year</a><a href="/marginalia/feed.xml">RSS</a></p></main>''',
-     'family=Bricolage+Grotesque:wght@400;600;800&family=Long+Cang&family=Zhi+Mang+Xing&family=Liu+Jian+Mao+Cao&family=ZCOOL+KuaiLe&family=ZCOOL+QingKe+HuangYou&family=Ma+Shan+Zheng&family=Playfair+Display:ital,wght@1,900&family=ZCOOL+XiaoWei&family=Noto+Sans+SC:wght@900&family=Noto+Serif+SC:wght@200;400;600;900', 'i-wall')
+# ─── every piece as a dot: the day it was written across, the hour down, from six in the morning round to six ───
+FROM = dt.date(2020, 12, 15)
+SPAN = (max(p.date for p in everything) - FROM).days + 16
+def spot(p):
+    h, m = map(int, p.clock.split(':'))
+    return (p.date - FROM).days, ((h - 6) % 24) * 60 + m
+def sky(posts=None, start=FROM, span=SPAN):
+    day, night = [], []
+    for p in everything if posts is None else posts:
+        if p.clock:
+            x, y = (p.date - start).days, spot(p)[1]; (day if y < 690 else night).append(f'M{x} {y}h0')
+    return f'<svg class="dots" viewBox="0 0 {span} 1440" preserveAspectRatio="none" aria-hidden="true"><path class="day" d="{"".join(day)}"/><path class="night" d="{"".join(night)}"/></svg>'
+def years(tag='span'):
+    return ''.join(f'<{tag} style="left:{(max(dt.date(y, 1, 1), FROM) - FROM).days / SPAN * 100:.2f}%">{y}</{tag}>' for y in range(2021, everything[-1].date.year + 1))
+
+def home_of(p):
+    if not p.clock and p.id == getattr(p, 'slug', ''): return f'/marginalia/{p.slug}/'
+    y = p.date.year + (p.date.month == 12)
+    hit = next((i[2] for i in DRAWN if i[0] == y and i[1] == SEASON[p.date.month]), None)
+    return f'/marginalia/{hit or p.date.year}/#{p.id}'
+
+last = everything[-1]
+open_year, open_season = last.date.year + (last.date.month == 12), SEASON[last.date.month]
+gathering = not any(i[0] == open_year and i[1] == open_season for i in DRAWN)
+case = ''
+for y in range(2021, open_year + 1):
+    li = ''.join(cover(i) for i in DRAWN if i[0] == y)
+    if y == open_year and gathering:
+        li += (f'<li class="next"><a href="/marginalia/{last.date.year}/"><span>{open_season} {y}, <br>still being gathered</span>'
+               f'<svg viewBox="-90 -90 210 312" role="img" aria-label="The little plush fox, keeping the place.">{fox(0, 0)}</svg></a></li>')
+    case += f'<li class="yr" style="--o:{open_year - y}"><ol>{li}</ol><h2>{y}</h2></li>'
+nav = '<nav class="ways" aria-label="Marginalia">{}<a href="/marginalia/' + undated[0].slug + '/">Undated</a><a href="/marginalia/feed.xml">RSS</a><a href="/">annemi.studio</a></nav>'
+FACES = 'family=Bricolage+Grotesque:wght@400;600;800&family=Noto+Serif+SC:wght@200;400;600;900'
+under = '<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 11C40 4 88 6 132 9S236 15 297 6"/></svg>'
+page('index', 'Marginalia — Annemi Li', f"""<main><header class="top"><h1>Marginalia</h1>{nav.format('<a href="/marginalia/all/">Everything</a>')}</header>
+<p class="word" lang="zh"><span><i>写下的每个字都是我的个人历史，</i><i>我的碑铭。</i></span><span><i>在我的身后，</i><i>所有人都逐渐忘记我，</i></span><span><i>但只要还有人<em>读到我的文字{under}</em>，</i><i>就是在与我相识。</i></span></p>
+<ol class="case">{case}</ol>
+<a class="nights" href="/marginalia/all/"><span class="sky">{sky()}</span><b>Everything</b><span>All {len(everything):,} pieces, by the day and the hour they were written</span></a></main>""",
+     FACES + '&family=Long+Cang&family=Zhi+Mang+Xing&family=Liu+Jian+Mao+Cao&family=ZCOOL+KuaiLe&family=ZCOOL+QingKe+HuangYou&family=Ma+Shan+Zheng&family=Playfair+Display:ital,wght@1,900&family=ZCOOL+XiaoWei&family=Noto+Sans+SC:wght@900', 'i-wall')
+
+def chart(posts, start, span, axis):
+    return (f'<div class="chart" data-from="{start}" data-span="{span}"><div class="hours" aria-hidden="true"><span>06:00</span><span>noon</span><span>18:00</span><span>midnight</span><span>06:00</span></div>'
+            f'<div class="sky">{sky(posts, start, span)}<svg class="pin" aria-hidden="true"><circle r="7"/></svg><a class="peek" hidden></a></div><div class="yrs">{axis}</div></div>')
+
+# ─── Everything: the same dots, large, and a line for each piece ───
+import json
+down = everything[::-1]
+texts = [b.plain(re.sub(r'<svg.*?</svg>', '', p.html, flags=re.S)) for p in down]
+def line(p, t):
+    if getattr(p, 'title', '') and not t.startswith(p.title): t = f'{p.title}  {t}'
+    said_ = f'<span lang="{p.lang}">{b.esc(b.clip(t, 60))}</span>' if t else f'<span class="mute">{"Video" if "<video" in p.html else "Picture"}</span>'
+    kind = '' if p.kind == 'thought' else f'<i>{b.KINDS[p.kind][1]}</i>'
+    return (f'<li data-k="{p.kind}"><a href="{home_of(p)}"><time datetime="{p.date}{"T" + p.clock if p.clock else ""}">{p.date.day} {b.MONTHS[p.date.month - 1].title()}{" <b>" + p.clock + "</b>" if p.clock else ""}</time>{said_}{kind}</a></li>')
+rows, k = '', 0
+for y in range(down[0].date.year, down[-1].date.year - 1, -1):
+    here = [(p, t) for p, t in zip(down, texts) if p.date.year == y]
+    if here:
+        rows += f'<section class="y" data-y="{y}"><h2>{y}</h2><ol>{"".join(line(p, t) for p, t in here)}</ol></section>'
+count = lambda f: sum(map(f, everything))
+kinds = ''.join(f'<button type="button" data-kind="{key}" aria-pressed="false">{en}<small>{count(lambda p: p.kind == key)}</small></button>' for key, (_, en, _) in b.KINDS.items() if count(lambda p: p.kind == key))
+yrs = ''.join(f'<button type="button" data-year="{y}" aria-pressed="false">{y}<small>{count(lambda p: p.date.year == y)}</small></button>' for y in range(down[0].date.year, down[-1].date.year - 1, -1))
+blob = json.dumps(texts, ensure_ascii=False, separators=(',', ':'))
+(OUT / 'all').mkdir(exist_ok=True)
+(OUT / 'all' / 'text.json').write_text(blob, encoding='utf-8')
+page('all', 'Everything — Marginalia', f"""<header class="top"><p class="mastline"><a href="/marginalia/">Marginalia</a></p>{nav.format('<a href="/marginalia/">Issues</a>')}</header>
+<main><h1>Everything</h1>
+{chart(None, FROM, SPAN, years())}
+<div class="sift" data-text="/marginalia/all/text.json?v={hashlib.sha256(blob.encode()).hexdigest()[:8]}"><div role="group" aria-label="Kind">{kinds}</div><div role="group" aria-label="Year">{yrs}</div><label><span class="sr">Search every piece</span><input type="search" placeholder="Search every piece" autocomplete="off"></label><button type="button" class="any">Open one at random</button><p aria-live="polite">{len(down):,} pieces</p><a class="full" hidden>Read them in full</a></div>
+<div class="list">{rows}</div></main>""", FACES, 'i-all')
+
+# ─── a year, a kind of writing, one piece: read in full, with the pictures out in the margin ───
+HEAD = f"""<header class="top"><p class="mastline"><a href="/marginalia/">Marginalia</a></p>{nav.format('<a href="/marginalia/">Issues</a><a href="/marginalia/all/">Everything</a>')}</header>"""
+PICS = re.compile(r'<div class="fig-row">\n(?:<figure.*?</figure>\n?)+</div>|<figure.*?</figure>', re.S)
+
+def measure(src):
+    """Width and height of a JPEG, so that the page keeps its place while pictures load."""
+    f = ROOT / src.lstrip('/')
+    if f.suffix.lower() not in ('.jpg', '.jpeg') or not f.exists(): return ''
+    d = f.read_bytes(); i = 2
+    while i < len(d) - 9:
+        if d[i] != 0xFF: return ''
+        n = int.from_bytes(d[i + 2:i + 4], 'big')
+        if 0xC0 <= d[i + 1] <= 0xCF and d[i + 1] not in (0xC4, 0xC8, 0xCC):
+            return f' width="{int.from_bytes(d[i + 7:i + 9], "big")}" height="{int.from_bytes(d[i + 5:i + 7], "big")}"'
+        i += 2 + n
+    return ''
+
+def sized(h):
+    def img(m):
+        d = re.findall(r'\d+', measure(m[1]))
+        return m[0] + (f' width="{d[0]}" height="{d[1]}" style="--w:{d[0]}px;--r:{int(d[0]) / int(d[1]):.3f}"' if d else '')
+    h = re.sub(r'<img src="([^"]+)"', img, h)
+    def still(m):
+        d = re.findall(r'\d+', measure(m[1]))
+        return m[0] + (f' style="--r:{int(d[0]) / int(d[1]):.3f}"' if d else '')
+    return re.sub(r'<video src="[^"]+" poster="([^"]+)"', still, h)
+
+def adrift(p):
+    """Pieces that lost their dates: their dots find no day or hour to settle on, and wander."""
+    rnd = random.Random(2123); bits = re.split(r'\n(?=<p class="gap">)', p.html.strip()); dots = out = ''
+    for i, x in enumerate(bits, 1):
+        q = [(rnd.uniform(5, 95), rnd.uniform(9, 91)) for _ in range(6)]
+        move = f'@keyframes d{i}{{' + ''.join(f'{k * 100 / 6:.1f}%{{left:{a:.1f}%;top:{c:.1f}%}}' for k, (a, c) in enumerate(q + q[:1])) + '}'
+        dots += f'<style>{move}</style><a href="#f{i}" style="left:{q[0][0]:.1f}%;top:{q[0][1]:.1f}%;animation:d{i} {rnd.uniform(150, 230):.0f}s ease-in-out infinite" aria-label="{b.esc(b.clip(b.plain(x), 24))}"></a>'
+        out += f'<article class="lost{" big" if b.weight(b.plain(x)) <= 60 else ""}" id="f{i}">{x}</article>'
+    axis = ''.join(f'<span style="left:{k * 100 / 3:.2f}%">{y}</span>' for k, y in enumerate((2021, 2022, 2023)))
+    return (f'<div class="name"><h1 lang="zh">{b.esc(p.title)}</h1><p>{p.when}, {len(bits)} pieces</p></div>'
+            f'<div class="chart"><div class="hours" aria-hidden="true"><span>06:00</span><span>noon</span><span>18:00</span><span>midnight</span><span>06:00</span></div><div class="sky adrift">{dots}<a class="peek" hidden></a></div><div class="yrs" aria-hidden="true">{axis}</div></div>'
+            f'<div class="losts" lang="{p.lang}">{out}</div>')
+
+def issue_of(p):
+    y = p.date.year + (p.date.month == 12)
+    return next((i for i in DRAWN if i[0] == y and i[1] == SEASON[p.date.month]), None)
+
+def chip(i):
+    return f'<a class="chip" href="/marginalia/{i[2]}/" style="--bg:{i[4]};--ink:{i[5]};--acc:{i[6]}"><span>{i[1]} {i[0]}</span><b lang="zh">{b.plain(i[3])}</b></a>' if i else ''
+
+def piece(p, dated):
+    own = not isinstance(p, b.Old)
+    stamp = f'{p.date.day} {b.MONTHS[p.date.month - 1].title()}' + (f' <span>{p.clock}</span>' if p.clock else '')
+    href = f'/marginalia/{p.slug}/' if own else f'#{p.id}'
+    side = (f'<p class="facts"><a href="{href}"><time datetime="{p.date}{"T" + p.clock if p.clock else ""}">{stamp}</time></a>' + (f'<span>{b.esc(p.place)}</span>' if p.place else '')
+            + (f'<i>{b.KINDS[p.kind][1]}</i>' if dated and p.kind != 'thought' else '') + ('<mark>Draft</mark>' if p.draft else '') + '</p>')
+    if own:
+        whole = p.kind == 'poem' or b.weight(p.text) <= 320 and p.kind != 'essay'
+        text = (f'<h3><a href="{href}">{b.esc(p.title)}</a></h3>' if p.title else '') + (p.html.replace(' id="fn', ' data-fn="') if whole and 'fn-' not in p.html else f'<p>{b.esc(b.clip(p.text, 150))}</p><p class="go"><a href="{href}">Read it</a></p>')
+        pics = ''
+    else:
+        html_ = sized(p.html.replace('data-lightbox="post"', f'data-lightbox="{p.id}"'))
+        pics = '\n'.join(PICS.findall(html_)); text = PICS.sub('', html_).strip()
+    big = ' big' if p.kind != 'poem' and text and b.weight(b.plain(text)) <= 34 and '朋友：' not in text else ''
+    body = (f'<div class="words{big}" lang="{p.lang}">{text}</div>' if text else '') + (f'<div class="pics{"" if text else " only"}">{pics}</div>' if pics else '')
+    return f'<article class="piece k-{p.kind}" id="{p.id}">{side}{body}</article>'
+
+def sheet(slug, name, posts, start, span, axis, groups, about, more=''):
+    body = ''.join(f'<section class="part" id="{gid}"><header><h2>{gname}</h2>{chips}</header>{"".join(piece(p, dated) for p in ps)}</section>' for gid, gname, chips, ps, dated in groups)
+    page(slug, f'{name} — Marginalia', f'{HEAD}<main><div class="name"><h1>{name}</h1><p>{len(posts):,} pieces</p></div>{chart(posts, start, span, axis)}{body}{more}</main>', FACES, 'i-read', css='read', about=about)
+
+LONG = 'January February March April May June July August September October November December'.split()
+all_years = sorted({p.date.year for p in everything})
+for k, y in enumerate(all_years):
+    mine = [p for p in everything if p.date.year == y]
+    start, span = dt.date(y, 1, 1), 366 if y % 4 == 0 else 365
+    groups, axis = [], ''
+    for m in range(1, 13):
+        ps = [p for p in mine if p.date.month == m]; at = (dt.date(y, m, 1) - start).days / span * 100
+        axis += f'<a href="#m{m}" style="left:{at:.2f}%">{b.MONTHS[m - 1].title()}</a>' if ps else f'<span style="left:{at:.2f}%">{b.MONTHS[m - 1].title()}</span>'
+        if ps: groups.append((f'm{m}', LONG[m - 1], chip(issue_of(ps[0])), ps, True))
+    turn = ''.join(f'<a href="/marginalia/{all_years[j]}/"><span>{w}</span><b>{all_years[j]}</b></a>' if 0 <= j < len(all_years) else '<i></i>' for j, w in ((k - 1, 'Before'), (k + 1, 'After')))
+    sheet(str(y), str(y), mine, start, span, axis, groups, f'Annemi Li — Marginalia, everything from {y}.', f'<nav class="turn" aria-label="Other years">{turn}</nav>')
+
+PLURAL = {'essay': 'Essays', 'poem': 'Poems', 'travel': 'Travels', 'note': 'Notes', 'thought': 'Thoughts'}
+for key in b.KINDS:
+    mine = [p for p in everything if p.kind == key]
+    if not mine: continue
+    if key == 'thought':  # far too many for one page: they are read by year, or searched
+        page(key, 'Thoughts — Marginalia', f'<meta http-equiv="refresh" content="0;url=/marginalia/all/?kind=thought">{HEAD}<main><p class="moved"><a href="/marginalia/all/?kind=thought">All {len(mine):,} thoughts</a></p></main>', FACES, 'i-read', css='read', about='Annemi Li — Marginalia, thoughts.')
+        continue
+    ys = sorted({p.date.year for p in mine}, reverse=True)
+    axis = ''.join(f'<a href="#y{y}" style="left:{(max(dt.date(y, 1, 1), FROM) - FROM).days / SPAN * 100:.2f}%">{y}</a>' if y in ys else f'<span style="left:{(dt.date(y, 1, 1) - FROM).days / SPAN * 100:.2f}%">{y}</span>' for y in range(2021, everything[-1].date.year + 1))
+    sheet(key, PLURAL[key], mine, FROM, SPAN, axis, [(f'y{y}', y, '', [p for p in mine[::-1] if p.date.year == y], False) for y in ys], f'Annemi Li — Marginalia, {PLURAL[key].lower()}.')
+
+line_up = sorted(essays, key=lambda p: (p.date, p.path.name))
+for k, p in enumerate(line_up):
+    day = p.when or f'{p.date.day} {LONG[p.date.month - 1]} {p.date.year}'
+    facts = f'<p><time datetime="{p.date}">{day}</time></p><p>{b.KINDS[p.kind][1]}{f", {p.minutes} min" if p.kind != "poem" and p.minutes > 1 else ""}</p>' + (f'<p>{b.esc(p.place)}</p>' if p.place else '') + ('<p><mark>Draft</mark></p>' if p.draft else '')
+    turn = ''.join(f'<a href="/marginalia/{line_up[j].slug}/"><span>{w}</span><b lang="{line_up[j].lang}">{b.esc(line_up[j].name)}</b></a>' if 0 <= j < len(line_up) else '<i></i>' for j, w in ((k - 1, 'Before'), (k + 1, 'After')))
+    h1 = f'<h1 lang="{p.lang}">{b.esc(p.title)}</h1>' if p.title else f'<h1 class="sr">{b.esc(p.name)}</h1>'
+    if p.when:
+        page(p.slug, p.name, f'{HEAD}<main>{adrift(p)}<nav class="turn" aria-label="Other pieces">{turn}</nav></main>', FACES, 'i-read', css='read', about=p.summary, kind='article')
+        continue
+    page(p.slug, p.name, f'{HEAD}<main class="one k-{p.kind}{" is-vertical" if p.vertical else ""}{"" if p.title else " bare"}">{h1}<aside>{facts}{"" if p.when else chip(issue_of(p))}</aside><div class="words" lang="{p.lang}">{sized(p.html)}</div><nav class="turn" aria-label="Other pieces">{turn}</nav></main>',
+         FACES, 'i-read', css='read', about=p.summary, lang=p.lang, kind='article', image=b.quote(p.cover, safe='/:') if p.cover else '/assets/og.png')
+
+# Clear away pages whose Markdown is gone.
+for f in OUT.glob('*/index.html'):
+    if f.parent.name not in WROTE and '<!-- Written by _writing/' in f.read_text(encoding='utf-8'):
+        f.unlink()
+        if not any(f.parent.iterdir()): f.parent.rmdir()
+        print(f'移除 {f.parent.relative_to(ROOT)}')
 print(f'封面墙：{len(DRAWN)} 季')

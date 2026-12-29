@@ -9,10 +9,8 @@ Nothing to install: Python's standard library only. How to write a post: _writin
     python3 _writing/build.py --drafts   preview: those + drafts/*.md    → _preview/ (never committed)
 """
 import datetime as dt
-import hashlib
 import html
 import math
-import random
 import re
 import subprocess
 import sys
@@ -23,7 +21,6 @@ from urllib.parse import quote
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 SITE = 'https://annemi.studio'
-MARK = '<meta name="generator" content="_writing/build.py">'
 
 KINDS = {  # key: (中文, English, other names accepted in `kind:`)
     'essay':   ('长文', 'Essay',   ['long', '文章']),
@@ -33,7 +30,6 @@ KINDS = {  # key: (中文, English, other names accepted in `kind:`)
     'note':    ('随笔', 'Note',    ['notes', '日记', '笔记']),
 }
 KEYS = {'title', 'date', 'kind', 'summary', 'cover', 'place', 'vertical', 'lang', 'slug', 'when'}
-FRONT = 24  # how many posts the front page lays out; everything is on the page of its year
 MONTHS = 'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split()
 CJK = r'\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af'
 
@@ -447,177 +443,6 @@ def read_old(path, draft):
     return out
 
 
-# ─── Cover art: two halftone plates of interfering ripples, printed slightly
-#     out of register. Seeded by the post's address, so a cover never changes. ───
-INKS = [('#FFE600', '#FF2E88', '#00B4EE'), ('#00B4EE', '#FFE600', '#FF2E88'),
-        ('#FF2E88', '#FFE600', '#0E0E10'), ('#FBF6E6', '#00B4EE', '#FF2E88')]
-
-
-def art(post, n):
-    rnd = random.Random(int(hashlib.sha256(post.slug.encode()).hexdigest(), 16))
-    paper, a, b = INKS[n % len(INKS)]
-    W, H, step = 320, 200, 8
-    srcs = [(rnd.uniform(0, W), rnd.uniform(0, H), rnd.uniform(26, 52), rnd.uniform(0, 6.28)) for _ in range(2)]
-    levels = {}
-    for r in range(-1, H // step + 2):
-        for c in range(-1, W // step + 2):
-            x, y = c * step + (step / 2 if r % 2 else 0), r * step
-            v = sum(math.sin(math.hypot(x - sx, y - sy) / wl * 6.283 + ph) for sx, sy, wl, ph in srcs) / 4 + 0.5
-            k = round(v * 5)
-            if k:
-                levels.setdefault(k, []).append(f'M{x:g} {y:g}h0')
-    dots = ''.join(f'<path stroke-width="{k * 1.75:g}" d="{"".join(d)}"/>' for k, d in sorted(levels.items()))
-    uid = 'art-' + hashlib.sha256(post.slug.encode()).hexdigest()[:8]
-    return (f'<svg class="bz-art" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" color="{a}" style="background:{paper}">'
-            f'<g id="{uid}" fill="none" stroke="currentColor" stroke-linecap="round">{dots}</g>'
-            f'<use href="#{uid}" color="{b}" transform="translate(4 -3)"/></svg>')
-
-
-# ─── Cards on the index: one kind of paper per kind of writing ───
-def old_card(p):
-    said = p.html.replace('data-lightbox="post"', f'data-lightbox="{p.id}"')
-    facts = [f'<a href="#{p.id}"><time datetime="{p.date}{"T" + p.clock if p.clock else ""}">{p.day}{" " + p.clock if p.clock else ""}</time></a>']
-    facts += [esc(x) for x in (p.place, p.source) if x]
-    flag = '<span class="bz-draft">Draft</span>' if p.draft else ''
-    meta = f'<p class="bz-meta">{" · ".join(facts)}</p>'
-    text = f'<div class="bz-said" lang="{p.lang}">{said}</div>'
-    if p.kind == 'poem':
-        inner = f'<div class="bz-slip"><div class="bz-torn"><div class="bz-verse">{text}</div>{meta}</div></div>'
-    elif p.kind == 'essay':
-        inner = f'<div class="bz-foot"><p class="bz-kind">{KINDS[p.kind][1]}</p>{text}{meta}</div>'
-    elif p.kind == 'note':
-        inner = meta + text
-    elif p.kind == 'travel':
-        inner = text + meta
-    else:
-        inner = f'<div class="bz-bubble">{text}</div>{meta}'
-    return (f'<article class="bz bz-{p.kind} bz-old fade-in" id="{p.id}" data-kind="{p.kind}"><div class="bz-in">'
-            f'{inner}{flag}</div></article>')
-
-
-def card(p, base, n):
-    href = f'{base}{quote(p.slug)}/'
-    en = KINDS[p.kind][1]
-    when = f'<time datetime="{p.date}">{p.day}</time>'
-    no = f'№ {p.no:02d}'
-    lang = f' lang="{esc(p.lang)}"'
-
-    def head(cls='bz-title', text=None):
-        return f'<h3 class="{cls}"{lang}><a class="bz-link" href="{href}">{esc(text or p.name)}</a></h3>'
-
-    def picture():
-        return f'<img class="bz-pic" src="{esc(p.cover)}" alt="" loading="lazy" decoding="async">'
-
-    if p.kind == 'essay':
-        inner = (f'<div class="bz-front">{picture() if p.cover else art(p, n)}'
-                 f'<p class="bz-corner"><b>{no}</b><span>{when}</span><span>{p.minutes} min</span></p></div>'
-                 f'<div class="bz-foot"><p class="bz-kind">{en}</p>{head()}<p class="bz-lede"{lang}>{esc(p.summary)}</p></div>')
-    elif p.kind == 'travel':
-        photo = picture() if p.cover else f'<span class="bz-nowhere">{esc(p.place or p.name)}</span>'
-        place = f'<span class="bz-place">{esc(p.place)}</span>' if p.place else ''
-        inner = (f'<div class="bz-photo">{photo}{place}</div>'
-                 f'<p class="bz-meta">{no} · {en} · {when}</p>{head()}<p class="bz-lede"{lang}>{esc(p.summary)}</p>')
-    elif p.kind == 'poem':
-        verse = p.lines(8)
-        v = ' is-vertical' if p.vertical else ''
-        title = head() if p.title else head('sr-only')
-        inner = f'<div class="bz-slip"><div class="bz-torn"><div class="bz-verse{v}"{lang}>{title}<p>{verse}</p></div><p class="bz-meta">{no} · {en} · {when}</p></div></div>'
-    elif p.kind == 'thought':
-        whole = weight(p.text) <= 170 and not re.search(r'<figure|<sup|<pre|<table', p.html)
-        said = p.html if whole else f'<p>{esc(clip(p.text, 150))}</p>'
-        title = head() if p.title else head('sr-only')
-        inner = f'<div class="bz-bubble">{title}<div class="bz-said"{lang}>{said}</div></div><p class="bz-meta">{no} · {en} · {when}</p>'
-    else:
-        inner = f'<p class="bz-meta"><span>{no} · {en}</span>{when}</p>{head()}<p class="bz-lede"{lang}>{esc(p.summary)}</p>'
-    flag = '<span class="bz-draft">Draft</span>' if p.draft else ''
-    return f'<article class="bz bz-{p.kind} fade-in" data-kind="{p.kind}"><div class="bz-in">{inner}{flag}</div></article>'
-
-
-def listing(items, base, title, desc, tools='', by='year', foot=''):
-    """A page of papers, newest first, under a heading per year (or per month, inside one year)."""
-    out = ['<!-- Written by _writing/build.py: edit the Markdown there, not this file. -->',
-           '<section id="marginalia" class="zine-page">',
-           f'  <div class="section-head fade-in" data-word="{esc(title).upper()}">',
-           '    <p class="section-label">Zine</p>',
-           f'    <h1 class="section-title"><span data-chroma="static">{esc(title)}</span></h1>',
-           f'    <p class="gallery-desc">{desc}</p>',
-           '  </div>', tools]
-    if not items:
-        out.append('  <p class="bz-empty">The first issue is still being written.</p>')
-    groups, essays = {}, 0
-    for p in items:
-        groups.setdefault(p.date.year if by == 'year' else p.date.month, []).append(p)
-    for key, group in groups.items():
-        name = key if by == 'year' else MONTHS[key - 1]
-        out.append(f'  <div class="bz-year">\n    <h2 class="bz-yr">{name}</h2>\n    <div class="bz-grid">')
-        for p in group:
-            out.append('      ' + (old_card(p) if isinstance(p, Old) else card(p, base, essays)))
-            essays += p.kind == 'essay'
-        out.append('    </div>\n  </div>')
-    out += [foot, '</section>']
-    return '\n'.join(x for x in out if x)
-
-
-def kind_links(items, base, here=''):
-    used = [k for k in KINDS if any(p.kind == k for p in items)]
-    if len(used) < 2:
-        return ''
-    link = lambda href, name, on: f'<a href="{href}"{" aria-current=" + chr(34) + "page" + chr(34) if on else ""}>{name}</a>'
-    return ('  <div class="view-switch" role="group" aria-label="Kinds of writing">' + link(f'{base}all/', 'All', not here)
-            + ''.join(link(f'{base}{k}/', KINDS[k][1], k == here) for k in used) + '</div>')
-
-
-def kind_buttons(items):
-    used = [k for k in KINDS if any(p.kind == k for p in items)]
-    if len(used) < 2:
-        return ''
-    return ('  <div class="view-switch bz-filter" role="group" aria-label="Show only one kind of writing">'
-            '<button type="button" data-show="" aria-pressed="true">All</button>'
-            + ''.join(f'<button type="button" data-show="{k}" aria-pressed="false">{KINDS[k][1]}</button>' for k in used) + '</div>')
-
-
-def year_links(items, base, hash=''):
-    count = {}
-    for p in items:
-        count[p.date.year] = count.get(p.date.year, 0) + 1
-    if not count:
-        return ''
-    return ('  <p class="bz-years"><span>By year</span>'
-            + ''.join(f'<a href="{base}{y}/{hash}">{y}<small>{n}</small></a>' for y, n in sorted(count.items(), reverse=True)) + '</p>')
-
-
-def post_page(p, older, newer, base):
-    en = KINDS[p.kind][1]
-    title = (f'<h1 class="post-title"><span data-chroma="static">{esc(p.title)}</span></h1>' if p.title
-             else f'<h1 class="sr-only">{esc(p.name)}</h1>')
-    facts = [f'<time datetime="{p.date}">{p.day}</time>']
-    if p.place:
-        facts.append(esc(p.place))
-    if p.kind != 'poem' and p.minutes > 1:
-        facts.append(f'{p.minutes} min')
-    turn = ''
-    for q, cls, word in ((older, 'is-older', '← Previous'), (newer, 'is-newer', 'Next →')):
-        if q:
-            turn += (f'<a class="turn {cls}" href="{base}{quote(q.slug)}/"><span>{word} · № {q.no:02d}</span>'
-                     f'<b lang="{esc(q.lang)}">{esc(q.name)}</b></a>')
-    # Not a <nav>: frames.css pins every <nav> to the top of the window.
-    turn = f'<div class="post-turn" role="navigation" aria-label="Other issues">{turn}</div>' if turn else ''
-    return f'''<!-- Written by _writing/build.py: edit the Markdown there, not this file. -->
-<section id="marginalia" class="post post-{p.kind}{' is-vertical' if p.vertical else ''}">
-<article class="post-sheet">
-<header class="post-head">
-<p class="section-label">№ {p.no:02d} · {en}</p>
-{title}
-<p class="post-meta">{' · '.join(facts)}</p>
-</header>
-<div class="post-body" lang="{esc(p.lang)}">
-{p.html}</div>
-</article>
-{turn}
-<p class="archive-note films-back"><a href="{base}">← back to Marginalia</a></p>
-</section>'''
-
-
 def feed(posts, base):
     items = ''
     for p in posts[:30]:
@@ -666,81 +491,12 @@ def main():
         sys.exit('没有生成，先改一下这些：\n  ' + '\n  '.join(bad))
 
     posts.sort(key=lambda p: (p.date, p.path.name))
-    for n, p in enumerate(posts, 1):
-        p.no = n
-    shell = (HERE / 'page.html').read_text(encoding='utf-8')
-    shell = re.sub(r'\{\{v:([\w.]+)\}\}', lambda m: hashlib.sha256((ROOT / 'assets' / m[1]).read_bytes()).hexdigest()[:8], shell)
-
-    def write(path, text):
-        path.parent.mkdir(parents=True, exist_ok=True)
-        if not path.exists() or path.read_text(encoding='utf-8') != text:
-            path.write_text(text, encoding='utf-8')
-
-    def page(path, body, **f):
-        f = {k: esc(v) for k, v in f.items()}
-        f.update(base=base, main=body)
-        write(path, re.sub(r'\{\{(\w+)\}\}', lambda m: f[m[1]], shell))
-
-    for i, p in enumerate(posts):
-        cover = p.cover or '/assets/og.png'
-        page(out / p.slug / 'index.html', post_page(p, posts[i - 1] if i else None, posts[i + 1] if i + 1 < len(posts) else None, base),
-             lang=p.lang, title=f'{p.name} — Annemi Li', description=p.summary, ogtype='article',
-             url=f'{SITE}{base}{quote(p.slug)}/', image=cover if cover.startswith('http') else SITE + quote(cover))
     newest = posts[::-1]
-    ids = {}
-    for p in sorted(old, key=lambda p: (p.date, p.clock)):
-        stem = f'{p.date:%m%d}' + (f'-{p.clock.replace(":", "")}' if p.clock else '')
-        n = ids[(p.date.year, stem)] = ids.get((p.date.year, stem), 0) + 1
-        p.id = f't{stem}' + (f'-{n}' if n > 1 else '')
-    everything = sorted(posts + old, key=lambda p: (p.date, getattr(p, 'clock', ''), getattr(p, 'no', 0)), reverse=True)
+    (out / 'feed.xml').parent.mkdir(parents=True, exist_ok=True)
+    (out / 'feed.xml').write_text(feed(newest, base), encoding='utf-8')
 
-    def sheet(where, body, title, desc):
-        page(out / where / 'index.html', body, lang='en', title=title, description=desc, ogtype='website',
-             url=f'{SITE}{base}{where}{"/" if where else ""}', image=SITE + '/assets/og.png')
-
-    home = f'  <p class="archive-note films-back"><a href="{base}">← back to Marginalia</a></p>'
-    years = year_links(everything, base) if old or len(posts) > FRONT else ''
-    # The front of Marginalia is the wall of issues (issues/make.py); this plain list sits behind it.
-    sheet('all', listing(newest[:FRONT], base, 'Marginalia', 'poems, stray thoughts, travels, notes, long posts', kind_links(everything, base) + '\n' + years,
-                      foot=f'  <p class="archive-note films-back"><a href="{base}">← back to Marginalia</a> · <a href="{base}feed.xml">RSS</a></p>'),
-          'Marginalia — Annemi Li', 'Annemi Li — poems, stray thoughts, travels, notes, and long posts.')
-
-    made = set(seen) | {'all'}
-    for k, (_, en, _) in KINDS.items():
-        mine = [p for p in everything if p.kind == k]
-        if not mine or not kind_links(everything, base):
-            continue
-        made.add(k)
-        own = [p for p in mine if not isinstance(p, Old)]
-        # Old thoughts can run to thousands: they are read a year at a time.
-        rest = year_links(mine, base, f'#{k}') if len(own) < len(mine) else ''
-        sheet(k, listing(own, base, en, f'{len(mine)} in all', kind_links(everything, base, k) + '\n' + rest, foot=home) if own else
-              listing(mine[:FRONT], base, en, f'{len(mine)} in all, the latest here', kind_links(everything, base, k) + '\n' + rest, foot=home),
-              f'{en} — Marginalia — Annemi Li', f'Annemi Li — Marginalia: {en.lower()}.')
-
-    all_years = sorted({p.date.year for p in everything}) if years else []
-    for i, y in enumerate(all_years):
-        made.add(str(y))
-        mine = [p for p in everything if p.date.year == y]
-        turn = ''
-        for j, cls, word in ((i - 1, 'is-older', '← Before'), (i + 1, 'is-newer', 'After →')):
-            if 0 <= j < len(all_years):
-                turn += f'<a class="turn {cls}" href="{base}{all_years[j]}/"><span>{word}</span><b>{all_years[j]}</b></a>'
-        turn = f'  <div class="post-turn" role="navigation" aria-label="Other years">{turn}</div>\n' if turn else ''
-        sheet(str(y), listing(mine, base, str(y), f'{len(mine)} from this year', kind_buttons(mine), by='month', foot=turn + home),
-              f'{y} — Marginalia — Annemi Li', f'Annemi Li — Marginalia, {y}.')
-    write(out / 'feed.xml', feed(newest, base))
-
-    # Clear pages whose Markdown is gone (only ones this script wrote).
-    for f in out.glob('*/index.html'):
-        if f.parent.name not in made and MARK in f.read_text(encoding='utf-8'):
-            f.unlink()
-            if not any(f.parent.iterdir()):
-                f.parent.rmdir()
-            print(f'移除 {f.parent.relative_to(ROOT)}')
-
-    if not drafts:
-        subprocess.run([sys.executable, str(HERE / 'issues' / 'make.py')], check=True)
+    # Every page is drawn by issues/make.py.
+    subprocess.run([sys.executable, str(HERE / 'issues' / 'make.py')] + ['--drafts'] * drafts, check=True)
 
     for w in warnings:
         print('注意  ' + w)
