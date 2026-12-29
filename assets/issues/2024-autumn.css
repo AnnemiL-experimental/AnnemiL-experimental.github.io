@@ -23,3 +23,5 @@ main { position: relative; z-index: 1; }
   .posts { padding-inline: 1rem; } .post { grid-template-columns: 1fr; row-gap: 0; }
   .mine { max-width: none; width: 88%; justify-self: start; } .talk { width: 78%; justify-self: end; margin-top: -4px; background: #F2F1EE; box-shadow: 0 0 0 1px #D8DCE4; }
 }
+
+.said video { width: min(100%, 30rem * .562); height: auto; aspect-ratio: 814 / 1448; } /* the penguin climbs in a tall frame */
