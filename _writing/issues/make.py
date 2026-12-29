@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The wall of Marginalia: one issue per season, drawn from what was written in it.
 Run by _writing/build.py. Styles, script and pictures are in assets/issues/."""
-import datetime as dt, hashlib, math, random, re, sys
+import datetime as dt, hashlib, html, math, random, re, subprocess, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -1651,6 +1651,32 @@ for k, p in enumerate(line_up):
         continue
     page(p.slug, p.name, f'{HEAD}<main class="one k-{p.kind}{" is-vertical" if p.vertical else ""}{"" if p.title else " bare"}">{h1}<aside>{facts}{"" if p.when else chip(issue_of(p))}</aside><div class="words" lang="{p.lang}">{sized(p.html)}</div><nav class="turn" aria-label="Other pieces">{turn}</nav></main>',
          FACES, 'i-read', css='read', about=p.summary, lang=p.lang, kind='article', image=b.quote(p.cover, safe='/:') if p.cover else '/assets/og.png')
+
+# ─── the home page: every photo cut up, for assets/shards.js to put together again ───
+def shards():
+    import json, shutil, tempfile
+    sheet_, data = ART / 'shards.jpg', ART / 'shards.json'
+    found = [(src, html.unescape(alt), p) for p in everything if isinstance(p, b.Old) for src, alt in re.findall(r'<img src="([^"]+)" alt="([^"]*)"', p.html) if '_long.' not in src]
+    names = [x[0].removeprefix('/gallery/marginalia/') for x in found]
+    was = json.loads(data.read_text(encoding='utf-8')) if data.exists() and sheet_.exists() else {}
+    if [x[0] for x in was.get('photos', [])] == names:
+        cuts = [x[2] for x in was['photos']]
+    elif shutil.which('swiftc'):
+        with tempfile.TemporaryDirectory() as t:
+            subprocess.run(['swiftc', '-O', str(Path(__file__).with_name('shards.swift')), '-o', t + '/shards'], check=True)
+            r = subprocess.run([t + '/shards', str(sheet_), '50'], input='\n'.join(str(ROOT / x[0].lstrip('/')) for x in found), text=True, capture_output=True, check=True)
+        cuts = [[int(n) for n in l.split()] for l in r.stdout.strip().split('\n')]
+        print(f'主页碎片：{len(names)} 张照片')
+    else:
+        print('主页碎片没有更新：这台电脑没有 swiftc'); return
+    posts, at = [], {}
+    for _, _, p in found:
+        if id(p) not in at:
+            at[id(p)] = len(posts); t = re.split(r'(?:^|\s)(?:朋友|我妈|我)：', b.plain(PICS.sub('', p.html)))[0].strip()
+            posts.append([home_of(p), f'{p.date.day} {b.MONTHS[p.date.month - 1].title()} {p.date.year}', b.clip(t, 60) if t else '', p.lang])
+    data.write_text(json.dumps({'sheet': f'shards.jpg?v={hashlib.md5(sheet_.read_bytes()).hexdigest()[:8]}', 'cell': 50, 'photos': [[n, at[id(x[2])], c, x[1]] for n, x, c in zip(names, found, cuts)], 'posts': posts}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+
+if not DRAFTS: shards()
 
 # Clear away pages whose Markdown is gone.
 for f in OUT.glob('*/index.html'):

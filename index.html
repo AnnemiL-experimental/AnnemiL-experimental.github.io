@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Jacquard+24&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=Noto+Serif+SC:wght@200;300;400;600&display=swap">
-<link rel="stylesheet" href="assets/frames.css?v=20261224c">
+<link rel="stylesheet" href="assets/frames.css?v=20261229a">
 </head>
 <body>
 
@@ -46,8 +46,8 @@
       <li><a href="#research">Research</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#marginalia">Marginalia</a></li>
       <li><a href="#interests">Misc</a></li>
-      <li><a href="/marginalia/">Marginalia</a></li>
     </ul>
     <button type="button" class="theme-toggle" aria-label="Switch to dark Night City theme">Night City</button>
   </div>
@@ -628,10 +628,31 @@
 
 <div class="signal-divider" data-wave="theta" data-label="schematic · theta–gamma" aria-hidden="true"></div>
 
+<!-- ─── Marginalia (written in _writing/, built by _writing/build.py) ─── -->
+<section id="marginalia">
+  <div class="section-head fade-in" data-word="MARGINALIA">
+    <p class="section-label">Chapter 06</p>
+    <h2 class="section-title"><span data-chroma="static">Marginalia</span></h2>
+    <p class="gallery-desc">poems · stray thoughts · travels · notes · long posts</p>
+  </div>
+
+  <!-- Every photo in Marginalia, cut up and put together into something else (assets/shards.js) -->
+  <div class="shards" id="shards">
+    <canvas role="img" aria-label="Pieces cut from every photograph in Marginalia, put together into a picture"></canvas>
+    <a class="shard-card" hidden><span class="shard-photo"><img alt=""><i></i><i></i><i></i></span><time></time><p></p></a>
+  </div>
+  <div class="shard-links">
+    <a class="print-btn" href="/marginalia/">→ Marginalia</a>
+    <button type="button" class="print-btn" id="shards-again">Put together again</button>
+  </div>
+</section>
+
+<div class="signal-divider" data-wave="spikes" data-label="schematic · spike train" aria-hidden="true"></div>
+
 <!-- ─── Interests ─── -->
 <section id="interests">
   <div class="section-head fade-in" data-word="MISC">
-    <p class="section-label">Chapter 06</p>
+    <p class="section-label">Chapter 07</p>
     <h2 class="section-title"><span data-chroma="static">Misc</span></h2>
   </div>
 
@@ -655,13 +676,6 @@
   </div>
 
   <div class="misc-panels fade-in">
-    <!-- ─── Marginalia (written in _writing/, built by _writing/build.py) ─── -->
-    <div class="int-block">
-      <h3>Marginalia</h3>
-      <p>Poems, stray thoughts, travels, notes, long posts.</p>
-      <a class="print-btn" href="/marginalia/">→ Marginalia</a>
-    </div>
-
     <!-- ─── Guestbook ─── -->
     <div class="int-block">
       <h3>Guestbook</h3>
@@ -714,6 +728,7 @@
 <script src="assets/path.js?v=20261204e"></script>
 <script src="assets/films.js?v=20261228b"></script>
 <script src="assets/travels.js?v=20261228a"></script>
+<script src="assets/shards.js?v=20261229c"></script>
 <script src="assets/frames.js?v=20261224b"></script>
 
 </body>
