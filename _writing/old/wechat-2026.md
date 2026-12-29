@@ -3754,9 +3754,6 @@ Cette singulière vanité de l'homme qui laisse et veut croire que c'est à une 
 
 ![自己的微博截图，2025-8-3：他真的，后面三个大哭的表情，配图是划了蓝线的英文文章 The Machine Can't Replace the Human Heart](/gallery/marginalia/2026/2026-08-03_0537.jpg)
 
-
-![黑底白字的英文段落：We need oversight boards to create safeguards around AI privacy, transparency and accountability. Most importantly, we must remind ourselves of our shared vulnerability and need for dignity. From my own mental health journey, I know the importance of being seen in my suffering, not just analyzed by data metrics. AI should not transform healthcare into an impersonal, automated process. Rather, consciously implemented, it can lift burdens off providers to allow for greater human connection again. We have an opportunity to enhance access to mental healthcare while retaining what makes us fully human.](/gallery/marginalia/2026/2026-08-03_0545.jpg)
-
 ## 2026-08-03 05:59
 
 太久没有在城市生活过了。整晚一直在听到廉价行李箱滚轮碾过石板路的声音，听了几个小时后才意识到原来这是暴雨时人在高层建筑内会听到的雨声和风声。
