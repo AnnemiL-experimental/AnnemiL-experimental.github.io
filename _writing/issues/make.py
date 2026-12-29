@@ -13,6 +13,7 @@ WROTE = set()
 sys.path.insert(0, str(ROOT / '_writing'))
 import build as b
 sys.path.insert(0, str(HERE))
+from joined import JOINED
 from decor import DECOR, SCENES, decor, used
 
 FONT = 'https://fonts.googleapis.com/css2?'
@@ -37,8 +38,15 @@ everything = sorted(old + [p for p in essays if not p.when], key=lambda p: (p.da
 def season(year, name):
     return [p for p in everything if SEASON[p.date.month] == name and p.date.year + (p.date.month == 12) == year]
 
+def marked(p):
+    """The post's words, with a landing place for links to the posts put together with it."""
+    html = p.html.replace('data-lightbox="post"', f'data-lightbox="{p.id}"')
+    marks = ''.join(f'<span id="t{x[5:]}" style="position:absolute"></span>' for x in JOINED.get(f'{p.date.year}-{p.id[1:]}', []))
+    if marks: html = re.sub(r'<p\b[^>]*>', lambda m: m[0] + marks, html, count=1) if '<p' in html else marks + html
+    return html
+
 def said(p):
-    return p.html.replace('data-lightbox="post"', f'data-lightbox="{p.id}"') + decor(p)
+    return marked(p) + decor(p)
 
 def when(p):
     if not p.clock:
@@ -262,7 +270,7 @@ def roast(t):
         if t <= c:
             return mix(x, y, (t - a) / (c - a))
     return stops[-1][1]
-items = season(2025, 'Autumn'); MOON = re.search(r'<p>让我们再次陈述.*?</p>', next(p for p in items if p.id == 't1006-0145').html, re.S)[0]; rows = []; r = random.Random(11)
+items = season(2025, 'Autumn'); MOON = re.search(r'<p class="gap">让我们再次陈述.*?</p>', next(p for p in items if p.id == 't1006-0136').html, re.S)[0].replace(' class="gap"', ''); rows = []; r = random.Random(11)
 for what, p in months(items):
     if what == 'month':
         ties = ''.join(f'<rect x="{i*44+6}" y="8" width="17" height="64" fill="#4A2C1C"/>' for i in range(32))
@@ -278,7 +286,7 @@ page('2025-autumn', '同一个月亮 — Marginalia', bar(2025, 'Autumn') + f'''
 <div class="sky" aria-hidden="true"><img class="moon" src="moon.jpg" alt=""><canvas class="fall"></canvas></div>
 <main>
 <section class="hero"><h1 lang="zh">同一个月亮</h1>
-<blockquote class="epi" lang="zh">{MOON}<a href="#t1006-0145">6 Oct 2025</a></blockquote></section>
+<blockquote class="epi" lang="zh">{MOON}<a href="#t1006-0136">6 Oct 2025</a></blockquote></section>
 <nav class="jump" aria-label="Months"><a href="#m9">Sep</a><a href="#m10">Oct</a><a href="#m11">Nov</a></nav>
 <section class="posts">{"".join(rows)}</section>
 <section class="ground"><a class="slow" href="#t1030-0436" lang="zh">{watch('mini', 'The same watch, more than an hour slow')}<span>戴睿的表还在走<br>虽然已经走慢了一个多小时了<br>但是还在走</span></a>
@@ -807,13 +815,13 @@ for what, p in months(items):
         continue
     n = len(b.plain(p.html))
     rows.append(f'<article class="post k-{p.kind} {"short" if n < 36 and "<img" not in p.html else ""}" id="{p.id}"><p class="meta">{when(p)}</p><div class="said" lang="{p.lang}">{said(p)}</div></article>')
-SAN = re.search(r'<p>四十五分钟了.*?</p>', next(p for p in items if p.id == 't1013-1350').html, re.S)[0]
+SAN = re.search(r'<p>四十五分钟了.*?</p>', next(p for p in items if p.id == 't1013-1310').html, re.S)[0]
 FERRY = '<svg class="ferry" viewBox="0 0 320 90"><path d="M8 58H312L298 84H24Z" fill="#fff"/><path d="M30 38H290V58H30Z" fill="#fff"/><path d="M70 22H250V38H70Z" fill="#fff"/><path d="M140 6H176V22H140Z" fill="#2F6B57"/><path d="M8 62H312L308 70H14Z" fill="#2F6B57"/><path d="M40 44H280" stroke="#4A5A63" stroke-width="7" stroke-dasharray="10 6"/><path d="M82 28H240" stroke="#4A5A63" stroke-width="5" stroke-dasharray="7 6"/></svg>'
 page('2023-autumn', '挂机的海鸥 — Marginalia', bar(2023, 'Autumn') + f"""
 <div class="pier" aria-hidden="true"><div class="far"></div>{FERRY}<div class="water"></div><div class="rail"></div><div class="stand">{gull()}</div></div>
 <main>
 <section class="hero">{roof()}<div class="sit">{gull()}</div><h1 lang="zh">挂机的<br>海鸥</h1></section>
-<blockquote class="epi" lang="zh">{SAN}<a href="#t1013-1350">13 Oct 2023</a></blockquote>
+<blockquote class="epi" lang="zh">{SAN}<a href="#t1013-1310">13 Oct 2023</a></blockquote>
 <section class="posts">{"".join(rows)}</section>
 {turn('2023-autumn')}
 </main>""", 'family=Noto+Sans+SC:wght@400;500;900&family=Bricolage+Grotesque:wght@400;600;800', 'i-gull')
@@ -1606,10 +1614,15 @@ def piece(p, dated):
         text = (f'<h3><a href="{href}">{b.esc(p.title)}</a></h3>' if p.title else '') + (p.html.replace(' id="fn', ' data-fn="') if whole and 'fn-' not in p.html else f'<p>{b.esc(b.clip(p.text, 150))}</p><p class="go"><a href="{href}">Read it</a></p>')
         pics = ''
     else:
-        html_ = sized(p.html.replace('data-lightbox="post"', f'data-lightbox="{p.id}"'))
+        html_ = sized(marked(p))
         pics = '\n'.join(PICS.findall(html_)); text = PICS.sub('', html_).strip()
     big = ' big' if p.kind != 'poem' and text and b.weight(b.plain(text)) <= 34 and '朋友：' not in text else ''
     body = (f'<div class="words{big}" lang="{p.lang}">{text}</div>' if text else '') + (f'<div class="pics{"" if text else " only"}">{pics}</div>' if pics else '')
+    if pics and f'{p.date.year}-{p.id[1:]}' in JOINED:  # each picture stays with the words it was sent with
+        body = ''
+        for part in re.split(r'(?=<p class="gap">)|<!--gap-->', html_):
+            pics, text = '\n'.join(PICS.findall(part)), PICS.sub('', part).strip()
+            body += (f'<div class="words" lang="{p.lang}">{text}</div>' if text else '') + (f'<div class="pics{"" if text else " only"}">{pics}</div>' if pics else '')
     return f'<article class="piece k-{p.kind}" id="{p.id}">{side}{body}</article>'
 
 def sheet(slug, name, posts, start, span, axis, groups, about, more=''):

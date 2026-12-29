@@ -16,14 +16,14 @@ body.after { background: #CFD8D9; }
 .post .meta { color: #4A565B; margin-bottom: .35rem; }
 .said { font-weight: 400; }
 .post:target .dial circle { fill: #F4CF2E; }
-.gap { height: calc(var(--d) * 26px); margin-left: 22.5px; border-left: 1.2px solid #7E8B90; position: relative; }
-.gap span { position: absolute; left: 3.05rem; top: 50%; transform: translateY(-50%); font: 400 .78rem/1 var(--ui); color: #4A565B; }
+:not(p).gap { height: calc(var(--d) * 26px); margin-left: 22.5px; border-left: 1.2px solid #7E8B90; position: relative; }
+:not(p).gap span { position: absolute; left: 3.05rem; top: 50%; transform: translateY(-50%); font: 400 .78rem/1 var(--ui); color: #4A565B; }
 .corner { position: fixed; z-index: 15; right: clamp(.8rem, 3vw, 2.6rem); top: -34px; width: 74px; opacity: 0; transform: translateY(-60px); transition: opacity .5s, transform .5s; }
 .scrolled .corner { opacity: 1; transform: none; }
 .corner svg { width: 100%; }
 @media (max-width: 800px) {
   .hero { grid-template-columns: 1fr; align-content: center; gap: 2rem; padding-top: 4.5rem; }
   .bag { width: min(100%, 60svh); }
-  .post { grid-template-columns: 34px 1fr; column-gap: 1rem; } .dial { width: 34px; } .gap { margin-left: 16.5px; } .gap span { left: 2rem; }
+  .post { grid-template-columns: 34px 1fr; column-gap: 1rem; } .dial { width: 34px; } :not(p).gap { margin-left: 16.5px; } :not(p).gap span { left: 2rem; }
   .corner { width: 50px; top: -28px; }
 }

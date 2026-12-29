@@ -235,6 +235,8 @@ class Markdown:
                     j += 1
                 if len(figs) > 1 and all('class="is-long"' in f and '<figcaption' not in f for f in figs):  # several strips in a row share one frame
                     figs = [''.join([figs[0].split('<img', 1)[0]] + ['<img' + f.split('<img', 1)[1].split('>', 1)[0] + '>\n' for f in figs] + ['</div></figure>'])]
+                if out and i > 1 and not lines[i - 1].strip() and not lines[i - 2].strip():
+                    out.append('<!--gap-->')
                 out.append(figs[0] if len(figs) == 1 else '<div class="fig-row">\n' + '\n'.join(figs) + '\n</div>')
                 i = j
                 continue

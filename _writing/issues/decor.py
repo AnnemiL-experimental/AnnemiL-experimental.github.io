@@ -3,6 +3,7 @@ Key: date and clock of the post. Value: (width in rem, view box, drawing). Lines
 import math, random
 
 from draw import *
+from joined import JOINED
 from scenes import SCENES, along, A, bob
 
 def cactus():
@@ -224,6 +225,9 @@ used = set()
 
 def decor(post):
     k = f'{post.date.year}-{post.id[1:]}' if post.clock else ''
+    return ''.join(one(x) for x in [k, *JOINED.get(k, [])])
+
+def one(k):
     if k in SCENES:
         used.add(k)
         return f'<svg class="decor tableau" viewBox="0 0 360 190" aria-hidden="true">{SCENES[k]()}</svg>'
