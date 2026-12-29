@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery — Annemi Li</title>
+<meta name="description" content="Annemi Li — drawings and photographs.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gallery — Annemi Li">
+<meta property="og:description" content="Drawings and photographs.">
+<meta property="og:url" content="https://annemi.studio/gallery.html">
+<meta property="og:image" content="https://annemi.studio/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  // Before first paint: enable JS-only reveals, restore theme and motion preference.
+  (function () {
+    var d = document.documentElement, t = null;
+    d.classList.add('js');
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    d.dataset.theme = t || 'paper';
+    d.dataset.motion = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduce' : 'full';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Jacquard+24&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=Noto+Serif+SC:wght@200;300;400;600&family=Caveat:wght@600&family=Long+Cang&display=swap">
+<link rel="stylesheet" href="assets/frames.css?v=20261230c">
+<link rel="stylesheet" href="assets/gallery.css?v=20261230g">
+</head>
+<body>
+
+<a class="skip-link" href="#rooms">Skip to content</a>
+
+<!-- Ripple background canvas (decorative) -->
+<canvas id="rippleCanvas" aria-hidden="true"></canvas>
+
+<nav aria-label="Primary">
+  <a href="./" class="logo"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="6" y="6" width="32" height="32" fill="#FF2E88"/><rect x="2.5" y="2.5" width="32" height="32" fill="#FFE600" stroke="#0E0E10" stroke-width="2.5"/><path d="M8.5 30 L18.5 8.5 L28.5 30" fill="none" stroke="#0E0E10" stroke-width="3.6"/><path d="M11.5 23.5 L15 23.5 L16.5 19 L18.3 27.5 L20 21 L21.4 23.5 L25.5 23.5" fill="none" stroke="#FF2E88" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span class="logo-word">And ne forhtedon ná<span class="logo-px" aria-hidden="true"><i style="left:0.3721em;top:0.6512em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:0.7209em;top:0.4186em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:0.7209em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i style="left:1.1395em;top:0.4651em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:1.1628em;top:0.2326em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:1.1860em;top:0.6977em;width:0.0930em;height:0.0930em"></i><i style="left:1.7674em;top:0.4186em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:1.7674em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:2.1860em;top:0.4884em;width:0.0930em;height:0.0930em"></i><i style="left:2.7907em;top:0.3256em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:2.7907em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:3.0465em;top:0.4884em;width:0.0930em;height:0.0930em"></i><i style="left:3.0930em;top:0.6977em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:3.4651em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:3.7674em;top:0.2791em;width:0.0930em;height:0.0930em"></i><i style="left:3.7674em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:4.1860em;top:0.3256em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:4.4651em;top:0.4884em;width:0.0930em;height:0.0930em"></i><i style="left:4.8140em;top:0.4651em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:4.8372em;top:0.2326em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:4.8605em;top:0.6977em;width:0.0930em;height:0.0930em"></i><i style="left:5.1860em;top:0.4884em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:5.2326em;top:0.6977em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:5.6047em;top:0.4186em;width:0.0930em;height:0.0930em"></i><i style="left:5.6047em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:6.2791em;top:0.4186em;width:0.0930em;height:0.0930em"></i><i class="y" style="left:6.2791em;top:0.6744em;width:0.0930em;height:0.0930em"></i><i style="left:6.6977em;top:0.4884em;width:0.0930em;height:0.0930em"></i><i class="c" style="left:6.7442em;top:0.6977em;width:0.0930em;height:0.0930em"></i></span></span></a>
+  <div class="nav-right">
+    <ul>
+      <li><a href="./#about">About</a></li>
+      <li><a href="./#philosophy">Philosophy</a></li>
+      <li><a href="./#research">Research</a></li>
+      <li><a href="./#education">Education</a></li>
+      <li><a href="./#gallery" aria-current="true">Gallery</a></li>
+      <li><a href="./#marginalia">Marginalia</a></li>
+      <li><a href="./#interests">Misc</a></li>
+    </ul>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark Night City theme">Night City</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ─── Gallery: one room per series. Each drawing hangs on a wall of its own colour. ─── -->
+<section class="gallery-head" id="rooms">
+  <div class="section-head" data-word="GALLERY">
+    <h1 class="section-title"><span data-chroma="static">Gallery</span></h1>
+  </div>
+  <ol class="room-list" aria-label="Series">
+    <li class="r-individuals"><a href="#individuals">Individuals Series</a></li>
+    <li class="r-red"><a href="#red">Red Series</a></li>
+    <li class="r-gray"><a href="#gray">Gray Series</a></li>
+    <li class="r-teal"><a href="#teal">Teal Series</a></li>
+    <li class="r-eclipse"><a href="#eclipse">Lunar Eclipse</a></li>
+    <li class="r-antique-mall"><a href="#antique-mall">Antique Mall</a></li>
+    <li class="r-runway"><a href="#runway">Runway</a></li>
+    <li class="r-veil"><a href="#veil">Veil</a></li>
+  </ol>
+</section>
+
+<section class="room drawn r-individuals" id="individuals" aria-labelledby="individuals-t">
+  <div class="room-in">
+    <header class="wall-text"><h2 id="individuals-t">Individuals Series</h2><p>"stuffs"</p></header>
+    <div class="hang">
+      <figure><a href="gallery/portrait-hat.png" data-lightbox="individuals" aria-haspopup="dialog"><img src="gallery/portrait-hat.png" width="1080" height="1080" alt="Portrait" loading="lazy" decoding="async"></a><figcaption>The Sower</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="room drawn r-red" id="red" aria-labelledby="red-t">
+  <div class="room-in">
+    <header class="wall-text"><h2 id="red-t">Red Series</h2><p>dissolving into warmth</p></header>
+    <div class="hang">
+      <figure><a href="gallery/astronaut.jpeg" data-lightbox="red" aria-haspopup="dialog"><img src="gallery/astronaut.jpeg" width="1065" height="1065" alt="Astronaut" loading="lazy" decoding="async"></a><figcaption>Astronaut</figcaption></figure>
+      <figure><a href="gallery/contour-figure.jpeg" data-lightbox="red" aria-haspopup="dialog"><img src="gallery/contour-figure.jpeg" width="1076" height="1076" alt="Contour figure" loading="lazy" decoding="async"></a><figcaption>La La Land</figcaption></figure>
+      <figure><a href="gallery/pizza.jpeg" data-lightbox="red" aria-haspopup="dialog"><img src="gallery/pizza.jpeg" width="1080" height="1080" alt="Pizza" loading="lazy" decoding="async"></a><figcaption>Fingering</figcaption></figure>
+      <figure><a href="gallery/leg.jpeg" data-lightbox="red" aria-haspopup="dialog"><img src="gallery/leg.jpeg" width="1078" height="1078" alt="Anatomy" loading="lazy" decoding="async"></a><figcaption>Leg</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="room drawn r-gray" id="gray" aria-labelledby="gray-t">
+  <div class="room-in">
+    <header class="wall-text"><h2 id="gray-t">Gray Series</h2><p>peaking is prohibited</p></header>
+    <div class="hang">
+      <figure><a href="gallery/singer.jpeg" data-lightbox="gray" aria-haspopup="dialog"><img src="gallery/singer.jpeg" width="1080" height="1080" alt="Singer" loading="lazy" decoding="async"></a><figcaption>Li Zhi</figcaption></figure>
+      <figure><a href="gallery/face-roses.jpeg" data-lightbox="gray" aria-haspopup="dialog"><img src="gallery/face-roses.jpeg" width="1080" height="1080" alt="Portrait with roses" loading="lazy" decoding="async"></a><figcaption>Hou Liang Ping</figcaption></figure>
+      <figure><a href="gallery/identity.jpeg" data-lightbox="gray" aria-haspopup="dialog"><img src="gallery/identity.jpeg" width="1080" height="1080" alt="Identity" loading="lazy" decoding="async"></a><figcaption>Li Wen Liang</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="room drawn r-teal" id="teal" aria-labelledby="teal-t">
+  <div class="room-in">
+    <header class="wall-text"><h2 id="teal-t">Teal Series</h2><p>things that resonate</p></header>
+    <div class="hang">
+      <figure><a href="gallery/hands-touch.jpeg" data-lightbox="teal" aria-haspopup="dialog"><img src="gallery/hands-touch.jpeg" width="1080" height="1080" alt="Hands touching" loading="lazy" decoding="async"></a><figcaption>Touch</figcaption></figure>
+      <figure><a href="gallery/hands-clasp.jpeg" data-lightbox="teal" aria-haspopup="dialog"><img src="gallery/hands-clasp.jpeg" width="1064" height="1064" alt="Hands clasping" loading="lazy" decoding="async"></a><figcaption>Clasp</figcaption></figure>
+      <figure><a href="gallery/roses.jpeg" data-lightbox="teal" aria-haspopup="dialog"><img src="gallery/roses.jpeg" width="1073" height="1073" alt="Roses" loading="lazy" decoding="async"></a><figcaption>Roses</figcaption></figure>
+      <figure><a href="gallery/guitar.jpeg" data-lightbox="teal" aria-haspopup="dialog"><img src="gallery/guitar.jpeg" width="1080" height="1080" alt="Guitar" loading="lazy" decoding="async"></a><figcaption>Guitar</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="room shot r-eclipse" id="eclipse" aria-labelledby="eclipse-t">
+  <div class="room-in">
+    <header class="wall-text"><h2 id="eclipse-t">Lunar Eclipse</h2><p>a sequence of fullingness</p></header>
+    <div class="hang">
+      <figure style="--cx:712;--cy:396"><a href="gallery/moon-1.jpeg" data-lightbox="eclipse" aria-haspopup="dialog"><img src="gallery/moon-1.jpeg" width="1429" height="803" alt="Full moon" loading="lazy" decoding="async"></a><figcaption>I · Full Moon</figcaption></figure>
+      <figure style="--cx:700;--cy:398"><a href="gallery/moon-3.jpeg" data-lightbox="eclipse" aria-haspopup="dialog"><img src="gallery/moon-3.jpeg" width="1429" height="803" alt="Penumbral" loading="lazy" decoding="async"></a><figcaption>II · Penumbral</figcaption></figure>
+      <figure style="--cx:722;--cy:393"><a href="gallery/moon-4.jpeg" data-lightbox="eclipse" aria-haspopup="dialog"><img src="gallery/moon-4.jpeg" width="1429" height="803" alt="Partial" loading="lazy" decoding="async"></a><figcaption>III · Partial</figcaption></figure>
+      <figure style="--cx:721;--cy:414"><a href="gallery/moon-2.jpeg" data-lightbox="eclipse" aria-haspopup="dialog"><img src="gallery/moon-2.jpeg" width="1429" height="803" alt="Umbral" loading="lazy" decoding="async"></a><figcaption>IV · Umbral</figcaption></figure>
+      <figure style="--cx:707;--cy:381"><a href="gallery/moon-5.jpeg" data-lightbox="eclipse" aria-haspopup="dialog"><img src="gallery/moon-5.jpeg" width="1429" height="803" alt="Blood moon" loading="lazy" decoding="async"></a><figcaption>V · Blood Moon</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="room shot r-antique-mall" id="antique-mall" aria-labelledby="antique-mall-t">
+  <div class="room-in">
+    <header class="wall-text"><h2 id="antique-mall-t">Antique Mall</h2><p>April 2023</p></header>
+    <div class="hang">
+      <figure><a href="gallery/antique-mall/1.jpg" data-lightbox="antique-mall" aria-haspopup="dialog"><img src="gallery/antique-mall/1.jpg" width="946" height="630" alt="Stained-glass lamp between old oil and shortening tins" loading="lazy" decoding="async"></a><figcaption>I</figcaption></figure>
+      <figure><a href="gallery/antique-mall/2.jpg" data-lightbox="antique-mall" aria-haspopup="dialog"><img src="gallery/antique-mall/2.jpg" width="946" height="630" alt="Enamel kettles and pots with price tags" loading="lazy" decoding="async"></a><figcaption>II</figcaption></figure>
+      <figure><a href="gallery/antique-mall/3.jpg" data-lightbox="antique-mall" aria-haspopup="dialog"><img src="gallery/antique-mall/3.jpg" width="946" height="630" alt="Shelves of green kitchenware around a lit lamp" loading="lazy" decoding="async"></a><figcaption>III</figcaption></figure>
+      <figure><a href="gallery/antique-mall/4.jpg" data-lightbox="antique-mall" aria-haspopup="dialog"><img src="gallery/antique-mall/4.jpg" width="946" height="630" alt="An old LIFE magazine in a plastic sleeve" loading="lazy" decoding="async"></a><figcaption>IV</figcaption></figure>
+      <figure><a href="gallery/antique-mall/5.jpg" data-lightbox="antique-mall" aria-haspopup="dialog"><img src="gallery/antique-mall/5.jpg" width="946" height="630" alt="Mannequin head in a red and black hat" loading="lazy" decoding="async"></a><figcaption>V</figcaption></figure>
+      <figure><a href="gallery/antique-mall/6.jpg" data-lightbox="antique-mall" aria-haspopup="dialog"><img src="gallery/antique-mall/6.jpg" width="946" height="630" alt="Beaded lace dress on a zebra-print hanger" loading="lazy" decoding="async"></a><figcaption>VI</figcaption></figure>
+      <figure><a href="gallery/antique-mall/7.jpg" data-lightbox="antique-mall" aria-haspopup="dialog"><img src="gallery/antique-mall/7.jpg" width="946" height="630" alt="Painting of a nun beside cans of spray snow" loading="lazy" decoding="async"></a><figcaption>VII</figcaption></figure>
+      <figure><a href="gallery/antique-mall/8.jpg" data-lightbox="antique-mall" aria-haspopup="dialog"><img src="gallery/antique-mall/8.jpg" width="946" height="630" alt="Wire racks of vintage oil cans and signs" loading="lazy" decoding="async"></a><figcaption>VIII</figcaption></figure>
+      <figure><a href="gallery/antique-mall/9.jpg" data-lightbox="antique-mall" aria-haspopup="dialog"><img src="gallery/antique-mall/9.jpg" width="946" height="630" alt="Oval gilt-framed portrait beside a yellow cabinet" loading="lazy" decoding="async"></a><figcaption>IX</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="room shot r-runway" id="runway" aria-labelledby="runway-t">
+  <div class="room-in">
+    <header class="wall-text"><h2 id="runway-t">Runway</h2><p>April 2023</p></header>
+    <div class="hang">
+      <figure><a href="gallery/runway/1.jpg" data-lightbox="runway" aria-haspopup="dialog"><img src="gallery/runway/1.jpg" width="592" height="1054" alt="Model in a long pale dress with fabric flowers" loading="lazy" decoding="async"></a><figcaption>I</figcaption></figure>
+      <figure><a href="gallery/runway/2.jpg" data-lightbox="runway" aria-haspopup="dialog"><img src="gallery/runway/2.jpg" width="592" height="1054" alt="Model in a white cape and patterned trousers" loading="lazy" decoding="async"></a><figcaption>II</figcaption></figure>
+      <figure><a href="gallery/runway/3.jpg" data-lightbox="runway" aria-haspopup="dialog"><img src="gallery/runway/3.jpg" width="592" height="1054" alt="Model in a white corset top and blue skirt" loading="lazy" decoding="async"></a><figcaption>III</figcaption></figure>
+      <figure><a href="gallery/runway/4.jpg" data-lightbox="runway" aria-haspopup="dialog"><img src="gallery/runway/4.jpg" width="592" height="1054" alt="Model in a floral jacket and dark trousers" loading="lazy" decoding="async"></a><figcaption>IV</figcaption></figure>
+      <figure><a href="gallery/runway/5.jpg" data-lightbox="runway" aria-haspopup="dialog"><img src="gallery/runway/5.jpg" width="592" height="1054" alt="Two people in white holding hands at the end of the runway" loading="lazy" decoding="async"></a><figcaption>V</figcaption></figure>
+      <figure><a href="gallery/runway/6.jpg" data-lightbox="runway" aria-haspopup="dialog"><img src="gallery/runway/6.jpg" width="592" height="1054" alt="Model in a black outfit with silver sleeves" loading="lazy" decoding="async"></a><figcaption>VI</figcaption></figure>
+      <figure><a href="gallery/runway/7.jpg" data-lightbox="runway" aria-haspopup="dialog"><img src="gallery/runway/7.jpg" width="592" height="1054" alt="Model in a black top and full black skirt" loading="lazy" decoding="async"></a><figcaption>VII</figcaption></figure>
+      <figure><a href="gallery/runway/8.jpg" data-lightbox="runway" aria-haspopup="dialog"><img src="gallery/runway/8.jpg" width="592" height="1054" alt="Model in a dark vest and shorts" loading="lazy" decoding="async"></a><figcaption>VIII</figcaption></figure>
+      <figure><a href="gallery/runway/9.jpg" data-lightbox="runway" aria-haspopup="dialog"><img src="gallery/runway/9.jpg" width="592" height="1054" alt="Model in a long black halter dress" loading="lazy" decoding="async"></a><figcaption>IX</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="room shot r-veil" id="veil" aria-labelledby="veil-t">
+  <div class="room-in">
+    <header class="wall-text"><h2 id="veil-t">Veil</h2><p>June 2025</p></header>
+    <div class="hang">
+      <figure><a href="gallery/veil/1.jpg" data-lightbox="veil" aria-haspopup="dialog"><img src="gallery/veil/1.jpg" width="1071" height="1605" alt="A face half hidden under a white veil, red lips" loading="lazy" decoding="async"></a><figcaption>I</figcaption></figure>
+      <figure><a href="gallery/veil/2.jpg" data-lightbox="veil" aria-haspopup="dialog"><img src="gallery/veil/2.jpg" width="1080" height="1620" alt="Tall tree trunks in deep green woods" loading="lazy" decoding="async"></a><figcaption>II</figcaption></figure>
+      <figure><a href="gallery/veil/3.jpg" data-lightbox="veil" aria-haspopup="dialog"><img src="gallery/veil/3.jpg" width="1620" height="1080" alt="Low sun behind the trees of a wooded slope" loading="lazy" decoding="async"></a><figcaption>III</figcaption></figure>
+      <figure><a href="gallery/veil/4.jpg" data-lightbox="veil" aria-haspopup="dialog"><img src="gallery/veil/4.jpg" width="1620" height="1080" alt="Seen from behind: a white veil and hat, a string of pearls, green woods" loading="lazy" decoding="async"></a><figcaption>IV</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<p class="gallery-back"><a class="print-btn" href="./#gallery">← annemi.studio</a></p>
+
+</main>
+
+<!-- ─── Footer ─── -->
+<footer>
+  <p class="copy">© 2026 Annemi Li</p>
+</footer>
+
+<script src="assets/ripple.js?v=20261105"></script>
+<script src="assets/gallery.js?v=20261230g"></script>
+<script src="assets/frames.js?v=20261224b"></script>
+
+</body>
+</html>

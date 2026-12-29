@@ -1,0 +1,135 @@
+/* gallery.html — one room per series. The drawings are lines on flat colour, so each
+   wall is painted in that exact colour and the pictures lose their edges. */
+.gallery-head { max-width: var(--wide); padding-bottom: 3.5rem; }
+.gallery-head .section-head { margin-bottom: 2.2rem; }
+
+.r-individuals  { --wall: #CF4637; --on: #FFF6F0; }
+.r-red          { --wall: #C02F3E; --on: #FFECEA; }
+.r-gray         { --wall: #868281; --on: #141212; }
+.r-teal         { --wall: #10728B; --on: #F1FBFA; }
+.r-eclipse      { --wall: #000000; --on: #E9E4DC; }
+.r-antique-mall { --wall: #2B3626; --on: #F3E9CC; }
+.r-runway       { --wall: #0C1120; --on: #E6EAF2; }
+.r-veil         { --wall: #24391F; --on: #F6F5EE; }
+
+.room-list { list-style: none; display: grid; grid-template-columns: repeat(8, 1fr); border: var(--edge) solid var(--ink); }
+.room-list a {
+  display: flex; align-items: flex-end; height: 6.4rem; padding: 0.7rem;
+  background: var(--wall); color: var(--on); text-decoration: none;
+  font: 600 0.85rem/1.3 var(--serif);
+}
+.room-list a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.room-list a:focus-visible { outline: 3px solid var(--on); outline-offset: -7px; }
+
+.room { max-width: none; margin: 0; padding: 0; background: var(--wall); color: var(--on); }
+.room-in { max-width: 1320px; margin: 0 auto; padding: clamp(5rem, 11vw, 9rem) clamp(1.1rem, 4vw, 3.5rem); }
+.wall-text { margin-bottom: clamp(2rem, 5vw, 4rem); }
+.wall-text h2 { font: 600 clamp(2rem, 5vw, 3.6rem)/1.1 var(--serif); letter-spacing: 0.02em; }
+.wall-text p { margin-top: 0.8rem; font: italic 400 clamp(1rem, 1.6vw, 1.25rem)/1.5 var(--serif); }
+.room figure { position: relative; margin: 0; }
+.room figure a { display: block; cursor: zoom-in; }
+.room figure img { display: block; width: 100%; height: auto; }
+.room figure a:focus-visible { outline: 3px solid var(--on); outline-offset: 4px; }
+.room figcaption { font: 400 0.95rem/1.5 var(--serif); }
+
+/* ─── Drawings ─── */
+.drawn .hang { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(1rem, 4vw, 3.5rem) 0; }
+.drawn figcaption { margin-top: 0.4rem; text-align: center; }
+.r-individuals .room-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); align-items: end; gap: 2rem; }
+.r-individuals .hang { display: block; }
+.r-individuals .hang figure { max-width: 80vh; margin-left: auto; }
+.r-individuals .room-in { padding-block: clamp(3.5rem, 5vw, 5rem); }
+.r-individuals .wall-text { margin-bottom: 2rem; }
+.r-red figure:nth-child(1) { grid-column: 1 / span 6; }
+.r-red figure:nth-child(2) { grid-column: 7 / span 6; margin-top: 22%; }
+.r-red figure:nth-child(3) { grid-column: 2 / span 5; }
+.r-red figure:nth-child(4) { grid-column: 8 / span 5; margin-top: 12%; }
+.r-gray figure:nth-child(1) { grid-column: 1 / span 4; }
+.r-gray figure:nth-child(2) { grid-column: 5 / span 4; margin-top: 30%; }
+.r-gray figure:nth-child(3) { grid-column: 9 / span 4; margin-top: 8%; }
+.r-teal figure:nth-child(1) { grid-column: 1 / span 5; }
+.r-teal figure:nth-child(2) { grid-column: 7 / span 6; margin-top: 16%; }
+.r-teal figure:nth-child(3) { grid-column: 1 / span 7; }
+.r-teal figure:nth-child(4) { grid-column: 8 / span 5; margin-top: 20%; }
+
+/* ─── Lunar Eclipse: five moons crossing a black wall; the whole frame opens in the viewer ─── */
+.r-eclipse .hang { display: grid; grid-template-columns: repeat(5, 1fr); padding-top: 9vw; }
+.r-eclipse figure { transform: translateY(var(--dy, 0)); }
+.r-eclipse figure:nth-child(2), .r-eclipse figure:nth-child(4) { --dy: -5.5vw; }
+.r-eclipse figure:nth-child(3) { --dy: -7.5vw; }
+.r-eclipse figure a { position: relative; aspect-ratio: 1; overflow: hidden; -webkit-mask: radial-gradient(closest-side, #000 74%, transparent); mask: radial-gradient(closest-side, #000 74%, transparent); }
+.r-eclipse figure img {
+  position: absolute; width: calc(1429 / 250 * 100%); max-width: none;
+  left: calc(50% - var(--cx) / 250 * 100%); top: calc(50% - var(--cy) / 250 * 100%);
+}
+.r-eclipse figcaption { text-align: center; }
+
+/* ─── Antique Mall: hung edge to edge, a paper tag on each ─── */
+.r-antique-mall .hang { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(8px, 1.2vw, 16px); }
+.r-antique-mall figure { grid-column: span 2; }
+.r-antique-mall figure:nth-child(1) { grid-column: 1 / span 4; grid-row: 1 / span 2; }
+.r-antique-mall figure:nth-child(7) { grid-column: 1 / span 2; grid-row: 4; }
+.r-antique-mall figure:nth-child(8) { grid-column: 1 / span 2; grid-row: 5; }
+.r-antique-mall figure:nth-child(9) { grid-column: 3 / span 4; grid-row: 4 / span 2; }
+.r-antique-mall figure a, .r-antique-mall figure img { height: 100%; }
+.r-antique-mall figure img { aspect-ratio: 3 / 2; object-fit: cover; }
+.r-antique-mall figcaption {
+  position: absolute; right: 14px; top: -5px; min-width: 2.5rem; padding: 1.35rem 0.5rem 0.45rem;
+  background: radial-gradient(circle at 50% 0.75rem, #2B3626 3px, #B98A4B 3.5px 5px, transparent 5.5px), #E9D3A0;
+  color: #3A2A14; text-align: center; font-size: 0.85rem; line-height: 1.2;
+  clip-path: polygon(24% 0, 76% 0, 100% 0.8rem, 100% 100%, 0 100%, 0 0.8rem);
+  transform-origin: 50% 0.75rem; transform: rotate(4deg); pointer-events: none;
+}
+.r-antique-mall figure:nth-child(even) figcaption { transform: rotate(-5deg); }
+:root[data-motion="full"] .r-antique-mall figure:hover figcaption { animation: tag-swing 1.3s ease-in-out; }
+@keyframes tag-swing { 20% { transform: rotate(17deg); } 45% { transform: rotate(-12deg); } 70% { transform: rotate(8deg); } }
+
+/* ─── Runway: the pictures walk past as you scroll (gallery.js); a plain sideways row otherwise ─── */
+.r-runway .room-in { max-width: none; padding-inline: 0; }
+.r-runway .wall-text { padding-inline: max(clamp(1.1rem, 4vw, 3.5rem), calc((100vw - 1320px) / 2 + 3.5rem)); }
+.r-runway .hang {
+  display: flex; gap: clamp(1rem, 3vw, 3rem); width: 100%; overflow-x: auto; scrollbar-width: none;
+  padding-inline: max(clamp(1.1rem, 4vw, 3.5rem), calc((100vw - 1320px) / 2 + 3.5rem)); padding-block: 6px;
+}
+.r-runway .hang::-webkit-scrollbar { display: none; }
+.r-runway figure { flex: none; }
+.r-runway figure { --h: min(66vh, 118vw); }
+.r-runway figure img { height: var(--h); width: calc(var(--h) * 592 / 1054); }
+.r-runway figcaption { margin-top: 0.6rem; }
+.r-runway.is-walk .room-in { position: sticky; top: 0; height: 100vh; padding-block: 6.4rem 1.5rem; display: flex; flex-direction: column; overflow: hidden; }
+.r-runway.is-walk .wall-text { margin-bottom: 1.4rem; }
+.r-runway.is-walk .hang { width: max-content; overflow: visible; will-change: transform; }
+.r-runway.is-walk figure { --h: calc(100vh - 17.5rem); }
+
+/* ─── Veil: a white gauze that clears as the room arrives ─── */
+.r-veil .hang { display: grid; grid-template-columns: 1fr 1fr 2.25fr; gap: clamp(8px, 1.4vw, 18px); }
+.r-veil figure:nth-child(4) { grid-column: 1 / -1; }
+.r-veil figcaption { margin-top: 0.4rem; }
+.room.r-veil::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: repeating-linear-gradient(91deg, rgba(255,255,255,0.16) 0 1px, transparent 1px 4px), linear-gradient(160deg, rgba(255,255,255,0.92), rgba(238,240,236,0.72) 60%, rgba(255,255,255,0.5));
+}
+@supports (animation-timeline: view()) {
+  :root[data-motion="full"] .room.r-veil::after { animation: veil-off linear both; animation-timeline: view(); animation-range: entry 10% entry 100%; }
+  @keyframes veil-off { from { opacity: 1; } to { opacity: 0; } }
+}
+
+.gallery-back { padding: 3.5rem 1.1rem; text-align: center; }
+
+@media (max-width: 1240px) { .gallery-head { padding-top: 7.6rem; } }
+@media (max-width: 900px) { .room-list { grid-template-columns: repeat(4, 1fr); } .room-list a { height: 4.8rem; } }
+@media (max-width: 720px) {
+  .r-individuals .room-in { display: block; }
+  .r-gray figure:nth-child(n) { grid-column: 1 / span 9; margin-top: 0; }
+  .r-gray figure:nth-child(2) { grid-column: 4 / span 9; }
+  .r-red figure:nth-child(n), .r-teal figure:nth-child(n) { grid-column: 1 / span 10; margin-top: 0; }
+  .r-red figure:nth-child(even), .r-teal figure:nth-child(even) { grid-column: 3 / span 10; }
+  .r-eclipse .hang { grid-template-columns: 1fr; padding-top: 0; justify-items: center; }
+  .r-eclipse figure { width: 52vw; transform: translateX(var(--dx, -16vw)); }
+  .r-eclipse figure:nth-child(2), .r-eclipse figure:nth-child(4) { --dx: 6vw; }
+  .r-eclipse figure:nth-child(3) { --dx: 16vw; }
+  .r-antique-mall figcaption { right: 6px; min-width: 1.6rem; padding: 0.95rem 0.25rem 0.25rem; font-size: 0.62rem; background: radial-gradient(circle at 50% 0.5rem, #2B3626 2px, #B98A4B 2.5px 3.5px, transparent 4px), #E9D3A0; }
+  .r-veil .hang { grid-template-columns: 1fr 1fr; }
+  .r-veil figure:nth-child(3) { grid-column: 1 / -1; }
+}
+@media (max-width: 360px) { .gallery-head { padding-top: 10rem; } }

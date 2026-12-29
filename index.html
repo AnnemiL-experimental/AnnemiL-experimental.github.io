@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Jacquard+24&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=Noto+Serif+SC:wght@200;300;400;600&family=Marcellus+SC&display=swap">
-<link rel="stylesheet" href="assets/frames.css?v=20261230b">
+<link rel="stylesheet" href="assets/frames.css?v=20261230c">
 </head>
 <body>
 
@@ -351,7 +351,6 @@
   <div class="section-head fade-in" data-word="GALLERY">
     <p class="section-label">Chapter 05</p>
     <h2 class="section-title"><span data-chroma="static">Gallery</span></h2>
-    <p class="gallery-desc">movies · drawing · photography · calligraphy</p>
   </div>
 
   <div class="gallery-grid fade-in">
@@ -359,7 +358,6 @@
     <div class="gallery-series" id="films">
       <div class="series-header">
         <h3 class="series-title">Films</h3>
-        <p class="series-desc"> wall of movies</p>
       </div>
       <ol class="poster-wall" id="posters" data-href="films.html" aria-label="Posters of films watched, newest first"></ol>
       <a class="print-btn reel-more" href="films.html">→ Contact sheet &amp; ticket stubs</a>
@@ -370,7 +368,6 @@
     <div class="gallery-series" id="travels">
       <div class="series-header">
         <h3 class="series-title">Travels</h3>
-        <p class="series-desc">Where I went — a fridge magnet from every place. Press them</p>
       </div>
       <div class="fridge" id="fridge" data-href="travels.html">
         <ol class="fr-door fr-a" aria-label="Fridge magnets from trips, newest first"></ol>
@@ -378,6 +375,24 @@
         <div class="fr-foot" aria-hidden="true"></div>
       </div>
       <a class="print-btn reel-more" href="travels.html">→ Map, routes &amp; photographs</a>
+    </div>
+
+    <!-- Drawings & photographs — put away side by side like prints in a rack; the rooms are on gallery.html -->
+    <div class="gallery-series" id="prints">
+      <div class="series-header">
+        <h3 class="series-title">Drawings &amp; Photographs</h3>
+      </div>
+      <ol class="rack">
+        <li class="rk-individuals"><a href="gallery.html#individuals"><img src="gallery/portrait-hat.png" alt="" loading="lazy" decoding="async"><span>Individuals Series</span></a></li>
+        <li class="rk-red"><a href="gallery.html#red"><img src="gallery/astronaut.jpeg" alt="" loading="lazy" decoding="async"><span>Red Series</span></a></li>
+        <li class="rk-gray"><a href="gallery.html#gray"><img src="gallery/singer.jpeg" alt="" loading="lazy" decoding="async"><span>Gray Series</span></a></li>
+        <li class="rk-teal"><a href="gallery.html#teal"><img src="gallery/roses.jpeg" alt="" loading="lazy" decoding="async"><span>Teal Series</span></a></li>
+        <li class="rk-eclipse"><a href="gallery.html#eclipse"><img src="gallery/moon-5.jpeg" alt="" loading="lazy" decoding="async"><span>Lunar Eclipse</span></a></li>
+        <li class="rk-antique-mall"><a href="gallery.html#antique-mall"><img src="gallery/antique-mall/5.jpg" alt="" loading="lazy" decoding="async"><span>Antique Mall</span></a></li>
+        <li class="rk-runway"><a href="gallery.html#runway"><img src="gallery/runway/4.jpg" alt="" loading="lazy" decoding="async"><span>Runway</span></a></li>
+        <li class="rk-veil"><a href="gallery.html#veil"><img src="gallery/veil/4.jpg" alt="" loading="lazy" decoding="async"><span>Veil</span></a></li>
+      </ol>
+      <a class="print-btn reel-more" href="gallery.html">→ Open the gallery</a>
     </div>
 
     <!-- Research Posters -->
@@ -392,136 +407,6 @@
       </div>
       <p class="series-hint">scroll →</p>
     </div>
-
-    <!-- Individuals Series -->
-    <div class="gallery-series">
-      <div class="series-header">
-        <h3 class="series-title">Individuals Series</h3>
-        <p class="series-desc">"stuffs"</p>
-      </div>
-      <div class="series-scroll">
-        <div class="series-item"><img src="gallery/portrait-hat.png" alt="Portrait" loading="lazy"><div class="s-overlay"><h4>The Sower</h4><p>Drawing</p></div></div>
-      </div>
-      <p class="series-hint">scroll →</p>
-    </div>
-    
-    <!-- Red Series -->
-    <div class="gallery-series">
-      <div class="series-header">
-        <h3 class="series-title">Red Series</h3>
-        <p class="series-desc">dissolving into warmth</p>
-      </div>
-      <div class="series-scroll">
-        <div class="series-item"><img src="gallery/astronaut.jpeg" alt="Astronaut" loading="lazy"><div class="s-overlay"><h4>Astronaut</h4><p>Drawing</p></div></div>
-        <div class="series-item"><img src="gallery/contour-figure.jpeg" alt="Contour figure" loading="lazy"><div class="s-overlay"><h4>La La Land</h4><p>Drawing</p></div></div>
-        <div class="series-item"><img src="gallery/pizza.jpeg" alt="Pizza" loading="lazy"><div class="s-overlay"><h4>Fingering</h4><p>Drawing</p></div></div>
-        <div class="series-item"><img src="gallery/leg.jpeg" alt="Anatomy" loading="lazy"><div class="s-overlay"><h4>Leg</h4><p>Drawing</p></div></div>
-      </div>
-      <p class="series-hint">scroll →</p>
-    </div>
-
-    <!-- Gray Series -->
-    <div class="gallery-series">
-      <div class="series-header">
-        <h3 class="series-title">Gray Series</h3>
-        <p class="series-desc">peaking is prohibited</p>
-      </div>
-      <div class="series-scroll">
-        <div class="series-item"><img src="gallery/singer.jpeg" alt="Singer" loading="lazy"><div class="s-overlay"><h4>Li Zhi</h4><p>Drawing</p></div></div>
-        <div class="series-item"><img src="gallery/face-roses.jpeg" alt="Portrait with roses" loading="lazy"><div class="s-overlay"><h4>Hou Liang Ping</h4><p>Drawing</p></div></div>
-        <div class="series-item"><img src="gallery/identity.jpeg" alt="Identity" loading="lazy"><div class="s-overlay"><h4>Li Wen Liang</h4><p>Drawing</p></div></div>
-      </div>
-      <p class="series-hint">scroll →</p>
-    </div>
-
-    <!-- Teal Series -->
-    <div class="gallery-series">
-      <div class="series-header">
-        <h3 class="series-title">Teal Series</h3>
-        <p class="series-desc">things that resonate</p>
-      </div>
-      <div class="series-scroll">
-        <div class="series-item"><img src="gallery/hands-touch.jpeg" alt="Hands touching" loading="lazy"><div class="s-overlay"><h4>Touch</h4><p>Drawing</p></div></div>
-        <div class="series-item"><img src="gallery/hands-clasp.jpeg" alt="Hands clasping" loading="lazy"><div class="s-overlay"><h4>Clasp</h4><p>Drawing</p></div></div>
-        <div class="series-item"><img src="gallery/roses.jpeg" alt="Roses" loading="lazy"><div class="s-overlay"><h4>Roses</h4><p>Drawing</p></div></div>
-        <div class="series-item"><img src="gallery/guitar.jpeg" alt="Guitar" loading="lazy"><div class="s-overlay"><h4>Guitar</h4><p>Drawing</p></div></div>
-      </div>
-      <p class="series-hint">scroll →</p>
-    </div>
-
-    <!-- Lunar Eclipse -->
-    <div class="gallery-series">
-      <div class="series-header">
-        <h3 class="series-title">Lunar Eclipse</h3>
-        <p class="series-desc">a sequence of fullingness</p>
-      </div>
-      <div class="series-scroll">
-        <div class="series-item" style="width:420px;height:280px;"><img src="gallery/moon-1.jpeg" alt="Full moon" loading="lazy"><div class="s-overlay"><h4>I · Full Moon</h4><p>Photography</p></div></div>
-        <div class="series-item" style="width:420px;height:280px;"><img src="gallery/moon-3.jpeg" alt="Penumbral" loading="lazy"><div class="s-overlay"><h4>II · Penumbral</h4><p>Photography</p></div></div>
-        <div class="series-item" style="width:420px;height:280px;"><img src="gallery/moon-4.jpeg" alt="Partial" loading="lazy"><div class="s-overlay"><h4>III · Partial</h4><p>Photography</p></div></div>
-        <div class="series-item" style="width:420px;height:280px;"><img src="gallery/moon-2.jpeg" alt="Umbral" loading="lazy"><div class="s-overlay"><h4>IV · Umbral</h4><p>Photography</p></div></div>
-        <div class="series-item" style="width:420px;height:280px;"><img src="gallery/moon-5.jpeg" alt="Blood moon" loading="lazy"><div class="s-overlay"><h4>V · Blood Moon</h4><p>Photography</p></div></div>
-      </div>
-      <p class="series-hint">scroll →</p>
-    </div>
-
-    <!-- Antique Mall -->
-    <div class="gallery-series">
-      <div class="series-header">
-        <h3 class="series-title">Antique Mall</h3>
-        <p class="series-desc">April 2023</p>
-      </div>
-      <div class="series-scroll">
-        <a class="series-item is-wide" href="gallery/antique-mall/1.jpg" data-lightbox="antique-mall" aria-haspopup="dialog"><img src="gallery/antique-mall/1.jpg" width="946" height="630" alt="Stained-glass lamp between old oil and shortening tins" loading="lazy"><div class="s-overlay"><h4>I</h4><p>Photography</p></div></a>
-        <a class="series-item is-wide" href="gallery/antique-mall/2.jpg" data-lightbox="antique-mall" aria-haspopup="dialog"><img src="gallery/antique-mall/2.jpg" width="946" height="630" alt="Enamel kettles and pots with price tags" loading="lazy"><div class="s-overlay"><h4>II</h4><p>Photography</p></div></a>
-        <a class="series-item is-wide" href="gallery/antique-mall/3.jpg" data-lightbox="antique-mall" aria-haspopup="dialog"><img src="gallery/antique-mall/3.jpg" width="946" height="630" alt="Shelves of green kitchenware around a lit lamp" loading="lazy"><div class="s-overlay"><h4>III</h4><p>Photography</p></div></a>
-        <a class="series-item is-wide" href="gallery/antique-mall/4.jpg" data-lightbox="antique-mall" aria-haspopup="dialog"><img src="gallery/antique-mall/4.jpg" width="946" height="630" alt="An old LIFE magazine in a plastic sleeve" loading="lazy"><div class="s-overlay"><h4>IV</h4><p>Photography</p></div></a>
-        <a class="series-item is-wide" href="gallery/antique-mall/5.jpg" data-lightbox="antique-mall" aria-haspopup="dialog"><img src="gallery/antique-mall/5.jpg" width="946" height="630" alt="Mannequin head in a red and black hat" loading="lazy"><div class="s-overlay"><h4>V</h4><p>Photography</p></div></a>
-        <a class="series-item is-wide" href="gallery/antique-mall/6.jpg" data-lightbox="antique-mall" aria-haspopup="dialog"><img src="gallery/antique-mall/6.jpg" width="946" height="630" alt="Beaded lace dress on a zebra-print hanger" loading="lazy"><div class="s-overlay"><h4>VI</h4><p>Photography</p></div></a>
-        <a class="series-item is-wide" href="gallery/antique-mall/7.jpg" data-lightbox="antique-mall" aria-haspopup="dialog"><img src="gallery/antique-mall/7.jpg" width="946" height="630" alt="Painting of a nun beside cans of spray snow" loading="lazy"><div class="s-overlay"><h4>VII</h4><p>Photography</p></div></a>
-        <a class="series-item is-wide" href="gallery/antique-mall/8.jpg" data-lightbox="antique-mall" aria-haspopup="dialog"><img src="gallery/antique-mall/8.jpg" width="946" height="630" alt="Wire racks of vintage oil cans and signs" loading="lazy"><div class="s-overlay"><h4>VIII</h4><p>Photography</p></div></a>
-        <a class="series-item is-wide" href="gallery/antique-mall/9.jpg" data-lightbox="antique-mall" aria-haspopup="dialog"><img src="gallery/antique-mall/9.jpg" width="946" height="630" alt="Oval gilt-framed portrait beside a yellow cabinet" loading="lazy"><div class="s-overlay"><h4>IX</h4><p>Photography</p></div></a>
-      </div>
-      <p class="series-hint">scroll →</p>
-    </div>
-
-
-    <!-- Runway -->
-    <div class="gallery-series">
-      <div class="series-header">
-        <h3 class="series-title">Runway</h3>
-        <p class="series-desc">April 2023</p>
-      </div>
-      <div class="series-scroll">
-        <a class="series-item is-tall" href="gallery/runway/1.jpg" data-lightbox="runway" aria-haspopup="dialog"><img src="gallery/runway/1.jpg" width="592" height="1054" alt="Model in a long pale dress with fabric flowers" loading="lazy"><div class="s-overlay"><h4>I</h4><p>Photography</p></div></a>
-        <a class="series-item is-tall" href="gallery/runway/2.jpg" data-lightbox="runway" aria-haspopup="dialog"><img src="gallery/runway/2.jpg" width="592" height="1054" alt="Model in a white cape and patterned trousers" loading="lazy"><div class="s-overlay"><h4>II</h4><p>Photography</p></div></a>
-        <a class="series-item is-tall" href="gallery/runway/3.jpg" data-lightbox="runway" aria-haspopup="dialog"><img src="gallery/runway/3.jpg" width="592" height="1054" alt="Model in a white corset top and blue skirt" loading="lazy"><div class="s-overlay"><h4>III</h4><p>Photography</p></div></a>
-        <a class="series-item is-tall" href="gallery/runway/4.jpg" data-lightbox="runway" aria-haspopup="dialog"><img src="gallery/runway/4.jpg" width="592" height="1054" alt="Model in a floral jacket and dark trousers" loading="lazy"><div class="s-overlay"><h4>IV</h4><p>Photography</p></div></a>
-        <a class="series-item is-tall" href="gallery/runway/5.jpg" data-lightbox="runway" aria-haspopup="dialog"><img src="gallery/runway/5.jpg" width="592" height="1054" alt="Two people in white holding hands at the end of the runway" loading="lazy"><div class="s-overlay"><h4>V</h4><p>Photography</p></div></a>
-        <a class="series-item is-tall" href="gallery/runway/6.jpg" data-lightbox="runway" aria-haspopup="dialog"><img src="gallery/runway/6.jpg" width="592" height="1054" alt="Model in a black outfit with silver sleeves" loading="lazy"><div class="s-overlay"><h4>VI</h4><p>Photography</p></div></a>
-        <a class="series-item is-tall" href="gallery/runway/7.jpg" data-lightbox="runway" aria-haspopup="dialog"><img src="gallery/runway/7.jpg" width="592" height="1054" alt="Model in a black top and full black skirt" loading="lazy"><div class="s-overlay"><h4>VII</h4><p>Photography</p></div></a>
-        <a class="series-item is-tall" href="gallery/runway/8.jpg" data-lightbox="runway" aria-haspopup="dialog"><img src="gallery/runway/8.jpg" width="592" height="1054" alt="Model in a dark vest and shorts" loading="lazy"><div class="s-overlay"><h4>VIII</h4><p>Photography</p></div></a>
-        <a class="series-item is-tall" href="gallery/runway/9.jpg" data-lightbox="runway" aria-haspopup="dialog"><img src="gallery/runway/9.jpg" width="592" height="1054" alt="Model in a long black halter dress" loading="lazy"><div class="s-overlay"><h4>IX</h4><p>Photography</p></div></a>
-      </div>
-      <p class="series-hint">scroll →</p>
-    </div>
-
-
-    <!-- Veil -->
-    <div class="gallery-series">
-      <div class="series-header">
-        <h3 class="series-title">Veil</h3>
-        <p class="series-desc">June 2025</p>
-      </div>
-      <div class="series-scroll">
-        <a class="series-item is-tall" href="gallery/veil/1.jpg" data-lightbox="veil" aria-haspopup="dialog"><img src="gallery/veil/1.jpg" width="1071" height="1605" alt="A face half hidden under a white veil, red lips" loading="lazy"><div class="s-overlay"><h4>I</h4><p>Photography</p></div></a>
-        <a class="series-item is-tall" href="gallery/veil/2.jpg" data-lightbox="veil" aria-haspopup="dialog"><img src="gallery/veil/2.jpg" width="1080" height="1620" alt="Tall tree trunks in deep green woods" loading="lazy"><div class="s-overlay"><h4>II</h4><p>Photography</p></div></a>
-        <a class="series-item is-wide" href="gallery/veil/3.jpg" data-lightbox="veil" aria-haspopup="dialog"><img src="gallery/veil/3.jpg" width="1620" height="1080" alt="Low sun behind the trees of a wooded slope" loading="lazy"><div class="s-overlay"><h4>III</h4><p>Photography</p></div></a>
-        <a class="series-item is-wide" href="gallery/veil/4.jpg" data-lightbox="veil" aria-haspopup="dialog"><img src="gallery/veil/4.jpg" width="1620" height="1080" alt="Seen from behind: a white veil and hat, a string of pearls, green woods" loading="lazy"><div class="s-overlay"><h4>IV</h4><p>Photography</p></div></a>
-      </div>
-      <p class="series-hint">scroll →</p>
-    </div>
-
 
     <!-- ─── Ruguo Youth · Community Archive ───────────────────────────
          One <figure class="ra-panel"> per photograph; display order = source order.
@@ -637,7 +522,6 @@
   <div class="section-head fade-in" data-word="MARGINALIA">
     <p class="section-label">Chapter 06</p>
     <h2 class="section-title"><span data-chroma="static">Marginalia</span></h2>
-    <p class="gallery-desc">poems · stray thoughts · travels · notes · long posts</p>
   </div>
 
   <!-- Every photo in Marginalia, cut up and put together into something else (assets/shards.js) -->
@@ -731,8 +615,8 @@
 <script src="assets/ripple.js?v=20261105"></script>
 <script src="assets/path.js?v=20261204e"></script>
 <script src="assets/films.js?v=20261228b"></script>
-<script src="assets/magnets.js?v=20261230b"></script>
-<script src="assets/travels.js?v=20261230b"></script>
+<script src="assets/magnets.js?v=20261230c"></script>
+<script src="assets/travels.js?v=20261230c"></script>
 <script src="assets/shards.js?v=20261229e"></script>
 <script src="assets/frames.js?v=20261224b"></script>
 
