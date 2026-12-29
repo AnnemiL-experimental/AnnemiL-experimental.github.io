@@ -1,7 +1,7 @@
 /* ANNEMI — Travels
-   Everything on travels.html (the map, the routes, the envelopes with their
-   postmarks and photo-stamps) and the postmark row in the Gallery is rendered
-   from the two lists below.
+   Everything on travels.html (the map, the routes, the journal pages with their
+   postmarks and photographs) and the fridge of magnets in the Gallery is
+   rendered from the two lists below. Pictures: postmarks.js and magnets.js.
 
    1. PLACES — every city once. `at` is [latitude, longitude], as copied from any map app.
         key: { name: 'Chongqing', zh: '重庆', at: [29.56, 106.55] }
@@ -17,6 +17,7 @@
         from     'YYYY-MM-DD' (or 'YYYY-MM', or 'YYYY') — the day I left
         to       same format — the day I came back (optional)
         note     a line of my own
+        quiet    true: the captions show in the viewer only, not under the photographs
         log      what I wrote on the way, in order (optional); each: { on: '17 May', at: 'Bloomington', say: '…' }
                  (\n in say starts a new line); pics: ['07', …] shows shots + '07-sm.jpg', and '07.jpg' in the viewer;
                  'gull.mp4' shows shots + 'gull-sm.jpg' and plays shots + 'gull.mp4'
@@ -93,7 +94,35 @@
     hilo:      { name: 'Hilo',      at: [19.72, -155.08] },
     honolulu:  { name: 'Honolulu',  at: [21.31, -157.86], label: 'left' },
     minneapolis: { name: 'Minneapolis', at: [44.98, -93.27] },
+    osaka:     { name: 'Osaka',     at: [34.69, 135.50], label: 'left' },
+    nara:      { name: 'Nara',      at: [34.69, 135.80] },
+    hangzhou:  { name: 'Hangzhou',  zh: '杭州', at: [30.27, 120.16] },
+    qinghai:   { name: 'Qinghai',   zh: '青海', at: [36.75, 100.40], label: 'left' },
+    xining:    { name: 'Xining',    zh: '西宁', at: [36.62, 101.78] },
+    yinchuan:  { name: 'Yinchuan',  zh: '银川', at: [38.49, 106.23] },
+    lanzhou:   { name: 'Lanzhou',   zh: '兰州', at: [36.06, 103.83] },
+    dali:      { name: 'Dali',      zh: '大理', at: [25.69, 100.16], label: 'left' },
+    lijiang:   { name: 'Lijiang',   zh: '丽江', at: [26.87, 100.23], label: 'left' },
+    kunming:   { name: 'Kunming',   zh: '昆明', at: [25.04, 102.71] },
+    genhe:     { name: 'Genhe',     zh: '根河', at: [50.78, 121.52] },
+    mohe:      { name: 'Mohe',      zh: '漠河', at: [52.97, 122.54] },
+    arashiyama: { name: 'Arashiyama', at: [35.02, 135.67], label: 'left' },
+    beijing:   { name: 'Beijing',   zh: '北京', at: [39.90, 116.41], label: 'left' },
+    weizhou:   { name: 'Weizhou Island', zh: '涠洲岛', at: [21.04, 109.12] },
+    xiahe:     { name: 'Xiahe',     zh: '夏河', at: [35.19, 102.51], label: 'left' },
+    huaibei:   { name: 'Huaibei',   zh: '淮北', at: [33.96, 116.80] },
+    paris:     { name: 'Paris',     at: [48.86, 2.35] },
+    moscow:    { name: 'Moscow',    at: [55.75, 37.62] },
+    halfmoonbay: { name: 'Half Moon Bay', at: [37.46, -122.43], label: 'left' },
+    monterey:  { name: 'Monterey',  at: [36.60, -121.89], label: 'left' },
+    northdakota: { name: 'North Dakota', at: [46.81, -100.78] },
+    kansas:    { name: 'Kansas',    at: [38.88, -99.33], label: 'left' },
+    changsha:  { name: 'Changsha',  zh: '长沙', at: [28.23, 112.94] },
   };
+
+  // Been there, but the dates are not written down anywhere: a pin on the map and a magnet, no page.
+  // Once a date turns up, make a trip of it in TRIPS and take the name out of here.
+  const ELSEWHERE = ['arashiyama', 'osaka', 'nara', 'paris', 'moscow', 'xiahe', 'huaibei', 'hangzhou', 'qinghai', 'xining', 'yinchuan', 'lanzhou', 'dali', 'lijiang', 'kunming', 'genhe', 'mohe', 'changsha'];
 
   const TRIPS = [
     // 2019–2022: the dates are the nights I stayed there.
@@ -117,6 +146,10 @@
     { place: 'chengdu', from: '2021-04-18', to: '2021-04-19' },
     { place: 'chengdu', from: '2021-05-13', to: '2021-05-16' },
     { place: 'chicago', from: '2022-09-04', to: '2022-09-06' },
+    { place: 'tokyo', from: '2023-04-18', note: '这辈子和羽田机场过不去了',
+      photos: [
+        { src: 'gallery/marginalia/2023/2023-04-18_0729_2.jpg', lg: 'gallery/marginalia/2023/2023-04-18_0729_2.jpg', at: 'Haneda Airport, Tokyo' },
+      ] },
     { place: 'losangeles',
       route: ['cvg', 'losangeles', 'longbeach', 'bombaybeach'], by: ['air', 'road', 'road'], from: '2023-05-13', to: '2023-05-16',
       photos: [
@@ -128,8 +161,18 @@
         { src: 'gallery/travels/2023-california-06-sm.jpg', lg: 'gallery/travels/2023-california-06.jpg', cap: '16 May', at: 'Ski Inn, Imperial County' },
         { src: 'gallery/travels/2023-california-07-sm.jpg', lg: 'gallery/travels/2023-california-07.jpg', cap: '16 May', at: 'California', tall: true, by: 'Mason Yu' },
       ] },
+    { place: 'beijing', from: '2023-06-04',
+      photos: [
+        { src: 'gallery/marginalia/2023/2023-06-04_1152.jpg', lg: 'gallery/marginalia/2023/2023-06-04_1152.jpg', cap: '快乐了', at: '南门涮肉（北窪路店）', tall: true },
+      ] },
+    { place: 'chengdu', from: '2023-06-13', to: '2023-06-19',
+      photos: [
+        { src: 'gallery/marginalia/2023/2023-06-13_1830.jpg', lg: 'gallery/marginalia/2023/2023-06-13_1830.jpg', at: '鹤鸣，人民公园', tall: true },
+        { src: 'gallery/marginalia/2023/2023-06-14_2219.jpg', lg: 'gallery/marginalia/2023/2023-06-14_2219.jpg', at: '耍酒馆（玉林店）' },
+        { src: 'gallery/marginalia/2023/2023-06-19_2128.jpg', lg: 'gallery/marginalia/2023/2023-06-19_2128.jpg', cap: '炒面依旧好吃', at: '小明（玉林店）' },
+      ] },
     { place: 'shenyang',
-      route: ['xian', 'shenyang'], by: 'air', from: '2023-06',
+      route: ['xian', 'shenyang'], by: 'air', quiet: true, from: '2023-06',
       photos: [
         { src: 'gallery/travels/2023-shenyang-01-sm.jpg', lg: 'gallery/travels/2023-shenyang-01.jpg', cap: '屋檐与阴天', at: 'Shenyang Imperial Palace' },
         { src: 'gallery/travels/2023-shenyang-02-sm.jpg', lg: 'gallery/travels/2023-shenyang-02.jpg', cap: '瓷盘，两匹马', at: 'Shenyang Museum' },
@@ -159,6 +202,18 @@
         { src: 'gallery/travels/2023-seattle-15-sm.jpg', lg: 'gallery/travels/2023-seattle-15.jpg', at: 'Chihuly Garden and Glass', tall: true },
         { src: 'gallery/travels/2023-seattle-16-sm.jpg', lg: 'gallery/travels/2023-seattle-16.jpg', at: 'Chihuly Garden and Glass', tall: true },
       ] },
+    { place: 'chengdu', from: '2023-12-26',
+      photos: [
+        { src: 'gallery/marginalia/2023/2023-12-26_0034.jpg', lg: 'gallery/marginalia/2023/2023-12-26_0034.jpg', at: '家酒吧（临江西路）' },
+      ] },
+    { place: 'weizhou',
+      route: ['beihai', 'weizhou', 'beihai'], by: '', from: '2024-01-02', to: '2024-01-06', note: '故地重游，發現我其實並沒有自以為的那樣釋然。',
+      photos: [
+        { src: 'gallery/marginalia/2024/2024-01-05_0804.jpg', lg: 'gallery/marginalia/2024/2024-01-05_0804.jpg', at: 'Weizhou Island', tall: true },
+        { src: 'gallery/marginalia/2024/2024-01-06_1746.jpg', lg: 'gallery/marginalia/2024/2024-01-06_1746.jpg', cap: '追日落成功', at: 'Beihai', tall: true },
+        { src: 'gallery/marginalia/2024/2024-01-06_1753.jpg', lg: 'gallery/marginalia/2024/2024-01-06_1753.jpg', at: 'Beihai', tall: true },
+        { src: 'gallery/marginalia/2024/2024-01-06_1800.jpg', lg: 'gallery/marginalia/2024/2024-01-06_1800.jpg', cap: '带崽儿追日落成功', at: 'Beihai', tall: true },
+      ] },
     { place: 'orlando',
       route: ['cvg', 'orlando', 'cvg'], by: 'air', from: '2024-03',
       photos: [
@@ -186,7 +241,7 @@
       photos: [
         { src: 'gallery/travels/2024-south-01-sm.jpg', lg: 'gallery/travels/2024-south-01.jpg', at: 'Kin No Tori Ramen Bar, Atlanta' },
         { src: 'gallery/travels/2024-south-02-sm.jpg', lg: 'gallery/travels/2024-south-02.jpg', cap: '这个mochi奶茶非常非常非常好喝', at: 'Atlanta', tall: true },
-        { src: 'gallery/travels/2024-south-03-sm.jpg', lg: 'gallery/travels/2024-south-03.jpg', cap: '真寂静岭啊 · 26 Dec', at: 'On the road', tall: true },
+        { src: 'gallery/travels/2024-south-03-sm.jpg', lg: 'gallery/travels/2024-south-03.jpg', cap: '真寂静岭啊 · 26 Dec', at: 'Tennessee', tall: true },
       ] },
     { place: 'sanjose',
       route: ['cvg', 'sanjose', 'cvg'], by: 'air', from: '2025-01-21', to: '2025-01-26' },
@@ -213,7 +268,7 @@
         { src: 'gallery/travels/2025-boston-02-sm.jpg', lg: 'gallery/travels/2025-boston-02.jpg', at: 'Izakaya Ittoku, Cambridge' },
       ] },
     { place: 'yellowstone',
-      route: ['oxford', 'bloomington', 'indianapolis', 'chicago', 'madison', 'stpaul', 'rosebud', 'billings', 'yellowstone', 'denver', 'stlouis', 'oxford'], by: 'road', from: '2025-05-17',
+      route: ['oxford', 'bloomington', 'indianapolis', 'chicago', 'madison', 'stpaul', 'northdakota', 'rosebud', 'billings', 'yellowstone', 'denver', 'kansas', 'stlouis', 'oxford'], by: 'road', from: '2025-05-17',
       shots: 'gallery/travels/2025-west-',
       log: [
         { on: '17 May', at: 'Bloomington', say: '西行第一站，回到了去年南行的最后一站。', pics: ['55', '56', '57', '58'] },
@@ -241,8 +296,9 @@
       photos: [
         { src: 'gallery/travels/2025-west-old-faithful-sm.jpg', lg: 'gallery/marginalia/2025/2025-05-29_1732.mp4', cap: 'Old Faithful', at: 'Yellowstone' },
       ] },
+    { place: 'ithaca', by: '', from: '2025-07' },
     { place: 'seattle',
-      route: ['cvg', 'washington', 'seattle', 'sanjose', 'santabarbara', 'losangeles'], by: ['air', 'air', 'rail', 'rail', 'rail'], from: '2025-07-18',
+      route: ['cvg', 'washington', 'seattle', 'sanjose', 'halfmoonbay', 'sanjose', 'monterey', 'santabarbara', 'losangeles'], by: ['air', 'air', 'rail', 'road', 'road', 'rail', 'rail', 'rail'], from: '2025-07-18',
       shots: 'gallery/travels/2025-starlight-',
       log: [
         { on: '19 Jul', at: 'Metro, Washington, D.C.', say: '真的是非常冷峻的建筑\n朋友：宏伟和严峻的感觉\n我：Brutalism\n朋友：设计师和你一样，都是（你自己填）\n我：Brutalists\n朋友：像汽车轮胎', pics: ['01'] },
@@ -278,6 +334,14 @@
         { on: '31 Jul', at: 'A Day with David Bowie, Los Angeles', say: '94‘', pics: ['54', '55'] },
         { on: '31 Jul', at: 'Pacific Catch, Los Angeles', say: '一般毫赤', pics: ['56', '57'] },
         { on: '1 Aug', at: 'Saijo, Los Angeles', say: '毫赤', pics: ['60', '61', '62', '63', '64', '65', '66', '67', '68'] },
+      ] },
+    { place: 'madison', from: '2025-10-18', note: '深刻体会着见一面少一面的人生',
+      photos: [
+        { src: 'gallery/marginalia/2025/2025-10-18_2014_1.jpg', lg: 'gallery/marginalia/2025/2025-10-18_2014_1.jpg', at: 'Wisconsin Alumni Association, Madison', tall: true },
+      ] },
+    { place: 'losangeles', from: '2025-12-13',
+      photos: [
+        { src: 'gallery/marginalia/2025/2025-12-13_0409.jpg', lg: 'gallery/marginalia/2025/2025-12-13_0409.jpg', cap: '嘿嘿嘿嘿见到pp了', at: 'USC Hotel, Los Angeles' },
       ] },
     { place: 'kona',
       route: ['cvg', 'seattle', 'kona', 'keaau', 'hilo', 'honolulu', 'minneapolis', 'cvg'], by: ['air', 'air', 'road', 'road', 'air', 'air', 'air'], from: '2026-06-17', to: '2026-06-23',
@@ -347,7 +411,7 @@
     return m ? { y: +m[1], m: m[2] ? +m[2] : 0, d: m[3] ? +m[3] : 0 } : null;
   };
   const dm = (p) => [p.d || '', p.m ? MONTHS[p.m - 1] : ''].filter(Boolean).join(' ');
-  // The heading of an envelope is only the month: 'December 2024' · '2024'
+  // The heading of a page is only the month: 'December 2024' · '2024'
   const MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const roughly = (t) => { const a = parse(t.from); return a ? [a.m ? MONTH[a.m - 1] : '', a.y].filter(Boolean).join(' ') : ''; };
   // '16–19 JUL 2021' · '30 JUL – 2 AUG 2021' · 'MAR 2024' · '2024'
@@ -465,36 +529,23 @@
       });
     })
     .reverse();                                                       // newest first on the page
-  const visited = [...new Set(trips.flatMap((t) => t.keys))];
+  const visited = [...new Set(trips.flatMap((t) => t.keys).concat(ELSEWHERE))];
   const byId = (id) => trips.find((t) => t.id === id);
   const km = (n) => n.toLocaleString('en-US');
 
-  // ─── Postmark: a round cancel with the place round the rim, the date in the middle, and wavy lines ───
+  // ─── Postmark: a picture of the place (drawn in postmarks.js), its name, the day, and cancel lines ───
   let uid = 0;
-  function postmark(t, zh = true) {
-    const n = ++uid, p = t.main, d = parse(t.from);
-    const svg = svgEl('svg', { viewBox: '0 0 212 120', class: 'postmark', 'aria-hidden': 'true', focusable: 'false' });
-    svg.append(
-      svgEl('circle', { cx: 60, cy: 60, r: 55, class: 'pm-ring' }),
-      svgEl('circle', { cx: 60, cy: 60, r: 36, class: 'pm-ring pm-thin' }),
-      svgEl('path', { id: `pm-t${n}`, d: 'M18.5 60A41.5 41.5 0 0 1 101.5 60', fill: 'none' }),
-      svgEl('path', { id: `pm-b${n}`, d: 'M9.5 60A50.5 50.5 0 0 0 110.5 60', fill: 'none' })
-    );
-    const rim = (id, cls, text) => {
-      const tx = svgEl('text', { class: cls });
-      const tp = svgEl('textPath', { href: `#${id}`, startOffset: '50%', 'text-anchor': 'middle' });
-      tp.textContent = text;
-      tx.append(tp);
-      return tx;
-    };
-    svg.append(rim(`pm-t${n}`, 'pm-rim', p.name.toUpperCase()));
-    svg.append(rim(`pm-b${n}`, 'pm-rim pm-zh', (zh && p.zh) || '★ ★ ★'));
-    if (d) {
-      const top = dm(d);
-      if (top) { const a = svgEl('text', { x: 60, y: 57, class: 'pm-day', 'text-anchor': 'middle' }); a.textContent = top; svg.append(a); }
-      const b = svgEl('text', { x: 60, y: top ? 74 : 66, class: 'pm-year', 'text-anchor': 'middle' }); b.textContent = String(d.y); svg.append(b);
-    }
-    [34, 47, 60, 73, 86].forEach((y) => svg.append(svgEl('path', { d: `M119 ${y}q11-7 22 0t22 0 22 0 22 0`, class: 'pm-wave' })));
+  function postmark(t) {
+    const { MARKS, EDGES, TAILS } = window.POSTMARKS;
+    const n = ++uid, p = t.main, d = parse(t.from), day = d ? [dm(d), d.y].filter(Boolean).join(' ') : '';
+    const m = MARKS[`${t.place}@${t.from}`] || MARKS[t.place] || { edge: 'round', tail: 'sea', art: '' }, e = EDGES[m.edge];
+    const name = p.name.toUpperCase(), han = p.zh || '';
+    const svg = svgEl('svg', { viewBox: '0 0 210 140', class: 'postmark', 'aria-hidden': 'true', focusable: 'false' });
+    const rim = (id, r, text) => `<path id="pm-${id}${n}" d="${id === 't' ? `M${70 - r} 70A${r} ${r} 0 0 1 ${70 + r} 70` : `M${70 - r} 70A${r} ${r} 0 0 0 ${70 + r} 70`}" fill="none"/><text class="pm-rim"><textPath href="#pm-${id}${n}" startOffset="50%" text-anchor="middle">${text}</textPath></text>`;
+    svg.innerHTML = e.rim
+      ? `<clipPath id="pm-c${n}"><circle cx="70" cy="70" r="47"/></clipPath><path class="l" stroke-width="2.6" d="${e.d}"/><circle class="l" stroke-width="1.4" cx="70" cy="70" r="47"/><g clip-path="url(#pm-c${n})">${m.art}</g>${rim('t', 50.5, name)}${rim('b', 57.8, [day, han && `<tspan class="pm-zh">${han}</tspan>`].filter(Boolean).join(' '))}`
+      : `<clipPath id="pm-c${n}"><path d="${e.d}"/></clipPath><g clip-path="url(#pm-c${n})">${m.art}<path class="p" d="M0 ${e.band}H140V140H0Z"/><path class="k" d="M0 ${e.band}H140V${e.band + 17}H0Z"/></g><path class="l" stroke-width="2.6" d="${e.d}"/><text class="pm-name" x="70" y="${e.band + 12.2}" text-anchor="middle">${name}${han && ` <tspan class="pm-zh">${han}</tspan>`}</text><text class="pm-date" x="70" y="${e.band + 28.5}" text-anchor="middle">${day}</text>`;
+    svg.innerHTML += `${e.out || ''}<g class="pm-tail">${TAILS[m.tail] || ''}</g>`;
     return svg;
   }
   const inked = (node, t) => {
@@ -503,17 +554,111 @@
     return node;
   };
 
-  // ─── Gallery: a row of postmarks (English only), each one opening its envelope on the travels page ───
-  const marks = document.getElementById('postmarks');
-  if (marks) {
+  // ─── Gallery: a souvenir magnet for every trip, on two fridge doors. Press one and it does its trick; the tag under it
+  //     opens the trip on the travels page. With a mouse they can also be picked up and stuck somewhere else. ───
+  const fridge = document.getElementById('fridge');
+  if (fridge) {
+    const doors = [...fridge.querySelectorAll('.fr-door')], stuck = [];
+    // Each trip's own magnet, then those of its stops; the places without a date come last
     trips.forEach((t) => {
-      const li = el('li', 'mark');
-      const a = inked(el('a', 'mark-link'), t);
-      a.href = `${marks.dataset.href || 'travels.html'}#${t.id}`;
-      a.setAttribute('aria-label', [t.main.name, when(t)].filter(Boolean).join(', '));
-      a.append(postmark(t, false));
-      li.append(a);
-      marks.append(li);
+      stuck.push({ t, place: t.place, art: window.MAGNETS[`${t.place}@${t.from}`] || window.MAGNETS[t.place] });
+      t.keys.slice().reverse().forEach((k) => { if (k !== t.place && window.MAGNETS[k] && !trips.some((x) => x.place === k)) stuck.push({ t, place: k, art: window.MAGNETS[k] }); });
+    });
+    ELSEWHERE.forEach((k) => { if (!trips.some((t) => t.keys.includes(k))) stuck.push({ place: k, art: window.MAGNETS[k] }); });
+    // One of each: the same magnet is never bought twice
+    const once = new Set(), kept = stuck.filter(({ art }) => art && !once.has(art) && once.add(art));
+    stuck.splice(0, stuck.length, ...kept);
+    const first = Math.round(stuck.length * 0.45);
+    const TILT = [-6, 4, -2, 7, -4, 2, -8, 5, 0, -3, 6];
+    stuck.forEach(({ t, place, art: m }, i) => {
+      if (!m) return;
+      const name = PLACES[place].name;
+      const li = el('li', 'mg'), toy = el('button', 'mg-toy'), tag = el('a', 'mg-tag', (t && when(t)) || 'On the map');
+      li.dataset.place = place;
+      li.style.setProperty('--w', m.box[0]);
+      li.style.setProperty('--tilt', `${TILT[i % TILT.length]}deg`);
+      li.style.setProperty('--drop', `${(i * 7) % 5 * 4 - 8}px`);
+      toy.type = 'button';
+      toy.setAttribute('aria-label', `${name} magnet: press to play`);
+      tag.href = `${fridge.dataset.href || 'travels.html'}#${t ? t.id : `at-${place}`}`;
+      tag.draggable = false;
+      tag.setAttribute('aria-label', t ? `Open the trip: ${[name, when(t)].filter(Boolean).join(', ')}` : `${name}: show it on the map`);
+      const svg = svgEl('svg', { viewBox: `0 0 ${m.box[0]} ${m.box[1]}`, 'aria-hidden': 'true', focusable: 'false' });
+      svg.innerHTML = `<g filter="url(#mg-cast)">${m.art}</g>`;
+      toy.append(svg);
+      li.append(toy, tag);
+      li.dataset.step = 0;
+      let turns = 0;
+      li._play = () => {
+        turns += 1;
+        li.style.setProperty('--turn', turns * 405);
+        li.dataset.step = turns % (m.steps || 1);
+        li.classList.toggle('is-on');
+        li.classList.remove('is-go');
+        void li.offsetWidth;                                           // so that the once-only movements start again
+        li.classList.add('is-go');
+      };
+      toy.addEventListener('click', () => {
+        fridge.querySelectorAll('.mg.is-open').forEach((x) => x !== li && x.classList.remove('is-open'));
+        li.classList.add('is-open');
+        li._play();
+      });
+      // Keep the tag on the fridge
+      const inside = () => {
+        tag.style.setProperty('--nudge', '0px');
+        const f = fridge.getBoundingClientRect(), g = tag.getBoundingClientRect();
+        tag.style.setProperty('--nudge', `${Math.max(0, f.left + 12 - g.left) - Math.max(0, g.right - f.right + 12)}px`);
+      };
+      ['pointerenter', 'focusin', 'click'].forEach((k) => li.addEventListener(k, inside));
+      doors[i < first ? 0 : 1].append(li);
+    });
+    const metal = svgEl('svg', { class: 'mg-metal', width: 0, height: 0, 'aria-hidden': 'true', focusable: 'false' });
+    metal.innerHTML = window.MAGNET_METAL;
+    fridge.append(metal);
+    let held = null, top = 1;
+    fridge.addEventListener('pointerdown', (e) => {
+      const it = e.target.closest('.mg');
+      if (!it || e.button || e.pointerType === 'touch') return;
+      const r = it.getBoundingClientRect(), f = fridge.getBoundingClientRect();
+      held = { it, id: e.pointerId, x: e.clientX, y: e.clientY, x0: it._x || 0, y0: it._y || 0, moved: false,
+        min: [f.left - r.left, f.top - r.top], max: [f.right - r.right, f.bottom - r.bottom] };
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!held || e.pointerId !== held.id) return;
+      const h = held, dx = e.clientX - h.x, dy = e.clientY - h.y;
+      if (!h.moved && Math.hypot(dx, dy) < 6) return;
+      if (!h.moved) { h.moved = true; h.it.classList.add('is-held'); h.it.style.zIndex = ++top; }
+      h.it._x = h.x0 + Math.min(h.max[0], Math.max(h.min[0], dx));
+      h.it._y = h.y0 + Math.min(h.max[1], Math.max(h.min[1], dy));
+      h.it.style.translate = `${h.it._x}px ${h.it._y}px`;
+    });
+    const drop = () => {
+      if (!held) return;
+      const h = held; held = null;
+      h.it.classList.remove('is-held');
+      if (h.moved) { h.it._skip = true; setTimeout(() => { h.it._skip = false; }, 0); }
+    };
+    window.addEventListener('pointerup', drop);
+    window.addEventListener('pointercancel', drop);
+    fridge.addEventListener('click', (e) => { const it = e.target.closest('.mg'); if (it && it._skip) { e.preventDefault(); e.stopPropagation(); } }, true);
+    // The first time the fridge comes into view, a few of them show what they can do
+    if ('IntersectionObserver' in window && !calm()) {
+      const eye = new IntersectionObserver((es) => {
+        if (!es.some((e) => e.isIntersecting)) return;
+        eye.disconnect();
+        ['chicago', 'yellowstone', 'losangeles'].forEach((place, j) => {
+          const it = fridge.querySelector(`[data-place="${place}"]`);
+          if (it) setTimeout(() => { if (!it.classList.contains('is-open')) it._play(); }, 500 + j * 1100);
+        });
+      }, { threshold: 0.35 });
+      eye.observe(fridge);
+    }
+    // A different width lays the doors out again, so everything goes back to its place
+    let wide = innerWidth;
+    window.addEventListener('resize', () => {
+      if (innerWidth === wide) return;
+      wide = innerWidth;
+      fridge.querySelectorAll('.mg').forEach((it) => { it._x = it._y = 0; it.style.translate = ''; });
     });
   }
 
@@ -528,21 +673,75 @@
     stats.textContent = `${trips.length} ${trips.length === 1 ? 'trip' : 'trips'} · ${visited.length} places · ${km(total)} km`;
   }
 
-  // Envelopes
+  // Pages of a travel journal
+  const RIDE = {   // small drawings for the ticket
+    air: 'M18 3Q20.5 3 20.5 8V12L33 19V22L20.5 18.5V24L24 27V29L18 27.5L12 29V27L15.5 24V18.5L3 22V19L15.5 12V8Q15.5 3 18 3Z',
+    rail: 'M8 4H28Q32 4 32 9V20Q32 24 28 24H8Q4 24 4 20V9Q4 4 8 4ZM8 9V15H16V9ZM20 9V15H28V9ZM10 24L6 29M26 24L30 29M9 19.5H12M24 19.5H27',
+    road: 'M3 21V15L8 13L12 6H25L31 13L34 15V21H31A4 4 0 0 1 23 21H14A4 4 0 0 1 6 21ZM14 8.5L11.5 13H18V8.5ZM20.5 8.5V13H27L24 8.5Z',
+    sea: 'M4 18H33L28 26H9ZM18 3V18M18 5L29 15H18ZM16 8L8 15H16Z',
+  };
+  const tape = (t, cls) => {
+    const { MARKS, TAILS } = window.POSTMARKS, m = MARKS[`${t.place}@${t.from}`] || MARKS[t.place] || {};
+    const svg = svgEl('svg', { class: `tv-tape ${cls}`, viewBox: '0 0 150 26', preserveAspectRatio: 'xMinYMid slice', 'aria-hidden': 'true', focusable: 'false' });
+    svg.innerHTML = [0, 1, 2, 3].map((i) => `<g transform="translate(${i * 41 - 91} -26) scale(.64)">${TAILS[m.tail] || TAILS.road}</g>`).join('');
+    return svg;
+  };
+  // The month, with my days circled
+  const calendar = (t) => {
+    const a = parse(t.from), b = parse(t.to) || a;
+    if (!a || !a.m) return null;
+    const last = new Date(a.y, a.m, 0).getDate(), lead = new Date(a.y, a.m - 1, 1).getDay();
+    const end = b.y === a.y && b.m === a.m ? b.d : last;
+    const box = el('div', 'tv-cal');
+    box.setAttribute('aria-hidden', 'true');
+    box.append(el('b', '', `${MONTHS[a.m - 1]} ${a.y}`));
+    'SMTWTFS'.split('').forEach((d) => box.append(el('i', '', d)));
+    for (let d = 1; d <= last; d++) {
+      const c = el('span', a.d && d >= a.d && d <= end ? 'is-in' : '', String(d));
+      if (d === 1) c.style.gridColumnStart = lead + 1;
+      if (a.d && d === a.d) c.classList.add('is-first');
+      if (a.d && d === end) c.classList.add('is-last');
+      box.append(c);
+    }
+    return box;
+  };
+
   trips.forEach((t) => {
-    const li = inked(el('li', 'tv-card'), t);
+    const li = inked(el('li', `tv-card tv-sheet-${t.no % 4}`), t);
     li.id = t.id;
     const paper = el('div', 'tv-paper');
 
+    li.append(tape(t, 'is-top'));
     const top = el('p', 'tv-top');
     const modes = [...new Set(t.by)].filter(Boolean);
-    top.append(el('span', 'tv-no', `No. ${String(t.no).padStart(3, '0')}`), el('span', 'tv-by', modes.length ? `By ${modes.join(' & ')}` : ''));
+    top.append(el('span', 'tv-no', `No. ${String(t.no).padStart(3, '0')}`));
     paper.append(top);
 
-    paper.append(el('h2', 'tv-title', roughly(t) || placeName(t.main)));
-    paper.append(el('p', 'tv-line', t.keys.map((k) => PLACES[k].zh || PLACES[k].name).join(' → ')));
-    paper.append(el('p', 'tv-when', t.km ? `${km(t.km)} km` : ''));
-    if (t.note) paper.append(el('p', 'tv-say', t.note));
+    const head = el('div', 'tv-head'), names = el('div', 'tv-names'), cal = calendar(t);
+    names.append(el('h2', 'tv-title', roughly(t) || placeName(t.main)));
+    // The stops, joined by how I got from one to the next
+    const stops = el('ol', 'tv-stops');
+    t.keys.forEach((k, j) => {
+      const s = el('li', '', PLACES[k].zh || PLACES[k].name);
+      if (j) s.dataset.by = t.by[j - 1] || 'any';
+      stops.append(s);
+    });
+    names.append(stops);
+    head.append(names);
+    if (cal) head.append(cal);
+    paper.append(head);
+
+    if (t.km || modes.length) {
+      const stub = el('p', 'tv-ticket');
+      modes.forEach((m) => {
+        const i = svgEl('svg', { viewBox: '0 0 36 31', 'aria-hidden': 'true', focusable: 'false' });
+        i.innerHTML = `<path d="${RIDE[m]}"/>`;
+        stub.append(i);
+      });
+      stub.append(el('span', 'tv-by', modes.length ? `By ${modes.join(' & ')}` : 'On the way'), el('span', 'tv-when', t.km ? `${km(t.km)} km` : ''));
+      paper.append(stub);
+    }
+    if (t.note) { const p = el('p', 'tv-say'); p.append(el('span', '', t.note)); paper.append(p); }
 
     if (t.log) {
       const log = el('ol', 'tv-log');
@@ -577,7 +776,8 @@
     stamps.dataset.credit = 'Photo: Annemi Li';
     const photos = t.photos || [];
     photos.forEach((ph, i) => {
-      const fig = el('figure', 'tv-stamp' + (ph.tall ? ' is-tall' : '') + (/\.mp4$/i.test(ph.lg || '') ? ' is-video' : ''));
+      const said = ph.cap && !t.quiet, look = said ? 'is-polaroid' : ['is-perf', 'is-taped', 'is-perf', 'is-corners'][i % 4];
+      const fig = el('figure', `tv-stamp ${look}` + (ph.tall ? ' is-tall' : '') + (/\.mp4$/i.test(ph.lg || '') ? ' is-video' : ''));
       fig.dataset.location = ph.at || t.main.name;
       if (ph.by) fig.dataset.credit = `Photo: ${ph.by}`;
       const d = parse(t.from);
@@ -589,10 +789,12 @@
       img.src = ph.src; img.loading = 'lazy'; img.decoding = 'async';
       img.alt = ph.cap || `${t.main.name}, photograph ${i + 1}`;
       a.append(img);
-      fig.append(a, el('figcaption', 'sr-only', ph.cap || placeName(t.main)));
+      fig.append(a, el('figcaption', said ? 'tv-cap' : 'sr-only', ph.cap || placeName(t.main)));
+      if (look === 'is-taped' || (said && i % 2)) fig.append(tape(t, 'is-small'));
       stamps.append(fig);
     });
     if (!photos.length) stamps.classList.add('is-bare');
+    if (!photos.length && !t.log) li.classList.add('is-short');
     const mark = el('span', 'tv-mark');
     mark.append(postmark(t));
     stamps.append(mark);
@@ -614,10 +816,19 @@
   const grat = svgEl('path', { class: 'tv-grat' });
   const land = svgEl('path', { class: 'tv-land', 'fill-rule': 'evenodd' });
   const coast = svgEl('path', { class: 'tv-coast' });
+  const shore = [3, 2, 1].map((n) => svgEl('path', { class: `tv-shore is-${n}` }));   // tide lines, as on an old chart
   const gRoutes = svgEl('g', { class: 'tv-routes' });
   const gPins = svgEl('g', { class: 'tv-pins' });
-  svg.append(globe, grat, land, coast, gRoutes, gPins);
+  svg.append(globe, grat, ...shore, land, coast, gRoutes, gPins);
   mapBox.prepend(svg);
+  // The map is stuck into the left-hand page: tape on two corners, folds, and a compass rose
+  const rose = svgEl('svg', { class: 'tv-rose', viewBox: '-50 -56 100 106', 'aria-hidden': 'true', focusable: 'false' });
+  rose.innerHTML = '<circle r="33" class="a"/><circle r="29.5" class="a" stroke-dasharray="1 3.6"/>' + [45, 135, 225, 315].map((d) => `<g transform="rotate(${d})"><path class="b" d="M0-27L5-5L0 0Z"/><path class="c" d="M0-27L-5-5L0 0Z"/></g>`).join('')
+    + [0, 90, 180, 270].map((d) => `<g transform="rotate(${d})"><path class="b" d="M0-40L7-7L0 0Z"/><path class="c" d="M0-40L-7-7L0 0Z"/></g>`).join('') + '<text y="-43" text-anchor="middle">N</text>';
+  const folds = el('span', 'tv-folds');
+  folds.setAttribute('aria-hidden', 'true');
+  mapBox.append(folds, rose);
+  if (trips.length) mapBox.parentNode.append(tape(trips[0], 'is-map is-a'), tape(trips[trips.length - 1], 'is-map is-b'));
 
   // The outline of the world and a 30° grid.
   globe.setAttribute('d', toPath(alongEdge(-180, -90, 90).concat(alongEdge(180, 90, -90)), true));
@@ -779,9 +990,10 @@
         b.type = 'button'; b.dataset.jump = t.id;
         row.append(b);
       });
+      if (!there.length) row.append('Been there. No date yet');
       readout.append(row);
     } else {
-      readout.append(el('span', 'tv-read-sub', 'Pick a place on the map, or an envelope'));
+      readout.append(el('span', 'tv-read-sub', 'Pick a place on the map, or a page'));
     }
   }
   function select(next, opts) {
@@ -875,8 +1087,9 @@
   }
   // travels.html#trip-… opens on that trip.
   const openHash = () => {
-    const t = byId(decodeURIComponent(location.hash.slice(1)));
+    const at = decodeURIComponent(location.hash.slice(1)), t = byId(at);
     if (t) select({ trip: t.id });
+    else if (at.startsWith('at-') && pinOf[at.slice(3)]) { select({ place: at.slice(3) }); mapBox.scrollIntoView({ block: 'center' }); }
   };
   openHash();
   window.addEventListener('hashchange', openHash);
@@ -925,6 +1138,7 @@
         if (run.length > 1) line += toPath(run);
       }));
       coast.setAttribute('d', line);
+      shore.forEach((p) => p.setAttribute('d', line));
       mapBox.classList.add('has-land');
     })
     .catch(() => {
