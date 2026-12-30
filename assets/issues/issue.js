@@ -1543,4 +1543,17 @@ gl_FragColor=vec4(col,1.);}`;
   // The small drawings only move while they can be seen.
   const seen = new IntersectionObserver((all) => all.forEach((x) => x.target.classList.toggle('off', !x.isIntersecting)), { rootMargin: '40px' });
   $$('.decor').forEach((d) => { d.classList.add('off'); seen.observe(d); });
+  // The wall under the shelf: the question by day, the dark coming, a walk along the wall, and the answer under the light.
+  const street = document.querySelector('.street');
+  if (street) {
+    const walk = street.parentElement, road = street.firstElementChild, noon = road.querySelector('.noon'), clamp = (x) => Math.max(0, Math.min(1, x)), soft = (x) => { x = clamp(x); return x * x * (3 - 2 * x); }; let due = 0;
+    const go = () => {
+      due = 0; const H = street.clientHeight, r = walk.getBoundingClientRect(), top = (innerHeight - H) / 2; if (r.top > innerHeight * 1.2 || r.bottom < 0) return;
+      const p = clamp((top - r.top) / (r.height - H)), k = soft((p - .42) / .36), dusk = (p - .16) / .3;
+      road.style.transform = `translate3d(${(street.clientWidth / 2 - (3.068 + (.9586 - 3.068) * k) * H).toFixed(1)}px,0,0)`;
+      noon.style.setProperty('--sun', soft(dusk * 1.7).toFixed(3)); noon.style.setProperty('--dark', (soft(dusk * 1.25 - .25) * .94).toFixed(3)); noon.style.setProperty('--shade', `${(clamp(dusk) * 900).toFixed(0)}px`);
+      if (r.top < innerHeight * .45) street.classList.add('ask'); if (p > .74) street.classList.add('lit');
+    };
+    const ask = () => { due = due || requestAnimationFrame(go); }; addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); go(); ask();
+  }
 })();
