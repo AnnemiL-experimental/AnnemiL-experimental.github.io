@@ -19,7 +19,6 @@
   };
   marks['i-maze'] = () => { const s = document.querySelector('.stack'), e = document.querySelector('.posts').getBoundingClientRect(); s.style.setProperty('--t', Math.max(0, Math.min(1, (innerHeight * .6 - e.top) / e.height)).toFixed(4)); };
   const frac = () => Math.max(0, Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)));
-  marks['i-road'] = () => body.style.setProperty('--t', frac().toFixed(5));
 
   // The noodle: it swings to the empty side of every post and is pulled longer as you scroll.
   if (body.classList.contains('i-dough')) {

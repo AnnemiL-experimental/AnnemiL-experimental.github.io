@@ -482,31 +482,22 @@ page('2024-03', '掌管揉面的神 — Marginalia', bar(2024, 'March') + f"""
 {turn('2024-03')}
 </main>""", 'family=ZCOOL+XiaoWei&family=Noto+Sans+SC:wght@400;500;700&family=Bricolage+Grotesque:wght@400;600;800', 'i-dough')
 
-# ─── 2024 summer: every post is a road sign, and the page drives from morning into the night ───
-def ridge(w, h, base, amp, seed, step=12):
-    rnd = random.Random(seed); waves = [(rnd.uniform(.6, 1.4) * amp / k ** 1.1, k * rnd.uniform(.9, 1.3), rnd.uniform(0, 7)) for k in (1, 2, 3, 5, 8, 13, 21)]
-    pts = [(x, base - sum(a * abs(math.sin(x / w * math.pi * 3 * k + f)) for a, k, f in waves) * .5) for x in range(0, w + step, step)]
-    return f'M0 {h}L' + 'L'.join(f'{x} {y:.0f}' for x, y in pts) + f'L{w} {h}Z'
-RIDGES = [('#A8C3BC', 330, 250, 5), ('#7BA396', 400, 220, 11), ('#4B7F69', 480, 190, 23), ('#25583F', 560, 130, 42)]
-def ridges(w=3000):
-    return ''.join(f'<svg class="ridge r{i}" viewBox="0 0 {w} 600" preserveAspectRatio="none" aria-hidden="true"><path d="{ridge(w, 600, base, amp, seed)}" fill="{c}"/></svg>' for i, (c, base, amp, seed) in enumerate(RIDGES))
-CAR = ('<svg class="car" viewBox="0 0 260 92" aria-hidden="true"><path class="beam" d="M236 50L560 18V96L236 62Z" fill="#FFF1B0"/>'
-       '<path d="M10 66Q6 44 28 40L62 36Q84 10 112 9H150Q176 10 200 37L230 43Q250 48 248 66L244 72H14Z" fill="#F4F4F0"/><path d="M72 36Q90 16 112 15H126V37ZM133 15H149Q170 16 188 37H133Z" fill="#2B3B46"/>'
-       '<path d="M12 58H247" stroke="#C9CCC8" stroke-width="2"/><path d="M8 48H18V57H8Z" fill="#D3302B"/><path d="M236 49H249V57H238Z" fill="#FFE07A"/>'
-       '<g fill="#1B1F22"><circle cx="62" cy="71" r="17"/><circle cx="198" cy="71" r="17"/></g><g fill="#AEB4B6"><circle cx="62" cy="71" r="8"/><circle cx="198" cy="71" r="8"/></g></svg>')
+# ─── June 2024: every post is a road sign, along the drive of that month ───
+import jun24 as drive
+drive.write(ROOT)
 ARROW = '<svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 46L2 24H14V2H26V24H38Z" fill="#fff"/></svg>'
 items = season(2024, 'June'); rnd = random.Random(12); rows = []
 for i, p in enumerate(items):
     n = len(b.plain(p.html)); pic = '<img' in p.html
-    kind = 'brown' if p.kind == '游记' else 'yellow' if n < 42 and not pic else 'green'
+    kind = 'blue' if p.id in ('t0603-0905', 't0625-2212') else 'board' if p.id in ('t0626-0044', 't0601-0024', 't0623-1915') else 'white' if n > 260 else 'brown' if p.kind == '游记' else 'yellow' if n < 42 and not pic else 'green'
     rows.append(f'<article class="post {kind} s{i % 4}{" wide" if n > 260 else ""}" id="{p.id}"><p class="meta">{when(p)}</p><div class="plate"><div class="said" lang="{p.lang}">{said(p)}</div></div></article>')
-page('2024-06', '美国秦岭 — Marginalia', f'<div class="scene" aria-hidden="true"><i class="dusk"></i><i class="night"></i>{ridges()}<i class="dark"></i><div class="road"><i></i></div>{CAR}</div>' + bar(2024, 'June') + f"""
+page('2024-06', '美国秦岭 — Marginalia', '<canvas class="drive" data-src="/assets/issues/road/" aria-hidden="true"></canvas>' + bar(2024, 'June') + f"""
 <main>
 <section class="hero"><div class="gantry"><div class="plate big"><h1 lang="zh">美国秦岭</h1><p class="arrows">{ARROW}{ARROW}</p></div>
 <blockquote class="epi post green" lang="zh"><p class="meta"><a class="when" href="#t0624-1910">24 Jun 2024</a></p><div class="plate"><p>宾州高速又名美国秦岭，<br>匹兹堡又名美国重庆。</p></div></blockquote></div></section>
 <section class="posts">{"".join(rows)}</section>
 {turn('2024-06')}
-</main>""", 'family=Overpass:wght@400;700;800&family=Noto+Sans+SC:wght@400;500;700;900&family=Bricolage+Grotesque:wght@400;600;800', 'i-road')
+</main><script defer src="{v('road.js')}"></script>""", 'family=Overpass:wght@400;700;800&family=Noto+Sans+SC:wght@400;500;700;900&family=Bricolage+Grotesque:wght@400;600;800', 'i-road')
 
 # the wall
 def small_maze(w=11, h=12, seed=7):
@@ -1852,7 +1843,7 @@ def cover(i):
     elif slug == '2024-03':
         pic = f'<div class="c-temple">{temple()}</div><b class="c-carved" lang="zh">{t}</b>'
     elif slug == '2024-06':
-        pic = f'<div class="c-hills">{ridges(1400)}</div><div class="c-sign"><b lang="zh">{t}</b>{ARROW}</div>'
+        pic = f'<div class="c-hills"><img src="{v('road/cover.jpg')}" alt="" loading="lazy"></div><div class="c-sign"><b lang="zh">{t}</b>{ARROW}</div>'
     elif slug == '2024-12':
         pic = f'<div class="c-low">{dryer.cover()}</div><b class="c-dry" lang="zh">忘记在了<br>烘干机里</b>'
     elif slug == '2025-01':
