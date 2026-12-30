@@ -1,0 +1,9 @@
+/* 一簇野火: cold grass, and one fire in it. Every row burns as you go past; at the end something green. */
+body { background: linear-gradient(#0E1B24, #22383F 78svh, #131A19 130svh, #14120F calc(100% - 150svh), #1E211B calc(100% - 100svh), #5F6B58); color: #EFE7D8; font: 400 1.08rem/2.05 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', sans-serif; }
+.field9a { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; } .bar, main { position: relative; z-index: 1; } .bar { position: absolute; }
+.hero { position: relative; height: 100svh; min-height: 34rem; } .hero h1 { position: absolute; left: clamp(1.4rem, 6vw, 7rem); top: 15svh; font: 200 min(17vw, 27svh)/1 'Noto Sans TC', sans-serif; letter-spacing: .02em; color: #FBE3BC; }
+.epi { margin: 0; padding: 9rem clamp(1.4rem, 6vw, 7rem) 3rem; max-width: 60rem; font-size: clamp(1.5rem, 2.9vw, 2.5rem); font-weight: 300; line-height: 1.75; color: #FBE3BC; } .epi a { display: inline-block; margin-top: 1.4rem; }
+.post { padding: 0 clamp(1.4rem, 6vw, 7rem); } .post > div { max-width: 43rem; } .post:nth-of-type(even) > div { margin-left: auto; } .row9a { height: 15rem; } .post .meta { color: #C7A67A; margin-bottom: .35rem; }
+.short .said { font-size: clamp(1.4rem, 2.2vw, 1.9rem); font-weight: 300; line-height: 1.8; }
+.after9a { height: 105svh; } .turn { position: relative; background: #2F3D2C; color: #F2EFD9; }
+@media (max-width: 800px) { .hero h1 { font-size: 40vw; width: 2.1em; top: 12svh; } .epi { padding-top: 5rem; } .row9a { height: 11rem; } }
