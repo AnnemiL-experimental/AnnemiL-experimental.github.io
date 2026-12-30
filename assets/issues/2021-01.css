@@ -1,0 +1,20 @@
+/* 永远不会对我上锁: doors, one behind the other. --u is one unit of the drawings. */
+body { background: #D8B384; color: #2A1A12; font: 500 1.1rem/2.05 'Noto Serif SC', 'Songti SC', serif; }
+:root { --u: max(.0625vw, .1111vh); }
+.bar { color: #F6E7C8; }
+.walk13 { height: calc(100svh + var(--n) * 125svh); position: relative; } .ten13 { height: calc(100svh + var(--n) * 105svh); }
+.stage13 { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #14272A; }
+.room13 { position: absolute; left: 50%; top: 50%; width: calc(1600 * var(--u)); height: calc(1700 * var(--u)); margin: calc(-850 * var(--u)) 0 0 calc(-800 * var(--u)); will-change: transform; visibility: hidden; } .room13:first-child { visibility: visible; }
+.pic13 { position: absolute; inset: 0; width: 100%; height: 100%; clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 43.75% 44.706%, 56.25% 44.706%, 56.25% 68.235%, 43.75% 68.235%, 43.75% 44.706%); }
+.leaf13 { position: absolute; left: 43.75%; top: 44.706%; width: 12.5%; height: 23.53%; transform-origin: 0 50%; backface-visibility: hidden; }
+.room13 h1 { position: absolute; inset: 0; margin: 0; color: #F6E7C8; font: 900 calc(148 * var(--u))/1.08 'Noto Serif SC', 'Songti SC', serif; } .room13 h1 span { position: absolute; top: calc(478 * var(--u)); width: 2.1em; } .room13 h1 span:first-child { left: calc(180 * var(--u)); } .room13 h1 span:last-child { left: calc(1110 * var(--u)); }
+.snow13 { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.wall13 { padding: 18svh clamp(1.4rem, 7vw, 8rem) 20svh; position: relative; background: repeating-linear-gradient(90deg, rgba(138, 90, 52, .34) 0 2px, transparent 2px 9.2rem) #D8B384; } .late13 { background: repeating-linear-gradient(90deg, rgba(94, 122, 166, .2) 0 2px, transparent 2px 9.2rem) #22314A; color: #F3EAD6; }
+.post { max-width: 42rem; margin-bottom: 20svh; } .post:nth-child(even) { margin-left: auto; } .post:last-child { margin-bottom: 0; } .post .meta { color: #8E2F1C; margin-bottom: .4rem; } .late13 .meta { color: #F2C76E; }
+.short .said { font-size: clamp(1.35rem, 2.2vw, 1.9rem); line-height: 1.8; } .late13 [lang=en] { font-family: 'Noto Serif', Georgia, serif; line-height: 1.85; }
+.ttl { font-weight: 900; font-size: clamp(1.5rem, 2.8vw, 2.2rem); line-height: 1.5; margin-bottom: .6rem; } .essay .said { margin-top: 1.6rem; } .essay .said > * + *, blockquote p + p { margin-top: 1.1em; }
+.home13 { position: relative; height: 100svh; min-height: 34rem; overflow: hidden; background: #E0A050; } .home13 .room13 { visibility: visible; will-change: auto; } .home13 .pic13 { clip-path: none; } .home13 .snow13 { left: 43.75%; top: 44.706%; width: 12.5%; height: 20%; inset: auto; left: 43.75%; top: 44.706%; }
+.fire13 { transform-box: fill-box; transform-origin: 50% 100%; animation: fi13 .9s ease-in-out infinite alternate; } @keyframes fi13 { to { transform: scale(.94, 1.1) skewX(3deg); } }
+.turn { background: #173B3F; color: #F6E7C8; } .turn b { font-weight: 900; }
+@media (max-aspect-ratio: 1/1) { :root { --u: max(.0625vw, .0667vh); } .room13 h1 { font-size: calc(150 * var(--u)); } .room13 h1 span { width: auto; white-space: nowrap; top: calc(232 * var(--u)); } .room13 h1 span:first-child { left: calc(500 * var(--u)); } .room13 h1 span:last-child { left: calc(500 * var(--u)); top: calc(398 * var(--u)); } .post { margin-bottom: 14svh; } }
+@media (prefers-reduced-motion: reduce) { .fire13 { animation: none; } }

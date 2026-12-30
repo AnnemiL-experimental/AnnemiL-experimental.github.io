@@ -41,6 +41,7 @@ def within(p, year, name):
     """An issue holds a season (Winter begins with the December before it), one month ('June'), or a run of short ones ('April–May')."""
     if name in SEASON.values(): return SEASON[p.date.month] == name and p.date.year + (p.date.month == 12) == year
     run = [LONG.index(m) + 1 for m in name.split('–')]
+    if run[0] > run[-1]: return (p.date.year, p.date.month) in ((year - 1, run[0]), (year, run[-1]))
     return p.date.year == year and run[0] <= p.date.month <= run[-1]
 
 def season(year, name):
@@ -173,7 +174,7 @@ def sheet_svg():
 
 # ─── the issues ───
 ISSUES = [  # year, season, slug, theme, ground, ink, accent
-    (2021, 'Winter', '2021-winter', '一篮茶叶', '#A9BAC0', '#16262C', '#4F7A3A'), (2021, 'March', '2021-03', '想坐k3去紅場餵鴿子', '#A8231C', '#FFF3E2', '#EFC24A'), (2021, 'April–May', '2021-04', '见信如晤', '#F3EFE3', '#1D3A78', '#D8372B'),
+    (2021, 'December–January', '2021-01', '永远不会对我上锁', '#1F4A4A', '#F6E7C8', '#E0A93B'), (2021, 'February', '2021-02', '一篮茶叶', '#A9BAC0', '#16262C', '#4F7A3A'), (2021, 'March', '2021-03', '想坐k3去紅場餵鴿子', '#A8231C', '#FFF3E2', '#EFC24A'), (2021, 'April–May', '2021-04', '见信如晤', '#F3EFE3', '#1D3A78', '#D8372B'),
     (2021, 'July', '2021-07', '濕潤的彩虹', '#64A6DD', '#FFFFFF', '#D9202E'), (2021, 'August', '2021-08', '開始築巢', '#E6D6B4', '#1E3A34', '#24508F'), (2021, 'September', '2021-09', '一簇野火', '#2F2119', '#FFB861', '#6E9650'), (2021, 'October', '2021-10', 'safe or study', '#86CDB0', '#17302B', '#F3E1DE'), (2021, 'November', '2021-11', '世纪末烟火', '#12233F', '#FFE3A6', '#C98645'),
     (2021, 'December', '2021-12', '非常精彩的一年', '#EADFE0', '#5B2438', '#1F6FD6'), (2022, 'January–February', '2022-01', '重新拼湊', '#1C3F8F', '#F8F7F0', '#C8372D'), (2022, 'March–April', '2022-03', '国际小狗日', '#BFE0EE', '#5A3217', '#E5432D'),
     (2022, 'May', '2022-05', '凌晨四点', '#14234A', '#FF8A6E', '#F4B93E'), (2022, 'June–July', '2022-06', '静谧城堡', '#C3D3CC', '#23343A', '#C4492F'), (2022, 'August', '2022-08', '红橙蓝白', '#F2542D', '#FFFFFF', '#1D5FD1'), (2022, 'September–October', '2022-09', '还是农村好', '#14204A', '#FBF3DF', '#7A2F25'), (2022, 'November', '2022-11', '做梦梦见', '#3B3A39', '#F1ECDF', '#1D3BD0'),
@@ -192,7 +193,7 @@ ISSUES = [  # year, season, slug, theme, ground, ink, accent
     (2026, 'August', '2026-08', '适合睡公园', '#A9CC74', '#1D3A1B', '#F7D51D'),
 ]
 DRAWN = [i for i in ISSUES if i[2]]
-SPLIT = {'2021-spring': ('2021-04', {3: '2021-03', 4: '2021-04', 5: '2021-04'}), '2021-summer': ('2021-08', {6: '2021-07', 7: '2021-07', 8: '2021-08'}), '2021-autumn': ('2021-11', {9: '2021-09', 10: '2021-10', 11: '2021-11'}), '2022-winter': ('2021-12', {12: '2021-12', 1: '2022-01', 2: '2022-01'}), '2022-spring': ('2022-03', {3: '2022-03', 4: '2022-03', 5: '2022-05'}), '2022-summer': ('2022-08', {6: '2022-06', 7: '2022-06', 8: '2022-08'}), '2022-autumn': ('2022-11', {9: '2022-09', 10: '2022-09', 11: '2022-11'}), '2023-winter': ('2023-01', {12: '2022-12', 1: '2023-01', 2: '2023-02'}), '2023-spring': ('2023-04', {3: '2023-04', 4: '2023-04', 5: '2023-05'}), '2023-summer': ('2023-07', {6: '2023-06', 7: '2023-07', 8: '2023-07'}), '2023-autumn': ('2023-10', {9: '2023-09', 10: '2023-10', 11: '2023-10'}), '2024-winter': ('2024-01', {12: '2023-12', 1: '2024-01', 2: '2024-02'}), '2024-spring': ('2024-03', {3: '2024-03', 4: '2024-04', 5: '2024-05'}), '2024-summer': ('2024-06', {6: '2024-06', 7: '2024-07', 8: '2024-08'}), '2024-autumn': ('2024-11', {9: '2024-09', 10: '2024-10', 11: '2024-11'}), '2025-winter': ('2025-02', {12: '2024-12', 1: '2025-01', 2: '2025-02'}), '2025-spring': ('2025-04', {3: '2025-03', 4: '2025-04', 5: '2025-05'}), '2025-summer': ('2025-07', {6: '2025-06', 7: '2025-07', 8: '2025-08'}), '2025-autumn': ('2025-10', {9: '2025-09', 10: '2025-10', 11: '2025-11'}), '2026-winter': ('2026-01', {12: '2025-12', 1: '2026-01', 2: '2026-02'}), '2026-spring': ('2026-03', {3: '2026-03', 4: '2026-04', 5: '2026-05'}), '2026-summer': ('2026-07', {6: '2026-06', 7: '2026-07', 8: '2026-08'})}  # seasons taken apart into months: where the old address leads
+SPLIT = {'2021-winter': ('2021-02', {12: '2021-01', 1: '2021-01', 2: '2021-02'}), '2021-spring': ('2021-04', {3: '2021-03', 4: '2021-04', 5: '2021-04'}), '2021-summer': ('2021-08', {6: '2021-07', 7: '2021-07', 8: '2021-08'}), '2021-autumn': ('2021-11', {9: '2021-09', 10: '2021-10', 11: '2021-11'}), '2022-winter': ('2021-12', {12: '2021-12', 1: '2022-01', 2: '2022-01'}), '2022-spring': ('2022-03', {3: '2022-03', 4: '2022-03', 5: '2022-05'}), '2022-summer': ('2022-08', {6: '2022-06', 7: '2022-06', 8: '2022-08'}), '2022-autumn': ('2022-11', {9: '2022-09', 10: '2022-09', 11: '2022-11'}), '2023-winter': ('2023-01', {12: '2022-12', 1: '2023-01', 2: '2023-02'}), '2023-spring': ('2023-04', {3: '2023-04', 4: '2023-04', 5: '2023-05'}), '2023-summer': ('2023-07', {6: '2023-06', 7: '2023-07', 8: '2023-07'}), '2023-autumn': ('2023-10', {9: '2023-09', 10: '2023-10', 11: '2023-10'}), '2024-winter': ('2024-01', {12: '2023-12', 1: '2024-01', 2: '2024-02'}), '2024-spring': ('2024-03', {3: '2024-03', 4: '2024-04', 5: '2024-05'}), '2024-summer': ('2024-06', {6: '2024-06', 7: '2024-07', 8: '2024-08'}), '2024-autumn': ('2024-11', {9: '2024-09', 10: '2024-10', 11: '2024-11'}), '2025-winter': ('2025-02', {12: '2024-12', 1: '2025-01', 2: '2025-02'}), '2025-spring': ('2025-04', {3: '2025-03', 4: '2025-04', 5: '2025-05'}), '2025-summer': ('2025-07', {6: '2025-06', 7: '2025-07', 8: '2025-08'}), '2025-autumn': ('2025-10', {9: '2025-09', 10: '2025-10', 11: '2025-11'}), '2026-winter': ('2026-01', {12: '2025-12', 1: '2026-01', 2: '2026-02'}), '2026-spring': ('2026-03', {3: '2026-03', 4: '2026-04', 5: '2026-05'}), '2026-summer': ('2026-07', {6: '2026-06', 7: '2026-07', 8: '2026-08'})}  # seasons taken apart into months: where the old address leads
 
 WENKAI = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css">\n'
 
@@ -372,12 +373,12 @@ def tart():
     spots = ''.join(f'<ellipse cx="{160+rnd.gauss(0,46):.0f}" cy="{70+rnd.gauss(0,11):.0f}" rx="{rnd.uniform(4,17):.0f}" ry="{rnd.uniform(2,6):.0f}" fill="#7A3A12" opacity="{rnd.uniform(.35,.85):.2f}"/>' for _ in range(17))
     return f'<svg class="tart" viewBox="0 0 320 156" role="img" aria-label="An egg tart"><path d="M58 138Q160 158 263 138" fill="#B97A30"/>{flute}<ellipse cx="160" cy="72" rx="124" ry="36" fill="#EBB565" stroke="#C98B3B" stroke-width="3"/><ellipse cx="160" cy="71" rx="108" ry="28" fill="#F8CE45"/>{spots}<path d="M82 62Q120 48 168 49" stroke="#FFF3B8" stroke-width="5" stroke-linecap="round" fill="none"/></svg>'
 
-items = season(2021, 'Winter'); rnd = random.Random(21); rows = []
+items = season(2021, 'February'); rnd = random.Random(21); rows = []
 for p in items:
     crumbs = ''.join(tea(rnd.uniform(14, 150), rnd.uniform(14, 46), rnd, .8) for _ in range(rnd.randint(2, 6)))
     size = 'essay' if not p.clock else 'long' if len(b.plain(p.html)) > 130 else 'short'
     rows.append(f'<article class="post k-{p.kind} {size}" id="{p.id}"><svg class="crumbs" viewBox="0 0 164 60" aria-hidden="true">{crumbs}</svg><p class="meta">{when(p)}</p><div class="said" lang="{p.lang}">{said(p)}</div></article>')
-page('2021-winter', '一篮茶叶 — Marginalia', bar(2021, 'Winter') + f"""
+page('2021-02', '一篮茶叶 — Marginalia', bar(2021, 'February') + f"""
 <div class="pane" aria-hidden="true"></div>
 <main>
 <section class="hero"><div class="parcel">{basket()}
@@ -385,7 +386,7 @@ page('2021-winter', '一篮茶叶 — Marginalia', bar(2021, 'Winter') + f"""
 <blockquote class="epi" lang="zh-Hant"><p>我最壯麗的時光也就是一籃茶葉而已。</p><a href="#yuxiang-rousi">3 Feb 2021</a></blockquote></section>
 <section class="posts">{"".join(rows)}</section>
 <div class="last">{tart()}</div>
-{turn('2021-winter')}
+{turn('2021-02')}
 </main>""", 'family=Zhi+Mang+Xing&family=Noto+Serif+SC:wght@300;400;600&family=Noto+Serif+TC:wght@300;400;600&family=Bricolage+Grotesque:wght@400;600;800', 'i-tea')
 
 # ─── January 2024: days counted again from 19 January ───
@@ -1961,6 +1962,21 @@ page('2026-08', '适合睡公园 — Marginalia', bar(2026, 'August') + f"""
 </main>
 {aug.shade()}""", 'family=Noto+Sans+SC:wght@400;500;900&family=Noto+Serif+SC:wght@600;900&family=Bricolage+Grotesque:wght@400;600;800', 'i-day')
 
+# ─── December 2020 and January 2021: doors without locks ───
+import jan21 as ajar
+ajar.bake(ART)
+items = season(2021, 'December–January'); assert [p.id for p in items] == ['dawn-on-the-island', 't1231-2354', 't0101-0528', 't0101-0604', 't0123-0718', 't0124-2321'] and '永远不会对我上锁' in items[2].html
+rows = [f'<article class="post k-{p.kind} {"essay" if not p.clock else "short" if len(b.plain(p.html)) < 100 else ""}" id="{p.id}"><p class="meta">{when(p)}</p><div class="said" lang="{p.lang}">{said(p)}</div></article>' for p in items]
+page('2021-01', '永远不会对我上锁 — Marginalia', bar(2021, 'December–January').replace('December–January 2021', 'December 2020–January 2021') + f"""
+<main>
+{ajar.walk((ajar.outside, ajar.hall), 0, 'in13', 'A yellow door in a dark green house, in the snow. It has a handle and no keyhole. It opens into the hall.', '<h1 lang="zh"><span>永远不会</span><span>对我上锁</span></h1><canvas class="snow13" data-n="150" data-s="3.4"></canvas>')}
+<section class="wall13">{"".join(rows[:4])}</section>
+{ajar.walk(ajar.TEN, 2, 'ten13', 'Ten doors, one behind the other: a glass of whisky, a cactus in a pot, the sun going up and down, the shore at low tide, a flower opening, a poem on a desk, the moon in bed under a quilt, two mittens hand in hand, a kiss on a mirror, a telephone off the hook')}
+<section class="wall13 late13">{"".join(rows[4:])}</section>
+<section class="home13"><div class="room13"><svg class="pic13" viewBox="0 -400 1600 1700" role="img" aria-label="Home, from the inside. The yellow door stands open on the snow, there are footprints up to it, and the little plush fox is in the armchair.">{ajar.inside(fox(0, 0))}</svg><canvas class="snow13" data-n="34" data-s="2.2"></canvas></div></section>
+{turn('2021-01')}
+</main><script defer src="{v('ajar.js')}"></script>""", 'family=Noto+Serif+SC:wght@500;600;900&family=Noto+Serif+TC:wght@500;600&family=Noto+Serif:wght@400;600&family=Bricolage+Grotesque:wght@400;600;800', 'i-ajar')
+
 for old_, (first, by) in SPLIT.items():
     page(old_, 'Marginalia', f"""<main><p style="padding:3rem;font:400 1.1rem var(--ui)"><a href="/marginalia/{first}/">{next(i[3] for i in DRAWN if i[2] == first)}</a></p></main>
 <script>(() => {{ const to = {{{",".join(f'"{m:02d}":"{x}"' for m, x in by.items())}}}, m = location.hash.match(/^#[tm]?(\\d\\d?)/); location.replace(location.pathname.replace('{old_}', m && to[m[1].padStart(2, '0')] || '{first}') + location.hash); }})();</script>""", 'family=Bricolage+Grotesque:wght@400', 'i-moved', css='read')
@@ -1988,7 +2004,9 @@ def cover(i):
         pic = f'<div class="c-low">{hog.cover()}</div><b class="c-hog" lang="zh">高速上<br>那头野猪</b>'
     elif slug == '2024-11':
         pic = f'<i class="c-sheet"></i><b class="c-round" lang="zh">{t}</b>'
-    elif slug == '2021-winter':
+    elif slug == '2021-01':
+        pic = f'<div class="c-low"><img src="{v("ajar/cover.jpg")}" alt="" loading="lazy"></div><b class="c-ajar" lang="zh">永远不会<br>对我上锁</b>'
+    elif slug == '2021-02':
         pic = f'<div class="c-basket">{basket().replace("bk", "bkc")}</div><div class="c-slip" lang="zh"><b>{t}</b><i></i></div>'
     elif slug == '2023-09':
         pic = f'<div class="c-low c-flat9">{home.cover()}</div>'
