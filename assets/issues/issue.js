@@ -14,7 +14,7 @@
   const top = (el) => el.getBoundingClientRect().top;
   const marks = {
     'i-watch': () => { body.classList.toggle('scrolled', scrollY > innerHeight * .8); body.classList.toggle('after', top(document.getElementById('t0404-0616')) < innerHeight * .75); },
-    'i-moon': () => body.classList.toggle('darkpage', top(document.getElementById('m11')) < 0),
+    'i-moon': () => body.classList.toggle('darkpage', top(document.querySelector('.post.dark')) < 0),
     'i-bed': () => body.classList.toggle('covered', top(document.getElementById('t1121-0138')) < innerHeight * .5),
   };
   marks['i-maze'] = () => { const s = document.querySelector('.stack'), e = document.querySelector('.posts').getBoundingClientRect(); s.style.setProperty('--t', Math.max(0, Math.min(1, (innerHeight * .6 - e.top) / e.height)).toFixed(4)); };
@@ -511,6 +511,10 @@ if (air) {
 const mark = marks[body.className.split(' ')[0]];
   if (mark) { mark(); addEventListener('scroll', mark, { passive: true }); }
 
+  // October 2025: on the 6th it rains and the clouds go over the moon.
+  const rainy = document.getElementById('t1006-2202');
+  if (rainy && body.classList.contains('i-moon')) new IntersectionObserver(([e]) => document.querySelector('.sky').classList.toggle('raining', e.isIntersecting), { rootMargin: '-38% 0px -38% 0px' }).observe(rainy);
+
   // Leaves going past the moon.
   const c = document.querySelector('.fall');
   if (c) {
@@ -521,7 +525,7 @@ const mark = marks[body.className.split(' ')[0]];
     let W, H, r = devicePixelRatio || 1;
     const size = () => { W = innerWidth; H = innerHeight; c.width = W * r; c.height = H * r; };
     size();
-    const R = Math.random, n = W < 800 ? 7 : 13;
+    const R = Math.random, n = W < 800 ? 3 : 6;
     const leaves = Array.from({ length: n }, (_, i) => ({ x: .42 + R() * .6, y: (i + R()) / n * 1.2 - .1, s: .16 + R() * .26, a: R() * 6.3, va: (R() - .5) * .5, v: .022 + R() * .03, p: R() * 6.3, f: R() * 6.3, k: i % 5 }));
     const draw = (t) => {
       g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, W, H);
@@ -650,6 +654,43 @@ const mark = marks[body.className.split(' ')[0]];
     addEventListener('pointermove', (e) => { const o = home.getBoundingClientRect(); if (o.top > innerHeight || o.bottom < 0) return; $$('.eye', home).forEach((y) => { const q = y.getBoundingClientRect(), a = e.clientX - q.left - q.width / 2, c = e.clientY - q.top - q.height / 2, l = Math.hypot(a, c) || 1, k = Math.min(1, l / 160); y.querySelector('.pup').style.transform = `translate(${a / l * k * 5}px, ${c / l * k * 2}px)`; }); }, { passive: true });
   }
 
+  // September 2025: the acorn goes a long way down. It always hits.
+  const drop9 = document.querySelector('.drop9');
+  if (drop9) {
+    const svg = drop9.querySelector('.down'), me = svg.querySelector('.me9'), held = svg.querySelector('.held'), drops = svg.querySelector('.drops'), way = document.createElementNS('http://www.w3.org/2000/svg', 'path'); way.setAttribute('d', 'M-300 760Q300 560 800 540T1900 210'); const LEN = way.getTotalLength();
+    let up9 = false; const fit = () => { const q = drop9.clientWidth / drop9.clientHeight; up9 = q < 1.6; drop9.classList.toggle('upright', up9); svg.setAttribute('viewBox', up9 ? `${860 - 470 * q} 60 ${940 * q} 940` : '0 0 1600 900'); }; fit(); addEventListener('resize', fit);
+    let l = LEN * (up9 ? .44 : .3), busy = false, stop = 0, last = 0, seen = true, next = 2600; const put = (d) => { const a = way.getPointAtLength(d), b = way.getPointAtLength(d + 4); me.style.transform = `translate(${a.x}px, ${a.y}px)`; me.querySelector('.turn9').setAttribute('transform', `rotate(${Math.atan2(b.y - a.y, b.x - a.x) * 57.3 + 90})`); return a; };
+    const fall = () => { if (busy) return; busy = true; held.classList.add('gone'); const a = document.createElementNS('http://www.w3.org/2000/svg', 'use'); a.setAttribute('href', '#acn'); ['x', 'y', 'width', 'height'].forEach((k, i) => a.setAttribute(k, [-20, -26, 40, 54][i])); const o = document.createElementNS('http://www.w3.org/2000/svg', 'g'); o.append(a); drops.append(o); const t0 = performance.now(), T = 1700, x0 = up9 ? 877 : 1092, y0 = up9 ? 697 : 312, end = way.getPointAtLength(l + 44 * T / 1000);
+      const step = (ms) => { const k = Math.min(1, (ms - t0) / T), z = 1.7 / (1 + 11 * k * k), q = 1 - (z - 1.7 / 12) / (1.7 - 1.7 / 12); o.setAttribute('transform', `translate(${x0 + (end.x - x0) * q} ${y0 + (end.y - y0) * q}) rotate(${k * 560}) scale(${z})`); if (k < 1) return requestAnimationFrame(step); o.remove(); stop = performance.now() + 1700; me.classList.add('bonk'); setTimeout(() => { me.classList.remove('bonk'); held.classList.remove('gone'); busy = false; }, 1700); }; requestAnimationFrame(step); };
+    const go = (ms) => { if (!seen) return; const dt = Math.min(.06, (ms - last) / 1000); last = ms; if (ms > stop) { l += 44 * dt; if (l > LEN * (up9 ? .64 : .74)) l = LEN * (up9 ? .42 : .22); } put(l); if (ms > next && l > LEN * (up9 ? .45 : .3) && l < LEN * (up9 ? .57 : .62)) { next = ms + 7500; fall(); } requestAnimationFrame(go); };
+    if (still) put(LEN * .42); else { drop9.addEventListener('pointerdown', fall); new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was) requestAnimationFrame(go); }).observe(drop9); requestAnimationFrame(go); }
+    const c9 = document.querySelector('.climb9'); let y0 = scrollY; addEventListener('scroll', () => { const d = scrollY - y0; if (Math.abs(d) < 3) return; c9.classList.toggle('upward', d < 0); const k = Math.floor(scrollY / 46) % 2; c9.classList.toggle('stepa', !k); c9.classList.toggle('stepb', !!k); y0 = scrollY; }, { passive: true });
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) e.target.classList.add('seen9'); }, { threshold: .4 }).observe(document.querySelector('.foot9'));
+  }
+
+  // November 2025: write on the glass; it fogs over again. Beside the posts the same window shows the day they were written.
+  const glass = document.querySelector('.pane canvas');
+  if (glass && window.WINDOW) {
+    const Wn = window.WINDOW, dpr = Math.min(1.6, devicePixelRatio || 1), fog = document.createElement('canvas'), f = fog.getContext('2d'), mist = document.createElement('canvas'), n = mist.getContext('2d'), g = glass.getContext('2d'), pane = document.createElement('canvas'), p = pane.getContext('2d'); let W, H, seen = true, at = null, lastFog = 0, ready = false, runs = [];
+    const INK = Object.fromEntries(Object.entries(window.INK).map(([k, v]) => [k, v.map(([d, l]) => [new Path2D(d), l])])); let wrote = still ? 1e9 : 0;
+    // one finger: up to `wrote` units of stroke so far, a short lift between strokes
+    const word = () => { const tall = W < H * .8, w = Math.max(12, Math.min(W, H) * .034), hw = W / 2 - w, S = Math.min(hw / 2.3, H * .33), S3 = Math.min(hw / 3.55, H * .33), Sv = Math.min(hw * .8, H * .185), Sw = Math.min(hw * .74, H * .13); let left = wrote; p.setTransform(dpr, 0, 0, dpr, 0, 0); p.clearRect(0, 0, W, H); p.drawImage(fog, 0, 0, W, H); p.save(); p.globalCompositeOperation = 'destination-out'; p.lineJoin = 'round'; p.lineCap = 'round';
+      const row = (t, x, y, z) => [...t].map((c, i) => [c, x * W + (i - t.length / 2) * z * 1.04, y * H - z / 2, z]), col = (t, x, y, z) => [...t].map((c, i) => [c, x * W - z / 2, y * H + (i - t.length / 2) * z * 1.12, z]);
+      for (const [c, x, y, z] of tall ? [...col('拖了', .25, .245, Sv), ...col('大半年', .752, .255, Sw), ...col('没修', .25, .72, Sv), ...col('窗户', .752, .72, Sv)] : [...row('拖了', .26, .265, S), ...row('大半年', .75, .265, S3), ...row('没修', .26, .715, S), ...row('窗户', .75, .715, S)]) { p.save(); p.translate(x, y); p.scale(z / 100, z / 100); p.lineWidth = 7.8; for (const [d, l] of INK[c]) { if (left <= 0) break; p.setLineDash(left < l ? [Math.max(.1, left), 999] : []); p.stroke(d); left -= l + 26; } p.restore(); if (left <= 0) break; }
+      if (left <= 0) { p.restore(); return; } p.lineWidth = 3; runs.forEach(([x, y, l]) => { p.beginPath(); p.moveTo(x * W, y * H); p.lineTo(x * W + 1, (y + l) * H); p.stroke(); p.beginPath(); p.arc(x * W, (y + l) * H, 3.4, 0, 7); p.fill(); }); p.restore(); };
+    const size = () => { W = glass.clientWidth; H = glass.clientHeight; glass.width = W * dpr; glass.height = H * dpr; pane.width = glass.width; pane.height = glass.height; [fog, mist].forEach((c) => { c.width = W; c.height = H; }); const q = n.createRadialGradient(W / 2, H * .5, H * .1, W / 2, H * .55, Math.max(W, H) * .7); q.addColorStop(0, 'rgba(196,209,217,.84)'); q.addColorStop(1, 'rgba(210,221,227,.95)'); n.fillStyle = q; n.fillRect(0, 0, W, H); for (let i = 0; i < W * H / 420; i++) { n.fillStyle = `rgba(${Math.random() < .5 ? '255,255,255' : '120,140,155'},${Math.random() * .2})`; n.beginPath(); n.arc(Math.random() * W, Math.random() * H, Math.random() * 2.2, 0, 7); n.fill(); } f.clearRect(0, 0, W, H); f.drawImage(mist, 0, 0); };
+    const wipe = (x, y) => { f.save(); f.globalCompositeOperation = 'destination-out'; f.lineCap = 'round'; f.lineWidth = Math.min(W, H) * .1; f.beginPath(); f.moveTo(...(at || [x, y])); f.lineTo(x, y + .1); f.stroke(); f.restore(); at = [x, y]; };
+    const frame = (ms, t) => { g.setTransform(dpr, 0, 0, dpr, 0, 0); const V = Wn.view(g, W, H, t, ms); g.fillStyle = `rgba(14,26,40,${.34 * V.day})`; g.fillRect(0, 0, W, H); word(); g.drawImage(pane, 0, 0, W, H); if (V.day < .5) { g.fillStyle = `rgba(14,20,30,${.26 * (1 - V.day * 2)})`; g.fillRect(0, 0, W, H); } const w = Math.max(12, Math.min(W, H) * .034); Wn.sash(g, W, H, t, ms, V, { edge: w, bar: w * .9 }); Wn.draught(g, W, H, t, ms); };
+    // the month in forty seconds, the storm held a little
+    const clock = (ms) => { const k = (ms / 1000 % 44) / 44; return k < .82 ? 4.6 + k / .82 * 25 : 29.6 + (k - .82) / .18 * 1.3; };
+    const go = (ms) => { if (!seen) return; const dt = Math.min(60, ms - (go.t || ms)); go.t = ms; if (wrote < 1e4) { wrote += dt * .95; } if (ms - lastFog > 120) { lastFog = ms; f.globalAlpha = .012; f.drawImage(mist, 0, 0); f.globalAlpha = 1; if (wrote > 8e3 && runs.length < 9 && Math.random() < .02) runs.push([[.17, .33, .66, .8, .2, .7, .84][Math.floor(Math.random() * 7)], Math.random() < .5 ? .36 : .8, 0]); runs.forEach((r) => { if (r[2] < .09) r[2] += .0012; }); } frame(ms, clock(ms)); requestAnimationFrame(go); };
+    const start = () => { size(); if (still) frame(0, 29.9); else requestAnimationFrame(go); }; start(); addEventListener('resize', () => { size(); if (still) frame(0, 29.9); });
+    glass.addEventListener('pointermove', (e) => { const b = glass.getBoundingClientRect(); wipe(e.clientX - b.left, e.clientY - b.top); }); glass.addEventListener('pointerleave', () => at = null); new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was && W) requestAnimationFrame(go); }).observe(glass);
+    const sc = document.querySelector('.side11 canvas'), s = sc.getContext('2d'), list = $$('.post[data-t]'); let near = false, now = 1, want = 1; const day = () => { const y = innerHeight * .45; let p = list[0]; for (const q of list) { if (q.getBoundingClientRect().top < y) p = q; else break; } const m = p.id.match(/-(\d\d)(\d\d)/); want = +p.dataset.t + (+m[1] + m[2] / 60) / 24; };
+    const small = (ms) => { if (!near) return; const w = sc.clientWidth, h = sc.clientHeight; if (sc.width !== Math.round(w * dpr) || sc.height !== Math.round(h * dpr)) { sc.width = Math.round(w * dpr); sc.height = Math.round(h * dpr); } now += (want - now) * .06; s.setTransform(dpr, 0, 0, dpr, 0, 0); const V = Wn.view(s, w, h, now, ms), e = Math.max(9, Math.min(w, h) * .045); Wn.sash(s, w, h, now, ms, V, { edge: e, bar: e * .8 }); if (still) { now = want; return; } Wn.draught(s, w, h, now, ms); requestAnimationFrame(small); };
+    addEventListener('scroll', () => { day(); if (still && near) { now = want; small(0); } }, { passive: true }); new IntersectionObserver(([e]) => { const was = near; near = e.isIntersecting; if (near && !was) { day(); requestAnimationFrame(small); } }).observe(sc);
+  }
+
   // December 2025: the water stands as high as you have read; when it reaches the arks they float.
   const gauge = document.querySelector('.gauge');
   if (gauge) {
@@ -671,7 +712,7 @@ const mark = marks[body.className.split(' ')[0]];
     const O = K.OUT, sum = [0]; O.forEach((p, i) => { if (i) sum.push(sum[i - 1] + Math.hypot(p[0] - O[i - 1][0], p[1] - O[i - 1][1])); }); const LEN = sum[sum.length - 1];
     const line = new Path2D(); O.forEach((p, i) => i ? line.lineTo(...p) : line.moveTo(...p)); line.closePath(); const rest = new Path2D(); rest.rect(-.095, -.095, 1.19, 1.19); rest.addPath(line);
     let W, H, s, cx, cy, r = Math.min(2, devicePixelRatio || 1), k = 0, off = 0, stroke = 0, at = null, hand = -1e4, seen = true, last = 0, fire = false, sweep = 0; const dust = [], TOUR = [[.05, .3], [.2, .5], [.12, .62], [.38, .72], [.42, .95], [.44, .6], [.36, .36], [.42, .08], [.56, .2], [.74, .32], [.92, .44], [.8, .6], [.66, .78], [.86, .5], [.6, .5], [.2, .4], [.4, .8], [.5, .1]];
-    const size = () => { W = smith.clientWidth; H = smith.clientHeight; cv.width = W * r; cv.height = H * r; const tall = W < 800; s = tall ? Math.min(W * .92, H * .5) : Math.min(H * .84, W * .5); cx = tall ? W * .5 : W * .725; cy = tall ? H * .68 : H * .51; smith.style.setProperty('--s', s + 'px'); };
+    const size = () => { W = smith.clientWidth; H = smith.clientHeight; cv.width = W * r; cv.height = H * r; const tall = W < 800 || W < H * 1.25; smith.classList.toggle('tall', tall); s = tall ? Math.min(W * .92, H * .5) : Math.min(H * .84, W * .5); cx = tall ? W * .5 : W * .725; cy = tall ? H * .68 : H * .51; smith.style.setProperty('--s', s + 'px'); };
     const px = (p) => [cx + (p[0] - .5) / 1.2 * s, cy + (p[1] - .5) / 1.2 * s], tip = (l) => { let i = 1; while (i < sum.length - 1 && sum[i] < l) i++; const t = (l - sum[i - 1]) / (sum[i] - sum[i - 1] || 1), a = O[i - 1], b = O[i]; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; };
     const into = () => { g.translate(cx, cy); g.scale(s / 1.2, s / 1.2); g.translate(-.5, -.5); }, sheet = () => g.drawImage(tex, -.1, -.1, 1.2, 1.2);
     const heat = (u, v, amt, free) => { const R = .15 * N / 1.2, X = (u + .1) / 1.2 * N, Y = (v + .1) / 1.2 * N, x0 = Math.max(0, X - R * 2 | 0), x1 = Math.min(N, X + R * 2 | 0), y0 = Math.max(0, Y - R * 2 | 0), y1 = Math.min(N, Y + R * 2 | 0); for (let j = y0; j < y1; j++) for (let i = x0; i < x1; i++) { const w = Math.exp(-((i - X) ** 2 + (j - Y) ** 2) / (R * R)); if (w < .03) continue; const o = j * N + i; if (free) T.H[o] = Math.min(1.5, T.H[o] + amt * w * .5); else T.H[o] += (K.goal(i / N * 1.2 - .1, j / N * 1.2 - .1) - T.H[o]) * Math.min(1, amt * w * 1.7); } redo(x0, y0, x1, y1); };

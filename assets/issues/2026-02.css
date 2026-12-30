@@ -20,3 +20,4 @@ body { background: #EFEBE1; color: #2A241F; font: 400 1.05rem/1.95 'Noto Sans SC
   .smith h1 { left: 1.4rem; top: 4.6rem; translate: none; font-size: min(18.5vw, 11.5svh); } .t-mal { width: 34vw; left: 66%; bottom: -46vw; } .t-file { display: none; }
   .dy { grid-template-columns: minmax(0, 1fr) 3.9rem; gap: 0 .8rem; padding: 0 .9rem 0 1.4rem; } .bone { top: 42svh; } .post { display: block; } .post .meta { padding: 0 0 .2rem; } .epi { padding: 4.5rem 1.4rem 3.5rem; } .worn { height: 100svh; } .worn a { bottom: 8svh; }
 }
+.smith.tall h1 { left: clamp(1.4rem, 5vw, 6rem); top: 4.6rem; translate: none; font-size: min(18.5vw, 11.5svh, calc((43svh - 5.2rem) / 3.2)); } .smith.tall .t-file { display: none; } .smith.tall .t-mal { left: 74%; }

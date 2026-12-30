@@ -4,9 +4,9 @@
   // The shelf: point at a spine and that issue comes out. By touch, the first tap pulls it out and the second opens it.
   const books = $$('.bk');
   if (books.length) {
-    const small = matchMedia('(max-width: 1000px)'); let wait, touch = false;
-    const out = (b) => { (small.matches ? $$('.bk', b.closest('.yr')) : books).forEach((x) => x.classList.toggle('on', x === b)); };
-    const lay = () => { const last = books[books.length - 1]; books.forEach((x) => x.classList.toggle('on', x === last)); if (small.matches) $$('.yr').forEach((y) => { const bs = $$('.bk', y); if (bs.length) out(bs.reduce((a, c) => +getComputedStyle(c).getPropertyValue('--n') > +getComputedStyle(a).getPropertyValue('--n') ? c : a)); }); };
+    const small = matchMedia('(max-width: 1000px)'); let wait, touch = false; const row = (b) => $$('.' + (b.closest('.up') ? 'up' : 'down') + ' .bk');
+    const out = (b) => { (small.matches ? $$('.bk', b.closest('.yr')) : row(b)).forEach((x) => x.classList.toggle('on', x === b)); };
+    const lay = () => { const ends = ['up', 'down'].map((k) => $$(`.${k} .bk`).pop()); books.forEach((x) => x.classList.toggle('on', ends.includes(x))); if (small.matches) $$('.yr').forEach((y) => { const bs = $$('.bk', y); if (bs.length) out(bs.reduce((a, c) => +getComputedStyle(c).getPropertyValue('--n') > +getComputedStyle(a).getPropertyValue('--n') ? c : a)); }); };
     lay(); small.addEventListener('change', lay);
     addEventListener('pointerdown', (e) => { touch = e.pointerType !== 'mouse'; }, true);
     books.forEach((b) => {

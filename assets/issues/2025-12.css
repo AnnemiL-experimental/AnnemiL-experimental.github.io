@@ -20,8 +20,9 @@ body { background: #EEF1F5; color: #1F2733; font: 400 1.05rem/1.95 'Noto Sans SC
 .turn { background: #0B263C; color: #FFD98A; }
 @media (prefers-reduced-motion: reduce) { .dock *, .gauge *, .aboard * { animation: none !important; } .wk { transform: translate(calc(1500px - var(--w) / 1s * 46px), var(--y)); } .wk:nth-child(n) { transform: translate(300px, var(--y)); } .lg1 { visibility: hidden; } }
 @media (max-width: 800px) {
-  .dock .ark { width: 118vw; } .dock .k1 { left: -9vw; bottom: 17svh; } .dock .k2 { width: 104vw; right: -14vw; bottom: 35svh; } .epi { padding: 4.5rem 1.4rem 3rem; }
+  .dock .ark { width: min(118vw, 88svh); } .dock .k1 { left: calc(50vw - min(59vw, 44svh)); bottom: 17svh; } .dock .k2 { width: min(104vw, 78svh); right: calc(45vw - min(59vw, 44svh)); bottom: calc(17svh + min(39vw, 29svh)); } .epi { padding: 4.5rem 1.4rem 3rem; }
   .voy { display: block; } .gauge { position: sticky; top: auto; bottom: 0; height: 48vw; pointer-events: none; z-index: 1; } .gauge svg { -webkit-mask: linear-gradient(transparent, #000 30%); mask: linear-gradient(transparent, #000 30%); } .post { display: block; margin: 0 1.4rem; } .post .meta { padding: 0 0 .2rem; }
   .aboard { height: auto; min-height: 0; } .aboard svg { height: 145vw; }
   .dim { opacity: 0; }
 }
+@media (min-width: 801px) and (max-aspect-ratio: 13/10) { .dock .ark { width: min(96vw, 70svh); } .dock .k1 { left: 0; } .dock .k2 { right: 0; bottom: calc(9svh + min(37vw, 27svh)); width: min(84vw, 62svh); } }

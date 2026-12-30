@@ -182,7 +182,7 @@ ISSUES = [  # year, season, slug, theme, ground, ink, accent
     (2024, 'Winter', '2024-winter', '第一日', '#14161A', '#F4CF2E', '#2F55E0'), (2024, 'Spring', '2024-spring', '掌管揉面的神', '#B92D1C', '#FFF3DF', '#F7C548'),
     (2024, 'Summer', '2024-summer', '美国秦岭', '#0E6B45', '#FFFFFF', '#FFD23F'), (2024, 'Autumn', '2024-autumn', '阿贝贝', '#FFB3C6', '#D81E3A', '#1F9A5B'),
     (2025, 'Winter', '2025-winter', '睡莲', '#7E93B8', '#FBE9EE', '#4E7F68'), (2025, 'Spring', '2025-spring', '忘记了怎么走', '#F5F7F2', '#3A4148', '#E88A9A'),
-    (2025, 'Summer', '2025-summer', '风声小了很多', '#CDBE9F', '#2F4C8F', '#6E2F33'), (2025, 'Autumn', '2025-autumn', '同一个月亮', '#3A2015', '#F3E3C4', '#D56A27'),
+    (2025, 'Summer', '2025-summer', '风声小了很多', '#CDBE9F', '#2F4C8F', '#6E2F33'), (2025, 'September', '2025-09', '松鼠不会恐高吗', '#5B7030', '#FFF6DC', '#B5762E'), (2025, 'October', '2025-10', '同一个月亮', '#1C2756', '#F3EBD6', '#D56A27'), (2025, 'November', '2025-11', '拖了大半年没修窗户', '#C3CDD2', '#1B2430', '#54729A'),
     (2025, 'December', '2025-12', '所有工作人员正常下班', '#A63C2B', '#F7F1E1', '#2F5158'),
     (2026, 'January', '2026-01', '始终涓涓', '#EEF1EF', '#0C3F59', '#2B8496'), (2026, 'February', '2026-02', '手拉线锯是生活', '#8C4A32', '#F6E3B4', '#D9B45E'), (2026, 'March', '2026-03', '抢救回来了一点点', '#24211E', '#F3EEE4', '#2BE36B'),
     (2026, 'April', '2026-04', '差不多该结束了', '#DDD5C2', '#17191B', '#F0D21E'), (2026, 'May', '2026-05', '连续相', '#F6B9A6', '#23304E', '#1FA568'),
@@ -190,7 +190,7 @@ ISSUES = [  # year, season, slug, theme, ground, ink, accent
     (2026, 'August', '2026-08', '适合睡公园', '#A9CC74', '#1D3A1B', '#F7D51D'),
 ]
 DRAWN = [i for i in ISSUES if i[2]]
-SPLIT = {'2026-winter': ('2026-01', {12: '2025-12', 1: '2026-01', 2: '2026-02'}), '2026-spring': ('2026-03', {3: '2026-03', 4: '2026-04', 5: '2026-05'}), '2026-summer': ('2026-07', {6: '2026-06', 7: '2026-07', 8: '2026-08'})}  # seasons taken apart into months: where the old address leads
+SPLIT = {'2025-autumn': ('2025-10', {9: '2025-09', 10: '2025-10', 11: '2025-11'}), '2026-winter': ('2026-01', {12: '2025-12', 1: '2026-01', 2: '2026-02'}), '2026-spring': ('2026-03', {3: '2026-03', 4: '2026-04', 5: '2026-05'}), '2026-summer': ('2026-07', {6: '2026-06', 7: '2026-07', 8: '2026-08'})}  # seasons taken apart into months: where the old address leads
 
 WENKAI = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css">\n'
 
@@ -269,7 +269,7 @@ page('2023-spring', '表还在走 — Marginalia', bar(2023, 'Spring') + f'''
 <blockquote class="epi" lang="zh-Hant"><p>多奇怪，<br>人不走了，<br>錶還在走。</p><a href="#t0407-1319">7 Apr 2023</a></blockquote></section>
 <section class="posts">{"".join(rows)}</section>
 {turn('2023-spring')}
-</main>''', 'family=Long+Cang&family=Noto+Sans+SC:wght@300;400;500&family=Bricolage+Grotesque:wght@400;600;800', 'i-watch')
+</main>''', 'family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@300;400;500&family=Bricolage+Grotesque:wght@400;600;800', 'i-watch')
 
 # 2025 autumn: the page browns from butter to coffee as the season goes on
 def mix(a, c, t):
@@ -283,28 +283,22 @@ def roast(t):
         if t <= c:
             return mix(x, y, (t - a) / (c - a))
     return stops[-1][1]
-items = season(2025, 'Autumn'); MOON = re.search(r'<p class="gap">让我们再次陈述.*?</p>', next(p for p in items if p.id == 't1006-0136').html, re.S)[0].replace(' class="gap"', ''); rows = []; r = random.Random(11)
-for what, p in months(items):
-    if what == 'month':
-        ties = ''.join(f'<rect x="{i*44+6}" y="8" width="17" height="64" fill="#4A2C1C"/>' for i in range(32))
-        lv = ''.join(leaf(r.uniform(10, 1390), r.uniform(12, 72), r.uniform(.13, .24), r.uniform(0, 360), r.randrange(5)) for _ in range(46))
-        name = {9: 'September', 10: 'October', 11: 'November'}[p]
-        rows.append(f'<div class="rail" id="m{p}"><svg viewBox="0 0 1400 80" preserveAspectRatio="xMinYMid slice" aria-hidden="true">{ties}<path d="M0 22H1400M0 58H1400" stroke="#9A8E84" stroke-width="5"/>{lv}</svg><h2>{name}</h2></div>')
-        continue
-    t = (p.date - dt.date(2025, 9, 1)).days / 90
+import oct25 as octo
+items = season(2025, 'October'); MOON = re.search(r'<p class="gap">让我们再次陈述.*?</p>', next(p for p in items if p.id == 't1006-0136').html, re.S)[0].replace(' class="gap"', ''); rows = []; r = random.Random(11)
+for p in items:
+    t = (p.date - dt.date(2025, 10, 1)).days / 31
     dark = ' dark' if t >= .674 else ''
     moon = ' moonlit' if re.search(r'月亮|满月|moon', re.sub(r'gallery/\S+', '', p.html), re.I) else ''
     rows.append(f'<article class="post k-{p.kind}{dark}{moon}" id="{p.id}" style="--bg:{roast(t)}"><div class="said" lang="{p.lang}">{said(p)}</div><p class="meta">{when(p)}</p></article>')
-page('2025-autumn', '同一个月亮 — Marginalia', bar(2025, 'Autumn') + f'''
-<div class="sky" aria-hidden="true"><img class="moon" src="moon.jpg" alt=""><canvas class="fall"></canvas></div>
+page('2025-10', '同一个月亮 — Marginalia', bar(2025, 'October') + f'''
+<div class="sky" aria-hidden="true">{octo.sky()}</div>
 <main>
-<section class="hero"><h1 lang="zh">同一个月亮</h1>
-<blockquote class="epi" lang="zh">{MOON}<a href="#t1006-0136">6 Oct 2025</a></blockquote></section>
-<nav class="jump" aria-label="Months"><a href="#m9">Sep</a><a href="#m10">Oct</a><a href="#m11">Nov</a></nav>
+<section class="hero"><div aria-hidden="true"><div class="go10 away">{octo.far() * 2}</div><div class="go10 near">{octo.strip() * 2}</div><div class="shine10"><div class="go10 near">{octo.glint() * 2}</div></div></div><h1 lang="zh"><span>同一个</span><span>月亮</span></h1></section>
+<blockquote class="epi" lang="zh">{MOON}<a href="#t1006-0136">6 Oct 2025</a></blockquote>
 <section class="posts">{"".join(rows)}</section>
 <section class="ground"><a class="slow" href="#t1030-0436" lang="zh">{watch('mini', 'The same watch, more than an hour slow')}<span>戴睿的表还在走<br>虽然已经走慢了一个多小时了<br>但是还在走</span></a>
 <svg viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">{pile(1600, 300, 190, 5)}</svg></section>
-{turn('2025-autumn')}
+{turn('2025-10')}
 </main>''', 'family=Noto+Serif+SC:wght@400;600;900&family=Bricolage+Grotesque:wght@400;600;800', 'i-moon')
 
 # 2024 autumn: their words on the half with the sheet, everyone else's on the bare half
@@ -698,7 +692,7 @@ page('2023-summer', '画杯子 — Marginalia', bar(2023, 'Summer') + f"""
 <section class="posts">{"".join(rows)}</section>
 <section class="yours"><div class="blank">{cup()}<canvas aria-label="A blank paper cup you can draw on"></canvas></div><div class="pens" role="group" aria-label="Markers"><button style="--c:#17130F" aria-label="Black" aria-pressed="true"></button><button style="--c:#D9342B" aria-label="Red"></button><button style="--c:#2F9E62" aria-label="Green"></button><button style="--c:#2F6FDE" aria-label="Blue"></button><button style="--c:#F6B21B" aria-label="Yellow"></button><button class="new">New cup</button></div></section>
 {turn('2023-summer')}
-</main>""", 'family=Long+Cang&family=Noto+Sans+SC:wght@400;500;700&family=Bricolage+Grotesque:wght@400;600;800', 'i-cups')
+</main>""", 'family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;700&family=Bricolage+Grotesque:wght@400;600;800', 'i-cups')
 
 # ─── 2026 winter: small waters that reach the sea; the cat with the duck (gallery 2026-01-07_0212) naps by its own post ───
 def cat():
@@ -1432,6 +1426,39 @@ page('2026-03', '抢救回来了一点点 — Marginalia', bar(2026, 'March') + 
 {turn('2026-03')}
 </main>""", 'family=Noto+Serif+SC:wght@400;600;900&family=Noto+Sans+SC:wght@400;500&family=Bricolage+Grotesque:wght@400;600;800', 'i-opal')
 
+# ─── September 2025: down the oak. November 2025: the window nobody mended ───
+import sep25 as sep, nov25 as nov
+(ART / 'oak.svg').write_text(sep.bark(), encoding='utf-8')
+def plainrows(items, extra=lambda i, p: ''):
+    out = []
+    for i, p in enumerate(items):
+        n = len(b.plain(p.html)); size = 'short' if n < 26 and '<img' not in p.html and '<video' not in p.html else ''
+        out.append(f'<article class="post k-{p.kind} {size}" id="{p.id}" data-t="{p.date.day}"><div class="meta">{when(p)}</div><div class="said" lang="{p.lang}">{said(p)}</div>{extra(i, p)}</article>')
+    return ''.join(out)
+items = season(2025, 'September'); at = lambda k: next(p for p in items if p.id == k).html
+NUT, REST = '走路上被橡果砸了。。', '此生已余无多，且歌且慢且行。'
+assert NUT in at('t0930-1135') and REST in at('t0930-0032') and '松鼠不会恐高吗' in at('t0923-0954')
+page('2025-09', '松鼠不会恐高吗 — Marginalia', bar(2025, 'September') + f"""
+<main>
+<section class="drop9">{sep.hero()}<h1 class="vh" lang="zh">松鼠不会恐高吗</h1></section>
+<blockquote class="epi" lang="zh"><p>{NUT}</p><a href="#t0930-1135">30 Sep 2025</a></blockquote>
+<section class="posts tree9"><div class="oak" aria-hidden="true"><div class="climb9">{sep.climber()}</div></div>{plainrows(items, lambda i, p: sep.twig(i) if i % 3 == 1 else '').replace('#F4EAD6', '#7A6644').replace('V110" fill="none" stroke="#fff"', 'V110" fill="none" stroke="#9A8A66"').replace('l-2 -9" fill="none" stroke="#F3DDBE"', 'l-2 -9" fill="none" stroke="#9A8A66"')}</section>
+<section class="foot9"><a href="#t0930-0032" lang="zh">{REST}</a>{sep.foot()}</section>
+{turn('2025-09')}
+</main>""", 'family=Noto+Sans+SC:wght@400;500;900&family=Bricolage+Grotesque:wght@400;600;800', 'i-oak')
+items = season(2025, 'November')
+MEND = ('哪个傻逼拖了大半年没修窗户终于是被寒风灌进被窝了', '我明天一定报修')
+assert all(x in at('t1110-1957') for x in MEND)
+page('2025-11', '拖了大半年没修窗户 — Marginalia', bar(2025, 'November') + f"""
+<main>
+<section class="pane"><canvas role="img" aria-label="A window with a long crack in it. The whole of November goes past outside: a full moon, yellow trees, a flock of birds, a snowstorm. The title is written with a finger on the fogged glass."></canvas><h1 class="vh" lang="zh">拖了大半年没修窗户</h1></section>
+<blockquote class="epi" lang="zh"><p>{MEND[0]}</p><a href="#t1110-1957">10 Nov 2025</a></blockquote>
+<div class="room11"><section class="posts">{plainrows(items)}</section><div class="side11" aria-hidden="true"><canvas></canvas></div></div>
+<section class="cold"><a href="#t1110-1957" lang="zh">{MEND[1]}</a>{nov.bed(fox(262, 556, .62))}</section>
+{turn('2025-11')}
+</main>
+<script>window.INK={nov.ink()}</script><script src="{v("window.js")}"></script>""", 'family=Noto+Sans+SC:wght@400;500;900&family=Bricolage+Grotesque:wght@400;600;800', 'i-window')
+
 # ─── December 2025: two arks, finished on time ───
 import dec25 as dec
 items = season(2025, 'December'); rows = []
@@ -1524,7 +1551,7 @@ page('2026-07', '人类周边 — Marginalia', bar(2026, 'July') + f"""
 <div class="night"><canvas aria-hidden="true"></canvas>{box.car()}</div>
 <div class="home">{box.room(watch)}</div>
 {turn('2026-07')}
-</main>""", 'family=Noto+Sans+SC:wght@400;500;900&family=Long+Cang&family=Noto+Serif+SC:wght@600&family=Bricolage+Grotesque:wght@400;600;800', 'i-box')
+</main>""", 'family=Noto+Sans+SC:wght@400;500;900&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@600&family=Bricolage+Grotesque:wght@400;600;800', 'i-box')
 
 # ─── June 2026: the Big Dipper at the southernmost point, low enough to take hold of ───
 import june26 as june
@@ -1571,8 +1598,8 @@ def cover(i):
     n = len(season(y, s))
     if slug == '2023-spring':
         pic = f'<div class="c-bag">{watch("still")}</div><b class="c-hand" lang="zh">{t}</b>'
-    elif slug == '2025-autumn':
-        pic = f'<img src="moon.jpg" alt=""><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">{pile(300, 400, 36, 3, .22, .4, .12)}{leaf(222, 92, .34, 28, 0)}{leaf(118, 262, .26, 200, 2)}{leaf(250, 226, .22, 120, 1)}</svg><b class="c-vert" lang="zh">{t}</b>'
+    elif slug == '2025-10':
+        pic = f'<div class="c-low">{octo.cover()}</div><b class="c-same" lang="zh">同一个<br>月亮</b>'
     elif slug == '2024-autumn':
         pic = f'<i class="c-sheet"></i><b class="c-round" lang="zh">{t}</b>'
     elif slug == '2021-winter':
@@ -1596,6 +1623,10 @@ def cover(i):
         pic = f'<div class="c-field">{genhe().split("<div")[0]}{drift}</div><b class="c-vast" lang="zh">北方<br>一片苍茫</b>'
     elif slug == '2026-01':
         pic = f'<div class="c-river">{coast(600, 800, 372, 560, 390, 84, 170, 210, 9, .62, more=leaving(150, 404, 92, 548))}</div><b class="c-flow" lang="zh">{t}</b>'
+    elif slug == '2025-09':
+        pic = f'<div class="c-low">{sep.cover()}</div>'
+    elif slug == '2025-11':
+        pic = f'<div class="c-low">{nov.cover()}</div>'
     elif slug == '2025-12':
         pic = f'<div class="c-low">{dec.cover()}</div>'
     elif slug == '2026-02':
@@ -1673,14 +1704,14 @@ for y in range(2021, open_year + 1):
     if y == open_year and gathering:
         li += (f'<li class="next"><a href="/marginalia/{last.date.year}/"><span>{open_season} {y}, <br>still being gathered</span>'
                f'<svg viewBox="-90 -90 210 312" role="img" aria-label="The little plush fox, keeping the place.">{fox(0, 0)}</svg></a></li>')
-    case += f'<li class="yr" style="--o:{open_year - y}"><ol>{li}</ol><h2>{y}</h2></li>'
+    case += f'<li class="yr {"up" if y >= 2025 else "down"}{" fill" if y in (2024, open_year) else ""}" style="--o:{open_year - y};--m:{max(1, sum(i[0] == y for i in DRAWN))}"><ol>{li}</ol><h2>{y}</h2></li>'
 nav = '<nav class="ways" aria-label="Marginalia">{}<a href="/marginalia/' + undated[0].slug + '/">Undated</a><a href="/marginalia/feed.xml">RSS</a><a href="/">annemi.studio</a></nav>'
 FACES = 'family=Bricolage+Grotesque:wght@400;600;800&family=Noto+Serif+SC:wght@200;400;600;900'
 import room
 under = '<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 11C40 4 88 6 132 9S236 15 297 6"/></svg>'
 page('index', 'Marginalia — Annemi Li', f"""<main><header class="top"><h1>Marginalia</h1>{nav.format('<a href="/marginalia/all/">Everything</a>')}</header>
 <div class="shelf"><div class="top-board">{room.TOP}<p class="word" lang="zh"><span><i>写下的每个字都是我的个人历史，</i><i>我的碑铭。</i></span><span><i>在我的身后，</i><i>所有人都逐渐忘记我，</i></span><span><i>但只要还有人<em>读到我的文字{under}</em>，</i><i>就是在与我相识。</i></span></p></div>
-<ol class="case">{case}</ol>
+<ol class="case">{case}<li class="brk" aria-hidden="true"></li></ol>
 <div class="low-board">{room.LOW}</div>{room.CORDS}{room.BADGE}</div>
 <a class="nights" href="/marginalia/all/"><span class="sky">{sky()}</span><b>Everything</b><span>All {len(everything):,} pieces, by the day and the hour they were written</span></a></main>""",
      FACES + '&family=Long+Cang&family=Zhi+Mang+Xing&family=Liu+Jian+Mao+Cao&family=ZCOOL+KuaiLe&family=ZCOOL+QingKe+HuangYou&family=Ma+Shan+Zheng&family=Playfair+Display:ital,wght@1,900&family=ZCOOL+XiaoWei&family=Noto+Sans+SC:wght@200;900', 'i-wall')
