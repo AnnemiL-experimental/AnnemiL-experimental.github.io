@@ -174,7 +174,7 @@ def sheet_svg():
 # ─── the issues ───
 ISSUES = [  # year, season, slug, theme, ground, ink, accent
     (2021, 'Winter', '2021-winter', '一篮茶叶', '#A9BAC0', '#16262C', '#4F7A3A'), (2021, 'Spring', '2021-spring', '见信如晤', '#F3EFE3', '#1D3A78', '#D8372B'),
-    (2021, 'Summer', '2021-summer', '下雨了，该跳tango了', '#2E3338', '#F2F4F5', '#E3192F'), (2021, 'September', '2021-09', '一簇野火', '#2F2119', '#FFB861', '#6E9650'), (2021, 'October', '2021-10', 'safe or study', '#86CDB0', '#17302B', '#F3E1DE'), (2021, 'November', '2021-11', '世纪末烟火', '#12233F', '#FFE3A6', '#C98645'),
+    (2021, 'July', '2021-07', '濕潤的彩虹', '#64A6DD', '#FFFFFF', '#D9202E'), (2021, 'August', '2021-08', '開始築巢', '#E6D6B4', '#1E3A34', '#24508F'), (2021, 'September', '2021-09', '一簇野火', '#2F2119', '#FFB861', '#6E9650'), (2021, 'October', '2021-10', 'safe or study', '#86CDB0', '#17302B', '#F3E1DE'), (2021, 'November', '2021-11', '世纪末烟火', '#12233F', '#FFE3A6', '#C98645'),
     (2021, 'December', '2021-12', '非常精彩的一年', '#EADFE0', '#5B2438', '#1F6FD6'), (2022, 'January–February', '2022-01', '重新拼湊', '#1C3F8F', '#F8F7F0', '#C8372D'), (2022, 'March–April', '2022-03', '国际小狗日', '#BFE0EE', '#5A3217', '#E5432D'),
     (2022, 'May', '2022-05', '凌晨四点', '#14234A', '#FF8A6E', '#F4B93E'), (2022, 'June–July', '2022-06', '静谧城堡', '#C3D3CC', '#23343A', '#C4492F'), (2022, 'August', '2022-08', '红橙蓝白', '#F2542D', '#FFFFFF', '#1D5FD1'), (2022, 'September–October', '2022-09', '还是农村好', '#14204A', '#FBF3DF', '#7A2F25'), (2022, 'November', '2022-11', '做梦梦见', '#3B3A39', '#F1ECDF', '#1D3BD0'),
     (2022, 'December', '2022-12', '黑色小熊印花睡衣', '#1A191F', '#F1E9D8', '#B77F4F'),
@@ -192,7 +192,7 @@ ISSUES = [  # year, season, slug, theme, ground, ink, accent
     (2026, 'August', '2026-08', '适合睡公园', '#A9CC74', '#1D3A1B', '#F7D51D'),
 ]
 DRAWN = [i for i in ISSUES if i[2]]
-SPLIT = {'2021-autumn': ('2021-11', {9: '2021-09', 10: '2021-10', 11: '2021-11'}), '2022-winter': ('2021-12', {12: '2021-12', 1: '2022-01', 2: '2022-01'}), '2022-spring': ('2022-03', {3: '2022-03', 4: '2022-03', 5: '2022-05'}), '2022-summer': ('2022-08', {6: '2022-06', 7: '2022-06', 8: '2022-08'}), '2022-autumn': ('2022-11', {9: '2022-09', 10: '2022-09', 11: '2022-11'}), '2023-winter': ('2023-01', {12: '2022-12', 1: '2023-01', 2: '2023-02'}), '2023-spring': ('2023-04', {3: '2023-04', 4: '2023-04', 5: '2023-05'}), '2023-summer': ('2023-07', {6: '2023-06', 7: '2023-07', 8: '2023-07'}), '2023-autumn': ('2023-10', {9: '2023-09', 10: '2023-10', 11: '2023-10'}), '2024-winter': ('2024-01', {12: '2023-12', 1: '2024-01', 2: '2024-02'}), '2024-spring': ('2024-03', {3: '2024-03', 4: '2024-04', 5: '2024-05'}), '2024-summer': ('2024-06', {6: '2024-06', 7: '2024-07', 8: '2024-08'}), '2024-autumn': ('2024-11', {9: '2024-09', 10: '2024-10', 11: '2024-11'}), '2025-winter': ('2025-02', {12: '2024-12', 1: '2025-01', 2: '2025-02'}), '2025-spring': ('2025-04', {3: '2025-03', 4: '2025-04', 5: '2025-05'}), '2025-summer': ('2025-07', {6: '2025-06', 7: '2025-07', 8: '2025-08'}), '2025-autumn': ('2025-10', {9: '2025-09', 10: '2025-10', 11: '2025-11'}), '2026-winter': ('2026-01', {12: '2025-12', 1: '2026-01', 2: '2026-02'}), '2026-spring': ('2026-03', {3: '2026-03', 4: '2026-04', 5: '2026-05'}), '2026-summer': ('2026-07', {6: '2026-06', 7: '2026-07', 8: '2026-08'})}  # seasons taken apart into months: where the old address leads
+SPLIT = {'2021-summer': ('2021-08', {6: '2021-07', 7: '2021-07', 8: '2021-08'}), '2021-autumn': ('2021-11', {9: '2021-09', 10: '2021-10', 11: '2021-11'}), '2022-winter': ('2021-12', {12: '2021-12', 1: '2022-01', 2: '2022-01'}), '2022-spring': ('2022-03', {3: '2022-03', 4: '2022-03', 5: '2022-05'}), '2022-summer': ('2022-08', {6: '2022-06', 7: '2022-06', 8: '2022-08'}), '2022-autumn': ('2022-11', {9: '2022-09', 10: '2022-09', 11: '2022-11'}), '2023-winter': ('2023-01', {12: '2022-12', 1: '2023-01', 2: '2023-02'}), '2023-spring': ('2023-04', {3: '2023-04', 4: '2023-04', 5: '2023-05'}), '2023-summer': ('2023-07', {6: '2023-06', 7: '2023-07', 8: '2023-07'}), '2023-autumn': ('2023-10', {9: '2023-09', 10: '2023-10', 11: '2023-10'}), '2024-winter': ('2024-01', {12: '2023-12', 1: '2024-01', 2: '2024-02'}), '2024-spring': ('2024-03', {3: '2024-03', 4: '2024-04', 5: '2024-05'}), '2024-summer': ('2024-06', {6: '2024-06', 7: '2024-07', 8: '2024-08'}), '2024-autumn': ('2024-11', {9: '2024-09', 10: '2024-10', 11: '2024-11'}), '2025-winter': ('2025-02', {12: '2024-12', 1: '2025-01', 2: '2025-02'}), '2025-spring': ('2025-04', {3: '2025-03', 4: '2025-04', 5: '2025-05'}), '2025-summer': ('2025-07', {6: '2025-06', 7: '2025-07', 8: '2025-08'}), '2025-autumn': ('2025-10', {9: '2025-09', 10: '2025-10', 11: '2025-11'}), '2026-winter': ('2026-01', {12: '2025-12', 1: '2026-01', 2: '2026-02'}), '2026-spring': ('2026-03', {3: '2026-03', 4: '2026-04', 5: '2026-05'}), '2026-summer': ('2026-07', {6: '2026-06', 7: '2026-07', 8: '2026-08'})}  # seasons taken apart into months: where the old address leads
 
 WENKAI = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css">\n'
 
@@ -580,59 +580,22 @@ def dancers(uid='d'):
             f'<g mask="url(#{uid}k)"><g filter="url(#{uid}w)" opacity=".6"><use href="#{uid}" transform="translate(0 1056) scale(1 -1)"/></g></g>{step}'
             f'<use href="#{uid}"/></svg>')
 
-def swish(rnd):
-    """The line a toe draws in a puddle."""
-    k, f = rnd.randrange(3), rnd.choice([-1, 1])
-    d = ['M20 150C60 30 230 0 330 70C400 122 330 190 250 160C190 136 230 80 300 96', 'M10 60C120 190 300 190 390 40', 'M30 30C10 150 170 200 260 130C330 74 250 20 200 66C150 114 260 190 390 150'][k]
-    lines = ''.join(f'<path pathLength="1" d="{d}" transform="translate({i*7} {i*8})" stroke="{c}" stroke-width="{w}"/>' for i, (c, w) in enumerate((('#E3192F', 7), ('#8FA1AD', 2), ('#66757F', 1.5))))
-    return f'<svg class="swish" viewBox="-10 -10 430 220" aria-hidden="true" style="--f:{f}"><g fill="none" stroke-linecap="round">{lines}</g></svg>'
-
-def skirt(uid, seed):
-    """A black tango skirt on the turn. The hem is one waving line that folds over itself; a red petticoat swings a little behind it."""
-    rnd = random.Random(seed); f = rnd.choice([-1, 1]); N = rnd.choice([5, 6]); a, c = rnd.uniform(0, 6.28), rnd.uniform(0, 6.28)
-    def layer(n, a, c, drop, wide, amp, fill, edge):
-        pts = []
-        for k in range(481):
-            t = k / 480; ph = 2 * math.pi * (n * t + .2 * math.sin(2 * math.pi * t * 1.2 + a)); size = .8 + .35 * math.sin(2 * math.pi * t * 1.7 + c)
-            pts.append((1000 * t, 500 + 1000 * (t - .5) * wide + 66 * size * math.sin(ph), 142 + drop + 118 * t ** 1.7 + 30 * (1 - t) ** 3 + amp * size * math.cos(ph)))
-        runs, cur, was = [], [pts[0]], None
-        for p, q in zip(pts, pts[1:]):
-            d = q[1] >= p[1]
-            if was is not None and d != was: runs.append((was, cur)); cur = [p]
-            cur.append(q); was = d
-        runs.append((was, cur)); out = ''
-        line = lambda r: ' '.join(f'{x:.0f} {y:.0f}' for _, x, y in r[::3] + r[-1:])
-        for want in (False, True):
-            for front, r in runs:
-                if front is want: out += f'<path d="M{r[0][0]:.0f} -1L{line(r)}L{r[-1][0]:.0f} -1Z" fill="{fill if front else edge[0]}"/>' + (f'<path d="M{line(r)}" stroke="{edge[1]}" stroke-width="1.6" fill="none" stroke-linejoin="round" opacity=".85"/>' if front else '')
-        return pts, out
-    _, back = layer(N + 1, a + 2, c + 1.5, 20, 1.08, 20, f'url(#{uid}r)', ('#3A0610', '#F0566A'))
-    pts, fore = layer(N, a, c, 0, 1.13, 26, f'url(#{uid}b)', ('#020203', '#8795A0'))
-    x0, x1 = pts[0], pts[-1]; e = lambda q, y: q[0] + (q[1] - q[0]) * y / q[2]
-    return (f'<svg class="cloth" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="{uid}t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07080A" stop-opacity="0"/><stop offset=".13" stop-color="#07080A"/></linearGradient></defs><path d="M70 0C62 500 44 800 0 1000H1000C956 800 938 500 930 0Z" fill="url(#{uid}t)"/></svg>'
-            f'<svg class="hem" viewBox="0 0 1000 330" aria-hidden="true" style="--f:{f};--d:-{rnd.uniform(0, 7):.1f}s"><defs><linearGradient id="{uid}b"><stop offset="0" stop-color="#030304"/><stop offset=".38" stop-color="#1B2026"/><stop offset=".56" stop-color="#46525C"/><stop offset=".72" stop-color="#1B2026"/><stop offset="1" stop-color="#030304"/></linearGradient>'
-            f'<linearGradient id="{uid}r"><stop offset="0" stop-color="#5E0A16"/><stop offset=".5" stop-color="#D81C31"/><stop offset="1" stop-color="#5E0A16"/></linearGradient><linearGradient id="{uid}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07080A"/><stop offset="1" stop-color="#07080A" stop-opacity="0"/></linearGradient></defs>'
-            f'{back}{fore}<path d="M0 -1H1000L{e(x1, 125):.0f} 125H{e(x0, 125):.0f}Z" fill="url(#{uid}s)"/></svg>')
-
-items = season(2021, 'Summer'); rnd = random.Random(812); rows = []
-for n, p in enumerate(items):
-    q = len(b.plain(p.html)); size = 'long' if q > 230 else 'short' if q < 46 else 'mid'
-    if p.id == 't0812-1735':
-        rows.append(f'<article class="post tango" id="{p.id}"><p class="meta">{when(p)}</p><div class="said" lang="{p.lang}">{said(p)}</div></article>')
-        continue
-    if size == 'long':
-        shell = f'<div class="on-skirt">{skirt(f"sk{n}", n + 3)}'
-    else:
-        shell = '<div class="ripple"><i></i><i></i><i></i><i></i>'
-    rows.append(f'<article class="post k-{p.kind} {size} s{n % 4}" id="{p.id}">{swish(rnd) if size == "short" else ""}{shell}<p class="meta">{when(p)}</p><div class="said" lang="{p.lang}">{said(p)}</div></div></article>')
-DANCE = next(p for p in items if p.id == 't0723-0426')
-page('2021-summer', '下雨了，该跳tango了 — Marginalia', '<canvas class="rain" aria-hidden="true"></canvas>' + bar(2021, 'Summer') + f"""
+# ─── August 2021: a magpie builds a nest out of what is in the posts ───
+import aug21 as twigs, re as _re
+twigs.bake(ART)
+items = season(2021, 'August'); KEPT = next(p for p in items if p.id == 't0802-2041'); TOK = {k[0]: n for n, k in enumerate(twigs.THINGS)}
+assert set(TOK) <= {p.id for p in items} and '開始築巢' in b.plain(next(p for p in items if p.id == 't0826-0329').html)
+WARM = _re.search('“(那想活下去的一部分[^”]*)”', b.plain(KEPT.html))[1]
+page('2021-08', '開始築巢 — Marginalia', bar(2021, 'August') + f"""
 <main>
-<section class="hero">{dancers()}<h1 lang="zh">下雨了，<br>该跳<br><i lang="es">tango</i>了</h1></section>
-<blockquote class="epi" lang="zh-Hant">{DANCE.html}<a href="#t0723-0426">23 Jul 2021</a></blockquote>
-<section class="posts">{"".join(rows)}</section>
-{turn('2021-summer')}
-</main>""", 'family=Playfair+Display:ital,wght@1,900&family=Noto+Serif+SC:wght@400;500;900&family=Noto+Serif+TC:wght@400;500&family=Bricolage+Grotesque:wght@400;600;800', 'i-rain')
+<div class="field10"><div class="stage10">{twigs.stage()}</div>
+<div class="words10"><h1 lang="zh-Hant"><div><span>開始</span><span>築巢</span></div></h1>
+<blockquote class="epi" lang="zh-Hant"><p>{WARM}</p><a href="#{KEPT.id}">2 Aug 2021</a></blockquote>
+{"".join(f'<article class="post k-{p.kind} {"short" if len(b.plain(p.html)) < 60 else ""}" id="{p.id}"><p class="meta">{when(p)}{twigs.token(TOK[p.id]) if p.id in TOK else ""}</p><div class="said" lang="{p.lang}">{said(p)}</div></article>' for p in items)}
+<div class="last10"></div></div></div>
+{twigs.flying()}
+{turn('2021-08')}
+</main><script defer src="{v('nest.js')}"></script>""", 'family=Cactus+Classical+Serif&family=Noto+Serif+TC:wght@400;600;900&family=Noto+Serif+SC:wght@400;600;900&family=Bricolage+Grotesque:wght@400;600;800', 'i-nest')
 
 # ─── 2023 summer: paper cups drawn on with markers; each drawing belongs to a post ───
 DOODLES = {  # id: (label, marker drawing in a 120 x 100 box)
@@ -925,6 +888,18 @@ def tail_of(p, start):
     """From these words to the end of the post, nothing left out."""
     t = b.plain(p.html).strip(); assert t.count(start) == 1, start
     return t[t.index(start):]
+import jul21 as washed
+washed.bake(ART)
+items = season(2021, 'July'); HEELS = next(p for p in items if p.id == 't0723-0426'); assert '濕潤的彩虹' in b.plain(HEELS.html)
+page('2021-07', '濕潤的彩虹 — Marginalia', bar(2021, 'July') + f"""
+<main>
+<section class="top11">{washed.scene()}<canvas class="mist11" aria-hidden="true"></canvas><h1 lang="zh-Hant">濕潤的彩虹<i aria-hidden="true">濕潤的彩虹</i></h1>{washed.dance()}</section>
+<div class="walk11"><section class="words11"><blockquote class="epi" lang="zh-Hant"><p>{tail_of(HEELS, '我擁抱你時')}</p><a href="#{HEELS.id}">23 Jul 2021</a></blockquote>
+{"".join(f'<article class="post {"short" if len(b.plain(p.html)) < 90 else ""}" id="{p.id}"><p class="meta">{when(p)}</p><div class="said" lang="{p.lang}">{said(p)}</div></article>' for p in items)}</section>
+<div class="lane11" data-truck="{v('puddle/above.svg')}" data-shoes="{v('puddle/shoes.svg')}" aria-hidden="true"><canvas></canvas></div></div>
+{washed.moonlit(dancers('t11'))}
+{turn('2021-07')}
+</main><script defer src="{v('puddle.js')}"></script>""", 'family=Noto+Serif+TC:wght@400;600;900&family=Noto+Serif+SC:wght@400;600;900&family=Bricolage+Grotesque:wght@400;600;800', 'i-puddle')
 items = season(2021, 'September'); PYRE = next(p for p in items if p.id == 't0907-0218')
 page('2021-09', '一簇野火 — Marginalia', bar(2021, 'September') + f"""
 <canvas class="field9a" aria-hidden="true"></canvas>
@@ -2071,10 +2046,10 @@ def cover(i):
         pic = f'<div class="c-low"><img src="{v("four/cover.jpg")}" alt="" loading="lazy"></div><b class="c-four" lang="zh">凌晨四点</b>'
     elif slug == '2022-03':
         pic = f'<b class="c-pup" lang="zh">国际<br>小狗日</b>{dog()}'
-    elif slug == '2021-summer':
-        rd = random.Random(81)
-        wet = ''.join(f'M{x:.0f} {y:.0f}l{-l*.13:.1f} {l:.0f}' for x, y, l in ((rd.uniform(0, 330), rd.uniform(-20, 400), rd.uniform(12, 34)) for _ in range(150)))
-        pic = f'<div class="c-dance">{dancers("cd")}<svg class="c-wet" viewBox="0 0 300 400" preserveAspectRatio="none"><path d="{wet}" stroke="#D3E0E8" stroke-width=".9" opacity=".42" fill="none"/></svg></div><b class="c-rainy" lang="zh">下雨了，<br>该跳<i>tango</i>了</b>'
+    elif slug == '2021-07':
+        pic = f'<div class="c-low"><img src="{v("puddle/cover.jpg")}" alt="" loading="lazy"></div><b class="c-puddle" lang="zh-Hant">濕潤的彩虹</b>'
+    elif slug == '2021-08':
+        pic = f'<div class="c-low"><img src="{v("nest/cover.jpg")}" alt="" loading="lazy"></div><b class="c-nest" lang="zh-Hant">開始築巢</b>'
     elif slug == '2022-01':
         pic = f'<div class="c-low"><img src="{v("plate/cover.jpg")}" alt="" loading="lazy"></div><b class="c-mend" lang="zh">重新拼湊</b>'
     elif slug == '2021-12':
