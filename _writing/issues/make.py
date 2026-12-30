@@ -183,12 +183,13 @@ ISSUES = [  # year, season, slug, theme, ground, ink, accent
     (2024, 'Summer', '2024-summer', '美国秦岭', '#0E6B45', '#FFFFFF', '#FFD23F'), (2024, 'Autumn', '2024-autumn', '阿贝贝', '#FFB3C6', '#D81E3A', '#1F9A5B'),
     (2025, 'Winter', '2025-winter', '睡莲', '#7E93B8', '#FBE9EE', '#4E7F68'), (2025, 'Spring', '2025-spring', '忘记了怎么走', '#F5F7F2', '#3A4148', '#E88A9A'),
     (2025, 'Summer', '2025-summer', '风声小了很多', '#CDBE9F', '#2F4C8F', '#6E2F33'), (2025, 'Autumn', '2025-autumn', '同一个月亮', '#3A2015', '#F3E3C4', '#D56A27'),
-    (2026, 'Winter', '2026-winter', '始终涓涓', '#EEF1EF', '#0C3F59', '#2B8496'), (2026, 'Spring', '2026-spring', '抢救回来了一点点', '#24211E', '#F3EEE4', '#2BE36B'),
+    (2026, 'Winter', '2026-winter', '始终涓涓', '#EEF1EF', '#0C3F59', '#2B8496'), (2026, 'March', '2026-03', '抢救回来了一点点', '#24211E', '#F3EEE4', '#2BE36B'),
+    (2026, 'April', '2026-04', '差不多该结束了', '#DDD5C2', '#17191B', '#F0D21E'), (2026, 'May', '2026-05', '连续相', '#F6B9A6', '#23304E', '#1FA568'),
     (2026, 'June', '2026-06', '伸手就能抓到', '#122650', '#FFE9A8', '#E9762B'), (2026, 'July', '2026-07', '人类周边', '#C2925C', '#2A190C', '#1F5F8B'),
     (2026, 'August', '2026-08', '适合睡公园', '#A9CC74', '#1D3A1B', '#F7D51D'),
 ]
 DRAWN = [i for i in ISSUES if i[2]]
-SPLIT = {'2026-summer': ('2026-07', {6: '2026-06', 7: '2026-07', 8: '2026-08'})}  # seasons taken apart into months: where the old address leads
+SPLIT = {'2026-spring': ('2026-03', {3: '2026-03', 4: '2026-04', 5: '2026-05'}), '2026-summer': ('2026-07', {6: '2026-06', 7: '2026-07', 8: '2026-08'})}  # seasons taken apart into months: where the old address leads
 
 WENKAI = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css">\n'
 
@@ -1418,23 +1419,55 @@ def vacuum():
             f'{screw(318, 520)}{screw(682, 520)}{screw(318, 876)}{screw(682, 876)}{screw(300, 250)}{screw(700, 250)}<g transform="translate(262 236)" stroke-linecap="round">{arms}<circle r="24" fill="#D9D5CC"/><circle r="9" fill="#4A4844"/></g>'
             f'<g transform="translate(948 262) rotate(154)">{roll(250, True)}</g>{fluff(700, 300, 60, 30)}<g transform="translate(522 676)">{ring}</g></svg>')
 
-items = season(2026, 'Spring'); rows = []
-for what, p in months(items):
-    if what == 'month':
-        rows.append(f'<h2 class="mon" id="m{p}">{ {3: "March", 4: "April", 5: "May"}[p] }</h2>')
-        continue
-    n = len(b.plain(p.html)); size = 'poem' if not p.clock else 'short' if n < 26 and '<img' not in p.html and '<video' not in p.html else ''
+items = season(2026, 'March'); rows = []
+for p in items:
+    n = len(b.plain(p.html)); size = 'short' if n < 26 and '<img' not in p.html and '<video' not in p.html else ''
     rows.append(f'<article class="post k-{p.kind} {size}" id="{p.id}"><div class="meta">{when(p)}</div><div class="said" lang="{p.lang}">{said(p)}</div></article>')
-page('2026-spring', '抢救回来了一点点 — Marginalia', bar(2026, 'Spring') + f"""
+page('2026-03', '抢救回来了一点点 — Marginalia', bar(2026, 'March') + f"""
 <main>
 <section class="hero">{band('rh', n=3600)}
 <button class="opal" aria-label="A dried-out opal in a silver ring. Rub it and the colour comes back."><canvas width="900" height="900"></canvas></button>
 <h1 lang="zh"><span>抢救</span><span>回来了</span><span>一点点</span></h1></section>
 <section class="found"><blockquote class="epi" lang="zh"><p>谁在大扫除时从三年没开过的扫地机器人的齿轮里翻出来了此失踪物品</p><a href="#t0323-2157">23 Mar 2026</a></blockquote>
 <button class="bot" aria-label="A robot vacuum on its back, its brush roller snapped, a ring stuck in the gears. Press to get the ring out.">{vacuum()}</button></section>
-<section class="posts">{persimmons()}{"".join(rows)}</section>
-{turn('2026-spring')}
+<section class="posts">{"".join(rows)}</section>
+{turn('2026-03')}
 </main>""", 'family=Noto+Serif+SC:wght@400;600;900&family=Noto+Sans+SC:wght@400;500&family=Bricolage+Grotesque:wght@400;600;800', 'i-opal')
+
+# ─── April 2026: the last month in the optics lab ───
+import april26 as april
+items = season(2026, 'April'); rnd = random.Random(414); rows = []
+for p in items:
+    n = len(b.plain(p.html)); size = 'short' if n < 26 and '<img' not in p.html and '<video' not in p.html else ''
+    rows.append(f'<article class="post k-{p.kind} {size}" id="{p.id}" style="--c:{rnd.choice(april.CHIPS)};--q:{rnd.randint(-14, 14)}deg"><div class="meta">{when(p)}</div><div class="said" lang="{p.lang}">{said(p)}</div></article>')
+TEN = '高强度上工七个小时喝了一杯星冰乐吃了一块蛋黄酥做了十组数据没有一个可信躺在实验室地上怀疑人生中'
+assert TEN in next(p for p in items if p.id == 't0401-1740').html and '差不多该结束了' in next(p for p in items if p.id == 't0424-1343').html
+page('2026-04', '差不多该结束了 — Marginalia', bar(2026, 'April') + f"""
+<main>
+<section class="hero bench">{april.lab()}{april.boxes()}</section>
+<blockquote class="epi" lang="zh"><p>{TEN}</p><a href="#t0401-1740">1 Apr 2026</a></blockquote>
+<section class="posts"><div class="sheet">{"".join(rows)}</div></section>
+<button class="leave" aria-label="The lab on the last day. Take the respirator with the pink filters and go; the lights go out, all but the postdoc's.">{april.leaving()}</button>
+{turn('2026-04')}
+</main>""", 'family=Noto+Sans+SC:wght@400;500;700&family=Bricolage+Grotesque:wght@400;600;800', 'i-lab')
+
+# ─── May 2026: glass beads loose in the continuous phase, then on a wire ───
+items = season(2026, 'May'); rows = []
+for p in items:
+    n = len(b.plain(p.html)); size = 'poem' if not p.clock else 'short' if n < 26 and '<img' not in p.html and '<video' not in p.html else ''
+    rows.append(f'<article class="post k-{p.kind} {size}" id="{p.id}">{persimmons() if not p.clock else ""}<div class="meta">{when(p)}</div><div class="said" lang="{p.lang}">{said(p)}</div></article>')
+PHASE, GAZE = 'continuous phase竟然是翻译成连续相。好美好美的一个词。', '爱是一场旷日持久的凝视，或者默哀。'
+assert PHASE in next(p for p in items if p.id == 't0510-1623').html and GAZE in next(p for p in items if p.id == 't0531-0418').html
+page('2026-05', '连续相 — Marginalia', bar(2026, 'May') + f"""
+<main>
+<section class="hero phase"><h1 lang="zh">连续相</h1></section>
+<blockquote class="epi" lang="zh"><p>{PHASE}</p><a href="#t0510-1623">10 May 2026</a></blockquote>
+<section class="posts">{"".join(rows)}</section>
+<section class="strand"><blockquote lang="zh"><p>爱是一场旷日持久的凝视，<br>或者默哀。</p><a href="#t0531-0418">31 May 2026</a></blockquote></section>
+{turn('2026-05')}
+</main>
+<canvas class="beads" aria-hidden="true"></canvas>
+<script src="{v("beads.js")}"></script>""", 'family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@300;400;600;900&family=Bricolage+Grotesque:wght@400;600;800', 'i-beads')
 
 # ─── July 2026: the things people left, packed in one box, driven to New York and put on a shelf ───
 import things as box
@@ -1526,7 +1559,11 @@ def cover(i):
         pic = f'<div class="c-field">{genhe().split("<div")[0]}{drift}</div><b class="c-vast" lang="zh">北方<br>一片苍茫</b>'
     elif slug == '2026-winter':
         pic = f'<div class="c-river">{coast(600, 800, 372, 560, 390, 84, 170, 210, 9, .62, more=leaving(150, 404, 92, 548))}</div><b class="c-flow" lang="zh">{t}</b>'
-    elif slug == '2026-spring':
+    elif slug == '2026-04':
+        pic = f'<div class="c-low">{april.cover()}</div>'
+    elif slug == '2026-05':
+        pic = f'<img src="{v("beads.jpg")}" alt=""><b class="c-phase" lang="zh">{t}</b>'
+    elif slug == '2026-03':
         pic = f'<div class="c-ring">{band("rc", 600, 800, 460, (300, 342, 128), 9, 186, 498, 18, .85)}</div><b class="c-saved" lang="zh">抢救回来了<br>一点点</b>'
     elif slug == '2026-07':
         some = {k: (f, a, z) for k, _, a, z, f in box.THINGS}

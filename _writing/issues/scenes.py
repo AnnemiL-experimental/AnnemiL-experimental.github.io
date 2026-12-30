@@ -325,6 +325,79 @@ def tomaine():
     wheel = p('M96 190Q104 150 180 148T264 190Z', '#17191E') + rock(4, 180, 196, '<path d="M126 196A56 56 0 0 1 234 196" fill="none" stroke="#33373F" stroke-width="11"/>' + r(160, 172, 40, 18, '#33373F', 6), d=1.7)
     return bg('#F0B78E') + p('M0 60Q90 40 180 58T360 48V120H0Z', '#F7D3AE') + p('M0 104H360V122H0Z', '#5C93A8') + light + p('M0 112Q90 104 160 112H200Q280 104 360 112V190H0Z', '#5E9470') + p('M170 112H190L300 190H60Z', '#565B63') + dash + going + wheel + p('M0 0H360V12Q180 26 0 12Z', '#17191E')
 
+def person(x, y, s, top, hair='#1E1A1A', skin='#E7B996', face='', arms=''):
+    """Head and shoulders, seen from the front."""
+    return g(f'translate({x} {y}) scale({s})', p('M-40 86Q-40 30 -14 26H14Q40 30 40 86Z', top), r(-7, 14, 14, 16, skin, 5), c(0, 0, 22, skin), p('M-23 0Q-28 -28 0 -28T23 0Q16 -14 4 -13Q-14 -12 -23 0Z', hair), face, arms)
+def soaked():
+    """A fifty-pound day and then the rain; the car came, the rain stopped, and by then it made no difference."""
+    q = random.Random(41)
+    rain = A('gone', *(M(-30, 230, l(f'M{x} -30l-3 20', '#A9C4DE', 1.5), d=q.uniform(.5, .8), w=-q.uniform(0, 1)) for x in (q.randint(0, 390) for _ in range(74))), d=12)
+    drip = ''.join(M(0, 34, e(x, y, 1.7, 3, '#A9D3F0'), d=1.1 + i * .2, w=-i * .4, k='rise') for i, (x, y) in enumerate(((104, 112), (124, 118), (138, 110), (112, 134))))
+    me = g('translate(120 0)', l('M-7 140V172M9 140V172', '#E7B996', 8) + p('M-16 134H18L16 154H-13Z', '#2B3550') + e(-9, 176, 11, 4, '#D9576A') + e(13, 176, 11, 4, '#D9576A') + A('shiver', p('M-20 138L-17 94Q0 84 18 94L21 138Z', '#8FA8B8') + l('M-17 98L-28 122L-12 130M18 98L29 122L14 130', '#E7B996', 7) + c(0, 74, 15, '#E7B996') + p('M-17 80Q-20 54 0 56T17 80L12 72L8 82L2 70L-4 82L-9 70Z', '#15110F') + l('M-5 84q5 -4 10 0', '#7A4526', 2), d=.22))
+    car = M(-210, 0, g('translate(400 134)', p('M-78 26V8Q-76 0 -60 -2L-36 -24H26L48 -2H70Q80 0 80 12V26Z', '#E9C341') + p('M-52 -3L-32 -20H-6V-3ZM0 -20H24L40 -3H0Z', '#24405E') + r(-14, -34, 26, 10, '#fff', 3) + c(-44, 28, 13, '#15171B') + c(46, 28, 13, '#15171B') + c(-44, 28, 5, '#9AA3AD') + c(46, 28, 5, '#9AA3AD') + p('M-78 8L-170 -4V44L-78 18Z', '#FFF0B8').replace('/>', ' opacity=".35"/>')), d=12, k='push')
+    lamp = r(40, 28, 5, 146, '#2C3646') + l('M42 30Q44 18 66 20', '#2C3646', 5) + p('M56 24H82L128 176H22Z', '#FFE9A8').replace('/>', ' opacity=".2"/>') + e(69, 23, 13, 5, '#FFF1C2')
+    return bg('#141F34') + ''.join(r(x, y, w, 150 - y, '#1D2B45') for x, y, w in ((96, 62, 60), (164, 40, 52), (226, 74, 64), (296, 52, 64))) + ''.join(r(x, y, 7, 9, '#D9B870') for x, y in ((180, 60), (196, 84), (246, 92), (312, 74), (334, 100), (110, 82))) + r(0, 150, 360, 40, '#26344E') + e(200, 178, 90, 6, '#3E5479') + lamp + me + drip + car + rain
+def blindbox():
+    """The first smile in two years, and how long it lasted."""
+    room = r(0, 0, 360, 190, '#E3DCC9') + r(0, 146, 360, 44, '#3A3F46') + ''.join(r(x, 20, 46, 60, '#CFC6AE', 2) + ''.join(r(x + 4 + i * 8, 28 + (i % 3) * 3, 6, 24 - (i % 3) * 3, f) for i, f in enumerate(('#17716B', '#B5301C', '#4A5A6E', '#E0B33A', '#8A7F9A'))) + r(x, 52, 46, 3, '#A99E82') for x in (14, 300))
+    eyes = c(-8, 1, 2.6, '#1E1A1A') + c(8, 1, 2.6, '#1E1A1A')
+    glad = A('swapa', l('M-12 -1q4 -6 8 0M4 -1q4 -6 8 0', '#1E1A1A', 2.6) + p('M-9 8Q0 20 9 8Z', '#8E2B2B') + c(-15, 8, 3.6, '#E89A8A') + c(15, 8, 3.6, '#E89A8A'), d=7)
+    flat = A('swapb', eyes + l('M-6 11H7', '#7A4526', 2.6) + l('M-12 -7H-4M4 -7H12', '#1E1A1A', 2), d=7)
+    he = person(256, 82, 1.1, '#4A5A6E', skin='#C99A78', face=c(-12, 2, 8, 'none') + glad + flat)
+    me = person(96, 86, 1.05, '#8E5A7A', face=p('M-24 0Q-28 26 -20 34L-14 10ZM24 0Q28 26 20 34L14 10Z', '#1E1A1A') + eyes + l('M-5 10q5 5 10 0', '#7A4526', 2.4))
+    toy = r(-26, -24, 52, 50, '#E05A86', 3) + p('M-26 -24L-18 -34H34L26 -24Z', '#F48BAB') + p('M26 -24L34 -34V16L26 26Z', '#B83C66') + r(-17, -15, 34, 30, '#FBE9D2', 3) + c(0, -1, 10, '#F6C945') + c(-4, -2, 1.6, '#1E1A1A') + c(4, -2, 1.6, '#1E1A1A') + p('M-9 -7L-7 -17L-1 -10ZM9 -7L7 -17L1 -10Z', '#F6C945')
+    give = M(44, -5, g('translate(158 134)', toy, c(-28, 14, 7, '#E7B996'), c(28, 14, 7, '#E7B996')), d=7, k='push')
+    spark = A('swapa', ''.join(p(f'M{x} {y - 9}l3 6l6 3l-6 3l-3 6l-3 -6l-6 -3l6 -3Z', '#F6C945') for x, y in ((214, 46), (302, 58), (296, 30))), d=7)
+    return room + he + me + r(0, 158, 360, 32, '#24282E') + give + spark
+def zhonghua():
+    """Everyone in the country should be called the same thing."""
+    tag = lambda y=44: r(-19, y, 38, 15, '#fff', 2) + f'<text y="{y + 11.500}" text-anchor="middle" font-size="10.500" font-weight="700" fill="#A3211B">张中华</text>'
+    face = c(-7, 1, 2.3, '#1E1A1A') + c(7, 1, 2.3, '#1E1A1A') + l('M-5 9q5 5 10 0', '#7A4526', 2.2)
+    long = p('M-23 -2Q-28 26 -19 32L-14 6ZM23 -2Q28 26 19 32L14 6Z', '#1E1A1A'); hue = ['#2F6FA8', '#D8553F', '#3E8E63', '#E0A33A', '#6A5878', '#3E7F8C', '#B9476A', '#4A5A6E']
+    rows = ''
+    for k, (y, s_, n, off) in enumerate(((38, .6, 8, 22), (76, .76, 6, 34), (124, .94, 4, 52))):
+        rows += ''.join(bob(0, -5, person(off + i * (360 - off * 2) / (n - 1), y, s_, hue[(i * 3 + k) % 8], hair=['#1E1A1A', '#3A2A20', '#EDEAE2'][(i + k * 2) % 5 % 3], face=(long if (i + k) % 2 else '') + face + tag()), d=.7 + ((i * 5 + k) % 4) * .16, w=-i * .3) for i in range(n))
+    return bg('#F2D9A6') + ''.join(p(f'M180 200L{180 + 420 * math.cos(a):.0f} {200 - 420 * math.sin(a):.0f}L{180 + 420 * math.cos(a + .13):.0f} {200 - 420 * math.sin(a + .13):.0f}Z', '#EDC77F') for a in [i * .26 for i in range(12)]) + rows
+def burdock():
+    """Sixteen, no Japanese, and a stranger to order the noodles."""
+    noren = ''.join(rock(2.4, 64 + i * 58, 14, p(f'M{36 + i * 58} 14h54v40q-27 5 -54 0z', '#23406E'), d=2.6 + i * .3, w=-i * .5) for i in range(5)) + l('M20 14H340', '#5B3A22', 5) + g('translate(180 34)', c(0, 0, 11, '#F3EBDD'))
+    gran = g('translate(92 0)', person(0, 92, .92, '#7B8A6A', hair='#D9D5CC', face=c(0, -28, 9, '#D9D5CC') + l('M-11 1q4 -4 8 0M3 1q4 -4 8 0M-6 10q6 5 12 0', '#5A3A2A', 2.2) + p('M-20 40H20V86H-20Z', '#F3EBDD')))
+    aunt = person(310, 98, .95, '#B9476A', hair='#2A1E17', face=c(-7, 1, 2.3, '#1E1A1A') + c(7, 1, 2.3, '#1E1A1A') + p('M-5 8Q0 16 6 8Z', '#8E2B2B'))
+    kid = g('translate(222 14)', p('M-26 190Q-28 146 0 142T28 190Z', '#33415C') + c(0, 126, 19, '#1E1A1A') + p('M-19 126Q-20 146 -12 148H12Q20 146 19 126Z', '#1E1A1A') + rock(5, 20, 160, r(12, 148, 34, 38, '#D9803A', 8), d=2.8))
+    say = lambda x, y, f, t, w: A('swapa' if w else 'swapb', g(f'translate({x} {y})', p('M-28 -15Q-28 -21 -22 -21H22Q28 -21 28 -15V3Q28 9 22 9H4L-5 18L-6 9H-22Q-28 9 -28 3Z', '#FFFDF4'), t), d=6)
+    bowl_ = g('translate(160 118)', p('M-34 0H34Q32 24 14 28H-14Q-32 24 -34 0Z', '#A3352B') + e(0, 0, 34, 8, '#F1DDB0') + l('M-24 1q8 -5 14 0t14 0t16 0', '#FFF6DF', 3.4) + l('M-14 -4l12 5M-2 -6l12 5M8 -5l10 5M-8 0l10 -6', '#7A5230', 3.4) + c(16, 2, 3, '#6BAA5C') + c(-18, 3, 3, '#6BAA5C') + r(-10, 28, 20, 4, '#7E241D'))
+    steam = ''.join(M(6, -34, l(f'M{146 + i * 14} 108q-6 -8 0 -16t0 -14', '#fff', 3), d=3, w=-i, k='rise') for i in range(3))
+    return bg('#D7A867') + r(0, 60, 360, 80, '#C08A4C') + ''.join(r(x, 62, 4, 78, '#A87439') for x in range(10, 360, 34)) + gran + aunt + r(0, 142, 360, 14, '#6B4226') + r(0, 156, 360, 34, '#8A5A33') + bowl_ + steam + kid + noren + say(134, 84, 0, l('M-18 -10q5 -5 9 0t9 0t9 0M-14 0q5 -5 9 0t9 0', '#7B5A3C', 2.4), 1) + say(258, 74, 0, l('M-16 -8H14M-16 1H6', '#B9476A', 3), 0)
+def nightbus():
+    """The driver of the last bus out of the haunted campus turns out to be the postdoc."""
+    q = random.Random(52)
+    school = p('M96 92V40L124 22L152 40V92Z', '#1B1530') + p('M206 92V30L236 8L268 30V92Z', '#1B1530') + r(150, 50, 60, 42, '#1B1530') + ''.join(A('tw', r(x, y, 8, 12, '#B8E05A'), d=q.uniform(.6, 2)) for x, y in ((112, 48), (130, 48), (164, 60), (186, 60), (222, 42), (244, 42), (232, 64)))
+    ghosts = ''.join(M(dx, 120, g(f'translate({x} 78) scale(.4)', p('M-20 40V-6Q-20 -30 0 -30T20 -6V40L10 30L0 40L-10 30Z', '#DDE6F4') + c(-7, -6, 4, '#1B1530') + c(7, -6, 4, '#1B1530')), d=3.4, w=-i * .85, k='rise') for i, (x, dx) in enumerate(((150, -150), (212, 150), (164, -100), (200, 110))))
+    dash = ''.join(M(0, 90, p('M176 92H184L190 112H170Z', '#E9C341'), d=.9, w=-i * .3, k='rise') for i in range(3))
+    view = rock(4, 180, 120, r(-30, -20, 420, 230, '#3A2B62') + c(292, 30, 17, '#F3E9C4') + school + r(-30, 90, 420, 120, '#241B40') + p('M166 90H194L330 200H30Z', '#3C3658') + dash + ghosts, d=1.6)
+    curls = ''.join(c(x, y, z, '#1E1512') for x, y, z in ((-22, -12, 13), (-26, 8, 13), (-25, 28, 12), (22, -12, 13), (26, 8, 13), (25, 28, 12), (-10, -24, 14), (10, -24, 14), (0, -14, 20), (-14, 34, 11), (14, 34, 11), (0, 16, 21)))
+    he = g('translate(116 112)', p('M-44 90Q-46 36 -14 32H16Q46 36 46 90Z', '#4A5A6E') + bob(1, 2, curls, d=.4) + l('M36 48Q62 52 64 70', '#4A5A6E', 15) + c(66, 72, 8, '#C99A78'))
+    me = A('shiver', g('translate(60 126)', p('M-40 80Q-40 28 -10 24Q24 30 26 80Z', '#8E5A7A') + c(8, 0, 19, '#1E1A1A') + l('M-6 34Q36 26 66 40', '#8E5A7A', 15) + c(70, 41, 7, '#E7B996')), d=.24)
+    tears = ''.join(M(-26 - i * 6, -22, e(52, 124, 2.6, 4, '#8FD0F0'), d=1, w=-i * .33, k='rise') for i in range(3))
+    wheel = rock(38, 206, 178, '<circle cx="206" cy="178" r="44" fill="none" stroke="#14121C" stroke-width="9"/>' + l('M206 178V220M206 178L168 160M206 178L244 160', '#14121C', 7), d=.8)
+    return view + p('M0 0H360V190H0ZM22 16V146Q180 158 338 146V16Q180 6 22 16Z', '#C9A33C').replace('/>', ' fill-rule="evenodd"/>') + p('M0 142Q180 160 360 142V190H0Z', '#5B4B22') + wheel + he + me + tears + rock(14, 300, 16, l('M300 16V40', '#7A6328', 2) + c(300, 46, 7, '#D8553F'), d=.8)
+def payphone():
+    """A payphone that is still calling, and the sea opening behind it."""
+    wave = lambda side, y, f, d_, w: M(side * 26, 0, p('M0 0Q-14 -34 -44 -30T-96 -44T-200 -40V120H0Q-16 60 0 0Z', f).replace('<path', f'<path transform="translate(166 {y})"') if side < 0 else p('M0 0Q-14 -34 -44 -30T-96 -44T-200 -40V120H0Q-16 60 0 0Z', f).replace('<path', f'<path transform="translate(194 {y}) scale(-1 1)"'), d=d_, w=w, k='bob')
+    deep = p('M180 60L236 190H124Z', '#F2C48A').replace('/>', ' opacity=".55"/>') + A('glow', c(180, 66, 34, '#FFF0C4'), d=2.6, s='--o:.8') + c(180, 66, 10, '#FFFBEA')
+    sea = ''.join(wave(s_, y, f, d_, w) for y, f, d_, w in ((92, '#1D4E68', 5, 0), (118, '#2A6C86', 4.2, -1.4), (146, '#3E8DA3', 3.6, -.7)) for s_ in (-1, 1))
+    rings = ''.join(A('ring', f'<circle cx="{x}" cy="58" r="30" fill="none" stroke="#F2A03A" stroke-width="2.500"/>', d=2.4, w=-w, s=f'transform-origin:{x}px 58px') for x, w in ((72, 0), (72, 1.2)))
+    box = g('translate(72 0)', r(-4, 100, 8, 90, '#39424C') + r(-34, 22, 68, 88, '#2B333C', 6) + r(-29, 27, 58, 78, '#D8713A', 4) + r(-6, 34, 30, 14, '#1D242B', 2) + A('blink', r(-3, 38, 14, 5, '#B8E05A'), d=2) + ''.join(c(-1 + i * 10, 57 + j * 10, 3.4, '#F4EAD6') for i in range(3) for j in range(4)) + r(-24, 34, 11, 6, '#1D242B', 2) + r(-24, 76, 11, 6, '#1D242B', 2))
+    hang = rock(9, 50, 104, l('M50 104Q36 128 50 146', '#A9B0B8', 3) + g('translate(50 158) rotate(8)', p('M-7 -14H5V-6Q12 6 5 20V28H-7V18Q0 6 -7 -4Z', '#14181D')), d=2.4)
+    hum = ''.join(M(40, -10, l(f'M{70} {150 + i * 6}q6 -7 12 0t12 0t12 0', '#F4EAD6', 2), d=3, w=-i, k='rise') for i in range(3))
+    return bg('#22304A') + stars(26, 9, 60) + deep + sea + r(0, 172, 360, 18, '#151C2A') + rings + box + hang + hum
+def ballooning():
+    """A spider going by on its own thread."""
+    grass_ = ''.join(rock(5, x, 192, l(f'M{x} 192Q{x + 3} {176 - h_ / 2:.0f} {x + 8} {186 - h_}', f, 3.4), d=2 + x % 5 * .2, w=-x * .02) for x, h_, f in ((x, 14 + (x * 7) % 26, ['#4F8F5A', '#6BAA5C', '#3F7A4E'][x % 3]) for x in range(4, 360, 9)))
+    sp = g('', l('M0 0Q26 -34 78 -44T170 -84', '#fff', 1.6) + rock(8, 0, 0, l('M-3 2L-15 -6L-20 4M-3 5L-16 6L-20 15M-2 8L-10 16L-10 25M3 2L15 -6L20 4M3 5L16 6L20 15M2 8L10 16L10 25', '#2A211F', 2) + e(0, 10, 8, 9.500, '#6B4A32') + c(0, 0, 5, '#2A211F') + l('M-4 9h8M-3 13h6', '#D9B98A', 1.6), d=1.1))
+    wind = ''.join(M(460, -14, l(f'M-80 {y}q22 -10 44 0t44 0', '#fff', 2), d=6 + i, w=-i * 2.1).replace('<path', '<path opacity=".6"') for i, y in enumerate((40, 78, 118, 150)))
+    return bg('#F6C48C') + c(286, 92, 28, '#FBE7B4') + p('M0 128Q60 112 130 124T270 116T360 126V190H0Z', '#E39A6A') + p('M0 152Q90 136 180 150T360 146V190H0Z', '#8FA765') + wind + along('M-30 142C50 60 110 150 190 96S320 40 420 66', sp, d=11, w=-4.4) + grass_
+
 SCENES = {
     '2021-0213-1956': book, '2021-0325-2248': shards, '2021-0325-2230': pigeons, '2021-0729-0207': glassdance, '2021-0817-1947': planet,
     '2021-0916-0011': wall, '2021-1113-2206': sisyphus, '2021-1209-0111': moonbathe, '2022-0128-0428': mended, '2022-0516-2315': moonwatch,
@@ -337,4 +410,5 @@ SCENES = {
     '2026-0624-1604': hedeer, '2026-0627-1319': fishcry, '2026-0630-0611': pots, '2026-0701-0112': ashroach, '2026-0708-0015': bagshoes,
     '2026-0716-2256': halftv, '2026-0803-0559': wheelrain, '2026-0818-0157': pingpong,
     '2026-0321-2247': lantern, '2026-0318-0326': ufowhale, '2026-0531-1828': notesheep,
+    '2026-0401-2203': soaked, '2026-0411-0733': blindbox, '2026-0427-1228': zhonghua, '2026-0501-1547': burdock, '2026-0527-1629': nightbus, '2026-0527-2007': payphone, '2026-0523-2137': ballooning,
 }

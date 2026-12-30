@@ -267,12 +267,6 @@
   }
 
   // The persimmon branch comes down when the posts begin and is ripe by the poem.
-  const kaki = document.querySelector('.kaki');
-  if (kaki) {
-    const list = kaki.parentNode, poem = document.querySelector('.poem');
-    const ripen = () => { const a = list.getBoundingClientRect().top, z = poem.getBoundingClientRect().top; body.classList.toggle('hang', a < innerHeight * .25 && z > -innerHeight); if (innerWidth >= 1100) kaki.style.setProperty('--t', Math.max(0, Math.min(1, -a / Math.max(1, z - a))).toFixed(3)); else kaki.style.removeProperty('--t'); };
-    addEventListener('scroll', ripen, { passive: true }); addEventListener('resize', ripen); ripen();
-  }
 
   // The robot vacuum: the gears strain, then the ring jumps out and they can turn again. The roller stays broken.
   const bot = document.querySelector('.bot');
@@ -656,6 +650,117 @@ const mark = marks[body.className.split(' ')[0]];
     addEventListener('pointermove', (e) => { const o = home.getBoundingClientRect(); if (o.top > innerHeight || o.bottom < 0) return; $$('.eye', home).forEach((y) => { const q = y.getBoundingClientRect(), a = e.clientX - q.left - q.width / 2, c = e.clientY - q.top - q.height / 2, l = Math.hypot(a, c) || 1, k = Math.min(1, l / 160); y.querySelector('.pup').style.transform = `translate(${a / l * k * 5}px, ${c / l * k * 2}px)`; }); }, { passive: true });
   }
 
+  // April 2026: point the laser. Into the ball it makes a measurement; ten of them, none to be believed, then a line.
+  const bench = document.querySelector('.bench');
+  if (bench) {
+    const svg = bench.querySelector('.lab'), q = (s) => svg.querySelector(s), M = [792, 474], PORT = [475, 468], run = q('.run'), rr = q('.rr'), dots = q('.dots'), fit = q('.fit');
+    const frame = () => { const w = bench.clientWidth, h = bench.clientHeight; svg.setAttribute('viewBox', w / h < .95 ? '205 -260 690 1130' : '0 0 1600 900'); bench.classList.toggle('tall', w / h < .95); }; frame(); addEventListener('resize', frame);
+    const X = [.04, .14, .25, .35, .46, .56, .67, .77, .88, .97], px = (x) => 1042 + x * 182, py = (y) => 274 - y * 96;
+    const line = (P) => { const n = P.length, a = P.reduce((s, p) => s + p[0], 0) / n, b = P.reduce((s, p) => s + p[1], 0) / n, xy = P.reduce((s, p) => s + (p[0] - a) * (p[1] - b), 0), xx = P.reduce((s, p) => s + (p[0] - a) ** 2, 0), yy = P.reduce((s, p) => s + (p[1] - b) ** 2, 0), k = xy / xx; return { k, c: b - k * a, r: xy * xy / (xx * yy) }; };
+    // the good set: the residue is shrunk until R² is what it was
+    const good = (() => { const e = [.3, -.5, .2, .6, -.7, .1, .5, -.6, -.1, .4], P = X.map((x, i) => [x, e[i]]), f = line(P), z = P.map(([x, y]) => y - f.k * x - f.c), ss = z.reduce((s, v) => s + v * v, 0), a = X.reduce((s, x) => s + x, 0) / 10, xx = X.reduce((s, x) => s + (x - a) ** 2, 0) * .85 * .85, g = Math.sqrt(xx * (1 / .9888 - 1) / ss); return X.map((x, i) => [x, .07 + .85 * x + z[i] * g]); })();
+    let pts = [], done = false, inn = 0, at = [560, 560], hand = 0, seen = true, last = 0, wait = 0, hot = false;
+    const show = () => {
+      const P = done ? good : pts; dots.innerHTML = P.map(([x, y]) => `<circle cx="${px(x).toFixed(1)}" cy="${py(y).toFixed(1)}" r="5" fill="${done ? '#17716B' : '#24292E'}"/>`).join('');
+      if (P.length > 2) { const f = line(P); rr.textContent = `R² = ${f.r.toFixed(done ? 4 : 2)}`; fit.setAttribute('d', `M${px(0)} ${py(f.c).toFixed(1)}L${px(1)} ${py(f.c + f.k).toFixed(1)}`); } else { rr.textContent = ''; fit.setAttribute('d', ''); }
+    };
+    const shot = () => {
+      if (done) return; pts.push([X[pts.length], .08 + Math.random() * .84]); show();
+      if (!still) run.animate([{ strokeDashoffset: 7, opacity: 1 }, { strokeDashoffset: -100, opacity: 1 }], { duration: 700, easing: 'ease-in' });
+      if (pts.length === 10) { wait = 1; setTimeout(() => { done = true; wait = 0; show(); bench.classList.add('done'); }, 1300); }
+    };
+    const aim = () => {
+      let [x, y] = at; x = Math.min(x, 740); let end = [x, y]; const d = Math.hypot(x - PORT[0], y - PORT[1]), now = d < 46; if (now) end = PORT;
+      else if (Math.hypot(x - 326, y - 446) < 142) { const a = [M[0] - x, M[1] - y], l = Math.hypot(...a); let t = 0; while (Math.hypot(x + a[0] / l * t - 326, y + a[1] / l * t - 446) < 142) t += 4; end = [x + a[0] / l * t, y + a[1] / l * t]; }
+      const D = `M${M}L${end.map((v) => v.toFixed(1))}`; q('.b2').setAttribute('d', D); q('.bg2').setAttribute('d', D); q('.spot').setAttribute('cx', end[0]); q('.spot').setAttribute('cy', end[1]);
+      q('.mirror').setAttribute('transform', `rotate(${(Math.atan2(end[1] - M[1], end[0] - M[0]) * 90 / Math.PI + (end[1] < M[1] ? 180 : 0) - 90 + 14).toFixed(1)})`);
+      if (now !== hot) { hot = now; bench.classList.toggle('hot', hot); } return now;
+    };
+    const go = (ms) => {
+      if (!seen) return; const dt = Math.min(60, ms - last); last = ms;
+      if (ms - hand > 4000) { const t = ms / 1000, k = (t % 9) / 9, S = [[600, 330], [560, 640], PORT, PORT, PORT, [470, 700], [640, 300], [600, 330]], i = Math.min(6, Math.floor(k * 7)), f = Math.max(0, Math.min(1, (k * 7 - i) * 2 - .6)), w = f * f * (3 - 2 * f); g_ = 1 - Math.pow(.9, dt / 16.7); at = at.map((v, j) => v + (S[i][j] + (S[i + 1][j] - S[i][j]) * w - v) * g_); }
+      if (aim() && !wait) { inn += dt; if (inn > 460) { inn = 0; shot(); } } else if (!hot) inn = 200;
+      requestAnimationFrame(go);
+    };
+    const move = (e) => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); at = [p.x, p.y]; hand = performance.now(); if (still) aim(); };
+    bench.addEventListener('pointermove', move); bench.addEventListener('pointerdown', (e) => { move(e); if (done) { done = false; pts = []; bench.classList.remove('done'); show(); } });
+    if (still) { at = PORT; aim(); done = true; bench.classList.add('done'); show(); } else { new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was) requestAnimationFrame(go); }).observe(bench); requestAnimationFrame(go); }
+
+    const leave = document.querySelector('.leave'); let mine = false; leave.addEventListener('click', () => { mine = true; leave.classList.toggle('go'); });
+    new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); setTimeout(() => { if (!mine) leave.classList.add('go'); }, still ? 0 : 1500); }, { threshold: .6 }).observe(leave);
+  }
+
+  // May 2026: the beads hang in the liquid, are pushed aside by the writing, and go on the wire at the end.
+  const pool = document.querySelector('.beads');
+  if (pool) {
+    const { LIST, HEART, render } = window.BEADS, g = pool.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1), hero = document.querySelector('.phase'), h1 = hero.querySelector('h1'), strand = document.querySelector('.strand'), verse = document.querySelector('.poem');
+    let aside = 0, W, H, U, title, at = null, lastY = scrollY, push = 0, then = 0, todo = [], wet = []; const rnd = (a, b) => a + Math.random() * (b - a);
+    let seed = 7; const sr = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    const all = LIST.map((s, i) => ({ s, i, a: sr() * 6.28, w: 0, vx: 0, vy: 0, u: sr(), v: sr(), m: sr(), k: 1 })), heart = [-1, 1].map((half) => ({ s: HEART, half, i: 90 + half, a: 0, w: 0, vx: 0, vy: 0, u: 0, v: 0, m: .5, k: 1.75 }));
+    // spread evenly: each place is the emptiest of many tries
+    const put = []; all.forEach((b) => { let best = -1; for (let n = 0; n < 40; n++) { const u = sr(), v = sr(), d = Math.min(1, ...put.map((p) => Math.hypot((p[0] - u) * 1.5, p[1] - v)), Math.hypot((u - .66) * 1.5, v - .4) - .06); if (d > best) { best = d; b.u = u; b.v = v; } } put.push([b.u, b.v]); });
+    const make = (b) => { const r = U * b.k * dpr, o = render(b.s, r, b.i + 3, b.half), c = document.createElement('canvas'); c.width = c.height = o.n; c.getContext('2d').putImageData(new ImageData(o.d, o.n, o.n), 0, 0); b.pic = c; b.ext = o.ext * U * b.k; b.r = Math.max(b.s[1], b.s[2]) * U * b.k; const z = document.createElement('canvas'), y = z.getContext('2d'), q = y.createRadialGradient(48, 48, 4, 48, 48, 48); z.width = z.height = 96; q.addColorStop(0, b.s[4] + '66'); q.addColorStop(.6, b.s[4] + '2A'); q.addColorStop(1, b.s[4] + '00'); y.fillStyle = q; y.fillRect(0, 0, 96, 96); b.cast = z; };
+    const words = () => {
+      title = document.createElement('canvas'); title.width = W * dpr; title.height = hero.offsetHeight * dpr; const t = title.getContext('2d'), c = getComputedStyle(h1), b = h1.getBoundingClientRect(), o = hero.getBoundingClientRect(); t.scale(dpr, dpr);
+      const f = t.createLinearGradient(0, 0, 0, hero.offsetHeight); f.addColorStop(0, '#F9A48F'); f.addColorStop(.5, '#FBCDB9'); f.addColorStop(1, '#E3EBC9'); t.fillStyle = f; t.fillRect(0, 0, W, hero.offsetHeight);
+      t.font = `${c.fontWeight} ${c.fontSize} ${c.fontFamily}`; t.fillStyle = c.color; t.textBaseline = 'middle'; try { t.letterSpacing = c.letterSpacing; } catch (e) {} t.fillText(h1.textContent, b.left - o.left, b.top - o.top + b.height * .5);
+    };
+    const size = () => {
+      W = innerWidth; H = pool.clientHeight; pool.width = W * dpr; pool.height = H * dpr; U = Math.max(23, Math.min(50, Math.sqrt(W * H) / 25)); words(); todo = [...heart, ...all]; wet = Array.from({ length: Math.round(W / 26) }, () => ({ x: rnd(0, W), y: rnd(0, H), r: rnd(1, 3.4), v: rnd(.1, .45) }));
+      [...all, ...heart].forEach((b) => { if (b.x === undefined) { const p = home(b, 0); b.x = p[0]; b.y = p[1]; } });
+    };
+    const small = () => W < 900;
+    const home = (b, stage) => {
+      if (b.half) { if (stage < 1) return [W * (small() ? .56 : .67) + b.half * U * .62, H * (small() ? .33 : .4) + b.half * U * .3, b.half * .2]; const r = strand.getBoundingClientRect(); return stage === 1 ? [small() || aside ? W + U * 4 : W * .86 + b.half * U * .5, H * .5 + b.half * U * .3, b.half * .24] : [W / 2 + b.half * U * .5, r.top + r.height * .77 + b.half * U * .22, b.half * .3]; }
+      if (stage < 1) return [W * (.03 + .94 * b.u), H * (.06 + .9 * b.v), null]; if (aside) return [W + U * 3 + b.u * 80, H * (.02 + .96 * b.v), null];
+      return [small() ? W + U * 3 + b.u * 60 : W * (.72 + .26 * b.u), H * (.02 + .96 * b.v), null];
+    };
+    let arc = null; const curve = () => { // the wire, hung from two points
+      const r = strand.getBoundingClientRect(), w = Math.min(W * (small() ? .9 : .62), H * 1.15), x0 = W / 2 - w / 2, y0 = r.top + r.height * .06, D = r.height * .5, P = []; let L = 0;
+      for (let i = 0; i <= 240; i++) { const t = i / 120 - 1, x = x0 + w * (t * .5 + .5) , y = y0 + D * (1 - Math.pow(Math.abs(t), 2.6)); if (i) L += Math.hypot(x - P[i - 1][0], y - P[i - 1][1]); P.push([x, y, L]); }
+      return { P, L };
+    };
+    const spot = (l) => { const P = arc.P; let i = 1; while (i < 240 && P[i][2] < l) i++; const a = P[i - 1], b = P[i], t = Math.max(0, Math.min(1, (l - a[2]) / (b[2] - a[2]))); return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, Math.atan2(b[1] - a[1], b[0] - a[0])]; };
+    const sprite = (b, k) => { g.save(); g.translate(b.x, b.y); g.rotate(b.a); g.scale(k, k); g.drawImage(b.pic, -b.ext, -b.ext, b.ext * 2, b.ext * 2); g.restore(); };
+    const shade = (b, k) => { const R = b.r * k; g.drawImage(b.cast, b.x - R * .95, b.y - R * .63, R * 2.5, R * 2.5); };
+    const draw = (ms) => {
+      const f = Math.min(2.5, (ms - then) / 16.7 || 1), t = ms / 1000; then = ms; for (let n = 0; n < 2 && todo.length; n++) make(todo.shift());
+      let dy = scrollY - lastY; lastY = scrollY; if (Math.abs(dy) > H) dy = 0; push += (dy - push) * .12;
+      const hr = hero.getBoundingClientRect(), sr_ = strand.getBoundingClientRect(), stage = hr.bottom > H * .45 ? 0 : sr_.top > H * .75 ? 1 : 2, q = Math.max(0, Math.min(1, (H * .75 - sr_.top) / (H * .7)));
+      const vr = verse.getBoundingClientRect(); aside = vr.top < H * .8 && vr.bottom > H * .15;
+      const need = LIST.reduce((s, b) => s + b[1] * 2, 0) * U; let kk = 1; if (stage === 2) { arc = curve(); kk = Math.min(1.15, arc.L * .97 / need); }
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+      g.lineWidth = 1; wet.forEach((o) => { o.y -= (o.v + push * .03) * f; o.x += Math.sin(t * .7 + o.y * .02) * .15 * f; if (o.y < -8) { o.y = H + 8; o.x = rnd(0, W); } if (o.y > H + 10) o.y = -6; g.fillStyle = 'rgba(255,255,255,.35)'; g.strokeStyle = 'rgba(255,255,255,.75)'; g.beginPath(); g.arc(o.x, o.y, o.r, 0, 7); g.fill(); g.stroke(); });
+      if (stage === 2) { g.strokeStyle = 'rgba(70,72,78,.8)'; g.lineWidth = 1.4; g.beginPath(); arc.P.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); }
+      let run = arc ? (arc.L - need * kk) / 2 : 0;
+      all.forEach((b) => {
+        const len = b.s[1] * 2 * U * kk, mine = run + len / 2; run += len; let p = home(b, stage), on = false;
+        if (stage === 2) { const z = Math.max(0, Math.min(1, q * 1.7 - (b.i / LIST.length) * .7)); on = z > .02; if (on) p = spot(Math.max(0, mine * Math.min(1, z * 1.15))); }
+        const pull = on ? .035 : aside ? .005 : .0016, damp = on ? .78 : .955;
+        b.vx += ((p[0] - b.x) * pull + (on ? 0 : Math.sin(t * .31 + b.m * 20 + b.y * .006) * .035)) * f; b.vy += ((p[1] - b.y) * pull + (on ? 0 : Math.cos(t * .27 + b.m * 31 + b.x * .006) * .035 - push * .012 * (.5 + b.m))) * f;
+        if (on) { b.x -= 0; b.y -= dy * .92; const d = ((p[2] - b.a + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI; b.w = b.w * .75 + d * .06; } else b.w = b.w * .985 + (b.vx * .0007 + Math.sin(t * .2 + b.m * 9) * .00004) * f;
+        b.on = on; b.vx *= Math.pow(damp, f); b.vy *= Math.pow(damp, f); b.kk = (b.kk || 1) + ((on ? kk : small() && stage === 2 ? kk : 1) - (b.kk || 1)) * .1;
+      });
+      heart.forEach((b) => { const p = home(b, stage), c = [(heart[0].x + heart[1].x) / 2, (heart[0].y + heart[1].y) / 2], near = at && Math.hypot(at[0] - c[0], at[1] - c[1]) < U * 3.2, m = home(heart[b.half > 0 ? 0 : 1], stage), T = near ? [(p[0] + m[0]) / 2, (p[1] + m[1]) / 2, 0] : p; b.vx += ((T[0] - b.x) * .006 + Math.sin(t * .5 + b.half) * .02) * f; b.vy += ((T[1] - b.y) * .006 + Math.cos(t * .43 + b.half) * .025) * f; if (stage === 2) b.y -= dy * .92; b.vx *= Math.pow(.9, f); b.vy *= Math.pow(.9, f); b.a += (T[2] - b.a) * .05 * f; });
+      if (at) all.forEach((b) => { const dx = b.x - at[0], dz = b.y - at[1], d = Math.hypot(dx, dz) || 1; if (d < U * 4.4) { const k = (1 - d / (U * 4.4)); b.vx += (at[2] * .05 + dx / d * .22) * k * f; b.vy += (at[3] * .05 + dz / d * .22) * k * f; b.w += (dx * at[3] - dz * at[2]) / d * .0006 * k; } }); if (at) { at[2] *= .8; at[3] *= .8; }
+      for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) { const a = all[i], b = all[j]; if (a.on || b.on) continue; const dx = b.x - a.x, dz = b.y - a.y, d = Math.hypot(dx, dz) || 1, m = (a.r + b.r || 0) * .98; if (d < m) { const k = (m - d) / d * .03; a.vx -= dx * k; a.vy -= dz * k; b.vx += dx * k; b.vy += dz * k; } }
+      if (stage === 0) all.forEach((b) => { const c = [(heart[0].x + heart[1].x) / 2, (heart[0].y + heart[1].y) / 2], dx = b.x - c[0], dz = b.y - c[1], d = Math.hypot(dx, dz) || 1, m = U * 2.5 + (b.r || 0); if (d < m) { b.vx += dx / d * (m - d) * .004; b.vy += dz / d * (m - d) * .004; } });
+      const every = [...all, ...heart]; every.forEach((b) => { b.x += b.vx * f; b.y += b.vy * f; if (!b.half) b.a += b.w * f; });
+      every.forEach((b) => { if (b.pic && b.x < W + b.ext) shade(b, b.kk || 1); });
+      every.forEach((b) => {
+        if (!b.pic || b.x > W + b.ext * 2 || b.y < -b.ext * 2 || b.y > H + b.ext * 2) return; const k = b.kk || 1;
+        if (b.s[3] === 'clear' && hr.bottom > 0 && title) { g.save(); g.beginPath(); g.ellipse(b.x, b.y, b.s[1] * U * k * .93, b.s[2] * U * k * .93, b.a, 0, 7); g.clip(); g.translate(b.x, b.y); g.scale(-.42, -.42); g.drawImage(title, -b.x, -(b.y - hr.top), W, hero.offsetHeight); g.restore(); }
+        sprite(b, k);
+      });
+    };
+    const loop = (ms) => { draw(ms); requestAnimationFrame(loop); };
+    size(); document.fonts.load(`300 100px 'Noto Serif SC'`, '连续相').then(() => { words(); if (still) paintAll(); });
+    const paintAll = () => { while (todo.length) make(todo.shift()); [...all, ...heart].forEach((b) => { const s = hero.getBoundingClientRect().bottom > H * .45 ? 0 : strand.getBoundingClientRect().top > H * .75 ? 1 : 2; b.vx = b.vy = b.w = 0; if (s < 2 || b.half) { const p = home(b, s); b.x = p[0]; b.y = p[1]; } }); for (let i = 0; i < 90; i++) draw(i * 17); then = 0; };
+    let ww = W; addEventListener('resize', () => { if (innerWidth === ww && Math.abs(pool.clientHeight - H) < 120) return; ww = innerWidth; size(); if (still) paintAll(); });
+    addEventListener('pointermove', (e) => { at = [e.clientX, e.clientY, at ? at[2] + e.movementX : 0, at ? at[3] + e.movementY : 0]; }, { passive: true }); addEventListener('pointerdown', (e) => { at = [e.clientX, e.clientY, 0, 0]; }, { passive: true }); ['pointerup', 'pointercancel'].forEach((k) => addEventListener(k, (e) => { if (e.pointerType !== 'mouse') at = null; })); document.documentElement.addEventListener('pointerleave', () => { at = null; });
+    if (still) { let w; addEventListener('scroll', () => { clearTimeout(w); w = setTimeout(paintAll, 60); }, { passive: true }); } else requestAnimationFrame(loop);
+  }
+
   // June 2026: seven stars on springs, low enough to take hold of; dust comes off them and lights the grass.
   const low = document.querySelector('.low');
   if (low) {
@@ -716,7 +821,7 @@ const mark = marks[body.className.split(' ')[0]];
   }
 
   // August 2026: scrolling is walking, from eight in the morning until the moon looks in.
-  const day = document.querySelector('.day');
+  const day = document.querySelector('.day .me')?.closest('.day');
   if (day) {
     const view = day.querySelector('.view'), world = $$('.st, .lt', day), far = day.querySelector('.far'), sun = day.querySelector('.sun'), me = day.querySelector('.me'), clock = day.querySelector('.clock'), h1 = day.querySelector('h1'), legs = [me.querySelector('.lg1'), me.querySelector('.lg2')];
     const mix = (list, t) => { let i = 0; while (i < list.length - 2 && t > list[i + 1][0]) i++; const [a, x] = list[i], [b, y] = list[i + 1], k = Math.max(0, Math.min(1, (t - a) / (b - a))); return Array.isArray(x) ? x.map((v, j) => v + (y[j] - v) * k) : x + (y - x) * k; };

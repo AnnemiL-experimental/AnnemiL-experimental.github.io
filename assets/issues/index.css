@@ -105,3 +105,5 @@ ol { list-style: none; }
 @media (max-width: 640px) { .top-l { margin-top: -21%; } .top-board, .low-board { row-gap: 1.1rem; } }
 .c-low, .c-lawn { inset: 0; } .c-low svg, .c-lawn svg { position: absolute; inset: 0; width: 100%; height: 100%; } .c-2026-06 { color: #FFE9A8; } .cover .c-grab { left: 5.6cqw; top: 25cqw; font: 200 18cqw/1.12 'Noto Sans SC', sans-serif; letter-spacing: -.02em; } .s-2026-06 b { font-family: 'Noto Sans SC', sans-serif; font-weight: 200; }
 .cover .c-nap { left: 5.6cqw; top: 24cqw; font: 900 23cqw/1.06 'Noto Sans SC', sans-serif; letter-spacing: -.03em; } .c-nap i { display: block; font-style: normal; white-space: nowrap; } .c-nap u { display: inline-block; text-decoration: none; transform-origin: 90% 90%; transform: rotate(-14deg); } .s-2026-08 b { font-family: 'Noto Sans SC', sans-serif; }
+
+.cover .c-phase { left: 5.6cqw; top: 25cqw; font: 300 25cqw/1.1 'Noto Serif SC', serif; letter-spacing: -.03em; } .s-2026-05 b { font-family: 'Noto Serif SC', serif; font-weight: 600; } .s-2026-04 b { font-family: 'Noto Sans SC', sans-serif; font-weight: 700; }
