@@ -5,19 +5,39 @@ def L(d, s, w=2, more=''): return f'<path d="{d}" fill="none" stroke="{s}" strok
 def G(t, *a, c=''): return f'<g{f" class={chr(34)}{c}{chr(34)}" if c else ""}{f" transform={chr(34)}{t}{chr(34)}" if t else ""}>{"".join(a)}</g>'
 
 BONE = 'M61 9C80 1 118 0 141 14C160 30 158 68 139 90C150 104 170 116 187 124C194 132 184 138 174 134C158 128 144 122 131 118L128 134C120 138 114 130 114 121C104 128 96 146 90 168C86 180 74 180 73 170L75 118C70 112 66 108 62 108L46 116C40 112 46 102 55 95L7 90C-2 84 2 78 12 80L55 82C44 58 44 24 61 9ZM77 82Q96 73 115 82Q119 98 97 109Q74 98 77 82Z'
-FLOWER = 'M0 -4C-13 -14 -10 -32 0 -34C10 -32 13 -14 0 -4ZM-3 -3C-10 -20 -30 -22 -34 -8C-34 6 -16 10 -3 1ZM3 -3C10 -20 30 -22 34 -8C34 6 16 10 3 1ZM-3 1C-20 4 -24 20 -16 26C-6 28 -1 14 0 4ZM3 1C20 4 24 20 16 26C6 28 1 14 0 4Z'
-SPOTS = ((100, -18, 1, 0), (52, -34, .82, -24), (142, -44, .86, 20), (92, -72, .9, -8), (46, -94, .74, -30), (134, -104, .76, 24), (88, -128, .7, 4))
+def phal():
+    """One white moth orchid, about 200 across, after their own pencil drawing (gallery 2026-02-17_1720): two round petals, three narrower sepals, a small yellow throat."""
+    vein = lambda *d: ''.join(L(x, '#B9B4C4', .9, 'opacity=".6"') for x in d); edge = 'stroke="#8D8798" stroke-width="1.3" stroke-linejoin="round"'
+    sepal = P('M0 -4C-28 -28 -35 -80 0 -97C35 -80 28 -28 0 -4Z', 'url(#phs)', edge) + vein('M0 -14V-84', 'M-4 -18Q-17 -50 -9 -80', 'M4 -18Q17 -50 9 -80')
+    petal = P('M2 -2C8 -50 48 -84 84 -66C114 -50 114 -2 90 18C62 38 18 28 2 -2Z', 'url(#php)', edge) + vein('M12 -6Q50 -26 98 -28', 'M12 -10Q40 -44 78 -58', 'M12 -2Q50 0 92 6', 'M14 2Q44 18 74 20', 'M11 -13Q26 -46 54 -66')
+    part = lambda t, w, k: G(t, k)
+    lobe = P('M-3 8C-14 -6 -35 0 -31 18C-28 33 -12 32 -3 18Z', '#FFFFFF', edge) + L('M-9 12Q-18 8 -25 14M-9 16Q-17 16 -22 22', '#D8574A', 1.3)
+    lip = lobe + G('scale(-1 1)', lobe) + P('M-9 16C-14 30 -24 38 -13 48Q-4 54 0 63Q4 54 13 48C24 38 14 30 9 16Z', '#FFFFFF', edge) + L('M-2 60Q-9 72 -17 65M2 60Q9 72 17 65', '#A49EAE', 1.5) + P('M-9 13Q0 3 9 13Q10 25 0 29Q-10 25 -9 13Z', '#F2C443') + ''.join(f'<circle cx="{x}" cy="{y}" r="1.2" fill="#C8432E"/>' for x, y in ((-4, 15), (3, 14), (0, 19), (-4, 23), (4, 22))) + P('M-8 -7Q0 -19 8 -7L6 8Q0 14 -6 8Z', '#FFFFFF', edge) + L('M-3 4Q0 7 3 4', '#B79AC0', 1.4)
+    return part('rotate(127) scale(.9)', 0, sepal) + part('rotate(-127) scale(.9)', .08, sepal) + part('', .16, sepal) + part('', .3, petal) + part('scale(-1 1)', .38, petal) + part('', .55, lip)
+PHG = ('<radialGradient id="php" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="112"><stop offset="0" stop-color="#E4E6CF"/><stop offset=".26" stop-color="#F6F5F1"/><stop offset=".72" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EEEBF3"/></radialGradient>'
+       '<linearGradient id="phs" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#D3D3CB"/><stop offset=".5" stop-color="#F3F1F3"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>')
 
 def defs():
     return ('<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="brs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0DB9C"/><stop offset=".45" stop-color="#CDA453"/><stop offset=".7" stop-color="#E6C67C"/><stop offset="1" stop-color="#94692A"/></linearGradient>'
-            '<linearGradient id="cop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EE9A48"/><stop offset=".4" stop-color="#B2405A"/><stop offset=".72" stop-color="#4B3A6A"/><stop offset="1" stop-color="#2C6A6C"/></linearGradient>'
-            f'<symbol id="bone" viewBox="-4 -4 200 190" overflow="visible"><path d="{BONE}" fill-rule="evenodd"/></symbol><symbol id="orch" viewBox="-36 -36 72 72" overflow="visible"><path d="{FLOWER}"/><circle r="3.500" class="eye"/></symbol></defs></svg>')
+            f'{PHG}<symbol id="phal" viewBox="-116 -104 232 184" overflow="visible">{phal()}</symbol><symbol id="bone" viewBox="-4 -4 200 190" overflow="visible"><path d="{BONE}" fill-rule="evenodd"/></symbol></defs></svg>')
 
-def bone(n):
-    """n: how many things were posted that day; that many flowers, up to seven."""
-    fl = ''.join(f'<g class="fl" style="--w:{i * .12:.2f}s" transform="translate({x} {y}) rotate({t}) scale({s})"><use href="#orch" x="-36" y="-36" width="72" height="72"/></g>' for i, (x, y, s, t) in enumerate(SPOTS[:n]))
-    stem = ''.join(L(f'M98 10Q{(98 + x) / 2 + 8:.0f} {y * .4:.0f} {x} {y}', '#5F5A52', 2.2) for x, y, *_ in SPOTS[1:n])
-    return f'<svg class="bone" viewBox="-20 -176 232 366" aria-hidden="true">{stem}<use class="bn" href="#bone" x="-4" y="-4" width="200" height="190"/>{fl}</svg>'
+# where each new flower opens: x, y, size, lean
+SPRAY = ((98, -2, .52, 0), (50, -40, .47, -16), (146, -48, .47, 14), (94, -86, .46, -4), (158, -112, .43, 18), (54, -128, .43, -16), (114, -156, .41, 6), (66, -192, .36, -14), (118, -212, .33, 6))
+def spray(k, fresh=0, ref='phal'):
+    """The first k flowers of one stem, a bud or two above them; the last `fresh` open as the day is reached."""
+    axis = lambda y: 100 + 12 * math.sin(y / 52); top = SPRAY[k - 1][1] - (0 if k == len(SPRAY) else 40); n = 14
+    stem = L('M' + 'L'.join(f'{axis(y):.1f} {y:.1f}' for y in (12 + (top - 12) * i / n for i in range(n + 1))), '#6F8A4E', 3.4)
+    for x, y, *_ in SPRAY[1:k]: stem += L(f'M{axis(y + 26):.1f} {y + 26}Q{(axis(y) + x) / 2:.1f} {y + 20} {x} {y}', '#6F8A4E', 2.4)
+    buds = '' if k == len(SPRAY) else ''.join(G(f'translate({axis(y):.1f} {y:.1f}) rotate({t})', P('M0 6C-10 0 -10 -16 0 -22C10 -16 10 0 0 6Z', '#EEF0E0', 'stroke="#8D8798" stroke-width="1.2"'), L('M0 3V-17', '#B9C29A', 1.2)) for y, t in ((top, 10), (top + 16, -58)))
+    return stem + buds + ''.join(f'<g transform="translate({x} {y}) rotate({t}) scale({z})"><g class="{"pt" if i >= k - fresh else "op"}" style="--w:{(i - k + fresh) * .25 + .2:.2f}s"><use href="#{ref}" x="-116" y="-104" width="232" height="184"/></g></g>' for i, (x, y, z, t) in enumerate(SPRAY[:k]))
+def bone(day, days):
+    """One vertebra a day; the orchid on it has more flowers every time you look."""
+    count = lambda d: 1 + round(d * (len(SPRAY) - 1) / (days - 1)); k = count(day); fresh = k - count(day - 1) if day else 1; top = min(y - 104 * z for _, y, z, _ in SPRAY[:k]) - (26 if k < len(SPRAY) else 4)
+    return f'<svg class="bone" viewBox="-24 {top:.0f} 240 {190 - top:.0f}" aria-hidden="true"><use class="bn" href="#bone" x="-4" y="-4" width="200" height="190"/>{spray(k, fresh)}</svg>'
+def worn():
+    """The whole stem, on its own, for the canvas."""
+    own = lambda t: t.replace('#php', '#phq').replace('#phs', '#pht').replace('"php"', '"phq"').replace('"phs"', '"pht"')
+    return f'<svg class="phal" viewBox="-24 -262 240 300" aria-hidden="true"><defs>{own(PHG)}<symbol id="phal2" viewBox="-116 -104 232 184" overflow="visible">{own(phal())}</symbol></defs>{spray(len(SPRAY), 0, "phal2")}</svg>'
 
 def saw():
     bar = lambda d: L(d, '#4B463F', 17) + L(d, '#C9C2B4', 14) + L(d, '#F4F0E6', 3.5, 'transform="translate(-2.500 -2.500)" opacity=".85"')
