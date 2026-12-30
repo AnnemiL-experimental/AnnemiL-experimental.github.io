@@ -952,6 +952,104 @@ const mark = marks[body.className.split(' ')[0]];
     const moon = day.querySelector('.moon'); addEventListener('pointermove', (e) => { const q = moon.getBoundingClientRect(), dx = e.clientX - q.left - q.width / 2, dy = e.clientY - q.top - q.height / 2, l = Math.hypot(dx, dy) || 1; const k = Math.min(1, l / 300) * 14; moon.style.transform = `translate(${dx / l * k}px, ${dy / l * k}px)`; }, { passive: true });
   }
 
+  // March 2025: the corridor. You start at the last window and walk backwards, away from it.
+  if (body.classList.contains('i-hall')) {
+    const cv = document.querySelector('.hall3'), g = cv.getContext('2d'), calm3 = matchMedia('(prefers-reduced-motion: reduce)').matches; let W, H, F, c0, wait3 = false;
+    const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), shade = (h, k) => `rgb(${hex(h).map((v) => Math.min(255, v * k) | 0)})`;
+    // from, to (metres from the window); half width, height, floor
+    const HALLS = [
+      { a: 0, b: 42, w: 1.35, h: 2.8, y: 0, up: '#E6ABA6', low: '#D08D8B', cut: .95, floor: '#B7BFB8', top: '#F6E9E3', kind: 3 },
+      { a: 42, b: 47, w: 1.2, h: 3.1, y: 0, y2: -1.28, up: '#E8DBBD', low: '#80502F', cut: 1, floor: '#9A6539', top: '#D9C8A3', kind: 2 },
+      { a: 47, b: 62, w: 1.2, h: 3.1, y: -1.28, up: '#E8DBBD', low: '#80502F', cut: 1, floor: '#9A6539', top: '#D9C8A3', kind: 2 },
+      { a: 62, b: 65, w: 1.2, h: 3.3, y: -1.28, y2: -2.08, up: '#E8DBBD', low: '#80502F', cut: 1, floor: '#9A6539', top: '#D9C8A3', kind: 2 },
+      { a: 65, b: 72, w: 1.2, h: 3.3, y: -2.08, up: '#E8DBBD', low: '#80502F', cut: 1, floor: '#9A6539', top: '#D9C8A3', kind: 2 },
+      { a: 72, b: 106, w: 1.75, h: 3.3, y: -2.08, up: '#EFF0E8', low: '#8FB59C', cut: 1.3, floor: '#C7C6B6', top: '#F7F6EF', kind: 1 }];
+    const ground = (d) => { const s = HALLS.find((k) => d <= k.b) || HALLS[5]; return s.y2 === undefined ? s.y : s.y + (s.y2 - s.y) * (d - s.a) / (s.b - s.a); };
+    let c = 2, ey = 1.55;
+    const pt = (x, y, d) => { const s = F / Math.max(.12, c - d); return [W / 2 + x * s, H / 2 - (y - ey) * s]; };
+    const quad = (col, ...p) => { g.fillStyle = col; g.beginPath(); p.forEach((q, i) => { const [x, y] = pt(...q); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); g.fill(); };
+    const seal = (col, ...p) => { quad(col, ...p); g.strokeStyle = col; g.lineWidth = .8; g.stroke(); };
+    const flat = (col, x0, x1, y0, y1, d) => quad(col, [x0, y0, d], [x1, y0, d], [x1, y1, d], [x0, y1, d]);
+    const side = (col, x, y0, y1, a, b) => { b = Math.min(b, c - .15); if (b > a) quad(col, [x, y0, a], [x, y0, b], [x, y1, b], [x, y1, a]); };
+    const lie = (col, x0, x1, y, a, b) => { b = Math.min(b, c - .15); if (b > a) quad(col, [x0, y, a], [x1, y, a], [x1, y, b], [x0, y, b]); };
+    const box = (x0, x1, y0, y1, a, b, col) => { if (a > c - .3) return; const s = x0 < 0 ? x1 : x0; if (ey > y1) lie(shade(col, 1.12), x0, x1, y1, a, b); side(shade(col, .82), s, y0, y1, a, b); if (b < c - .15) flat(col, x0, x1, y0, y1, b); };
+    // a leaf of the plane tree
+    const LF = [[0, 1.05], [.16, .62], [.3, .6], [.74, .8], [.66, .42], [.72, .3], [1.05, .06], [.66, -.06], [.56, -.3], [.5, -.56], [.16, -.46], [.05, -.6], [.04, -1.15], [-.04, -1.15], [-.05, -.6], [-.16, -.46], [-.5, -.56], [-.56, -.3], [-.66, -.06], [-1.05, .06], [-.72, .3], [-.66, .42], [-.74, .8], [-.3, .6], [-.16, .62]];
+    const soft = (col, ...p) => { const q = p.map((a) => pt(...a)), n = q.length, mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; g.fillStyle = col; g.beginPath(); g.moveTo(...mid(q[n - 1], q[0])); q.forEach((a, i) => g.quadraticCurveTo(...a, ...mid(a, q[(i + 1) % n]))); g.fill(); };
+    const rn = (n) => { const x = Math.sin(n * 91.7) * 43758.5; return x - Math.floor(x); };
+    const words = [['难怪', '天空'], ['要叫', '天空']];
+    const pane = () => {
+      const [x0, y0] = pt(-1.1, 2.55, 0), [x1, y1] = pt(1.1, .55, 0), w = x1 - x0, h = y1 - y0, sky = g.createLinearGradient(0, y0, 0, y1); sky.addColorStop(0, '#5796CF'); sky.addColorStop(1, '#DDECF2');
+      g.fillStyle = '#A6ADAF'; g.fillRect(x0 - w * .035, y0 - w * .035, w * 1.07, h + w * .07); g.fillStyle = sky; g.fillRect(x0, y0, w, h);
+      if (w > 60) { g.fillStyle = '#FFF'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `900 ${w * .19}px "Noto Serif SC", "Songti SC", serif`; words.forEach((col, i) => col.forEach((t, k) => g.fillText(t, x0 + w * (.25 + i * .5), y0 + h * (.36 + k * .27)))); }
+      if (w > 130) { g.save(); g.beginPath(); g.rect(x0, y0, w, h); g.clip(); g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = Math.max(.6, w * .0016); g.beginPath(); const s = w / 17; for (let x = -h; x < w + h; x += s) { g.moveTo(x0 + x, y0); g.lineTo(x0 + x + h, y1); g.moveTo(x0 + x, y0); g.lineTo(x0 + x - h, y1); } g.stroke(); g.strokeStyle = 'rgba(74,92,104,.28)'; g.beginPath(); for (let x = -h; x < w + h; x += s) { g.moveTo(x0 + x + 1.5, y0); g.lineTo(x0 + x + h + 1.5, y1); } g.stroke(); g.restore(); }
+      const f = w * .03; g.strokeStyle = '#F5F2ED'; g.lineWidth = f; g.strokeRect(x0 - f / 2, y0 - f / 2, w + f, h + f); g.fillStyle = '#F5F2ED'; g.fillRect(x0 + w / 2 - f * .7, y0, f * 1.4, h);
+      if (w > 200) { g.strokeStyle = '#9AA3A6'; g.lineWidth = 1; g.strokeRect(x0 + 3, y0 + 3, w / 2 - f * .7 - 6, h - 6); g.strokeRect(x0 + w / 2 + f * .7 + 3, y0 + 3, w / 2 - f * .7 - 6, h - 6); g.fillStyle = '#C5CACB'; g.fillRect(x0 + w / 2 - f * .22, y0 + h * .46, f * .44, h * .1); }
+      flat('#F5F2ED', -1.25, 1.25, .43, .5, .06); lie('#FFFFFF', -1.25, 1.25, .5, 0, .06);
+    };
+    const door = (x, a, y, col, dark, glass) => { const m = x < 0 ? .012 : -.012; side(dark, x + m, y, y + 2.2, a - .08, a + 1.03); side(col, x + m * 2, y, y + 2.1, a, a + .95); if (glass) { side(dark, x + m * 3, y + 1.35, y + 1.85, a + .32, a + .63); side('#C9DDE2', x + m * 4, y + 1.39, y + 1.81, a + .35, a + .6); } else { side(dark, x + m * 3, y + 1.15, y + 1.9, a + .14, a + .81); side(col, x + m * 4, y + 1.2, y + 1.85, a + .18, a + .77); side(dark, x + m * 3, y + .2, y + .95, a + .14, a + .81); side(col, x + m * 4, y + .25, y + .9, a + .18, a + .77); } side('#8D9496', x + m * 5, y + .98, y + 1.1, a + .8, a + .88); };
+    const draw3 = (ms) => {
+      wait3 = false; const end = document.documentElement.scrollHeight - innerHeight, p = Math.max(0, Math.min(1, scrollY / end)), t = ms / 1000; c = c0 + (104.5 - c0) * p ** 1.2; ey = ground(c - .6) + 1.55 + Math.sin(c * 3.9) * .012;
+      g.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0); g.fillStyle = HALLS[0].up; g.fillRect(0, 0, W, H); pane();
+      let was = HALLS[0];
+      HALLS.forEach((s, n) => { if (s.a > c - .15) return;
+        const top = s.y + s.h;
+        if (n && s.kind !== was.kind) { // the wall round the opening you have just backed through
+          const lo = s.y, [x0, y0] = pt(-s.w, top, s.a), [x1, y1] = pt(s.w, lo, s.a), [u0, v0] = pt(-Math.min(s.w, was.w) + .16, Math.min(top, lo + (was.kind === 3 ? 2.25 : 2.5)), s.a), [u1, v1] = pt(Math.min(s.w, was.w) - .16, lo, s.a);
+          g.fillStyle = s.up; g.beginPath(); g.rect(x0, y0, x1 - x0, y1 - y0); g.rect(u0, v0, u1 - u0, v1 - v0); g.fill('evenodd'); const [, m] = pt(0, lo + s.cut, s.a); g.fillStyle = s.low; g.fillRect(x0, m, u0 - x0, y1 - m); g.fillRect(u1, m, x1 - u1, y1 - m);
+          g.strokeStyle = s.kind === 2 ? '#5E3A20' : '#F5F2ED'; const fr = .09 * F / (c - s.a); g.lineWidth = fr; g.beginPath(); g.moveTo(u0, v1); g.lineTo(u0, v0); g.lineTo(u1, v0); g.lineTo(u1, v1); g.stroke();
+          if (was.kind === 3) { const k = Math.max(0, Math.min(1, (c - s.a - 1.2) / 2.6)), ww = (u1 - u0) / 2 * k; if (k) for (const q of [-1, 1]) { const a = q < 0 ? u0 : u1 - ww, hh = v1 - v0; g.fillStyle = '#F0D5CC'; g.beginPath(); g.rect(a, v0, ww, hh); g.rect(a + ww * .2, v0 + hh * .1, ww * .6, hh * .5); g.fill('evenodd'); g.strokeStyle = '#B98783'; g.lineWidth = Math.max(.5, fr * .14); g.strokeRect(a, v0, ww, hh); g.strokeRect(a + ww * .2, v0 + hh * .1, ww * .6, hh * .5); if (k === 1) { g.fillStyle = '#7F8688'; g.fillRect(q < 0 ? a + ww * .84 : a + ww * .06, v0 + hh * .6, ww * .1, hh * .1); } } }
+        }
+        was = s; const step = s.y2 === undefined ? 1 : (s.b - s.a) / Math.round((s.y - s.y2) / .16);
+        for (let d = s.a, i = 0; d < Math.min(s.b, c) - .01; d += step, i++) { const e = Math.min(d + step, c - .15); if (e <= d) break; const y = s.y2 === undefined ? s.y : s.y - i * .16, fl = s.y2 === undefined ? y : s.y2, k = 1 - .13 * Math.min(1, (c - d) / 46), ya = s.y2 === undefined ? y : s.y + (s.y2 - s.y) * (d - s.a) / (s.b - s.a), yb = s.y2 === undefined ? y : s.y + (s.y2 - s.y) * (e - s.a) / (s.b - s.a);
+          seal(shade(s.top, k), [-s.w, top, d], [s.w, top, d], [s.w, top, e], [-s.w, top, e]);
+          for (const q of [-1, 1]) { const x = q * s.w, dim = q < 0 ? 1 : .95; seal(shade(s.up, k * dim), [x, ya + s.cut, d], [x, yb + s.cut, e], [x, top, e], [x, top, d]); seal(shade(s.low, k * dim), [x, fl, d], [x, fl, e], [x, yb + s.cut, e], [x, ya + s.cut, d]); seal(s.kind === 2 ? '#5E3A20' : s.kind === 3 ? '#F6E9E3' : '#6E9A7E', [x * .998, ya + s.cut - .02, d], [x * .998, yb + s.cut - .02, e], [x * .998, yb + s.cut + .06, e], [x * .998, ya + s.cut + .06, d]); }
+          seal(shade(s.floor, k), [-s.w, y, d], [s.w, y, d], [s.w, y, e], [-s.w, y, e]);
+          if (s.y2 !== undefined) { flat('#7C4D2A', -s.w, s.w, y - .16, y, e); flat('#C08A55', -s.w, s.w, y - .03, y, e); }
+          else if (s.kind === 2) { g.strokeStyle = 'rgba(70,38,16,.5)'; g.lineWidth = 1; for (let x = -s.w; x < s.w; x += .2) { g.beginPath(); g.moveTo(...pt(x, y, d)); g.lineTo(...pt(x, y, e)); g.stroke(); } const x = -s.w + .2 * Math.floor(rn(d) * 12); lie(shade(s.floor, .84), x, x + .2, y + .001, d, e); }
+          else if (s.kind === 1) { g.fillStyle = '#A7A796'; const near = c - d < 16; if (near) for (let j = 0; j < 14; j++) { const [x, z] = pt((rn(d * 3 + j) * 2 - 1) * s.w, y, d + rn(d + j * 7) * (e - d)), r = .012 * F / (c - d); g.fillRect(x, z, r * 1.8, r * .8); } }
+        }
+        if (s.kind === 3) { for (let d = 3; d < 42; d += 4) if (d < c - .4) lie('#FFFDF6', -.32, .32, top - .01, d, d + 1.2); for (const q of [-1, 1]) side('#F3E3DB', q * (s.w - .06), .86, .93, .4, 41.8); for (let d = 38.4; d > 2; d -= 4.6) { door(-s.w, d, 0, '#F1D6CD', '#C07F7C', true); door(s.w, d - 2.1, 0, '#F1D6CD', '#C07F7C', true); } }
+        if (s.kind === 2) { for (let d = Math.ceil(s.a / 2.4) * 2.4; d < s.b; d += 2.4) if (d < c - .4) { box(-s.w, s.w, top - .16, top, d, d + .16, '#A9845A'); } if (s.y2 === undefined && s.b - s.a > 8) for (let d = 59; d > 48; d -= 3.7) { door(-s.w, d, s.y, '#7B4A2A', '#4E2E18'); door(s.w, d - 1.4, s.y, '#7B4A2A', '#4E2E18'); } }
+        if (s.kind === 1) { // fifteen metres of windows, filmed green and blue; leaves behind them; the desks and the grey benches
+          for (let d = 104; d > 73; d -= 5.4) door(s.w, d - 1, s.y, '#E9E3CE', '#6E8F7B', true);
+          for (let i = 0; i < 9; i++) { const a = 74 + i * 3.4, b = a + 2.6, x = -s.w + .01, y = s.y, film = i % 2 ? '#A9D3E6' : '#B4DDB2'; if (a > c - .3) continue; side('#F5F2ED', x, y + 1.32, y + 2.86, a - .08, b + .08); side(film, x + .01, y + 1.4, y + 2.78, a, b);
+            for (let j = 0; j < 19; j++) { const sw = calm3 ? 0 : Math.sin(t * .9 + j * 1.7 + i) * .05, r = .11 + rn(i * 13 + j) * .13, z = a + r + rn(i * 7 + j * 3) * (b - a - 2 * r) + sw, h = y + 2.78 - r - rn(i * 5 + j * 11) ** 1.7 * (1.38 - 2 * r), tilt = rn(j + i) * 6.3; if (z + r > c - .25) continue; soft(i % 2 ? 'rgba(58,116,122,.42)' : 'rgba(56,118,62,.42)', ...LF.map(([u, w]) => [x + .015, h + (u * Math.sin(tilt) + w * Math.cos(tilt)) * r, z + (u * Math.cos(tilt) - w * Math.sin(tilt)) * r])); }
+            side('#F5F2ED', x + .02, y + 1.4, y + 2.78, (a + b) / 2 - .03, (a + b) / 2 + .03);
+            lie(i % 2 ? 'rgba(196,231,246,.75)' : 'rgba(207,240,196,.75)', -.72, 1.25, y + .003, a + .3, b + .3);
+            for (let j = 0; j < 15; j++) { const sw = calm3 ? 0 : Math.sin(t * .9 + j * 1.7 + i) * .09, r = .14 + rn(i * 3 + j) * .12, z = a + .3 + r + rn(i * 17 + j) * (b - a - 2 * r), xx = -.55 + rn(i + j * 9) * 1.6 + sw, tilt = rn(j * 2 + i) * 6.3; if (z + r > c - .25) continue; soft('rgba(120,140,112,.38)', ...LF.map(([u, w]) => [xx + (u * Math.cos(tilt) - w * Math.sin(tilt)) * r * 1.3, y + .004, z + (u * Math.sin(tilt) + w * Math.cos(tilt)) * r])); } }
+          for (let d = 74.4; d < 88; d += 2.7) { const y = s.y; for (const [q, v] of [[0, 0], [0, 1.46], [.44, 0], [.44, 1.46]]) box(-s.w + .06 + q, -s.w + .12 + q, y, y + .7, d + .02 + v, d + .08 + v, '#7A4B2B'); box(-s.w + .04, -s.w + .58, y + .56, y + .74, d, d + 1.6, '#95602F'); box(-s.w + .06, -s.w + .56, y + .74, y + .765, d + .05, d + 1.55, '#4F8A63'); if (c - d < 30) lie('rgba(214,240,226,.5)', -s.w + .14, -s.w + .4, y + .768, d + .2, d + .9); }
+          for (const [q, d] of [[1, 78], [1, 88.5], [-1, 91], [1, 96.6]]) { const y = s.y, x0 = q > 0 ? s.w - .56 : -s.w + .08, x1 = x0 + .48; for (const z of [d + .1, d + 1.66]) box(x0 + .05, x1 - .05, y, y + .4, z, z + .05, '#7E878A'); for (let i = 0; i < 3; i++) { const a = d + i * .6; box(x0, x1, y + .4, y + .44, a, a + .54, '#B4BCBE'); const bx = q > 0 ? x1 - .05 : x0; box(bx, bx + .05, y + .46, y + .86, a, a + .54, '#A3ACAF'); } }
+          for (let d = 75; d < 105; d += 5) if (d < c - .4) lie('#FFFFF4', -.12, .12, top - .06, d, d + 1.3);
+        }
+      });
+      if (!calm3 && c > 76) ask3();
+    };
+    const ask3 = () => { if (!wait3) { wait3 = true; requestAnimationFrame(draw3); } };
+    const fit3 = () => { W = innerWidth; H = innerHeight; const r = Math.min(2, devicePixelRatio || 1); cv.width = W * r; cv.height = H * r; F = Math.max(W * .62, H * .75); c0 = Math.max(2.45 * F / W, 2.28 * F / H); ask3(); };
+    addEventListener('scroll', ask3, { passive: true }); addEventListener('resize', fit3); fit3(); document.fonts.load('900 40px "Noto Serif SC"', '难怪天空要叫').then(ask3);
+  }
+
+  // May 2025: the hook goes where you read; the fish come over, look at it and think better of it. At the bottom it catches something.
+  if (body.classList.contains('i-pond')) {
+    const deep = document.querySelector('.deep'), line = deep.querySelector('.ln5'), hk = deep.querySelector('.hk5'), bed5 = deep.querySelector('.bed5'), trk = deep.querySelector('.trk5'), kinds = [...document.getElementById('fish5').content.children], calm5 = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const r5 = (n) => { const x = Math.sin(n * 57.3) * 43758.5; return x - Math.floor(x); }; let fish = [], hy = 0, on5 = false, up5 = 0, t0 = 0, last5 = 0, high = 0, W5 = 0;
+    const stock = () => { deep.querySelectorAll('.fish5').forEach((f) => f.remove()); fish = []; high = deep.offsetHeight; W5 = deep.offsetWidth; { // keep the angler in the picture: shrink towards the rod's tip, and on a phone turn round so that the line drops on the left
+        const HH = deep.previousElementSibling.offsetHeight, s5 = Math.max(W5 / 1600, HH / 900), fore = document.querySelector('.fore5'), small5 = W5 < 800, edge = 800 - W5 / 2 / s5, k5 = small5 ? .6 : Math.min(1, (800 - edge) / 570), tip = small5 ? 800 + (30 - W5 / 2) / s5 : 800;
+        fore.setAttribute('transform', `translate(${tip} 900) scale(${small5 ? -k5 : k5} ${k5}) translate(-800 -900)`); line.style.top = `${-430 * k5 * s5}px`; } const small = W5 < 800, cx = small ? 30 : W5 / 2, posts5 = [...deep.querySelectorAll('.epi, .post')], put = (y, sgn, i) => { const k = r5(i + 1) < .45 ? 0 : r5(i + 1) < .75 ? 1 : 2, w = [190, 260, 105][k] * (.75 + r5(i + 4) * .5) * (small ? .6 : 1), el = document.createElement('div'); el.className = 'fish5'; el.style.width = w + 'px'; el.append(kinds[k].cloneNode(true)); el.querySelectorAll('linearGradient,clipPath').forEach((d) => { const id = d.id, to = id + 'n' + i; d.id = to; el.querySelectorAll(`[fill="url(#${id})"]`).forEach((q) => q.setAttribute('fill', `url(#${to})`)); el.querySelectorAll(`[clip-path="url(#${id})"]`).forEach((q) => q.setAttribute('clip-path', `url(#${to})`)); }); deep.append(el);
+        const span = small ? W5 - 80 : W5 / 2; fish.push({ el, w, sgn, y, cx, home: Math.min(span - w * .4, span * (.42 + r5(i + 8) * .5)), near: (small ? 40 : 62) + w * .5, k: 0, ph: r5(i) * 6.3 }); };
+      let n = 0; const seen6 = {}; posts5.forEach((p, i) => { const top = p.getBoundingClientRect().top - deep.getBoundingClientRect().top + (parseFloat(getComputedStyle(p).paddingTop) || 0), h = p.offsetHeight, sgn = small ? 1 : (p.getBoundingClientRect().left > W5 / 2 ? -1 : 1); for (let y = top + 90; y < top + Math.max(120, h); y += 430 + r5(n) * 260) if (y - (seen6[sgn] ?? -999) > 330) { seen6[sgn] = y; put(y, sgn, n++); } });
+      const b5 = bed5.offsetTop; [[.22, -1], [.34, 1], [.5, -1], [.56, 1], [.44, 1]].forEach(([f, s]) => put(b5 + bed5.offsetHeight * f, small ? 1 : s, n++)); wake(); };
+    const swim = (ms) => { on5 = false; const box = deep.getBoundingClientRect(); if (box.bottom < -200 || box.top > innerHeight + 100) return; const dt = Math.min(.05, (ms - last5) / 1000 || .016); last5 = ms;
+      const bite = bed5.offsetTop + trk.offsetTop - hk.offsetHeight * .82, seen5 = box.top + bed5.offsetTop + trk.offsetTop < innerHeight * .93; if (!seen5) { t0 = 0; up5 = 0; } else if (!t0 && Math.abs(hy - bite) < 6) t0 = ms;
+      if (t0) { const q = Math.max(0, Math.min(1, (ms - t0 - 900) / 5200)); up5 = q * q * (3 - 2 * q) * innerHeight * .4; }
+      const want = t0 ? bite - up5 : seen5 ? bite : Math.max(20, Math.min(bite, innerHeight * .5 - box.top)); hy = t0 ? want : hy + (want - hy) * (calm5 ? 1 : 1 - Math.exp(-dt * 6));
+      const sway = calm5 ? 0 : Math.sin(ms / 1300) * 2; hk.style.transform = `translate(0,${hy}px) rotate(${t0 ? 0 : sway}deg)`; line.style.height = `${hy + 6 - line.offsetTop}px`; const tug = t0 && !calm5 ? (up5 > 0 ? Math.sin(ms / 900) * 2.6 : Math.sin(ms / 70) * 1.2) : 0; trk.style.transform = `translateY(${-up5}px) rotate(${tug}deg)`;
+      fish.forEach((f) => { const dy = f.y - hy; if (f.turn !== undefined && (f.y + box.top < -300 || f.y + box.top > innerHeight + 300)) return; const go = Math.exp(-((dy / 210) ** 2)), old = f.k; f.k += (go - f.k) * (1 - Math.exp(-dt * 1.5)); const x = f.home + (f.near - f.home) * f.k, bobx = calm5 ? 0 : Math.sin(ms / 2600 + f.ph) * 26 * (1 - f.k), face = f.k - old > -.0008 && f.k > .06 ? 1 : Math.cos(ms / 2600 + f.ph) * f.sgn > 0 ? -f.sgn * f.sgn : 1, left = f.sgn > 0 ? face > 0 : face < 0; f.turn = (f.turn ?? (left ? -1 : 1)); f.turn += ((left ? -1 : 1) - f.turn) * (1 - Math.exp(-dt * 7)); f.el.style.transform = `translate(${f.cx + f.sgn * x + bobx - f.w / 2}px,${f.y - dy * .5 * f.k + Math.sin(ms / 1900 + f.ph) * 7 - f.w * .3}px) scaleX(${Math.abs(f.turn) < .12 ? .12 * Math.sign(f.turn || 1) : f.turn})`; });
+      if (!calm5) wake(); };
+    const wake = () => { if (!on5) { on5 = true; requestAnimationFrame(swim); } }; addEventListener('scroll', wake, { passive: true }); new ResizeObserver(() => { if (Math.abs(deep.offsetHeight - high) > 6 || deep.offsetWidth !== W5) stock(); }).observe(deep); stock();
+  }
+
   // June 2025: deer come up on both sides, more of them the further down; they lift their heads and turn to you.
   if (body.classList.contains('i-deer')) {
     const herd = document.querySelector('.herd6'), kinds = [...document.getElementById('deer6').content.children], walk = document.querySelector('.walk'), slab = document.querySelector('.posts'); let all = [], tall = 0, at = [innerWidth / 2, innerHeight / 2], busy6 = false;

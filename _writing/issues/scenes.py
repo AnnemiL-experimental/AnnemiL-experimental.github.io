@@ -480,6 +480,52 @@ def threewishes():
     return north + kick + volcano + roll + l('M120 0V190M240 0V190', '#F7F4EA', 5)
 
 
+def fourtimes():
+    """Four pours by eye, four times 225 ml."""
+    def flask(x, w):
+        lines = l(''.join(f'M{x - 26} {y}h{11 if y % 24 else 17}' for y in range(76, 148, 12)), '#7F96A0', 1.6)
+        return p(f'M{x - 30} 54H{x + 30}V152Q{x + 30} 160 {x + 22} 160H{x - 22}Q{x - 30} 160 {x - 30} 152Z', '#EAF3F5') + g('', p(f'M{x - 28} 100Q{x - 14} 96 {x} 100T{x + 28} 100V150Q{x + 28} 158 {x + 20} 158H{x - 20}Q{x - 28} 158 {x - 28} 150Z', '#59B6C9')) + lines + l(f'M{x - 30} 54V152Q{x - 30} 160 {x - 22} 160H{x + 22}Q{x + 30} 160 {x + 30} 152V54M{x - 36} 52H{x + 34}', '#8CA5AE', 2.6) + A('blink', c(x + 16, 112, 3, '#C9EDF2'), d=3, w=-w)
+    pour = M(252, 0, g('translate(54 26) rotate(20)', p('M-26 -20H24L30 14Q28 22 18 22H-20Q-30 22 -30 12Z', '#C5DBE1'), p('M-28 4H29L30 14Q28 22 18 22H-20Q-30 22 -30 12Z', '#59B6C9'), l('M-28 -14Q-48 -10 -40 10', '#8CA5AE', 5)), d=8, k='push')
+    return bg('#F4E9CF') + r(0, 160, 360, 30, '#4B5B63') + r(0, 160, 360, 4, '#6B7D86') + ''.join(flask(x, i * .7) for i, x in enumerate((54, 138, 222, 306))) + l('M10 100H350', '#D5503A', 2).replace('/>', ' stroke-dasharray="7 6"/>') + f'<text x="180" y="184" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="19" fill="#F4E9CF">225 = 225 = 225 = 225</text>' + pour
+def nomovement():
+    """Nobody has moved for so long that the light gave up."""
+    who = lambda x, coat, hair: g(f'translate({x} 0)', c(0, 74, 14, '#E9C2A2'), p(hair, '#1F1A1D'), p('M-22 130Q-22 94 0 92Q22 94 22 130Z', coat))
+    room = r(0, 0, 360, 190, '#DDE8E4') + r(110, 0, 140, 12, '#FFFFFF') + r(16, 30, 74, 46, '#B9CDC9', 2) + ''.join(r(x, 34, 12, h, f, 2) for x, h, f in ((22, 38, '#D5503A'), (40, 38, '#F0B53A'), (58, 38, '#4C7FC0'), (72, 38, '#59B6C9'))) + r(286, 22, 54, 64, '#F4F1E6', 2) + l('M296 36H330M296 48H326M296 60H330M296 72H318', '#A8B4B0', 2.4)
+    folk = who(92, '#F7F6F0', 'M-14 74Q-16 56 0 56Q17 56 14 72Q8 62 -4 64Q-12 64 -14 90Z') + who(180, '#7F95BE', 'M-14 72Q-15 57 0 57Q15 57 14 71Q0 64 -14 72Z') + who(268, '#F7F6F0', 'M-14 74Q-14 58 0 58Q15 58 14 74L16 96H8L9 72Q0 64 -9 72L-8 96H-16Z')
+    bench = r(0, 128, 360, 8, '#5C6B70') + r(0, 136, 360, 54, '#8FA3A3') + r(136, 104, 20, 24, '#59B6C9', 3) + r(206, 96, 34, 32, '#3A444B', 3) + r(211, 101, 24, 14, '#9FE3B4', 1)
+    eyes = ''.join(A('blink', c(x - 5, 75, 3.2, '#FFF'), c(x + 5, 75, 3.2, '#FFF'), c(x - 5, 75.5, 1.5, '#111'), c(x + 5, 75.5, 1.5, '#111'), d=2.2, w=-w) for x, w in ((92, 0), (180, .8), (268, 1.5)))
+    return room + folk + bench + A('swapb', r(0, 0, 360, 190, '#0D1420').replace('/>', ' opacity=".93"/>'), eyes, r(212, 102, 22, 12, '#9FE3B4', 1), d=7)
+def heels():
+    """Two men in high heels, walking as if on wheels. Behind them, flat shoes."""
+    q = random.Random(5); shops = M(-360, 0, ''.join(r(x, 0, 84, 128, f) + r(x + 8, 40, 68, 88, '#2E3A44') + p(f'M{x + 4} 40H{x + 80}L{x + 86} 54H{x - 2}Z', t) + r(x + 14, 62, 26, 50, '#FFE0A0', 1) for x, f, t in ((i * 90, *q.choice([('#A8563E', '#F3EFE3'), ('#8E4A38', '#5E9A7A'), ('#B8705A', '#E3B74E')])) if i < 4 else ((i) * 90, *[('#A8563E', '#F3EFE3'), ('#8E4A38', '#5E9A7A'), ('#B8705A', '#E3B74E'), ('#A8563E', '#5E9A7A')][i - 4]) for i in range(8))), d=5)
+    boot = lambda f, sole: p('M-9 0H9L11 34Q30 40 32 48H8L-2 36L-6 48H-10Z', f) + l('M-8 40V49', sole, 3)
+    leg = lambda x, y, w, *k: rock(27, x, y, *k, d=.3, w=-w)
+    one = leg(250, 60, 0, r(244, 60, 12, 58, '#E9C2A2'), g('translate(250 112)', boot('#1F1B1E', '#000'))) + leg(262, 60, .3, r(256, 60, 12, 58, '#DDB08E'), g('translate(262 112)', boot('#2B262A', '#000'))) + rock(4, 256, -10, p('M232 -10H280L300 122Q256 134 222 120Z', '#E9DFC8'), l('M244 10L234 118M258 10V126M270 10L284 120', '#CFC2A4', 2), d=.3)
+    tabi = p('M-9 0H9L11 34Q24 38 31 47H20Q17 42 15 48H6L-2 36L-6 48H-10Z', '#8E1F2B') + l('M-8 40V49', '#5E1019', 5)
+    two = leg(160, 70, .1, r(154, 70, 12, 48, '#E9C2A2'), g('translate(160 112)', tabi)) + leg(172, 70, .4, r(166, 70, 12, 48, '#DDB08E'), g('translate(172 112)', tabi)) + leg(160, 20, .1, p('M142 -10H178L182 84H138Z', '#33415C')) + leg(174, 20, .4, p('M158 -10H194L198 84H156Z', '#3E4E6E'))
+    me = M(7, 0, *[leg(x, 92, w, l(f'M{x} 92V142', '#7F95BE', 13), p(f'M{x - 8} 140H{x + 8}Q{x + 20} 146 {x + 20} 153H{x - 8}Z', '#F2EFE8')) for x, w in ((50, 0), (58, .3))], r(36, 30, 36, 66, '#A9BF94', 12), c(56, 18, 14, '#E9C2A2'), p('M42 20Q40 0 58 2Q72 4 70 16L60 10Q50 14 52 40L38 42Z', '#1F1A1D'), M(0, 14, l('M76 6q5 6 0 9q-5 -3 0 -9', '#6FB7D6', 3), d=.9, k='rise'), l('M62 44L84 54', '#93AB7E', 8), d=.6, k='bob')
+    return bg('#D9E6EA') + shops + r(0, 128, 360, 62, '#B9A999') + M(-120, 0, l(''.join(f'M{x} 128L{x - 24} 190' for x in range(0, 560, 40)), '#A39382', 2), d=1.67) + r(0, 158, 360, 3, '#A39382') + two + one + me
+def crisp():
+    """The brittle leaves of the plane tree, underfoot, for years."""
+    q = random.Random(9); LEAFP = 'M0 14L-2 4Q-10 10 -14 6L-11 0L-20 -4L-12 -9L-14 -18L-5 -13L0 -24L5 -13L14 -18L12 -9L20 -4L11 0L14 6Q10 10 2 4L0 14Z'
+    one = lambda x, y, s, t, f: g(f'translate({x} {y}) rotate({t}) scale({s})', p(LEAFP, f), l('M0 16V-18M0 -2L-13 -5M0 -2L13 -5M0 2L-9 5M0 2L9 5', '#6E4420', 1))
+    tone = ['#C98A3C', '#B8742E', '#D9A24E', '#9C6128', '#C67B34']
+    ground = M(-360, 0, *[g(f'translate({k} 0)', *[one(x, y, s, t, f) for x, y, s, t, f in LV]) for LV in [[(q.randint(0, 356), q.randint(150, 184), q.uniform(.6, 1.05), q.randint(0, 360), q.choice(tone)) for _ in range(34)]] for k in (0, 360)], d=9)
+    trunks = M(-360, 0, *[r(x, 0, 22, 146, '#B9B39A') + ''.join(e(x + 4 + (j * 7) % 15, 10 + j * 19, 5, 8, '#8F8C70' if j % 2 else '#DAD6C0') for j in range(8)) for x in (40, 160, 280, 400, 520, 640)], d=9)
+    foot = lambda x, w, f: rock(20, x, 20, l(f'M{x} -10V126', f, 24), p(f'M{x - 14} 118H{x + 13}Q{x + 20} 132 {x + 42} 137Q{x + 46} 146 {x + 42} 150H{x - 14}Z', '#5A3A2A'), r(x - 15, 147, 58, 5, '#2B1D17', 2), d=1.1, w=-w)
+    bits = ''.join(M(x, y, p(f'M{px} 152l6 -4l3 6Z', f), d=1.1, w=-w, k='rise') for px, x, y, w, f in ((190, -26, -30, 0, tone[0]), (204, 14, -40, .1, tone[2]), (222, 30, -24, 0, tone[1]), (150, -20, -34, .55, tone[2]), (170, 18, -30, .6, tone[4])))
+    fall = ''.join(M(dx, 170, spin(x, -10, one(x, -10, .8, 20, f), d=4), d=7, w=-w, k='shed') for x, dx, f, w in ((60, -40, tone[2], 0), (300, -70, tone[0], 3), (230, -30, tone[4], 5)))
+    return bg('#E8E2D2') + r(0, 140, 360, 50, '#A99A86') + trunks + ground + foot(166, 0, '#33405A') + foot(190, .55, '#3F4E6C') + bits + fall
+def farshow():
+    """Two hours in a taxi to hear a band."""
+    hills = M(-360, 0, *[p(f'M{k} 130Q{k + 60} 92 {k + 130} 118T{k + 250} 104T{k + 360} 130Z', '#25224A') for k in (0, 360, 720)], d=20)
+    post = M(-120, 0, *[r(x, 112, 4, 26, '#4C4776') + c(x + 2, 112, 3, '#F0B53A') for x in range(0, 600, 60)], d=1)
+    beam = ''.join(rock(14, 306, 96, p(f'M304 98L{x} -10H{x + 22}L308 98Z', f).replace('/>', ' opacity=".5"/>'), d=1.6 + i * .5, w=-i * .4) for i, (x, f) in enumerate(((236, '#E98AA0'), (280, '#F0B53A'), (322, '#6FD0E0'))))
+    stage = beam + p('M276 118V84L306 72L336 84V118Z', '#0E0C22') + r(282, 90, 48, 24, '#D5503A') + A('tw', r(288, 95, 36, 14, '#FFE0A0'), d=.4) + ''.join(M(0, -4, c(x, 121, 3.4, '#0E0C22'), d=.3, w=-w, k='bob') for x, w in zip(range(262, 352, 8), [0, .1, .25, .15, .3, .05, .2, .1, .28, .02, .18, .3]))
+    note = lambda x, y, w: M(-34, -30, g(f'translate({x} {y})', e(0, 0, 4.4, 3.4, '#FFE0A0'), l('M4 0V-15L12 -12', '#FFE0A0', 2.4)), d=3, w=-w, k='rise')
+    taxi = M(0, -2, p('M40 146V130Q42 124 54 122L70 104Q74 100 82 100H122Q130 100 136 106L150 122L170 126Q178 128 178 136V146Z', '#F0B53A'), p('M74 120L84 107H100V120ZM106 107H122Q127 107 130 110L138 120H106Z', '#1C1A3A'), c(90, 115, 5, '#E9C2A2'), c(114, 115, 5, '#E9C2A2'), p('M84 116Q84 107 91 108Q97 109 96 113Q90 111 88 120Z', '#1F1A1D'), p('M108 114Q109 107 115 108Q121 109 120 114Q114 111 108 114Z', '#5A3A2A'), r(94, 92, 22, 8, '#FFF6D8', 2), r(172, 130, 6, 6, '#FFF6D8', 2), d=.24, k='bob') + p('M178 130L262 118V150L178 138Z', '#FFF1B8').replace('/>', ' opacity=".22"/>') + ''.join(spin(x, 146, c(x, 146, 11, '#0E0C22'), c(x, 146, 5, '#C9CFD4'), l(f'M{x} 137v18', '#5C6369', 2), d=.5) for x in (70, 148))
+    return bg('#1A1838') + stars(26, 7, 84) + hills + stage + r(0, 130, 360, 60, '#322E58') + post + r(0, 134, 360, 56, '#2A2748') + M(-60, 0, l(''.join(f'M{x} 172h30' for x in range(0, 480, 60)), '#F0B53A', 3), d=.5) + taxi + note(96, 92, 0) + note(120, 92, 1.4) + note(80, 96, 2.2)
+
 SCENES = {
     '2025-1214-0724': frozenpipe, '2026-0106-0852': doors, '2026-0122-1400': leafhead, '2026-0123-1224': icehair, '2026-0205-0142': crabstance, '2026-0205-1132': earphone, '2026-0211-1307': mercury,
     '2021-0213-1956': book, '2021-0325-2248': shards, '2021-0325-2230': pigeons, '2021-0729-0207': glassdance, '2021-0817-1947': planet,
@@ -487,6 +533,7 @@ SCENES = {
     '2022-0605-2315': castle, '2022-1107-0107': camp, '2022-1129-1143': erhu, '2022-1217-0106': skytram, '2023-0325-0545': cyborgbrain,
     '2023-0731-1329': eighthours, '2023-1013-0108': puppies, '2024-0114-0100': driedfish, '2024-0301-0209': morestars, '2024-0708-0522': uphill,
     '2024-1025-1834': tidalbore, '2024-1106-1420': entropy, '2025-0218-2027': foxiron, '2025-0320-0018': garagerain, '2025-0721-0158': curtain,
+    '2025-0301-1931': fourtimes, '2025-0307-1330': nomovement, '2025-0411-2352': crisp, '2025-0419-1559': heels, '2025-0511-0250': farshow,
     '2025-0605-0538': midnightcook, '2025-0629-0743': market, '2025-0830-1053': burningglass, '2025-0831-0748': threewishes,
     '2025-1110-2127': ski, '2025-1019-0004': wolf, '2025-1116-0116': ripples, '2025-1108-1419': deeppig,
     '2026-0102-2215': orchidspine, '2026-0115-0723': catbolt, '2025-1223-0424': wormmecha, '2026-0115-1913': nodeer,

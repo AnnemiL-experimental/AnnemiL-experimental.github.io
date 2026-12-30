@@ -1,0 +1,30 @@
+/* 捕鱼大师: a lake, and one line all the way to the bottom. */
+body { background: #0B2F3E; color: #F3F8F6; font: 400 1.06rem/1.95 'Noto Sans SC', 'PingFang SC', sans-serif; overflow-x: clip; }
+.bar { color: #FFF; }
+.hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: #DCE9F0; }
+.lake5 { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero h1 { position: absolute; left: 0; right: 0; top: 10svh; text-align: center; font: 900 min(17vw, 30svh)/1 'Noto Sans SC', sans-serif; letter-spacing: .02em; color: #FFF; }
+.flp5 { animation: flp5 4s ease-in-out infinite; } @keyframes flp5 { 0%, 70%, 100% { transform: none; } 76%, 86% { transform: translateY(-9px) rotate(-5deg); } 81% { transform: translateY(-4px) rotate(4deg); } }
+.deep { position: relative; overflow-x: clip; background: linear-gradient(#1C6B7C, #14566A 24%, #0E4054 60%, #0A2C3B); }
+.deep::before { content: ''; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 26px; background: linear-gradient(#5FA3B0, #1C6B7C); clip-path: polygon(0 55%, 6% 30%, 13% 52%, 21% 24%, 29% 50%, 37% 26%, 44% 46%, 50% 34%, 57% 52%, 66% 26%, 74% 50%, 82% 22%, 90% 50%, 96% 30%, 100% 48%, 100% 100%, 0 100%); }
+/* light from above, going out */
+.deep::after { content: ''; position: absolute; inset: 0 0 auto; height: 120svh; pointer-events: none; background: conic-gradient(from 160deg at 50% -30svh, transparent 0 4%, rgba(255, 255, 255, .13) 5% 6%, transparent 7% 8.500%, rgba(255, 255, 255, .1) 9.500% 11%, transparent 12%); mask-image: linear-gradient(#000, transparent); }
+.ln5 { position: absolute; left: 50%; width: 2px; margin-left: -1px; top: -68svh; background: #EAF2F2; z-index: 2; height: 0; }
+.bob5 { position: absolute; left: 50%; top: -22px; width: 26px; height: 44px; margin-left: -13px; z-index: 3; animation: bob5 2.6s ease-in-out infinite alternate; } @keyframes bob5 { to { transform: translateY(7px) rotate(5deg); } }
+.hk5 { position: absolute; left: 50%; top: 0; width: 46px; margin-left: -15.300px; z-index: 4; } .hk5 svg { display: block; width: 100%; }
+.fish5 { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none; } .fsh5 { display: block; width: 100%; overflow: visible; }
+.tl5 { transform-origin: 20px 60px; animation: tl5 .9s ease-in-out infinite alternate; } @keyframes tl5 { from { transform: scaleX(1.06) skewY(-5deg); } to { transform: scaleX(.8) skewY(6deg); } }
+.epi { position: relative; z-index: 3; width: min(35rem, 42vw); margin-left: calc(50% + 5vw); padding: 22svh 0 0; } .epi p { font: 900 clamp(1.9rem, 3.5vw, 3.3rem)/1.45 'Noto Sans SC', sans-serif; }
+.posts { position: relative; z-index: 3; padding: 16svh 0 20svh; }
+.post { width: min(35rem, 42vw); margin-bottom: 5.5rem; } .post:nth-of-type(odd) { margin-left: calc(50% - 5vw - min(35rem, 42vw)); } .post:nth-of-type(even) { margin-left: calc(50% + 5vw); }
+.post .meta { color: #C3DCDE; margin-top: .8rem; } .short .said { font-weight: 700; font-size: 1.5rem; line-height: 1.7; }
+.bed5 { position: relative; height: 120svh; min-height: 700px; } .flr5 { position: absolute; left: 0; bottom: 0; width: 100%; height: 400px; } .trk5 { position: absolute; left: 50%; bottom: 84px; width: min(470px, 82vw); margin-left: calc(min(470px, 82vw) * -.62); z-index: 3; transform-origin: 62% 0; } .trk5 svg { display: block; width: 100%; overflow: visible; }
+.pr5 { font-family: 'Pacifico', cursive; }
+.wd5 { transform-box: fill-box; transform-origin: 50% 100%; animation: wd5 5s var(--w) ease-in-out infinite alternate; } @keyframes wd5 { from { transform: skewX(-7deg); } to { transform: skewX(8deg); } }
+.air5 { fill: none; stroke: #D8EFEE; stroke-width: 1.6; animation: air5 6.4s var(--w) linear infinite; } @keyframes air5 { from { transform: none; opacity: .9; } to { transform: translate(var(--x), -360px); opacity: 0; } }
+.turn { position: relative; z-index: 5; background: #071F2A; color: #F3F8F6; }
+@media (prefers-reduced-motion: reduce) { .flp5, .bob5, .tl5, .wd5, .air5 { animation: none; } }
+@media (max-width: 800px) {
+  .hero h1 { font-size: 23vw; top: 12svh; } .ln5, .bob5, .hk5 { left: 30px; }  .hk5 { width: 32px; margin-left: -10.700px; }
+  .epi, .post, .post:nth-of-type(n) { width: auto; margin-left: 4rem; margin-right: 1.1rem; } .epi { padding-top: 14svh; } .post { margin-bottom: 4.4rem; } .short .said { font-size: 1.28rem; } .fish5 { opacity: .3; z-index: 0; } .trk5 { left: 14px; margin-left: 0; transform-origin: 16px 0; }
+}

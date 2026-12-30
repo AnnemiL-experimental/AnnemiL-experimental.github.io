@@ -181,7 +181,7 @@ ISSUES = [  # year, season, slug, theme, ground, ink, accent
     (2023, 'Summer', '2023-summer', '画杯子', '#E9C46A', '#3A2413', '#1B3C8C'), (2023, 'Autumn', '2023-autumn', '挂机的海鸥', '#8E9AA3', '#FFFFFF', '#F6C945'),
     (2024, 'Winter', '2024-winter', '第一日', '#14161A', '#F4CF2E', '#2F55E0'), (2024, 'Spring', '2024-spring', '掌管揉面的神', '#B92D1C', '#FFF3DF', '#F7C548'),
     (2024, 'Summer', '2024-summer', '美国秦岭', '#0E6B45', '#FFFFFF', '#FFD23F'), (2024, 'Autumn', '2024-autumn', '阿贝贝', '#FFB3C6', '#D81E3A', '#1F9A5B'),
-    (2025, 'Winter', '2025-winter', '睡莲', '#7E93B8', '#FBE9EE', '#4E7F68'), (2025, 'Spring', '2025-spring', '忘记了怎么走', '#F5F7F2', '#3A4148', '#E88A9A'),
+    (2025, 'Winter', '2025-winter', '睡莲', '#7E93B8', '#FBE9EE', '#4E7F68'), (2025, 'March', '2025-03', '难怪天空要叫天空', '#DE9E99', '#FFFFFF', '#5E9AD0'), (2025, 'April', '2025-04', '忘记了怎么走', '#F5F7F2', '#3A4148', '#E88A9A'), (2025, 'May', '2025-05', '捕鱼大师', '#1C6B7C', '#FFFFFF', '#D6338A'),
     (2025, 'June', '2025-06', '被一伙武装分子包围了', '#7FA357', '#17191B', '#A8683C'), (2025, 'July', '2025-07', '风声小了很多', '#CDBE9F', '#2F4C8F', '#6E2F33'), (2025, 'August', '2025-08', '请叫我波音杀手', '#16191B', '#FFD23B', '#F0A32B'), (2025, 'September', '2025-09', '松鼠不会恐高吗', '#5B7030', '#FFF6DC', '#B5762E'), (2025, 'October', '2025-10', '同一个月亮', '#1C2756', '#F3EBD6', '#D56A27'), (2025, 'November', '2025-11', '拖了大半年没修窗户', '#C3CDD2', '#1B2430', '#54729A'),
     (2025, 'December', '2025-12', '所有工作人员正常下班', '#A63C2B', '#F7F1E1', '#2F5158'),
     (2026, 'January', '2026-01', '始终涓涓', '#EEF1EF', '#0C3F59', '#2B8496'), (2026, 'February', '2026-02', '手拉线锯是生活', '#8C4A32', '#F6E3B4', '#D9B45E'), (2026, 'March', '2026-03', '抢救回来了一点点', '#24211E', '#F3EEE4', '#2BE36B'),
@@ -190,7 +190,7 @@ ISSUES = [  # year, season, slug, theme, ground, ink, accent
     (2026, 'August', '2026-08', '适合睡公园', '#A9CC74', '#1D3A1B', '#F7D51D'),
 ]
 DRAWN = [i for i in ISSUES if i[2]]
-SPLIT = {'2025-summer': ('2025-07', {6: '2025-06', 7: '2025-07', 8: '2025-08'}), '2025-autumn': ('2025-10', {9: '2025-09', 10: '2025-10', 11: '2025-11'}), '2026-winter': ('2026-01', {12: '2025-12', 1: '2026-01', 2: '2026-02'}), '2026-spring': ('2026-03', {3: '2026-03', 4: '2026-04', 5: '2026-05'}), '2026-summer': ('2026-07', {6: '2026-06', 7: '2026-07', 8: '2026-08'})}  # seasons taken apart into months: where the old address leads
+SPLIT = {'2025-spring': ('2025-04', {3: '2025-03', 4: '2025-04', 5: '2025-05'}), '2025-summer': ('2025-07', {6: '2025-06', 7: '2025-07', 8: '2025-08'}), '2025-autumn': ('2025-10', {9: '2025-09', 10: '2025-10', 11: '2025-11'}), '2026-winter': ('2026-01', {12: '2025-12', 1: '2026-01', 2: '2026-02'}), '2026-spring': ('2026-03', {3: '2026-03', 4: '2026-04', 5: '2026-05'}), '2026-summer': ('2026-07', {6: '2026-06', 7: '2026-07', 8: '2026-08'})}  # seasons taken apart into months: where the old address leads
 
 WENKAI = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css">\n'
 
@@ -409,22 +409,19 @@ page('2024-winter', '第一日 — Marginalia', bar(2024, 'Winter') + f"""
 </main>""", 'family=Noto+Serif+SC:wght@200;300;400;600&family=Bricolage+Grotesque:wght@400;600;800', 'i-first')
 
 # ─── 2025 spring: a mouse in a pencil maze that rubs itself out ───
-items = season(2025, 'Spring'); rows = []
-for what, p in months(items):
-    if what == 'month':
-        rows.append(f'<h2 class="mon" id="m{p}">{ {3: "March", 4: "April", 5: "May"}[p] }</h2>')
-        continue
+items = season(2025, 'April'); rows = []
+for p in items:
     rows.append(f'<article class="post k-{p.kind}{"" if p.clock else " essay"}" id="{p.id}"><p class="meta">{when(p)}</p><div class="said" lang="{p.lang}">{said(p)}</div></article>')
 cm = ''.join(f'<path d="M0 {i*8}H{26 if i % 10 == 0 else 18 if i % 5 == 0 else 11}"/>' for i in range(81))
 nums = ''.join(f'<text x="31" y="{i*80+5}">{i}</text>' for i in range(9))
-page('2025-spring', '忘记了怎么走 — Marginalia', bar(2025, 'Spring') + f"""
+page('2025-04', '忘记了怎么走 — Marginalia', bar(2025, 'April') + f"""
 <div class="ruler" aria-hidden="true"><i class="stack"></i><svg viewBox="0 -10 56 660"><g stroke="#3A4148" stroke-width="1.3">{cm}</g><g font-size="15" fill="#3A4148">{nums}</g></svg></div>
 <main>
 <section class="hero"><canvas class="maze" role="img" aria-label="A white mouse wandering in a pencil maze; its trail fades behind it"></canvas>
 <div class="hole"><h1 lang="zh">忘记了<br>怎么走</h1></div></section>
 <blockquote class="epi" lang="zh"><p>从零到一百，你只用走最简单的一步就好了，但你还是想不起来怎么走。</p><a href="#derivation">11 Apr 2025</a></blockquote>
 <section class="posts">{"".join(rows)}</section>
-{turn('2025-spring')}
+{turn('2025-04')}
 </main>""", 'family=Liu+Jian+Mao+Cao&family=STIX+Two+Text:wght@400;600&family=Noto+Serif+SC:wght@400;600&family=Bricolage+Grotesque:wght@400;600;800', 'i-maze')
 
 # ─── 2024 spring: a temple of rolling pins, and one noodle pulled down the page ───
@@ -1242,6 +1239,34 @@ page('2025-07', '风声小了很多 — Marginalia', '<canvas class="air" aria-h
 {turn('2025-07')}
 </main>""", 'family=Noto+Serif+SC:wght@400;500;900&family=Noto+Serif+TC:wght@400;500&family=Bricolage+Grotesque:wght@400;600;800', 'i-breeze')
 
+# ─── March 2025: three corridors, backwards. May 2025: one fishing line to the bottom of the lake ───
+import mar25 as hall, may25 as pond
+def plain_rows(items):
+    return [f'<article class="post k-{p.kind}{" short" if len(b.plain(p.html)) < 60 and "<img" not in p.html else ""}" id="{p.id}"><div class="said" lang="{p.lang}">{said(p)}</div><p class="meta">{when(p)}</p></article>' for p in items]
+items = season(2025, 'March'); HALL = next(p for p in items if p.id == 't0320-1434').html
+assert '难怪天空要叫天空' in HALL and '逆行一百步。' in HALL
+page('2025-03', '难怪天空要叫天空 — Marginalia', bar(2025, 'March') + f"""
+<canvas class="hall3" role="img" aria-label="A window with a wire lattice and an empty sky, at the end of three corridors"></canvas>
+<main>
+<section class="hero"><h1 lang="zh">难怪天空要叫天空</h1></section>
+<blockquote class="epi" lang="zh"><p>逆行一百步。</p><a href="#t0320-1434">20 Mar 2025</a></blockquote>
+<section class="posts">{"".join(plain_rows(items))}</section>
+<div class="far3" aria-hidden="true"></div>
+{turn('2025-03')}
+</main>""", 'family=Noto+Serif+SC:wght@400;600;900&family=Bricolage+Grotesque:wght@400;600;800', 'i-hall')
+
+items = season(2025, 'May')
+assert '捕鱼大师' in next(p for p in items if p.id == 't0530-1345').html and '我迟早有一天要在查尔斯河钓鱼。' in next(p for p in items if p.id == 't0530-2323').html
+page('2025-05', '捕鱼大师 — Marginalia', bar(2025, 'May') + f"""
+<main>
+<section class="hero">{pond.lake()}<h1 lang="zh">捕鱼大师</h1></section>
+<div class="deep"><i class="ln5" aria-hidden="true"></i><svg class="bob5" viewBox="0 0 26 44" aria-hidden="true"><path d="M13 0V44" stroke="#23272C" stroke-width="2"/><path d="M2 22A11 11 0 0 1 24 22Z" fill="#E5432D"/><path d="M2 22A11 11 0 0 0 24 22Z" fill="#FFF"/></svg><div class="hk5" aria-hidden="true">{pond.hook()}</div><template id="fish5">{pond.crappie('a')}{pond.bass('a')}{pond.shiner('a')}</template>
+<blockquote class="epi" lang="zh"><p>我迟早有一天要在查尔斯河钓鱼。</p><a href="#t0530-2323">30 May 2025</a></blockquote>
+<section class="posts">{"".join(plain_rows(items))}</section>
+<div class="bed5" aria-hidden="true">{pond.bed()}<div class="trk5"><svg viewBox="0 0 476 126">{pond.truck()}</svg></div></div></div>
+{turn('2025-05')}
+</main>""", 'family=Noto+Sans+SC:wght@400;500;700;900&family=Pacifico&family=Bricolage+Grotesque:wght@400;600;800', 'i-pond')
+
 # ─── June 2025: deer on both sides of the pavement. August 2025: thirteen hours at the airport ───
 import jun25 as jun, aug25 as boe
 (ART / 'lawn.svg').write_text(jun.lawn(), encoding='utf-8')
@@ -1634,7 +1659,11 @@ def cover(i):
         pic = f'<div class="c-basket">{basket().replace("bk", "bkc")}</div><div class="c-slip" lang="zh"><b>{t}</b><i></i></div>'
     elif slug == '2024-winter':
         pic = f'<img src="/gallery/marginalia/2023/2023-04-07_0542_1.jpg" alt=""><b class="c-day" lang="zh">{t}</b>'
-    elif slug == '2025-spring':
+    elif slug == '2025-03':
+        pic = f'<div class="c-low">{hall.cover()}</div>'
+    elif slug == '2025-05':
+        pic = f'<div class="c-low">{pond.cover()}</div><b class="c-pond" lang="zh">捕鱼大师</b>'
+    elif slug == '2025-04':
         pic = f'{small_maze()}<b class="c-pencil" lang="zh">忘记了<br>怎么走</b>'
     elif slug == '2024-spring':
         pic = f'<div class="c-temple">{temple()}</div><b class="c-carved" lang="zh">{t}</b>'
