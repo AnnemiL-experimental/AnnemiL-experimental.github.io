@@ -1320,6 +1320,26 @@ gl_FragColor=vec4(col,1.);}`;
     fit(); addEventListener('resize', () => { fit(); if (still) requestAnimationFrame(run); }); if (still) addEventListener('scroll', () => requestAnimationFrame(run), { passive: true }); requestAnimationFrame(run);
   }
 
+  // September 2023: the page is one long flat. Reading walks you through it, and things go back where they belong; then out of the door.
+  if (body.classList.contains('i-flat')) {
+    const stage = document.querySelector('.stage9'), print9 = document.querySelector('.print9'), flat = stage.querySelector('.flat9'), fluff = stage.querySelector('.blur9'), bits = [...flat.querySelectorAll('.ob9')].map((el) => ({ el, x: +el.dataset.x })), [lie, sink, door] = flat.querySelectorAll('.me9'), leave = document.querySelector('.leave9'), calm9 = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let u = 0, go9 = false, prev9 = 0, busy9 = false, out9 = 0;
+    const dash = (last) => { if (calm9 || busy9 || !fluff.animate) return; busy9 = true; const w = fluff.clientWidth, W9 = innerWidth, at9 = (4034 * innerHeight / 900 - u * innerHeight / 900) - w / 2;
+      const run = last ? fluff.animate([{ transform: `translateX(${-w}px) scaleX(-1)`, opacity: 1 }, { transform: `translate(${at9 - w * .2}px,0) scaleX(-1)`, opacity: 1, offset: .7 }, { transform: `translate(${at9}px,-${innerHeight * .1}px) scale(-.5,.5)`, opacity: 0 }], { duration: 1700, easing: 'ease-in' })
+        : fluff.animate([0, 1, 2, 3, 4, 5, 6].map((i) => ({ transform: `translate(${W9 - (W9 + w) * i / 6}px,${i % 2 ? -26 : 0}px) rotate(${i % 2 ? 3 : -3}deg)`, opacity: 1 })), { duration: 900 + W9 * .55, easing: 'linear' });
+      run.onfinish = () => { busy9 = false; }; };
+    const step9 = () => { go9 = false; const H9 = innerHeight, k9 = H9 / 900, vw = innerWidth / k9, a9 = H9 * .25, b9 = leave.offsetTop + H9 * .12, f9 = Math.max(0, Math.min(1, (scrollY - a9) / (b9 - a9))), want = f9 * (4300 - vw);
+      u += (want - u) * (calm9 ? 1 : .14); if (Math.abs(want - u) < .4) u = want; flat.style.transform = `translate3d(${(-u * k9).toFixed(1)}px,0,0)`;
+      const last9 = Math.max(0, Math.min(1, (f9 - .84) / .12)), ease9 = (t) => t * t * (3 - 2 * t), clip9 = (t) => Math.max(0, Math.min(1, t)), in9 = ease9(clip9(scrollY / (H9 * .7))), back9 = ease9(clip9((scrollY - leave.offsetTop - H9 * 1.05) / (H9 * .55))), small9 = innerWidth < 801 ? .8 : .74, z9 = back9 ? 1 - (1 - small9) * back9 : small9 + (1 - small9) * in9;
+      print9.style.transform = `scale(${z9.toFixed(4)}) rotate(${((back9 ? 1.6 * back9 : -2.2 * (1 - in9))).toFixed(3)}deg)`; stage.classList.toggle('snap', back9 > .97);
+      const line9 = u < 24 ? -1 : Math.min(u * 3.2, u + vw * (.44 + .6 * last9)); bits.forEach((q) => q.el.classList.toggle('ok', q.x < line9));
+      lie.classList.toggle('in', u < 230); sink.classList.toggle('in', f9 < .9); door.classList.toggle('in', f9 >= .93);
+      const open9 = f9 >= .999 && want - u < 6; if (open9 !== stage.classList.contains('open')) { stage.classList.toggle('open', open9); clearTimeout(out9); if (open9) out9 = setTimeout(() => { if (stage.classList.contains('open')) dash(true); }, 2600); }
+      for (const m9 of [.1, .42, .74]) if (prev9 < m9 && f9 >= m9) dash(false); prev9 = f9; if (u !== want) wake9(); };
+    const wake9 = () => { if (!go9) { go9 = true; requestAnimationFrame(step9); } }; addEventListener('scroll', wake9, { passive: true }); addEventListener('resize', wake9); step9(); requestAnimationFrame(() => stage.classList.add('live'));
+    const dev9 = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('dev9'); dev9.unobserve(e.target); } }), { rootMargin: '0px 0px -18% 0px' }); document.querySelectorAll('.i-flat .post, .i-flat .epi').forEach((el) => { el.classList.add('wet9'); dev9.observe(el); });
+  }
+
   // December 2023: a pavement seen from straight above, at night. The lamps throw the shadow round as she passes them; every lamp makes it longer. From the 26th there are three.
   if (body.classList.contains('i-long')) {
     const cv = document.querySelector('.cv-y'), g = cv.getContext('2d'), dawn = document.querySelector('.y-dawn'), S = {}, PI = Math.PI, cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t, ss = (a, b, v) => { v = cl((v - a) / (b - a)); return v * v * (3 - 2 * v); }, rnd = (n) => { n = Math.sin(n * 91.7 + 13.1) * 43758.5; return n - Math.floor(n); };

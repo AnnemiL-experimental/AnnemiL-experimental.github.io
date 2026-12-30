@@ -1,0 +1,29 @@
+/* 屋主精神状态: one long untidy flat behind the page; it is put in order as you read. */
+body { background: #C9AE88; color: #2A1F1A; font: 400 1.05rem/1.95 'Noto Sans SC', 'PingFang SC', sans-serif; }
+.bar { color: #3A2822; }
+/* the room is a print: it starts on the table, you walk into it, and a second one is taken at the end */
+.print9 { position: fixed; inset: 0; height: 100vh; height: 100lvh; z-index: 0; transform: scale(.74) rotate(-2.2deg); transform-origin: 50% 44%; will-change: transform; }
+.paper9 { position: absolute; inset: -2.6vmax -2.6vmax -15vh; background: #FBF9F3; border-radius: 6px; box-shadow: 0 2.4rem 5rem rgba(58, 34, 16, .45), 0 .3rem .8rem rgba(58, 34, 16, .3); }
+.stage9 { position: absolute; inset: 0; overflow: hidden; background: #E9D9B8; }
+.milk9 { position: absolute; inset: 0; background: #D9D6C4; opacity: 0; pointer-events: none; animation: dev9 4.5s .2s ease-out both; } .snap .milk9 { animation: flash9 1.6s ease-out both; }
+@keyframes dev9 { from { opacity: 1; } 35% { opacity: .8; } to { opacity: 0; } } @keyframes flash9 { from { opacity: 1; background: #FFF; } to { opacity: 0; background: #FFF; } }
+.snap .blur9 { opacity: 1; transform: translateX(9vw) scaleX(-1); } .flat9 { position: absolute; left: 0; top: 0; height: 100%; width: auto; aspect-ratio: 4300 / 900; max-width: none; will-change: transform; }
+main { position: relative; z-index: 1; } .hall9 { height: 118svh; } .leave9 { height: 295svh; }
+.ob9 { transform: var(--m); } .ob9.ok { transform: var(--k); } .live .ob9 { transition: transform 1.15s cubic-bezier(.5, -.12, .2, 1.12), opacity .5s .5s; }
+.ms9, .nt9 { transition: opacity .5s .35s; } .nt9, .ok > .ms9 { opacity: 0; } .ok > .nt9 { opacity: 1; } .bn9.ok { opacity: 0; } .nw9 { opacity: 0; } .nw9.ok { opacity: 1; }
+.lt9 { font-family: 'Noto Serif SC', 'Songti SC', serif; font-weight: 900; fill: #A83C26; }
+.me9 { opacity: 0; transition: opacity .8s; } .me9.in { opacity: 1; }
+.door9 { transform-box: fill-box; transform-origin: 0 50%; transition: transform 1.4s .3s cubic-bezier(.5, 0, .2, 1); } .open .door9 { transform: scaleX(.13) skewY(-6deg); } .ray9 { opacity: 0; transition: opacity 1.4s .5s; } .open .ray9 { opacity: 1; }
+.open .go9.in { animation: go9 3.4s 1.5s ease-in forwards; } @keyframes go9 { 25% { transform: translate(4022px, 850px) scale(.95); opacity: 1; } 70% { transform: translate(4034px, 742px) scale(.62); opacity: 1; } to { transform: translate(4040px, 690px) scale(.4); opacity: 0; } }
+.blur9 { position: absolute; left: 0; bottom: 5%; height: 34%; width: auto; aspect-ratio: 560 / 250; transform: translateX(-200%); opacity: 0; will-change: transform; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.epi, .post { box-sizing: border-box; width: min(35rem, 40vw); margin: 0 6vw 42svh auto; padding: 1.15rem 1.15rem .9rem; background: #FBF9F3; border-radius: 4px; box-shadow: 0 1.4rem 3rem rgba(42, 24, 16, .38), 0 .2rem .5rem rgba(42, 24, 16, .22); transform: rotate(-1.3deg); position: relative; }
+.post:nth-of-type(even) { transform: rotate(1.1deg); margin-right: 9vw; } .post:nth-of-type(3n) { transform: rotate(-.6deg); }
+.epi p, .post .said { background: #F0E8D6; padding: 1.6rem 1.7rem; margin: 0; box-shadow: inset 0 0 0 1px rgba(58, 34, 16, .07); }
+.wet9::after { content: ''; position: absolute; inset: 1.15rem 1.15rem 3.4rem; background: #8C927F; pointer-events: none; } .dev9::after { opacity: 0; transition: opacity 2.6s ease-out, background 1.4s; background: #D9D6C4; }
+.epi p { font: 900 clamp(1.6rem, 2.6vw, 2.4rem)/1.5 'Noto Serif SC', 'Songti SC', serif; color: #8E2F1C; } .epi a { display: block; margin-top: 1.1rem; }
+.post .meta { margin: 1.1rem .2rem .3rem; color: #7A6250; } .short .said { font-weight: 700; font-size: 1.4rem; line-height: 1.65; }
+.turn { position: relative; z-index: 2; background: #2A1C17; color: #F6EBD2; }
+@media (prefers-reduced-motion: reduce) { .wet9::after, .milk9 { display: none; } .live .ob9, .door9, .me9 { transition: none; } .open .go9.in { animation: none; } }
+@media (max-aspect-ratio: 31/20) and (min-width: 801px) { .ch9 { transform: var(--tm); } .ch9.ok { transform: var(--tk); } }
+@media (max-width: 800px) { .ch9 { transform: var(--pm); } .ch9.ok { transform: var(--pk); } .epi, .post { width: auto; margin: 0 1rem 58svh; padding: .8rem .8rem .7rem; } .post:nth-of-type(even) { margin-right: 1rem; } .epi p, .post .said { padding: 1.1rem 1rem; } .wet9::after { inset: .8rem .8rem 3rem; } .short .said { font-size: 1.22rem; } .blur9 { height: 22%; } .paper9 { inset: -2.6vmax -2.2vmax -12vh; } }
