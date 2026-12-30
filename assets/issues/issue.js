@@ -952,6 +952,34 @@ const mark = marks[body.className.split(' ')[0]];
     const moon = day.querySelector('.moon'); addEventListener('pointermove', (e) => { const q = moon.getBoundingClientRect(), dx = e.clientX - q.left - q.width / 2, dy = e.clientY - q.top - q.height / 2, l = Math.hypot(dx, dy) || 1; const k = Math.min(1, l / 300) * 14; moon.style.transform = `translate(${dx / l * k}px, ${dy / l * k}px)`; }, { passive: true });
   }
 
+  // June 2025: deer come up on both sides, more of them the further down; they lift their heads and turn to you.
+  if (body.classList.contains('i-deer')) {
+    const herd = document.querySelector('.herd6'), kinds = [...document.getElementById('deer6').content.children], walk = document.querySelector('.walk'), slab = document.querySelector('.posts'); let all = [], tall = 0, at = [innerWidth / 2, innerHeight / 2], busy6 = false;
+    const seed = (n) => { const x = Math.sin(n * 127.1) * 43758.5; return x - Math.floor(x); };
+    const graze = () => { tall = walk.offsetHeight; const side = (walk.offsetWidth - slab.offsetWidth) / 2; herd.replaceChildren(); all = []; if (side < 90) return;
+      for (let y = 500, i = 0; y < tall - 160; i++) { const k = y / tall, s = Math.min(side * .86, 150 + 120 * seed(i + 3)) * (seed(i) > .85 ? .7 : 1), d = kinds[seed(i) > .85 ? 3 : Math.floor(seed(i + 9) * 2.99)].cloneNode(true), left = i % 2; d.setAttribute('class', left ? 'l' : 'r'); d.style.cssText = `--y:${y}px;--x:${seed(i + 5) * Math.max(0, side - s - 16) + 4}px;--w6:${s}px`; herd.append(d); all.push({ y: y + s * .4, neck: d.querySelector('.nk6'), left }); y += (620 - 470 * k) * (.6 + seed(i + 7) * .8); } look(); };
+    const look = () => { busy6 = false; const top = walk.getBoundingClientRect().top; all.forEach((d) => { const y = d.y + top; if (y < -400 || y > innerHeight + 400) return; const near = Math.abs(y - at[1]) < innerHeight * .34; d.neck.style.setProperty('--n', near ? `${Math.max(-16, Math.min(14, (y - at[1]) * .05))}deg` : '-70deg'); }); };
+    const ask6 = () => { if (!busy6) { busy6 = true; requestAnimationFrame(look); } };
+    addEventListener('pointermove', (e) => { at = [e.clientX, e.clientY]; ask6(); const end = document.querySelector('.end6').getBoundingClientRect(); if (end.top < innerHeight) document.querySelectorAll('.eye6').forEach((o) => { const q = o.getBoundingClientRect(), dx = at[0] - q.left, dy = at[1] - q.top, l = Math.hypot(dx, dy) || 1; o.style.transform = `translate(${dx / l * 3 + 1.500}px,${dy / l * 3 + 1.500}px)`; }); }, { passive: true });
+    addEventListener('scroll', ask6, { passive: true }); new ResizeObserver(() => { if (Math.abs(walk.offsetHeight - tall) > 4) graze(); }).observe(walk); graze();
+  }
+
+  // August 2025: the flaps turn until they find their character; the plane taxies round every post and only leaves at the end.
+  if (body.classList.contains('i-boeing')) {
+    const calm8 = matchMedia('(prefers-reduced-motion: reduce)').matches, pool8 = [...document.querySelectorAll('.rows8 b')].map((b) => b.textContent);
+    const spin = (box) => { if (calm8) return; [...box.children].forEach((f, i) => { const b = f.firstChild, end = b.textContent; let n = 5 + i % 7 + Math.floor(i / 7) * 2; const step = () => { b.textContent = n-- > 0 ? pool8[Math.floor(Math.random() * pool8.length)] : end; f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); if (n >= 0) setTimeout(step, 85); }; step(); }); };
+    document.querySelectorAll('.rows8 .flap8').forEach((f) => f.setAttribute('aria-hidden', 'true')); document.querySelector('.rows8').setAttribute('aria-label', pool8.join('')); document.querySelector('.rows8').setAttribute('role', 'text');
+    spin(document.querySelector('.board8')); new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); spin(document.querySelector('.rows8')); } }, { threshold: .3 }).observe(document.querySelector('.rows8'));
+    const apron = document.querySelector('.i-boeing .posts'), line = apron.querySelector('.taxi8'), ways = [...line.querySelectorAll('path')], strip = document.querySelector('.run8'), up = document.querySelector('.up8'); let table = [], long = 0, tall8 = 0;
+    const lay = () => { const W = apron.offsetWidth, H = apron.offsetHeight; tall8 = H; line.setAttribute('width', W); line.setAttribute('height', H); const small = W < 800, cards = [...apron.querySelectorAll('.post')]; let d = `M${W / 2} -10`, px = W / 2, py = -10;
+      const to = (x, y) => { const m = (y - py) / 2; d += `C${px} ${py + m} ${x} ${y - m} ${x} ${y}`; px = x; py = y; };
+      if (small) { to(29, 120); d += `V${H - 160}`; py = H - 160; } else cards.forEach((c) => { const l = c.offsetLeft, r = W - l - c.offsetWidth, x = l > r ? l / 2 : W - r / 2, a = c.offsetTop + 10, b = c.offsetTop + c.offsetHeight - 10; to(x, Math.max(py + 30, a)); if (b > py) { d += `V${b}`; py = b; } });
+      to(W / 2, H + 30); ways.forEach((w) => w.setAttribute('d', d)); long = ways[1].getTotalLength(); table = []; for (let i = 0; i <= 1400; i++) { const q = ways[1].getPointAtLength(long * i / 1400); table.push([q.x, q.y]); } fly(); };
+    const fly = () => { busy8 = false; const top = apron.getBoundingClientRect().top, y = innerHeight * .52 - top, base = apron.offsetTop, W = apron.offsetWidth; if (y < tall8) { let a = 0, b = table.length - 1; while (b - a > 1) { const m = (a + b) >> 1; if (table[m][1] < y) a = m; else b = m; } const p = table[a], o = table[Math.max(0, a - 3)], q = table[Math.min(b + 3, table.length - 1)], turn8 = Math.atan2(q[0] - o[0], q[1] - o[1]) * -180 / Math.PI + 180; up.style.transform = `translate(${p[0]}px,${base + Math.max(0, p[1])}px) rotate(${turn8}deg)`; up.style.filter = ''; }
+      else { const k = Math.min(1, (y - tall8) / (strip.offsetHeight * .62)), e = k * k; up.style.transform = `translate(${W / 2}px,${base + y + e * innerHeight * .75}px) rotate(180deg) scale(${1 + e * 2.200})`; up.style.filter = `drop-shadow(${-10 - e * 46}px ${-14 - e * 60}px ${e * 5}px rgba(20, 24, 27, ${.4 - e * .2}))`; } };
+    let busy8 = false; const ask8 = () => { if (!busy8) { busy8 = true; requestAnimationFrame(fly); } }; addEventListener('scroll', ask8, { passive: true }); new ResizeObserver(() => lay()).observe(apron); lay();
+  }
+
   // Pictures open large.
   const links = $$('a[data-lightbox]');
   if (links.length) {

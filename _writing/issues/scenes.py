@@ -446,6 +446,40 @@ def mercury():
     tube = g('translate(196 60) rotate(24)', r(-7, -92, 14, 82, '#E8F1F5', 7), l('M0 -84V-18', '#AEB6C0', 4), ''.join(l(f'M-7 {y}h6', '#6E7681', 1.4) for y in range(-82, -18, 9)), p('M-7 -14L-3 -2L0 -12L4 0L7 -14Z', '#E8F1F5'))
     return bg('#B5A999') + r(0, 0, 360, 74, '#D5CBBB') + r(0, 74, 360, 6, '#9A8F80') + boards + tube + l('M194 60Q198 84 196 116', '#AEB6C0', 7) + l('M193 60Q196 84 194 112', '#fff', 1.8) + roll + drop(196, 124, 46, 19) + still_
 
+def midnightcook():
+    """A drink, then noodles, then an egg, then the meat."""
+    steam = lambda x, w: M(0, -44, l(f'M{x} 78q-7 -9 0 -18t0 -18', '#F3E7D2', 3), d=3.4, w=-w, k='rise')
+    shaker = rock(16, 58, 110, p('M42 76H74L70 134H46Z', '#C9D0D4'), p('M45 76L50 56H66L71 76Z', '#E6EAEC'), r(52, 46, 12, 11, '#C9D0D4', 3), l('M50 84L53 126', '#fff', 3), d=.34)
+    pot = r(104, 98, 82, 40, '#B5442F', 8) + r(96, 102, 98, 7, '#8E3324', 3) + e(145, 98, 41, 8, '#F1D9A0') + ''.join(l(f'M{x} 98q5 -7 10 0t10 0', '#E0B45C', 2.4) for x in (112, 126, 142, 158)) + M(0, -5, r(140, 74, 3, 26, '#7A4A2A'), r(147, 72, 3, 28, '#7A4A2A'), d=.8, k='bob') + steam(126, 0) + steam(164, 1.6)
+    pan = r(284, 112, 60, 8, '#2B2A2C', 4) + p('M204 108H288Q284 132 266 134H226Q208 132 204 108Z', '#38373A') + M(0, -46, e(246, 104, 27, 7, '#FFFDF4'), e(248, 101, 10, 6, '#F5A623'), d=1.1, k='bob') + ''.join(M(q_, -20, c(x, 104, 2, '#D8412F'), d=1, w=-w, k='rise') for x, q_, w in ((222, -6, 0), (236, 3, .4), (262, 5, .7), (274, 8, .2)))
+    bowl = p('M296 60H346Q344 84 326 86H316Q298 84 296 60Z', '#F0E8D6') + e(321, 60, 25, 7, '#6E2E1C') + ''.join(r(x, y, 9, 7, f, 2) for x, y, f in ((303, 54, '#9A4A2C'), (314, 57, '#C98250'), (325, 53, '#9A4A2C'), (333, 58, '#C98250')))
+    return bg('#2A2F45') + r(20, 14, 58, 26, '#3A415E', 2) + stars(8, 3, 36) + r(280, 86, 80, 5, '#8A6A4A') + bowl + r(0, 138, 360, 52, '#8A6A4A') + r(0, 138, 360, 5, '#A98661') + ''.join(e(x, 141, 34, 5, '#3E7FD0') for x in (145, 246)) + shaker + pot + pan
+def market():
+    """Off to the supermarket."""
+    q = random.Random(12); cols = ['#D5503A', '#F0B53A', '#3E8E63', '#4C7FC0', '#E98AA0', '#F3EFE3']
+    shelf = ''.join(r(0, y + 34, 760, 5, '#A9907A') + ''.join(r(x, y + 34 - h, 15, h, q.choice(cols), 2) for x in range(4, 750, 19) for h in [q.randint(16, 30)]) for y in (6, 48, 90))
+    kid = lambda x, coat, hair, w: g(f'translate({x} 0)', M(0, -4, c(0, 74, 12, '#EBC3A2'), p(hair, '#221A1C'), p('M-13 88Q0 82 13 88L16 132H-15Z', coat), l('M8 96L34 108', coat, 8), d=.32, w=-w, k='bob'), rock(24, 0, 128, l('M0 128L-6 164', '#2F3A55', 9), d=.32, w=-w), rock(-24, 0, 128, l('M2 128L8 164', '#3D4A6A', 9), d=.32, w=-w))
+    cart = l('M196 100H212L224 148H290', '#8A9298', 4) + p('M208 108H298L288 142H218Z', '#C9D0D4') + l('M216 114L224 140M232 110L236 141M250 110V141M268 110L265 141M286 110L278 141M212 124H292', '#8A9298', 2) + ''.join(p(f'M{x} 110Q{x - 12} 84 {x + 2} 74Q{x + 16} 84 {x + 8} 110Z', f) + r(x - 1, 94, 9, 16, '#F6F7EC', 4) for x, f in ((224, '#4E9A4A'), (242, '#69B356'))) + r(260, 80, 18, 29, '#F0B53A', 2) + c(286, 101, 8, '#D5503A') + ''.join(spin(x, 160, c(x, 160, 7, '#23272B'), l(f'M{x} 155v10', '#8A9298', 2), d=.6) for x in (232, 284))
+    return bg('#F3E3C3') + M(-380, 0, shelf, d=7) + r(0, 134, 360, 56, '#D9C6A4') + kid(150, '#D5503A', 'M-13 76Q-16 58 0 58Q15 58 13 72L6 66Q-6 66 -8 86Z', 0) + kid(182, '#3E6FA8', 'M-12 72Q-13 59 0 59Q13 59 12 70Q0 64 -12 72Z', .16) + cart
+def burningglass():
+    """Every lighter in the house is dead."""
+    ray = p('M212 74L122 156L130 160L262 116Z', '#FFE58A').replace('/>', ' opacity=".55"/>') + p('M300 -10L210 74L264 116L372 20Z', '#FFF1B8').replace('/>', ' opacity=".5"/>')
+    glass = rock(3, 330, 150, c(238, 94, 38, '#C3E2E4').replace('/>', ' opacity=".55"/>'), '<circle cx="238" cy="94" r="38" fill="none" stroke="#3A2A22" stroke-width="8"/>', l('M214 84Q220 68 236 66', '#fff', 4), l('M268 118L316 156', '#8A4A2A', 14), l('M268 118L316 156', '#B0683C', 6), d=2.4)
+    cig = g('translate(60 152) rotate(6)', r(0, -5, 70, 11, '#F7F4EA', 2), r(0, -5, 22, 11, '#D99A55', 2), c(9, 0, 3, '#3E8E63')) + A('ember', c(129, 160, 6, '#FF6A2B'), d=.7)
+    smoke = ''.join(M(14 - i * 9, -96, l('M130 150q-9 -10 0 -20t0 -20', '#7F8B8C', 4), d=4.5, w=-i * 1.5, k='rise') for i in range(3))
+    dead = g('translate(36 96) rotate(-24)', r(-9, -14, 18, 40, '#D5503A', 4), r(-9, -22, 18, 9, '#B8BFC2', 2), c(4, -24, 4, '#6E7679')) + ''.join(M(x, y, l(f'M{28 + x / 3:.0f} 66l{x / 3:.0f} {y / 3:.0f}', '#F0A32B', 2.4), d=.9, w=-w, k='rise') for x, y, w in ((-14, -14, 0), (2, -20, .3), (14, -12, .6)))
+    return bg('#BFE0E6') + g('translate(330 18)', spin(0, 0, ''.join(l(f'M0 -38V-50', '#F2B22E', 5).replace('/>', f' transform="rotate({a})"/>') for a in range(0, 360, 30)), d=24), c(0, 0, 30, '#F9CF45')) + r(0, 158, 360, 32, '#B98A5A') + l('M0 170H360M40 180H300', '#9C7146', 2) + ray + smoke + cig + dead + glass
+def threewishes():
+    """The Arctic Circle, a volcano, and a meat roll in pizza dough."""
+    aurora = ''.join(A('sway', p(f'M{x} 70Q{x + 12} 26 {x + 6} 0H{x + 24}Q{x + 34} 30 {x + 22} 72Z', f).replace('/>', ' opacity=".6"/>'), d=4 + i, w=-i) for i, (x, f) in enumerate(((8, '#5BE0A5'), (36, '#7BD5E8'), (70, '#5BE0A5'), (92, '#B79CF0'))))
+    north = r(0, 0, 120, 190, '#16284F') + stars(12, 8, 90).replace('cx="2', 'cx="0').replace('cx="3', 'cx="0').replace('cx="1', 'cx="') + aurora + p('M0 190V136L22 112L44 132L66 104L96 134L120 122V190Z', '#DCEBF3') + p('M66 104L80 118L70 130L58 126Z', '#fff')
+    kick = M(18, -14, l('M-16 196L38 158', '#2F3A55', 20), g('translate(42 154) rotate(-38)', p('M-10 -12H10V6H34Q38 16 34 20H-10Z', '#C4533F'), r(-12, 18, 48, 6, '#F3EFE3', 2)), d=.9, k='bob')
+    fire = ''.join(M(x, y, c(180, 74, s_, f), d=2.2, w=-w, k='rise') for x, y, s_, f, w in ((-34, -44, 5, '#FFB43A', 0), (30, -52, 4, '#FF6A2B', .5), (-12, -64, 6, '#FF6A2B', 1), (16, -40, 4, '#FFD96A', 1.4), (40, -20, 3, '#FFB43A', 1.8)))
+    volcano = r(120, 0, 120, 190, '#F0A27A') + fire + p('M120 190L166 78Q180 70 194 78L240 190Z', '#4A3038') + p('M168 76Q180 84 192 76Q196 100 188 116Q192 140 184 172Q176 140 178 118Q166 96 168 76Z', '#FF6A2B') + r(120, 166, 120, 24, '#2E7C93') + A('flow', l('M124 176H236M130 184H230', '#8FD3DE', 2), d=2)
+    roll = r(240, 0, 120, 190, '#F6E3B0') + p('M240 140H360V190H240Z', '#C98250') + e(300, 146, 54, 10, '#F3EFE3') + r(254, 100, 92, 42, '#F2D9A0', 21) + r(254, 100, 92, 18, '#FBEBC4', 9) + ''.join(l(f'M{x} 102Q{x + 9} 121 {x} 140', '#C98250', 3) for x in (272, 290, 308)) + e(338, 121, 12, 20, '#F7E4B8') + l('M338 106Q347 121 338 136Q330 122 338 114Q343 122 338 128', '#9A4A2C', 4) + ''.join(M(0, -34, l(f'M{x} 92q-6 -8 0 -16t0 -16', '#fff', 3.4), d=3, w=-w, k='rise') for x, w in ((276, 0), (300, 1), (324, 2)))
+    return north + kick + volcano + roll + l('M120 0V190M240 0V190', '#F7F4EA', 5)
+
+
 SCENES = {
     '2025-1214-0724': frozenpipe, '2026-0106-0852': doors, '2026-0122-1400': leafhead, '2026-0123-1224': icehair, '2026-0205-0142': crabstance, '2026-0205-1132': earphone, '2026-0211-1307': mercury,
     '2021-0213-1956': book, '2021-0325-2248': shards, '2021-0325-2230': pigeons, '2021-0729-0207': glassdance, '2021-0817-1947': planet,
@@ -453,6 +487,7 @@ SCENES = {
     '2022-0605-2315': castle, '2022-1107-0107': camp, '2022-1129-1143': erhu, '2022-1217-0106': skytram, '2023-0325-0545': cyborgbrain,
     '2023-0731-1329': eighthours, '2023-1013-0108': puppies, '2024-0114-0100': driedfish, '2024-0301-0209': morestars, '2024-0708-0522': uphill,
     '2024-1025-1834': tidalbore, '2024-1106-1420': entropy, '2025-0218-2027': foxiron, '2025-0320-0018': garagerain, '2025-0721-0158': curtain,
+    '2025-0605-0538': midnightcook, '2025-0629-0743': market, '2025-0830-1053': burningglass, '2025-0831-0748': threewishes,
     '2025-1110-2127': ski, '2025-1019-0004': wolf, '2025-1116-0116': ripples, '2025-1108-1419': deeppig,
     '2026-0102-2215': orchidspine, '2026-0115-0723': catbolt, '2025-1223-0424': wormmecha, '2026-0115-1913': nodeer,
     '2026-0603-1259': draco, '2026-0620-2023': bollard, '2026-0629-2047': highfive, '2026-0806-1443': hawstrip, '2026-0821-2138': inkstone, '2026-0828-0022': crossroads, '2026-0828-1052': tomaine,

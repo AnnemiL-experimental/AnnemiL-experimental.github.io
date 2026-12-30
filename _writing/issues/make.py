@@ -182,7 +182,7 @@ ISSUES = [  # year, season, slug, theme, ground, ink, accent
     (2024, 'Winter', '2024-winter', '第一日', '#14161A', '#F4CF2E', '#2F55E0'), (2024, 'Spring', '2024-spring', '掌管揉面的神', '#B92D1C', '#FFF3DF', '#F7C548'),
     (2024, 'Summer', '2024-summer', '美国秦岭', '#0E6B45', '#FFFFFF', '#FFD23F'), (2024, 'Autumn', '2024-autumn', '阿贝贝', '#FFB3C6', '#D81E3A', '#1F9A5B'),
     (2025, 'Winter', '2025-winter', '睡莲', '#7E93B8', '#FBE9EE', '#4E7F68'), (2025, 'Spring', '2025-spring', '忘记了怎么走', '#F5F7F2', '#3A4148', '#E88A9A'),
-    (2025, 'Summer', '2025-summer', '风声小了很多', '#CDBE9F', '#2F4C8F', '#6E2F33'), (2025, 'September', '2025-09', '松鼠不会恐高吗', '#5B7030', '#FFF6DC', '#B5762E'), (2025, 'October', '2025-10', '同一个月亮', '#1C2756', '#F3EBD6', '#D56A27'), (2025, 'November', '2025-11', '拖了大半年没修窗户', '#C3CDD2', '#1B2430', '#54729A'),
+    (2025, 'June', '2025-06', '被一伙武装分子包围了', '#7FA357', '#17191B', '#A8683C'), (2025, 'July', '2025-07', '风声小了很多', '#CDBE9F', '#2F4C8F', '#6E2F33'), (2025, 'August', '2025-08', '请叫我波音杀手', '#16191B', '#FFD23B', '#F0A32B'), (2025, 'September', '2025-09', '松鼠不会恐高吗', '#5B7030', '#FFF6DC', '#B5762E'), (2025, 'October', '2025-10', '同一个月亮', '#1C2756', '#F3EBD6', '#D56A27'), (2025, 'November', '2025-11', '拖了大半年没修窗户', '#C3CDD2', '#1B2430', '#54729A'),
     (2025, 'December', '2025-12', '所有工作人员正常下班', '#A63C2B', '#F7F1E1', '#2F5158'),
     (2026, 'January', '2026-01', '始终涓涓', '#EEF1EF', '#0C3F59', '#2B8496'), (2026, 'February', '2026-02', '手拉线锯是生活', '#8C4A32', '#F6E3B4', '#D9B45E'), (2026, 'March', '2026-03', '抢救回来了一点点', '#24211E', '#F3EEE4', '#2BE36B'),
     (2026, 'April', '2026-04', '差不多该结束了', '#DDD5C2', '#17191B', '#F0D21E'), (2026, 'May', '2026-05', '连续相', '#F6B9A6', '#23304E', '#1FA568'),
@@ -190,7 +190,7 @@ ISSUES = [  # year, season, slug, theme, ground, ink, accent
     (2026, 'August', '2026-08', '适合睡公园', '#A9CC74', '#1D3A1B', '#F7D51D'),
 ]
 DRAWN = [i for i in ISSUES if i[2]]
-SPLIT = {'2025-autumn': ('2025-10', {9: '2025-09', 10: '2025-10', 11: '2025-11'}), '2026-winter': ('2026-01', {12: '2025-12', 1: '2026-01', 2: '2026-02'}), '2026-spring': ('2026-03', {3: '2026-03', 4: '2026-04', 5: '2026-05'}), '2026-summer': ('2026-07', {6: '2026-06', 7: '2026-07', 8: '2026-08'})}  # seasons taken apart into months: where the old address leads
+SPLIT = {'2025-summer': ('2025-07', {6: '2025-06', 7: '2025-07', 8: '2025-08'}), '2025-autumn': ('2025-10', {9: '2025-09', 10: '2025-10', 11: '2025-11'}), '2026-winter': ('2026-01', {12: '2025-12', 1: '2026-01', 2: '2026-02'}), '2026-spring': ('2026-03', {3: '2026-03', 4: '2026-04', 5: '2026-05'}), '2026-summer': ('2026-07', {6: '2026-06', 7: '2026-07', 8: '2026-08'})}  # seasons taken apart into months: where the old address leads
 
 WENKAI = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css">\n'
 
@@ -1225,25 +1225,53 @@ def study(u, title=True, box='-900 60 2400 1640', fit='xMidYMin slice'):
 <g class="lamp"><path d="M302 950L324 950 306 1720H284Z" fill="#1D1C1D"/><path d="M116 1010L590 874" stroke="#1D1C1D" stroke-width="14" stroke-linecap="round"/><circle cx="313" cy="951" r="17" fill="#2A292B"/><path d="M604 816l14-4 6 18-14 4z" fill="#1D1C1D"/><path d="M584 842C598 824 628 814 648 822L706 940C690 966 634 982 602 974Z" fill="#252426"/><path d="M640 820L648 822 706 940C700 950 688 958 672 964Z" fill="#4A494C"/></g>
 </svg>"""
 
-items = season(2025, 'Summer'); rows = []; rnd = random.Random(2312)
+items = season(2025, 'July'); rows = []; rnd = random.Random(2312)
 STOP = next(p for p in items if p.id == 't0710-2312')
 LULL = re.search(r'我现在觉得，风不会彻底停下.*?几乎停下过。', STOP.html)[0]
-for what, p in months(items):
-    if what == 'month':
-        rows.append(f'<h2 class="mon" id="m{p}">{ {6: "June", 7: "July", 8: "August"}[p] }</h2>')
-        continue
+for p in items:
     t = b.plain(p.html); q = len(t); pic = '<img' in p.html or '<video' in p.html
     size = 'long' if q > 230 else 'mid' if q > 70 or (pic and q > 24) else 'short'
     rows.append(f'<article class="post k-{p.kind} {size}{" windy" if "风" in t or "風" in t else ""}" id="{p.id}" style="--r:{rnd.choice([-1, 1]) * rnd.uniform(1.4, 4.2):.1f}deg;--t:{rnd.uniform(1.7, 3.1):.2f}s;--y:{rnd.uniform(0, 3.4):.1f}rem"><p class="meta">{when(p)}</p><div class="said" lang="{p.lang}">{said(p)}</div></article>')
-page('2025-summer', '风声小了很多 — Marginalia', '<canvas class="air" aria-hidden="true"></canvas>' + bar(2025, 'Summer') + f"""
+page('2025-07', '风声小了很多 — Marginalia', '<canvas class="air" aria-hidden="true"></canvas>' + bar(2025, 'July') + f"""
 <button class="hear" aria-pressed="false">Hear the wind</button>
 <main>
 <section class="hero"><h1 class="sr" lang="zh">风声小了很多</h1><div class="room">{study("st")}</div></section>
 <blockquote class="epi" lang="zh">{LULL}<a href="#{STOP.id}">10 Jul 2025</a></blockquote>
 <section class="posts">{"".join(rows)}</section>
 <div class="rest-fox"><svg viewBox="-90 -90 210 312" role="img" aria-label="The little plush fox, sitting still.">{fox(0, 0)}</svg></div>
-{turn('2025-summer')}
+{turn('2025-07')}
 </main>""", 'family=Noto+Serif+SC:wght@400;500;900&family=Noto+Serif+TC:wght@400;500&family=Bricolage+Grotesque:wght@400;600;800', 'i-breeze')
+
+# ─── June 2025: deer on both sides of the pavement. August 2025: thirteen hours at the airport ───
+import jun25 as jun, aug25 as boe
+(ART / 'lawn.svg').write_text(jun.lawn(), encoding='utf-8')
+items = season(2025, 'June'); rows = []
+GANG = next(p for p in items if p.id == 't0611-2150'); assert '被一伙武装分子包围了' in GANG.html and '哥们儿还专门跑到斑马线上再过马路' in GANG.html
+for p in items:
+    q = len(b.plain(p.html)); pic = '<img' in p.html
+    rows.append(f'<article class="post k-{p.kind}{" short" if q < 44 and not pic else ""}" id="{p.id}"><div class="said" lang="{p.lang}">{said(p)}</div><p class="meta">{when(p)}</p></article>')
+page('2025-06', '被一伙武装分子包围了 — Marginalia', bar(2025, 'June') + f"""
+<main>
+<section class="hero">{jun.street()}<h1 class="zebra" lang="zh" aria-label="被一伙武装分子包围了">{"".join(f'<span>{"".join(f"<i>{c}</i>" for c in t)}</span>' for t in ("被一伙", "武装分子", "包围了"))}</h1><div class="file6" aria-hidden="true">{jun.one(0)}{jun.one(1, True)}{jun.one(2)}{jun.one(0)}{jun.one(1, spots=True)}</div></section>
+<div class="walk" style="--lawn:url({v("lawn.svg")})"><div class="herd6" aria-hidden="true"></div><template id="deer6">{jun.one(0, still=True)}{jun.one(1, True, still=True)}{jun.one(2, still=True)}{jun.one(1, still=True, spots=True)}</template>
+<section class="posts"><blockquote class="epi" lang="zh"><p>哥们儿还专门跑到斑马线上再过马路</p><a href="#t0611-2150">11 Jun 2025</a></blockquote>{"".join(rows)}</section></div>
+<div class="end6" aria-hidden="true"><svg viewBox="0 0 1600 640" preserveAspectRatio="xMidYMax slice">{jun.crowd(1600, 640, 9, 11)}</svg></div>
+{turn('2025-06')}
+</main>""", 'family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600&family=Bricolage+Grotesque:wght@400;600;800', 'i-deer')
+
+items = season(2025, 'August'); rows = []
+BOEING = re.search(r'早上十点出门去机场.*?请叫我波音杀手', next(p for p in items if p.id == 't0803-0338').html)[0]; assert '<' not in BOEING
+for p in items:
+    q = len(b.plain(p.html)); pic = '<img' in p.html
+    rows.append(f'<article class="post k-{p.kind}{" short" if q < 44 and not pic else ""}" id="{p.id}"><p class="meta"><b class="stub8">{p.clock}</b><span>{when(p).replace(' ' + p.clock + '</time>', '</time>')}</span></p><div class="said" lang="{p.lang}">{said(p)}</div></article>')
+page('2025-08', '请叫我波音杀手 — Marginalia', bar(2025, 'August') + f"""
+<main>
+<section class="hero">{boe.field()}<h1 class="board8" lang="zh" aria-label="请叫我波音杀手">{boe.flaps('请叫我波音杀手')}</h1></section>
+<blockquote class="epi" lang="zh"><div class="rows8">{boe.flaps(BOEING[:-7])}{boe.flaps(BOEING[-7:], ' y')}</div><a href="#t0803-0338">3 Aug 2025</a></blockquote>
+<section class="posts"><svg class="taxi8" aria-hidden="true"><path class="edge"/><path/></svg>{"".join(rows)}</section>
+<div class="run8" aria-hidden="true"></div><div class="up8" aria-hidden="true">{boe.above()}</div>
+{turn('2025-08')}
+</main>""", 'family=Noto+Sans+SC:wght@400;500;700;900&family=Bricolage+Grotesque:wght@400;600;800', 'i-boeing')
 
 # ─── 2022 autumn: the back of a grey coat whose pleat has split; roses and butterflies come out of the blue (from their photograph) ───
 ROSES = {'cream': ('#8A7440', '#E3D09A', '#FBF1CF'), 'peach': ('#A8643C', '#EDB689', '#FBDDB8'), 'orange': ('#6E2E10', '#C8733A', '#EFA868'), 'olive': ('#34351F', '#7D7C55', '#B9B58A'), 'navy': ('#060B1C', '#1C2C55', '#40598F'), 'wine': ('#1E0509', '#5A121E', '#92303C')}
@@ -1657,7 +1685,11 @@ def cover(i):
         pic = f'<div class="c-dance">{dancers("cd")}<svg class="c-wet" viewBox="0 0 300 400" preserveAspectRatio="none"><path d="{wet}" stroke="#D3E0E8" stroke-width=".9" opacity=".42" fill="none"/></svg></div><b class="c-rainy" lang="zh">下雨了，<br>该跳<i>tango</i>了</b>'
     elif slug == '2022-winter':
         pic = f'<div class="c-arm">{arm()}</div><b class="c-year" lang="zh">非常精彩<br>的一年</b>'
-    elif slug == '2025-summer':
+    elif slug == '2025-06':
+        pic = f'<div class="c-low">{jun.cover()}</div><b class="c-gang" lang="zh">被一伙<br>武装分子<br>包围了</b>'
+    elif slug == '2025-08':
+        pic = f'<div class="c-low">{boe.cover()}</div>'
+    elif slug == '2025-07':
         pic = f'<div class="c-room">{study("sc", False, "-70 108 1100 1467")}</div><b class="c-lull" lang="zh">{t}</b>'
     elif slug == '2022-autumn':
         pic = f'{garden()}<div class="c-coat">{coat("cc", False, "190 200 1120 1493")}</div><b class="c-dream" lang="zh"><i>做梦</i><i>梦见</i></b>'
