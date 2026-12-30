@@ -190,7 +190,7 @@ ISSUES = [  # year, season, slug, theme, ground, ink, accent
     (2026, 'January', '2026-01', '始终涓涓', '#EEF1EF', '#0C3F59', '#2B8496'), (2026, 'February', '2026-02', '手拉线锯是生活', '#8C4A32', '#F6E3B4', '#D9B45E'), (2026, 'March', '2026-03', '抢救回来了一点点', '#24211E', '#F3EEE4', '#2BE36B'),
     (2026, 'April', '2026-04', '差不多该结束了', '#DDD5C2', '#17191B', '#F0D21E'), (2026, 'May', '2026-05', '连续相', '#F6B9A6', '#23304E', '#1FA568'),
     (2026, 'June', '2026-06', '伸手就能抓到', '#122650', '#FFE9A8', '#E9762B'), (2026, 'July', '2026-07', '人类周边', '#C2925C', '#2A190C', '#1F5F8B'),
-    (2026, 'August', '2026-08', '适合睡公园', '#A9CC74', '#1D3A1B', '#F7D51D'),
+    (2026, 'August', '2026-08', '适合睡公园', '#A9CC74', '#1D3A1B', '#F7D51D'), (2026, 'September', '2026-09', '把它拧好', '#C6CDCA', '#1C2B4A', '#F08A1D'),
 ]
 DRAWN = [i for i in ISSUES if i[2]]
 SPLIT = {'2021-winter': ('2021-02', {12: '2021-01', 1: '2021-01', 2: '2021-02'}), '2021-spring': ('2021-04', {3: '2021-03', 4: '2021-04', 5: '2021-04'}), '2021-summer': ('2021-08', {6: '2021-07', 7: '2021-07', 8: '2021-08'}), '2021-autumn': ('2021-11', {9: '2021-09', 10: '2021-10', 11: '2021-11'}), '2022-winter': ('2021-12', {12: '2021-12', 1: '2022-01', 2: '2022-01'}), '2022-spring': ('2022-03', {3: '2022-03', 4: '2022-03', 5: '2022-05'}), '2022-summer': ('2022-08', {6: '2022-06', 7: '2022-06', 8: '2022-08'}), '2022-autumn': ('2022-11', {9: '2022-09', 10: '2022-09', 11: '2022-11'}), '2023-winter': ('2023-01', {12: '2022-12', 1: '2023-01', 2: '2023-02'}), '2023-spring': ('2023-04', {3: '2023-04', 4: '2023-04', 5: '2023-05'}), '2023-summer': ('2023-07', {6: '2023-06', 7: '2023-07', 8: '2023-07'}), '2023-autumn': ('2023-10', {9: '2023-09', 10: '2023-10', 11: '2023-10'}), '2024-winter': ('2024-01', {12: '2023-12', 1: '2024-01', 2: '2024-02'}), '2024-spring': ('2024-03', {3: '2024-03', 4: '2024-04', 5: '2024-05'}), '2024-summer': ('2024-06', {6: '2024-06', 7: '2024-07', 8: '2024-08'}), '2024-autumn': ('2024-11', {9: '2024-09', 10: '2024-10', 11: '2024-11'}), '2025-winter': ('2025-02', {12: '2024-12', 1: '2025-01', 2: '2025-02'}), '2025-spring': ('2025-04', {3: '2025-03', 4: '2025-04', 5: '2025-05'}), '2025-summer': ('2025-07', {6: '2025-06', 7: '2025-07', 8: '2025-08'}), '2025-autumn': ('2025-10', {9: '2025-09', 10: '2025-10', 11: '2025-11'}), '2026-winter': ('2026-01', {12: '2025-12', 1: '2026-01', 2: '2026-02'}), '2026-spring': ('2026-03', {3: '2026-03', 4: '2026-04', 5: '2026-05'}), '2026-summer': ('2026-07', {6: '2026-06', 7: '2026-07', 8: '2026-08'})}  # seasons taken apart into months: where the old address leads
@@ -1962,6 +1962,32 @@ page('2026-08', '适合睡公园 — Marginalia', bar(2026, 'August') + f"""
 </main>
 {aug.shade()}""", 'family=Noto+Sans+SC:wght@400;500;900&family=Noto+Serif+SC:wght@600;900&family=Bricolage+Grotesque:wght@400;600;800', 'i-day')
 
+# ─── September 2026: a subway car, its loose screws, and the pretty pliers ───
+import sep26 as sept
+items = season(2026, 'September'); rows = []; rnd = random.Random(930)
+SCREWS = '每次看到地铁车厢顶上个别松掉的或者拧歪了的螺丝我都想掏出我的漂亮钳子把它拧好'
+assert SCREWS in items[-1].html and items[-1].id == 't0930-0331' and set(sept.BANDS) <= {p.id for p in items}
+PLAIN = {'t0907-0042', 't0907-0908', 't0919-0145', 't0922-1929', 't0926-2144', 't0929-0437'}  # these stay on the plain enamel
+strip = []
+for p in items:
+    n = len(b.plain(p.html)); shots = len(re.findall(r'<img|<video', p.html))
+    size = 'wide' if n > 420 else 'pics' if shots > 1 else 'pic' if shots else 'mid' if n > 60 else 'short'
+    tint = f' c{rnd.randrange(5)}' if size == 'short' and p.id not in PLAIN and rnd.random() < .62 else ''
+    loose = rnd.randrange(4); tall = n > 420 or shots
+    turn_ = rnd.uniform(.35, .6) if tall else rnd.uniform(.9, 2.1)
+    turn_ *= -1 if loose in (0, 3) else 1
+    strip.append(f'<article class="post k-{p.kind} {size}{tint}" id="{p.id}" style="--t:{turn_:.2f}deg;--o:{("100% 100%", "0 100%", "100% 0", "0 0")[loose]}">{sept.corners(p.id, loose)}<p class="meta">{when(p)}</p><div class="said" lang="{p.lang}">{said(p)}</div></article>')
+    if p.id in sept.BANDS: rows.append(f'<div class="strip14">{"".join(strip)}</div>{sept.BANDS[p.id]()}'); strip = []
+rows.append(f'<div class="strip14">{"".join(strip)}</div>')
+page('2026-09', '把它拧好 — Marginalia', sept.defs() + bar(2026, 'September') + f"""
+<main>
+<section class="hero14"><i class="lamp14"></i><h1 lang="zh" aria-label="把它拧好">{"".join(sept.plate(i, c, 1 if c == '拧' else None) for i, c in enumerate('把它拧好'))}</h1>{sept.hand_svg()}</section>
+<blockquote class="epi" lang="zh"><p>{SCREWS}</p><a href="#t0930-0331">30 Sep 2026</a></blockquote>
+<section class="posts">{"".join(rows)}</section>
+{sept.market()}
+{turn('2026-09')}
+</main>""", 'family=ZCOOL+QingKe+HuangYou&family=Noto+Sans+SC:wght@400;500;700&family=Bricolage+Grotesque:wght@400;600;800', 'i-screw')
+
 # ─── December 2020 and January 2021: doors without locks ───
 import jan21 as ajar
 ajar.bake(ART)
@@ -2069,6 +2095,8 @@ def cover(i):
         pic = f'<div class="c-low">{june.cover()}</div><b class="c-grab" lang="zh">伸手<br>就能抓到</b>'
     elif slug == '2026-08':
         pic = f'<div class="c-lawn">{aug.cover()}</div><b class="c-nap" lang="zh"><i>适合</i><i><u>睡</u>公园</i></b>'
+    elif slug == '2026-09':
+        pic = f'<div class="c-low">{sept.cover()}</div>'
     elif slug == '2023-10':
         pic = f'<div class="c-roof">{roof("rfc")}</div><div class="c-gull">{gull()}</div><b class="c-paint" lang="zh">挂机的<br>海鸥</b>'
     elif slug == '2021-03':

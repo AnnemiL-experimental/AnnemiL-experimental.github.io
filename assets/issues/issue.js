@@ -1511,6 +1511,39 @@ gl_FragColor=vec4(col,1.);}`;
   // The small drawings only move while they can be seen.
   const seen = new IntersectionObserver((all) => all.forEach((x) => x.target.classList.toggle('off', !x.isIntersecting)), { rootMargin: '40px' });
   $$('.decor').forEach((d) => { d.classList.add('off'); seen.observe(d); });
+  // September 2026: the loose panel, the pretty pliers, and every card and window set straight as it is reached.
+  if (body.classList.contains('i-screw') && !still) {
+    body.classList.add('can14');
+    const hero = document.querySelector('.hero14'), hand = hero.querySelector('.hand14'), wait = (ms) => new Promise((r) => setTimeout(r, ms)), jobs = []; let busy = false;
+    const go = (x, y, a) => { hand.style.transform = `translate(${(x - hand.clientWidth / 2).toFixed(1)}px,${y.toFixed(1)}px) rotate(${a}deg)`; };
+    const rest = () => go(hero.clientWidth * (innerWidth > 800 ? .74 : .68), hero.clientHeight * (innerWidth > 800 ? .53 : .75), -6);
+    const spot = (plate, k) => { let x = plate.offsetLeft, y = plate.offsetTop; for (let o = plate.offsetParent; o && o !== hero; o = o.offsetParent) { x += o.offsetLeft; y += o.offsetTop; } const w = plate.offsetWidth; return [x + w * (k % 2 ? .905 : .095), y + w * (k > 1 ? .905 : .095)]; };
+    const work = async () => {
+      if (busy) return; busy = true;
+      while (jobs.length) {
+        const [plate, k] = jobs.shift(), [x, y] = spot(plate, k), screw = plate.querySelector(`.s${k}`);
+        hand.classList.add('open'); if (plate.classList.contains('hangs')) { const w = plate.offsetWidth; go(x - w * .24, y + w * .3, -3); await wait(950); }
+        plate.style.animation = 'none'; plate.getBoundingClientRect(); plate.classList.remove('hangs', 'slip'); go(x, y, k % 2 ? 4 : -10); await wait(850); hand.classList.remove('open'); await wait(250);
+        hand.classList.add('turning'); screw.style.transition = 'transform 1.8s linear'; screw.classList.remove('out'); await wait(1880); hand.classList.remove('turning'); screw.style.transition = ''; plate.style.animation = ''; hand.classList.add('open'); await wait(200);
+      }
+      hand.classList.remove('open'); rest(); busy = false;
+    };
+    rest(); addEventListener('resize', () => { if (!busy) rest(); });
+    setTimeout(() => { jobs.push([hero.querySelector('.hangs'), 1]); work(); }, 1700);
+    hero.addEventListener('click', (e) => {
+      const s = e.target.closest('button'); if (!s || s.classList.contains('out')) return; const plate = s.parentElement, k = +s.className[1]; if (plate.classList.contains('hangs')) return;
+      s.classList.add('out'); plate.style.setProperty('--ho', `${k % 2 ? 9.5 : 90.5}% ${k > 1 ? 9.5 : 90.5}%`); plate.style.setProperty('--q', `${k === 1 || k === 2 ? 5 : -5}deg`); plate.classList.add('slip'); jobs.push([plate, k]); setTimeout(work, 700);
+    });
+    const cards = $$('.post'); cards.forEach((c) => { if (c.getBoundingClientRect().top > innerHeight * .9) c.classList.add('loose'); });
+    const fix = new IntersectionObserver((list) => list.forEach((x) => { if (x.isIntersecting || x.boundingClientRect.top < 0) { x.target.classList.remove('loose'); fix.unobserve(x.target); } }), { rootMargin: '0px 0px -22% 0px' }); cards.forEach((c) => fix.observe(c));
+    body.addEventListener('click', (e) => { const i = e.target.closest('.cr14 i'); if (!i) return; const c = i.closest('.post'), k = +i.className[1]; c.querySelectorAll('.cr14 i').forEach((s) => s.classList.remove('out')); i.classList.add('out'); c.style.setProperty('--o', ['100% 100%', '0 100%', '100% 0', '0 0'][k]); c.style.setProperty('--t', `${(k === 0 || k === 3 ? -1 : 1) * Math.abs(parseFloat(c.style.getPropertyValue('--t')))}deg`); c.classList.add('loose'); c.getBoundingClientRect(); setTimeout(() => c.classList.remove('loose'), 700); });
+    const shop = document.querySelector('.shop14'), gale = document.querySelector('.storm14'); shop.classList.add('messy'); gale.classList.add('blown', 'flap');
+    const once = (el, f) => { const o = new IntersectionObserver(([x]) => { if (x.isIntersecting) { o.disconnect(); f(); } }, { threshold: .6 }); o.observe(el); };
+    once(shop, () => setTimeout(() => shop.classList.remove('messy'), 1100)); once(gale, () => setTimeout(() => gale.classList.remove('blown', 'flap'), 2600));
+    shop.addEventListener('click', () => { shop.classList.add('messy'); shop.getBoundingClientRect(); setTimeout(() => shop.classList.remove('messy'), 500); });
+  }
+  if (body.classList.contains('i-screw')) { const ride = new IntersectionObserver((list) => list.forEach((x) => x.target.classList.toggle('off', !x.isIntersecting)), { rootMargin: '80px' }); $$('.run14').forEach((r) => { r.classList.add('off'); ride.observe(r); }); }
+
   // The wall under the shelf: the question by day, the dark coming, a walk along the wall, and the answer under the light.
   const street = document.querySelector('.street');
   if (street) {
