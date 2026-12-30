@@ -1,0 +1,15 @@
+/* 一亩三分苦: under a trellis of bitter melons. Each one ripens as it is passed, splits, and lets its seeds go. */
+body { background: #EEF0CF; color: #26331C; font: 400 1.06rem/2 'Noto Serif SC', 'Songti SC', serif; overflow-x: clip; }
+.bar { color: #2C4A22; } .b-syms { position: absolute; width: 0; height: 0; } .b-kit { display: none; } .cv-b { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.hero { position: relative; height: 100svh; min-height: 600px; overflow: hidden; } .b-field { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero h1 { position: absolute; left: 0; right: 0; top: 9svh; margin: 0; text-align: center; font: 400 min(15vw, 25svh)/1 'ZCOOL XiaoWei', 'Noto Serif SC', serif; color: #2C4A22; letter-spacing: .02em; }
+.epi { width: min(50rem, 80vw); margin: 0 auto; padding: 24svh 0 30svh; text-align: center; } .epi p { font: 400 clamp(1.7rem, 3.6vw, 3.1rem)/1.6 'ZCOOL XiaoWei', 'Noto Serif SC', serif; } .epi a { color: #B3131C; }
+.b-row { position: relative; min-height: 104svh; padding: 230px 0 12svh; } .b-beam { position: absolute; left: 0; top: 0; width: 100%; height: 190px; overflow: visible; z-index: 3; }
+.b-lf { animation: b-lf var(--d) var(--w) ease-in-out infinite alternate; } @keyframes b-lf { from { transform: rotate(-5deg); } to { transform: rotate(6deg); } } .b-hang { animation: b-lf 4.4s var(--w) ease-in-out infinite alternate; }
+.b-chew { transform-origin: 0 -100px; animation: b-chew .62s ease-in-out infinite alternate; } @keyframes b-chew { from { transform: none; } to { transform: scaleY(.988); } }
+.b-hook { position: absolute; right: 13vw; top: 70px; width: 190px; height: min(66svh, 560px); padding: 0; border: 0; background: none; cursor: pointer; z-index: 4; } .b-hook:focus-visible { outline: 2px dashed #2C4A22; }
+.post { position: relative; z-index: 3; width: min(37rem, 50vw); margin-left: 9vw; } .post .meta { color: #B3131C; margin: 1rem 0 0; } .post .meta a { color: inherit; } .short .said { font-size: 1.6rem; line-height: 1.75; font-weight: 600; }
+.b-kept { position: relative; height: 104svh; min-height: 600px; overflow: hidden; } .b-kept > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.b-sd { transform: translateY(-900px); } .is-in .b-sd { transform: none; transition: transform .75s var(--w) cubic-bezier(.5, 0, .9, .6); } .turn { position: relative; z-index: 5; background: #3A2412; color: #F6E9C8; }
+@media (max-width: 800px) { .b-field { width: 156%; right: auto; } .hero h1 { font-size: 27vw; line-height: 1.06; top: 8svh; } .b-row { padding-top: 200px; } .post { width: auto; margin: 0 31vw 0 6vw; } .short .said { font-size: 1.3rem; } .b-hook { right: 2vw; width: 27vw; height: 44svh; } }
+@media (prefers-reduced-motion: reduce) { .b-lf, .b-hang, .b-chew { animation: none; } .b-sd { transform: none; transition: none !important; } }

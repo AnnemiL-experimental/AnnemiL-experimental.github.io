@@ -1995,11 +1995,6 @@ I guess my life would be filled with tensor in the next coming year.
 
 成年后常觉着世界是个巨大的雁塔区
 
-朋友：烂怂大雁塔😼
-我：烂怂大雁塔确实没啥好看的
-朋友：主包本科在雁塔区呆了4年确实没啥好看哈哈哈哈
-我：……我住高新
-
 ## 2025-09-09 19:22
 
 “All that barely repressed longing.”

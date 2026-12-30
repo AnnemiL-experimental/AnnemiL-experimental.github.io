@@ -62,7 +62,8 @@ def bark():
     q = random.Random(2); out = ''
     for i in range(70):
         x, y, h = q.uniform(0, 200), q.uniform(0, 600), q.uniform(50, 170); f, w = q.choice(['#3F2D1E', '#7D6045', '#8E7152', '#4B3624']), q.uniform(3, 9)
-        for dy in (-600, 0): out += L(f'M{x:.0f} {y + dy:.0f}q{q.choice((-8, 8))} {h / 2:.0f} 0 {h:.0f}', f, f'{w:.1f}', 'opacity=".75"')
+        bow = q.choice((-8, 8))
+        for dy in (-600, 0): out += L(f'M{x:.0f} {y + dy:.0f}q{bow} {h / 2:.0f} 0 {h:.0f}', f, f'{w:.1f}', 'opacity=".75"')
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 600" width="200" height="600"><rect width="200" height="600" fill="#5F4630"/>{out}<rect width="46" height="600" fill="#2E2014" opacity=".35"/></svg>'
 
 def climber():
@@ -76,12 +77,21 @@ def twig(i):
     for x, yy in ((60, y - 18), (110, y - 6), (150, y + 58), (190, y + 4), (270, y + 14), (320, y + 12)): out += leaf(x + q.uniform(-8, 8), yy, q.uniform(.7, 1.1), q.uniform(-170, 40), q.choice(GREENS)) + leaf(x + q.uniform(-14, 14), yy + 4, q.uniform(.6, 1), q.uniform(100, 230), q.choice(GREENS))
     return f'<svg class="twig" viewBox="0 0 400 160" aria-hidden="true">{out}' + (G('', acorn(210, y + 40, 1.1, 6), c='sway9') if i % 2 else '') + '</svg>'
 
+def flare():
+    """Where the trunk runs out into roots. 200 wide at the top, exactly the trunk's own width (x 320 to 520), whatever that is on the page."""
+    q = random.Random(14); out = ''
+    for i in range(34):
+        k = q.random(); x0 = 326 + 190 * k; y0 = q.uniform(-10, 250); x1 = 40 + 480 * k ** .8 + 20; y1 = q.uniform(y0 + 130, 600); t = lambda y: max(0, (y - 40) / 540) ** 2.3; at = lambda y: x0 + (x1 - x0) * t(y)
+        out += L('M' + 'L'.join(f'{at(y):.0f} {y:.0f}' for y in [y0 + (y1 - y0) * n / 9 for n in range(10)]), q.choice(['#3F2D1E', '#7D6045', '#8E7152', '#4B3624']), f'{q.uniform(4, 9):.1f}', 'opacity=".8"')
+    edge = lambda d: ' '.join(f'{320 + d + (30 + d * .5 - 320 - d) * max(0, (y - 40) / 540) ** 2.3:.0f} {y}' for y in range(0, 601, 30))
+    return ('<svg class="flare9" viewBox="0 0 520 600" aria-hidden="true"><defs><linearGradient id="fl9" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".3" stop-color="#FFF"/></linearGradient><mask id="fm9"><rect width="520" height="600" fill="url(#fl9)"/></mask><clipPath id="fc9"><path d="M' + edge(0) + 'H520V0Z"/></clipPath></defs>'
+            + '<g clip-path="url(#fc9)"><path d="M' + edge(0) + 'H320V0Z" fill="#5F4630"/><g mask="url(#fm9)"><rect width="520" height="600" fill="#5F4630"/>' + out + '</g><path d="M' + edge(0) + 'L' + ' '.join(reversed([f'{a} {b}' for a, b in zip(*[iter(edge(46).split())] * 2)])) + 'Z" fill="#2E2014" opacity=".35" mask="url(#fm9)"/></g></svg>')
+
 def foot():
     q = random.Random(6); grass = ''.join(L(f'M{x} 530q{q.randint(-6, 6)} -{q.randint(16, 30)} {q.randint(-12, 12)} -{q.randint(34, 72)}', q.choice(['#5B7A34', '#7C9A45', '#93AB54', '#6B8238']), 4) for x in range(-20, 1640, 6))
-    roots = P('M1120 -900V360Q1080 470 900 520Q1060 500 1150 505Q1200 560 1240 505Q1330 500 1400 540Q1440 505 1660 520Q1500 470 1470 350V-900Z', '#5F4630') + P('M930 505H1650V580H930Z', '#5F4630') + ''.join(L(f'M{x} -900V{q.randint(150, 330)}q{q.randint(-10, 10)} 80 {(x - 1290) // 3} 150', q.choice(['#3F2D1E', '#7D6045', '#8E7152']), q.randint(4, 10), 'opacity=".8"') for x in range(1146, 1460, 22))
     nuts = ''.join(acorn(q.randint(60, 1560), q.randint(560, 660), q.uniform(.9, 1.5), q.randint(-100, 100)) + (leaf(q.randint(40, 1560), q.randint(560, 680), 1, q.randint(0, 360), q.choice(['#B98B35', '#8E6A2E', '#A89A3E']))) for _ in range(17))
     seed = G('translate(770 600)', acorn(0, 0, 2, 86), '<g class="grow9">' + L('M22 2Q30 -40 24 -92', '#7C9A45', 6) + leaf(24, -88, .9, -38, '#8FB04E') + leaf(24, -90, .95, 34, '#7C9A45') + leaf(25, -60, .6, 72, '#9DBB5C') + '</g>' + L('M20 6Q34 30 26 54', '#EAD9B8', 4))
-    return f'<svg viewBox="0 0 1600 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">{roots}<path d="M-20 520Q500 490 1000 512T1620 505V720H-20Z" fill="#6B8238"/>{grass}{nuts}{seed}</svg>'
+    return f'<svg viewBox="0 0 1600 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M-20 520Q500 490 1000 512T1620 505V720H-20Z" fill="#6B8238"/>{grass}{nuts}{seed}</svg>'
 
 def cover():
     return ('<svg viewBox="560 120 660 880" preserveAspectRatio="xMidYMid slice">' + ground() + person() + trunk() + ''.join(f'<text x="{x}" y="{y}" text-anchor="middle" font-size="{s}" transform="rotate({t} {x} {y})" fill="#FFF6DC" stroke="#33401A" stroke-width="{s * .07:.1f}" paint-order="stroke" class="c9">{c}</text>' for c, x, y, s, t in (('松', 670, 440, 170, -7), ('鼠', 830, 420, 140, 5), ('不', 960, 400, 112, -4), ('会', 1010, 510, 86, 6), ('恐', 940, 560, 66, -5), ('高', 884, 536, 48, 6), ('吗', 852, 500, 34, -6)))

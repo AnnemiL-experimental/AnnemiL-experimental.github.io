@@ -4,7 +4,7 @@ body.after { background: #CFD8D9; }
 .hero { min-height: 100svh; padding: 5rem clamp(1.2rem, 6vw, 6rem) 3rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(12rem, 20rem); align-items: center; gap: 3rem; background: #CFD8D9; }
 .bag { position: relative; justify-self: center; width: min(100%, 86svh * .9, 640px); aspect-ratio: 560 / 620; transform: rotate(-2deg); filter: drop-shadow(0 18px 22px rgba(28, 45, 52, .22)); }
 .bag > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.bag .bag-watch { inset: 17% auto auto 11%; width: 30%; height: 72%; transform: rotate(7deg); }
+.bag .bag-watch { inset: 9% auto auto 11%; width: 30%; height: 85%; transform: rotate(7deg); }
 .tag { position: absolute; left: 13%; top: 19%; width: 62%; background: #fff; color: #18222E; border: 1px solid #B8C0C2; padding: 2% 4% 1%; transform: rotate(-7.5deg); transform-origin: 0 0; font: 400 clamp(1.9rem, 5.2vw, 4.1rem)/1.05 'Long Cang', 'Kaiti SC', cursive; }
 .tag small { display: block; font-size: .3em; line-height: 1.2; }
 .tag { top: 77%; left: 39%; width: auto; white-space: nowrap; padding: 2% 4% 1%; box-shadow: 0 1px 0 #fff inset; }
@@ -18,12 +18,12 @@ body.after { background: #CFD8D9; }
 .post:target .dial circle { fill: #F4CF2E; }
 :not(p).gap { height: calc(var(--d) * 26px); margin-left: 22.5px; border-left: 1.2px solid #7E8B90; position: relative; }
 :not(p).gap span { position: absolute; left: 3.05rem; top: 50%; transform: translateY(-50%); font: 400 .78rem/1 var(--ui); color: #4A565B; }
-.corner { position: fixed; z-index: 15; right: clamp(.8rem, 3vw, 2.6rem); top: -34px; width: 74px; opacity: 0; transform: translateY(-60px); transition: opacity .5s, transform .5s; }
+.corner { position: fixed; z-index: 15; right: clamp(.8rem, 3vw, 2.6rem); top: -68px; width: 74px; opacity: 0; transform: translateY(-60px); transition: opacity .5s, transform .5s; }
 .scrolled .corner { opacity: 1; transform: none; }
 .corner svg { width: 100%; }
 @media (max-width: 800px) {
   .hero { grid-template-columns: 1fr; align-content: center; gap: 2rem; padding-top: 4.5rem; }
   .bag { width: min(100%, 60svh); }
   .post { grid-template-columns: 34px 1fr; column-gap: 1rem; } .dial { width: 34px; } :not(p).gap { margin-left: 16.5px; } :not(p).gap span { left: 2rem; }
-  .corner { width: 50px; top: -28px; }
+  .corner { width: 50px; top: -50px; }
 }

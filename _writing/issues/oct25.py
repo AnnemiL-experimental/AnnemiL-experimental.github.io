@@ -61,7 +61,7 @@ def sky():
     stars = ''.join(f'<i style="left:{q.uniform(0, 100):.1f}%;top:{q.uniform(0, 78):.1f}%;--s:{q.uniform(1, 2.6):.1f}px;--w:{-q.uniform(0, 5):.1f}s"></i>' for _ in range(80))
     clouds = ''.join(f'<i style="left:{x}%;top:{y}%;width:{w}%;height:{h}%;--w:{-i * 1.3}s"></i>' for i, (x, y, w, h) in enumerate(((44, 6, 46, 30), (60, 18, 50, 34), (38, 30, 52, 30), (66, 40, 46, 30), (48, 48, 40, 24), (72, 2, 36, 28))))
     rain = '<svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice">' + ''.join(f'<path style="--w:{-q.uniform(0, 1):.2f}s;--d:{q.uniform(.6, 1):.2f}s" d="M{q.randint(0, 1100)} -60l-9 46" stroke="#C6D3F0" stroke-width="1.6" stroke-linecap="round"/>' for _ in range(110)) + '</svg>'
-    return f'<div class="stars">{stars}</div><img class="moon" src="moon.jpg" alt=""><div class="clouds"><b></b>{clouds}</div><div class="rain10">{rain}</div><canvas class="fall"></canvas>'
+    return f'<div class="stars">{stars}</div><img class="moon" src="moon.jpg" alt=""><svg class="lack10" viewBox="0 0 100 100"><path d=""/></svg><div class="clouds"><b></b>{clouds}</div><div class="rain10">{rain}</div><canvas class="fall"></canvas>'
 def cover():
     q = random.Random(3)
     return ('<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><linearGradient id="ocsky" x2="0" y2="1"><stop offset="0" stop-color="#0D1433"/><stop offset="1" stop-color="#47558C"/></linearGradient><rect width="300" height="400" fill="url(#ocsky)"/>' + ''.join(C(q.randint(0, 300), q.randint(60, 300), f'{q.uniform(.5, 1.3):.1f}', '#fff') for _ in range(50)) + C(196, 164, 92, '#F3EBD0', 'opacity=".1"') + C(196, 164, 80, '#F3EBD0', 'opacity=".12"')

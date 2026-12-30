@@ -40,7 +40,7 @@ ol { list-style: none; }
 .c-type.p1 { left: 5.6cqw; right: 5.6cqw; bottom: 17cqw; } .c-type.p1::before { height: 2.4cqw; left: 0; width: 30cqw; top: -7cqw; }
 .c-type.p2 { left: 5.6cqw; right: 5.6cqw; top: 46cqw; } .c-type.p2::before { height: 2.4cqw; left: -6cqw; right: -6cqw; bottom: -7cqw; }
 .c-bag { inset: 0; background: linear-gradient(130deg, #E7EDEC, #C3CECF 45%, #E1E8E8 60%, #BFCACC); }
-.c-bag svg { position: absolute; left: 32%; top: 9%; height: 104%; rotate: 13deg; }
+.c-bag svg { position: absolute; left: 32%; top: 0; height: 142%; rotate: 13deg; }
 .c-2023-spring::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(118deg, transparent 20%, rgba(255, 255, 255, .6) 27%, transparent 36% 58%, rgba(255, 255, 255, .45) 66%, transparent 74%); }
 .cover .c-hand { left: 7cqw; bottom: 19cqw; font: 400 20cqw/1 'Long Cang', cursive; background: #fff; padding: 3cqw 4cqw 2cqw; rotate: -7deg; }
 .cover .c-vert { writing-mode: vertical-rl; left: 6cqw; top: 31cqw; font-size: 15.5cqw; }
@@ -50,7 +50,7 @@ ol { list-style: none; }
 .c-2024-11 .c-mast, .c-2024-11 .c-date, .c-2024-11 .c-n { background: #fff; padding: 1cqw 1.6cqw; } .c-2024-11 .c-date { top: 21cqw; }
 .c-basket { left: 4%; right: 4%; top: 25%; } .c-basket svg { width: 100%; }
 .c-slip { left: 24cqw; bottom: 13cqw; width: 68cqw; background: #fff; color: #1D3A78; padding: 3cqw 4cqw 11cqw; rotate: -4deg; } .cover .c-slip b { font: 400 14.5cqw/1.2 'Zhi Mang Xing', cursive; } .c-slip i { position: absolute; left: 4cqw; right: 4cqw; bottom: 4cqw; border-bottom: 1px solid #1D3A78; }
-.c-2024-winter img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; } .cover .c-day { left: 5.6cqw; top: 30cqw; writing-mode: vertical-rl; font-weight: 200; font-size: 17cqw; color: #F4CF2E; }
+.c-2024-01 img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; } .cover .c-day { left: 5.6cqw; top: 30cqw; writing-mode: vertical-rl; font-weight: 200; font-size: 17cqw; color: #F4CF2E; }
 .c-2025-04 { background: linear-gradient(#C9DCE3 1px, transparent 1px) 0 0 / 5cqw 5cqw, linear-gradient(90deg, #C9DCE3 1px, #F8F9F5 1px) 0 0 / 5cqw 5cqw; } .c-maze { left: 6cqw; top: 25cqw; width: 88cqw; height: 94cqw; } .cover .c-pencil { left: 0; right: 0; text-align: center; top: 50cqw; font: 400 19cqw/1 'Liu Jian Mao Cao', cursive; }
 .c-temple { left: -5cqw; right: -5cqw; bottom: 13cqw; } .c-temple svg { width: 100%; display: block; } .cover .c-carved { left: 5.6cqw; right: 0; top: 29cqw; font: 400 14.6cqw/1 'ZCOOL XiaoWei', serif; white-space: nowrap; }
 .c-2024-06 { background: linear-gradient(#BFDDE3, #F3E9CF 60%) !important; color: #12382A !important; } .c-hills { inset: 0; } .c-hills svg { position: absolute; left: 0; bottom: 0; width: 200%; height: 82%; } .c-2024-06 .c-n { color: #fff; z-index: 2; }
@@ -120,3 +120,5 @@ ol { list-style: none; }
 .c-2024-08 { color: #FFF; text-shadow: 0 1px 6px #0B1C3A; } .cover .c-far { left: 5cqw; top: 23cqw; display: flex; align-items: flex-start; font: 900 25cqw/1 'Noto Sans SC', sans-serif; color: #FFF6E4; text-shadow: .03em .035em 0 #8E1B36; } .c-far span { font-size: calc(1em * var(--z)); margin-top: calc(var(--d) * 1em); } .s-2024-08 b { font-family: 'Noto Sans SC', sans-serif; font-weight: 900; }
 .c-2024-04 { color: #FFF; text-shadow: 0 1px 6px #1D3A4C; } .cover .c-lastbus { left: 5cqw; top: 23cqw; font: 900 17.6cqw/1.1 'Noto Sans SC', sans-serif; white-space: nowrap; color: #FFF9EC; text-shadow: .03em .035em 0 #2F8C8F; } .s-2024-04 b { font-family: 'Noto Sans SC', sans-serif; font-weight: 900; }
 .c-2024-05 { color: #FFF3D0; text-shadow: 0 1px 5px #3A0A12; } .cover .c-hung { left: 0; right: 0; top: 27cqw; text-align: center; font: 900 17cqw/1.15 'Noto Serif SC', serif; color: #F9DD96; text-shadow: .02em .025em 0 #9A6218, .04em .05em 0 #7E4A14; } .s-2024-05 b { font-family: 'Noto Serif SC', serif; font-weight: 900; }
+.c-2023-12 { color: #F7F3E8; } .cover .c-longer { left: 5cqw; top: 25cqw; display: flex; font: 900 17cqw/1 'Noto Sans SC', sans-serif; color: #F7F3E8; } .c-longer i { font-style: normal; transform-origin: 0 0; transform: scaleY(1.2); } .c-longer i:nth-child(3) { transform: scaleY(1.9); } .c-longer i:nth-child(4) { transform: scaleY(3.4); } .s-2023-12 b { font-family: 'Noto Sans SC', sans-serif; font-weight: 900; }
+.c-2024-02 { color: #2C4A22; } .cover .c-plot { left: 6cqw; top: 24cqw; font: 400 21cqw/1.08 'ZCOOL XiaoWei', 'Noto Serif SC', serif; color: #2C4A22; } .s-2024-02 b { font-family: 'ZCOOL XiaoWei', 'Noto Serif SC', serif; }

@@ -3,6 +3,7 @@ html { background: #0D1433; } body { color: #E9EBF4; font: 400 1.05rem/1.95 'Not
 .bar { color: #F3EBD6; }
 .sky { --mx: 72vw; --my: 37svh; --mr: min(15vw, 28svh); position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: radial-gradient(circle at var(--mx) var(--my), rgba(214, 214, 226, .34), rgba(150, 162, 208, .13) 24%, transparent 50%), linear-gradient(#0D1433, #263265 72%, #47558C); }
 .moon { position: absolute; left: calc(var(--mx) - var(--mr)); top: calc(var(--my) - var(--mr)); width: calc(var(--mr) * 2); clip-path: circle(47.4%); filter: brightness(1.22) contrast(1.05); }
+.lack10 { position: absolute; left: calc(var(--mx) - var(--mr)); top: calc(var(--my) - var(--mr)); width: calc(var(--mr) * 2); height: calc(var(--mr) * 2); clip-path: circle(47.8%); transform: rotate(-24deg); } .lack10 path { fill: #2B3768; opacity: .955; filter: blur(1.1px); }
 .stars i { position: absolute; width: var(--s); height: var(--s); border-radius: 50%; background: #fff; animation: tw10 5s var(--w) ease-in-out infinite alternate; } @keyframes tw10 { from { opacity: .25; } to { opacity: .9; } }
 .fall { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* 6 October, raining, no telling whether the moon can be seen */

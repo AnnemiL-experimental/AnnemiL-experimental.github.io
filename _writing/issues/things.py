@@ -154,12 +154,12 @@ def hippo(u):
 
 def dwatch(u, watch):
     """The one with the green leather strap: the same drawing as in spring 2023, and it still runs."""
-    return watch('k-dai', '').replace('<svg class="watch k-dai"', '<svg class="watch k-dai" x="-42" y="-122" width="84" height="244"').replace(' role="img" aria-label=""', '').replace('w-hide', u + 'hide').replace('w-steel', u + 'steel').replace('w-face', u + 'face')
+    return watch('k-dai', '').replace('<svg class="watch k-dai"', '<svg class="watch k-dai" x="-35" y="-152" width="70" height="305"').replace(' role="img" aria-label=""', '').replace('w-hide', u + 'hide').replace('w-steel', u + 'steel').replace('w-face', u + 'face')
 
 THINGS = [  # key, the words in the list, half width, half height, drawing
     ('pills', '刘骞驰的感冒药', 82, 118, pills), ('flops', '肖肖送的人字拖', 112, 116, flops), ('wallet', '孔羊留下的钱包和小纸条', 98, 96, wallet), ('flask', '关关的酒壶', 84, 122, flask),
     ('clothes', '从鑫鑫那继承的无数件大印花t恤裤衩甚至还有一套薄西装', 128, 124, clothes), ('vape', '严某的电子烟', 30, 112, vape), ('lighter', '苏的打火机', 50, 80, lighter),
-    ('soap', '前年去湾区找美西人时房东阿姨送我的肥皂', 100, 76, soap), ('scarf', '李昕诺的围巾', 126, 124, scarf), ('dwatch', '戴睿的手表', 46, 126, dwatch), ('gwatch', '源源的手表', 68, 126, gwatch), ('calc', '陈某的计算器', 80, 118, calc),
+    ('soap', '前年去湾区找美西人时房东阿姨送我的肥皂', 100, 76, soap), ('scarf', '李昕诺的围巾', 126, 124, scarf), ('dwatch', '戴睿的手表', 40, 152, dwatch), ('gwatch', '源源的手表', 68, 126, gwatch), ('calc', '陈某的计算器', 80, 118, calc),
     ('massager', '小杜送的按摩仪', 90, 118, massager), ('photos', '女神和焱焱小时候的证件照', 96, 96, photos), ('magnets', '戴老师出差带回来的冰箱贴', 94, 84, magnets), ('card', '沫沫七年前从南京寄过来的明信片', 122, 80, card),
     ('butterfly', '去年住院时同病房的小姑娘送给我一只纸折蝴蝶', 98, 90, butterfly), ('hippo', '王哥给我买的毛绒玩具', 108, 118, hippo),
 ]
