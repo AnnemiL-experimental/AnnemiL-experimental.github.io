@@ -1,0 +1,20 @@
+/* 学狗刨: a pool from straight above. The water is drawn on a canvas; the posts are foam kickboards lying on it. */
+body { background: #5FBFD0; color: #13304A; font: 500 1.06rem/1.9 'Noto Sans SC', 'PingFang SC', sans-serif; overflow-x: clip; }
+.bar { color: #FFF7E8; z-index: 6; text-shadow: 0 1px 5px #4E2F22; } .bar a { color: inherit; }
+.p-water, .p-swim { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; } .p-kit { display: none; } main { position: relative; z-index: 2; }
+.hero { position: relative; height: 100svh; min-height: 600px; } .p-start { position: absolute; left: 0; top: 0; width: 100%; height: clamp(150px, 25svh, 250px); }
+.hero h1 { position: absolute; left: 0; right: 0; top: 33svh; margin: 0; text-align: center; white-space: nowrap; font: 900 min(27vw, 50svh)/1.1 'Noto Sans SC', sans-serif; letter-spacing: .03em; color: transparent; } .no-gl .hero h1 { color: #17508C; }
+.epi { width: min(54rem, 84vw); margin: 0 auto; padding: 9svh 0 0; text-align: center; color: #FFF; } .epi p { font: 900 clamp(1.45rem, 2.9vw, 2.5rem)/1.6 'Noto Sans SC', sans-serif; text-shadow: 0 2px 0 #14608A, 0 3px 16px #0B4664CC; } .epi a { color: #FFF; text-shadow: 0 1px 6px #0B4664; }
+.posts { padding: 17rem 0 13rem; }
+.post { --b: #FAD25A; --s: #D3A424; position: relative; width: min(38rem, 62vw); margin: 0 auto 16rem; padding: 5.4rem 3.2rem 2.4rem; background: linear-gradient(100deg, #FFF5, #FFF0 30%), var(--b); border-radius: 50% 50% 26px 26px / 7.5rem 7.5rem 26px 26px; box-shadow: inset 0 0 0 3px #FFFFFF55, inset 0 -12px 0 var(--s), 0 3px 0 var(--s), 22px 40px 26px #0B4A6370; animation: p-bob 7s var(--w, 0s) ease-in-out infinite alternate; }
+@keyframes p-bob { from { transform: rotate(-.7deg) translate(-3px, -3px); } to { transform: rotate(.8deg) translate(4px, 5px); } }
+.post:nth-of-type(even) { translate: 6vw 0; --w: -3s; } .post:nth-of-type(odd) { translate: -6vw 0; } .post:nth-of-type(4n+2) { --b: #FFF9EC; --s: #CFC6AE; } .post:nth-of-type(4n+3) { --b: #FFA88F; --s: #DB7458; } .post:nth-of-type(4n) { --b: #B4E3BE; --s: #7DB98C; }
+.post::before { content: ''; position: absolute; left: 50%; top: 1.7rem; width: 7.4rem; height: 1.7rem; margin-left: -3.7rem; border-radius: 1rem; background: #46A9BF; box-shadow: inset 0 7px 0 var(--s), inset 0 0 0 2px #0002; }
+.post .meta { margin-top: .9rem; color: #3E5265; } .post .meta a { color: inherit; } .short .said { font-size: 1.42rem; font-weight: 700; line-height: 1.7; text-align: center; } .short .meta { text-align: center; }
+.p-end { position: relative; height: 100svh; min-height: 560px; overflow: hidden; } .p-end-pic { position: absolute; inset: 0; width: 100%; height: 100%; }
+.p-cat { transform-box: fill-box; transform-origin: 50% 100%; animation: p-cat 3.4s var(--w, 0s) ease-in-out infinite alternate; } @keyframes p-cat { to { transform: scale(1.025, 1.012); } }
+.p-can, .p-me { opacity: 0; transition: opacity .5s; } .is-out .p-can, .is-out .p-me { opacity: 1; } .p-tail { transform-box: fill-box; transform-origin: 40% 0; animation: p-tail .5s ease-in-out infinite alternate; } @keyframes p-tail { from { transform: rotate(-9deg); } to { transform: rotate(13deg); } }
+.turn { position: relative; z-index: 3; background: #7E4A33; color: #FFF4E2; }
+@media (max-width: 800px) { .hero h1 { font-size: 29vw; top: 36svh; } .p-start { height: 22svh; } .posts { padding: 12rem 0 9rem; } .post { width: auto; margin: 0 1.3rem 13rem; padding: 4.8rem 1.6rem 2.2rem; border-radius: 50% 50% 22px 22px / 5.6rem 5.6rem 22px 22px; } .post:nth-of-type(n) { translate: none; } .short .said { font-size: 1.22rem; } }
+@media (prefers-reduced-motion: reduce) { .post, .p-cat, .p-tail { animation: none; } }
+.p-can { transform-box: fill-box; transform-origin: 50% 100%; } @media (max-aspect-ratio: 11/10) { .p-me { transform: translate(200px, 0); } .p-cat { scale: .74; translate: -150px 44px; } .p-cat + .p-cat { translate: -166px 24px; } .p-can { transform: translate(-490px, 116px) scale(.62); } }

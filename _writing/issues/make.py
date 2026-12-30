@@ -180,7 +180,7 @@ ISSUES = [  # year, season, slug, theme, ground, ink, accent
     (2023, 'Winter', '2023-winter', '北方一片苍茫', '#E6ECEE', '#3B4A50', '#8FAE6B'), (2023, 'Spring', '2023-spring', '表还在走', '#CFD8D9', '#1C2327', '#1F3FD0'),
     (2023, 'Summer', '2023-summer', '画杯子', '#E9C46A', '#3A2413', '#1B3C8C'), (2023, 'Autumn', '2023-autumn', '挂机的海鸥', '#8E9AA3', '#FFFFFF', '#F6C945'),
     (2024, 'Winter', '2024-winter', '第一日', '#14161A', '#F4CF2E', '#2F55E0'), (2024, 'Spring', '2024-spring', '掌管揉面的神', '#B92D1C', '#FFF3DF', '#F7C548'),
-    (2024, 'Summer', '2024-summer', '美国秦岭', '#0E6B45', '#FFFFFF', '#FFD23F'), 
+    (2024, 'June', '2024-06', '美国秦岭', '#0E6B45', '#FFFFFF', '#FFD23F'), (2024, 'July', '2024-07', '学狗刨', '#2F93AD', '#FFF9EC', '#F0B93A'), (2024, 'August', '2024-08', '山顶就山顶吧', '#96193A', '#FFF4E0', '#6FAEE0'),
     (2024, 'September', '2024-09', '有点冒犯了', '#21443A', '#E6C878', '#C9573E'), (2024, 'October', '2024-10', '高速上那头野猪', '#141A2A', '#FFF3D6', '#E08A2B'), (2024, 'November', '2024-11', '阿贝贝', '#FFB3C6', '#D81E3A', '#1F9A5B'),
     (2024, 'December', '2024-12', '忘记在了烘干机里', '#D9D5CB', '#26282B', '#B5423A'), (2025, 'January', '2025-01', '神祇或者邪教头子', '#8E1626', '#F7EAD3', '#170D1B'), (2025, 'February', '2025-02', '睡莲', '#7E93B8', '#FBE9EE', '#4E7F68'), (2025, 'March', '2025-03', '难怪天空要叫天空', '#DE9E99', '#FFFFFF', '#5E9AD0'), (2025, 'April', '2025-04', '忘记了怎么走', '#F5F7F2', '#3A4148', '#E88A9A'), (2025, 'May', '2025-05', '捕鱼大师', '#1C6B7C', '#FFFFFF', '#D6338A'),
     (2025, 'June', '2025-06', '被一伙武装分子包围了', '#7FA357', '#17191B', '#A8683C'), (2025, 'July', '2025-07', '风声小了很多', '#CDBE9F', '#2F4C8F', '#6E2F33'), (2025, 'August', '2025-08', '请叫我波音杀手', '#16191B', '#FFD23B', '#F0A32B'), (2025, 'September', '2025-09', '松鼠不会恐高吗', '#5B7030', '#FFF6DC', '#B5762E'), (2025, 'October', '2025-10', '同一个月亮', '#1C2756', '#F3EBD6', '#D56A27'), (2025, 'November', '2025-11', '拖了大半年没修窗户', '#C3CDD2', '#1B2430', '#54729A'),
@@ -191,7 +191,7 @@ ISSUES = [  # year, season, slug, theme, ground, ink, accent
     (2026, 'August', '2026-08', '适合睡公园', '#A9CC74', '#1D3A1B', '#F7D51D'),
 ]
 DRAWN = [i for i in ISSUES if i[2]]
-SPLIT = {'2024-autumn': ('2024-11', {9: '2024-09', 10: '2024-10', 11: '2024-11'}), '2025-winter': ('2025-02', {12: '2024-12', 1: '2025-01', 2: '2025-02'}), '2025-spring': ('2025-04', {3: '2025-03', 4: '2025-04', 5: '2025-05'}), '2025-summer': ('2025-07', {6: '2025-06', 7: '2025-07', 8: '2025-08'}), '2025-autumn': ('2025-10', {9: '2025-09', 10: '2025-10', 11: '2025-11'}), '2026-winter': ('2026-01', {12: '2025-12', 1: '2026-01', 2: '2026-02'}), '2026-spring': ('2026-03', {3: '2026-03', 4: '2026-04', 5: '2026-05'}), '2026-summer': ('2026-07', {6: '2026-06', 7: '2026-07', 8: '2026-08'})}  # seasons taken apart into months: where the old address leads
+SPLIT = {'2024-summer': ('2024-06', {6: '2024-06', 7: '2024-07', 8: '2024-08'}), '2024-autumn': ('2024-11', {9: '2024-09', 10: '2024-10', 11: '2024-11'}), '2025-winter': ('2025-02', {12: '2024-12', 1: '2025-01', 2: '2025-02'}), '2025-spring': ('2025-04', {3: '2025-03', 4: '2025-04', 5: '2025-05'}), '2025-summer': ('2025-07', {6: '2025-06', 7: '2025-07', 8: '2025-08'}), '2025-autumn': ('2025-10', {9: '2025-09', 10: '2025-10', 11: '2025-11'}), '2026-winter': ('2026-01', {12: '2025-12', 1: '2026-01', 2: '2026-02'}), '2026-spring': ('2026-03', {3: '2026-03', 4: '2026-04', 5: '2026-05'}), '2026-summer': ('2026-07', {6: '2026-06', 7: '2026-07', 8: '2026-08'})}  # seasons taken apart into months: where the old address leads
 
 WENKAI = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css">\n'
 
@@ -494,17 +494,17 @@ CAR = ('<svg class="car" viewBox="0 0 260 92" aria-hidden="true"><path class="be
        '<path d="M12 58H247" stroke="#C9CCC8" stroke-width="2"/><path d="M8 48H18V57H8Z" fill="#D3302B"/><path d="M236 49H249V57H238Z" fill="#FFE07A"/>'
        '<g fill="#1B1F22"><circle cx="62" cy="71" r="17"/><circle cx="198" cy="71" r="17"/></g><g fill="#AEB4B6"><circle cx="62" cy="71" r="8"/><circle cx="198" cy="71" r="8"/></g></svg>')
 ARROW = '<svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 46L2 24H14V2H26V24H38Z" fill="#fff"/></svg>'
-items = season(2024, 'Summer'); rnd = random.Random(12); rows = []
+items = season(2024, 'June'); rnd = random.Random(12); rows = []
 for i, p in enumerate(items):
     n = len(b.plain(p.html)); pic = '<img' in p.html
     kind = 'brown' if p.kind == '游记' else 'yellow' if n < 42 and not pic else 'green'
     rows.append(f'<article class="post {kind} s{i % 4}{" wide" if n > 260 else ""}" id="{p.id}"><p class="meta">{when(p)}</p><div class="plate"><div class="said" lang="{p.lang}">{said(p)}</div></div></article>')
-page('2024-summer', '美国秦岭 — Marginalia', f'<div class="scene" aria-hidden="true"><i class="dusk"></i><i class="night"></i>{ridges()}<i class="dark"></i><div class="road"><i></i></div>{CAR}</div>' + bar(2024, 'Summer') + f"""
+page('2024-06', '美国秦岭 — Marginalia', f'<div class="scene" aria-hidden="true"><i class="dusk"></i><i class="night"></i>{ridges()}<i class="dark"></i><div class="road"><i></i></div>{CAR}</div>' + bar(2024, 'June') + f"""
 <main>
 <section class="hero"><div class="gantry"><div class="plate big"><h1 lang="zh">美国秦岭</h1><p class="arrows">{ARROW}{ARROW}</p></div>
 <blockquote class="epi post green" lang="zh"><p class="meta"><a class="when" href="#t0624-1910">24 Jun 2024</a></p><div class="plate"><p>宾州高速又名美国秦岭，<br>匹兹堡又名美国重庆。</p></div></blockquote></div></section>
 <section class="posts">{"".join(rows)}</section>
-{turn('2024-summer')}
+{turn('2024-06')}
 </main>""", 'family=Overpass:wght@400;700;800&family=Noto+Sans+SC:wght@400;500;700;900&family=Bricolage+Grotesque:wght@400;600;800', 'i-road')
 
 # the wall
@@ -1263,6 +1263,34 @@ page('2025-02', '睡莲 — Marginalia', bar(2025, 'February') + f"""
 {turn('2025-02')}
 </main>""", 'family=Noto+Serif+SC:wght@300;400;600&family=Noto+Serif+TC:wght@300;400;600&family=Noto+Sans+SC:wght@400;500&family=Bricolage+Grotesque:wght@400;600;800', 'i-lily')
 
+# ─── July 2024: a pool from above. August 2024: the very top row ───
+import jul24 as pool
+items = season(2024, 'July'); STROKE = '为什么人总是呛了好几次水好几次差点淹死了才决定开始学狗刨'
+assert STROKE in next(p for p in items if p.id == 't0717-0551').html
+page('2024-07', '学狗刨 — Marginalia', bar(2024, 'July') + f"""
+<canvas class="p-water" aria-hidden="true"></canvas><canvas class="p-swim" role="img" aria-label="Seen from above, somebody swims from side to side holding their breath; a golden retriever swims beside them"></canvas>{pool.kit()}
+<main>
+<section class="hero">{pool.start()}<h1 lang="zh">学狗刨</h1></section>
+<blockquote class="epi" lang="zh"><p>为什么人总是呛了好几次水<br>好几次差点淹死了<br>才决定开始学狗刨</p><a href="#t0717-0551">17 Jul 2024</a></blockquote>
+<section class="posts">{"".join(plain_rows(items))}</section>
+<div class="p-end" aria-hidden="true">{pool.finish()}</div>
+{turn('2024-07')}
+</main>""", 'family=Noto+Sans+SC:wght@500;700;900&family=Bricolage+Grotesque:wght@400;600;800', 'i-pool')
+
+import aug24 as perch
+items = season(2024, 'August'); b_ = next(p for p in items if p.id == 't0822-1744').html
+assert all(x in b_ for x in ('好消息：来看绿日了。', '坏消息：本人严重恐高。', '山顶就山顶吧'))
+FAR = ''.join(f'<span style="--z:{z};--d:{y / z:.3f}">{c_}</span>' for c_, z, y in zip('山顶就山顶吧', (1, .8, .62, .48, .36, .27), (0, .42, .78, 1.07, 1.3, 1.48)))
+page('2024-08', '山顶就山顶吧 — Marginalia', bar(2024, 'August') + f"""
+<canvas class="cv-k" role="img" aria-label="Looking down from the top row of a ballpark: rows and rows of red seats, a very small stage on the field, a river and low hills behind"></canvas><div class="k-kit" aria-hidden="true">{perch.ballpark()}{perch.ballpark(True)}{perch.tiles()}{perch.slipper()}</div>
+<main>
+<section class="hero"><h1 lang="zh" aria-label="山顶就山顶吧">{FAR}</h1>{perch.lap()}</section>
+<blockquote class="epi" lang="zh"><p>好消息：来看绿日了。<br>坏消息：本人严重恐高。</p><a href="#t0822-1744">22 Aug 2024</a></blockquote>
+<section class="posts">{"".join(plain_rows(items))}</section>
+<div class="k-end" aria-hidden="true">{perch.below()}</div>
+{turn('2024-08')}
+</main>""", 'family=Noto+Sans+SC:wght@500;700;900&family=Bricolage+Grotesque:wght@400;600;800', 'i-top')
+
 # ─── September 2024: engineers behind glass. October 2024: the boar on the empty motorway ───
 import sep24 as zoo, oct24 as hog
 items = season(2024, 'September')
@@ -1701,6 +1729,10 @@ def cover(i):
         pic = f'<div class="c-bag">{watch("still")}</div><b class="c-hand" lang="zh">{t}</b>'
     elif slug == '2025-10':
         pic = f'<div class="c-low">{octo.cover()}</div><b class="c-same" lang="zh">同一个<br>月亮</b>'
+    elif slug == '2024-07':
+        pic = f'<div class="c-low">{pool.cover()}</div><b class="c-pool" lang="zh">{t}</b>'
+    elif slug == '2024-08':
+        pic = f'<div class="c-low">{perch.cover()}</div><b class="c-far" lang="zh">{FAR}</b>'
     elif slug == '2024-09':
         pic = f'<div class="c-low">{zoo.cover()}</div><b class="c-zoo" lang="zh">{t}</b>'
     elif slug == '2024-10':
@@ -1719,7 +1751,7 @@ def cover(i):
         pic = f'{small_maze()}<b class="c-pencil" lang="zh">忘记了<br>怎么走</b>'
     elif slug == '2024-spring':
         pic = f'<div class="c-temple">{temple()}</div><b class="c-carved" lang="zh">{t}</b>'
-    elif slug == '2024-summer':
+    elif slug == '2024-06':
         pic = f'<div class="c-hills">{ridges(1400)}</div><div class="c-sign"><b lang="zh">{t}</b>{ARROW}</div>'
     elif slug == '2024-12':
         pic = f'<div class="c-low">{dryer.cover()}</div><b class="c-dry" lang="zh">忘记在了<br>烘干机里</b>'
