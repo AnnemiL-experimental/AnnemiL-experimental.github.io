@@ -656,6 +656,93 @@ const mark = marks[body.className.split(' ')[0]];
     addEventListener('pointermove', (e) => { const o = home.getBoundingClientRect(); if (o.top > innerHeight || o.bottom < 0) return; $$('.eye', home).forEach((y) => { const q = y.getBoundingClientRect(), a = e.clientX - q.left - q.width / 2, c = e.clientY - q.top - q.height / 2, l = Math.hypot(a, c) || 1, k = Math.min(1, l / 160); y.querySelector('.pup').style.transform = `translate(${a / l * k * 5}px, ${c / l * k * 2}px)`; }); }, { passive: true });
   }
 
+  // June 2026: seven stars on springs, low enough to take hold of; dust comes off them and lights the grass.
+  const low = document.querySelector('.low');
+  if (low) {
+    const cv = low.querySelector('canvas'), g = cv.getContext('2d'), r = Math.min(2, devicePixelRatio || 1);
+    const SHAPE = [[0, .30], [.2, .06], [.385, .17], [.56, .33], [.60, .66], [.925, .70], [1, .33]], JOIN = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 3]];
+    let W, H, back, few = [], big = [], dust = [], held = null, at = null, seen = true, last = 0, touched = false; const rnd = (a, b) => a + Math.random() * (b - a);
+    const size = () => {
+      W = cv.clientWidth; H = cv.clientHeight; cv.width = W * r; cv.height = H * r;
+      const w = Math.min(W * .74, H * 1.25), h = w * .62, x = W < 700 ? W * .11 : W * .2, y = W < 700 ? H * .2 : H * .07;
+      big = SHAPE.map(([a, b], i) => { const hx = x + a * w * (W < 700 ? 1.04 : 1), hy = y + b * h * (W < 700 ? 1.25 : 1); return { hx, hy, x: hx, y: hy, vx: 0, vy: 0, s: [1, 1.05, 1.1, .8, .95, .95, 1.15][i] }; });
+      back = document.createElement('canvas'); back.width = W * r; back.height = H * r; const b = back.getContext('2d'); b.scale(r, r);
+      for (let i = 0; i < W * H / 260; i++) { const t = Math.random(), k = (Math.random() + Math.random() + Math.random()) / 3 - .5, px = t * W * 1.2 - W * .1, py = H * .58 - t * H * .66 + k * H * .5; if (py > H * .62) continue; b.fillStyle = `rgba(${200 + Math.random() * 55 | 0},215,255,${rnd(.05, .4)})`; b.fillRect(px, py, rnd(.4, 1.2), rnd(.4, 1.2)); }
+      for (let i = 0; i < W * H / 2600; i++) { b.fillStyle = `rgba(255,250,235,${rnd(.2, .9)})`; b.beginPath(); b.arc(Math.random() * W, Math.random() * H * .62, rnd(.4, 1.1), 0, 7); b.fill(); }
+      few = Array.from({ length: Math.round(W * H / 9000) }, () => { const a = Math.random() * W, c = Math.random() * H * .6; return { hx: a, hy: c, x: a, y: c, s: rnd(.8, 1.9), p: rnd(0, 6) }; });
+    };
+    const glow = (x, y, s, a) => { const k = g.createRadialGradient(x, y, 0, x, y, s); k.addColorStop(0, `rgba(200,218,255,${a})`); k.addColorStop(1, 'rgba(160,190,255,0)'); g.fillStyle = k; g.fillRect(x - s, y - s, s * 2, s * 2); };
+    const draw = (ms) => {
+      const u = Math.min(W, H) / 800 + .35, t = ms / 1000, f = Math.min(2.5, (ms - last) / 16.7 || 1); last = ms;
+      g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, W, H); g.drawImage(back, 0, 0, W, H);
+      few.forEach((s) => { let tx = s.hx, ty = s.hy; if (at) { const dx = at[0] - s.hx, dy = at[1] - s.hy, d = Math.hypot(dx, dy); if (d < 190) { const k = (1 - d / 190) * .55; tx += dx * k; ty += dy * k; } } s.x += (tx - s.x) * .09 * f; s.y += (ty - s.y) * .09 * f; g.fillStyle = `rgba(255,248,225,${.55 + .4 * Math.sin(t * 1.6 + s.p)})`; g.beginPath(); g.arc(s.x, s.y, s.s, 0, 7); g.fill(); });
+      big.forEach((s, i) => {
+        if (s === held) return;
+        let ax = (s.hx + Math.sin(t * .5 + i) * 3 - s.x) * .02, ay = (s.hy + Math.cos(t * .6 + i * 2) * 4 - s.y) * .02;
+        JOIN.forEach(([a, b]) => { const o = big[a] === s ? big[b] : big[b] === s ? big[a] : null; if (o) { ax += (o.x - o.hx - (s.x - s.hx)) * .02; ay += (o.y - o.hy - (s.y - s.hy)) * .02; } });
+        s.vx = (s.vx + ax * f) * Math.pow(.94, f); s.vy = (s.vy + ay * f) * Math.pow(.94, f); s.x += s.vx * f; s.y += s.vy * f;
+      });
+      g.strokeStyle = 'rgba(150,182,240,.75)'; g.lineWidth = 1.3; g.beginPath(); JOIN.forEach(([a, b]) => { g.moveTo(big[a].x, big[a].y); g.lineTo(big[b].x, big[b].y); }); g.stroke();
+      big.forEach((s, i) => {
+        const v = Math.hypot(s.vx, s.vy); if ((s === held ? Math.random() < .5 : v > 5 && Math.random() < .25)) dust.push({ x: s.x, y: s.y, vx: rnd(-1, 1) - s.vx * .1, vy: rnd(-.5, .8), l: 1, g: H * rnd(.72, .97) });
+        const q = u * s.s * (s === held ? 1.35 : 1) * (1 + .06 * Math.sin(t * 2.3 + i * 1.7)); glow(s.x, s.y, 64 * q, .5); glow(s.x, s.y, 22 * q, .8);
+        g.strokeStyle = 'rgba(255,246,214,.5)'; g.lineWidth = 1; g.beginPath(); g.moveTo(s.x - 26 * q, s.y); g.lineTo(s.x + 26 * q, s.y); g.moveTo(s.x, s.y - 26 * q); g.lineTo(s.x, s.y + 26 * q); g.stroke();
+        g.fillStyle = '#FFF8DC'; g.beginPath(); g.arc(s.x, s.y, 7 * q, 0, 7); g.fill();
+      });
+      if (dust.length > 260) dust.splice(0, dust.length - 260);
+      dust = dust.filter((d) => { if (d.y < d.g) { d.vy += .05 * f; d.x += d.vx * f; d.y += d.vy * f; } else d.l -= .004 * f; g.fillStyle = `rgba(255,236,170,${Math.max(0, d.l) * .9})`; g.beginPath(); g.arc(d.x, d.y, 1.7, 0, 7); g.fill(); return d.l > 0; });
+      if (!touched && !still && t % 7 < .02 * f) { const s = big[4]; s.vy += 9; s.vx += 3; }
+    };
+    const run = (ms) => { if (!seen) return; draw(ms); requestAnimationFrame(run); };
+    size(); draw(0); let ww = W; addEventListener('resize', () => { if (cv.clientWidth === ww && cv.clientHeight === H) return; ww = cv.clientWidth; size(); draw(last); });
+    new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was && !still) requestAnimationFrame(run); }).observe(cv); if (!still) requestAnimationFrame(run);
+    const spot = (e) => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; }, nearest = (p, m) => big.map((s) => [Math.hypot(s.x - p[0], s.y - p[1]), s]).filter(([d]) => d < m).sort((a, b) => a[0] - b[0]).map((x) => x[1])[0];
+    cv.addEventListener('touchstart', (e) => { if (nearest(spot(e.touches[0]), 46)) e.preventDefault(); }, { passive: false });
+    cv.addEventListener('pointerdown', (e) => { const p = spot(e); held = nearest(p, e.pointerType === 'mouse' ? 38 : 46) || null; if (!held) return; touched = true; low.classList.add('held'); cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove', (e) => { const p = spot(e); if (e.pointerType === 'mouse' || held) at = p; if (held) { held.vx = p[0] - held.x; held.vy = p[1] - held.y; held.x = p[0]; held.y = p[1]; if (still) draw(last); } });
+    const drop = () => { if (held) { const v = Math.hypot(held.vx, held.vy), k = v > 9 ? 9 / v : 1; held.vx *= k; held.vy *= k; } held = null; low.classList.remove('held'); if (still) { big.forEach((s) => { s.x = s.hx; s.y = s.hy; s.vx = s.vy = 0; }); draw(last); } };
+    ['pointerup', 'pointercancel'].forEach((k) => cv.addEventListener(k, (e) => { drop(); if (e.pointerType !== 'mouse') at = null; })); cv.addEventListener('pointerleave', () => { if (!held) at = null; });
+
+    // Every post is a star, and the month is joined up behind them.
+    const posts = document.querySelector('.posts'), chain = posts.querySelector('.chain');
+    const string = () => { const o = posts.getBoundingClientRect(); let d = '', dots = ''; $$('.post', posts).forEach((p, i) => { const m = p.querySelector('.meta').getBoundingClientRect(), x = m.left - o.left - (innerWidth < 800 ? 13 : 22), y = m.top - o.top + 10, s = 2.6 + 4.4 * parseFloat(p.style.getPropertyValue('--s')); d += `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`; dots += `<circle class="halo" cx="${x}" cy="${y}" r="${s * 3.4}"/><circle cx="${x}" cy="${y}" r="${s}"/>`; }); chain.innerHTML = `<path d="${d}"/>${dots}`; };
+    let soon; new ResizeObserver(() => { clearTimeout(soon); soon = setTimeout(string, 80); }).observe(posts); string();
+
+    // The lane: the light goes where you point; the cat was there all along.
+    const lane = document.querySelector('.alley'), torch = lane.querySelector('.torch'), ls = lane.querySelector('svg');
+    const shine = (e) => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(ls.getScreenCTM().inverse()); torch.setAttribute('cx', p.x); torch.setAttribute('cy', p.y); lane.classList.toggle('lit', Math.hypot(p.x - 800, p.y - 550) < 270); };
+    lane.addEventListener('pointermove', shine); lane.addEventListener('pointerdown', shine);
+    lane.classList.add('lit');
+  }
+
+  // August 2026: scrolling is walking, from eight in the morning until the moon looks in.
+  const day = document.querySelector('.day');
+  if (day) {
+    const view = day.querySelector('.view'), world = $$('.st, .lt', day), far = day.querySelector('.far'), sun = day.querySelector('.sun'), me = day.querySelector('.me'), clock = day.querySelector('.clock'), h1 = day.querySelector('h1'), legs = [me.querySelector('.lg1'), me.querySelector('.lg2')];
+    const mix = (list, t) => { let i = 0; while (i < list.length - 2 && t > list[i + 1][0]) i++; const [a, x] = list[i], [b, y] = list[i + 1], k = Math.max(0, Math.min(1, (t - a) / (b - a))); return Array.isArray(x) ? x.map((v, j) => v + (y[j] - v) * k) : x + (y - x) * k; };
+    const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), rgb = (c) => `rgb(${c.map(Math.round).join()})`, row = (l) => l.map(([t, h]) => [t, hex(h)]);
+    const WHEN = [[330, 480], [1500, 570], [2500, 690], [3700, 754], [4500, 850], [5300, 930], [6000, 1040], [6700, 1120], [7000, 1140], [7420, 1222]];
+    const TOP = row([[480, '#A9D8EE'], [754, '#6FBDE6'], [930, '#7DBFE0'], [1060, '#6A88B8'], [1130, '#2C3560'], [1222, '#0A1430']]), LOW = row([[480, '#F9E7C8'], [754, '#DFF1EE'], [930, '#F6E3BC'], [1060, '#F39A5E'], [1130, '#A8566A'], [1222, '#1C2446']]);
+    const B1 = row([[480, '#C6DBDD'], [754, '#B4D7E2'], [1040, '#C48E88'], [1130, '#4A3F66'], [1222, '#161D38']]), B2 = row([[480, '#ABC5C8'], [754, '#98C3D0'], [1040, '#9A6C7C'], [1130, '#332F54'], [1222, '#10162C']]), DK = row([[480, '#FFF3E0'], [754, '#FFFFFF'], [960, '#FFF1DA'], [1060, '#F2B492'], [1130, '#6B6796'], [1222, '#3A4270']]);
+    let busy = false;
+    const go = () => {
+      busy = false; const o = day.getBoundingClientRect(), H = view.clientHeight, W = view.clientWidth; if (o.bottom < -50 || o.top > innerHeight) return;
+      const p = Math.max(0, Math.min(1, -o.top / (o.height - H))), u = H / 900, half = W / u / 2, from = 0, to = Math.min(8600 - half * 2, half < 600 ? 8270 - half : 8600), x = from + (to - from) * p, mid = x + half - 700;
+      const t = mix(WHEN, half < 600 && p < 1 ? mid : 330 + p * 7090), css = (k, v) => view.style.setProperty(k, v);
+      world.forEach((w) => w.style.transform = `translate3d(${-x * u}px,0,0)`); far.style.transform = `translate3d(${-p * Math.max(0, 3300 * u - W)}px,0,0)`;
+      const dk = mix(DK, t), un = (l) => rgb(mix(l, t).map((v, i) => Math.min(255, v * 255 / dk[i]))); css('--top', un(TOP)); css('--low', un(LOW)); css('--b1', un(B1)); css('--b2', un(B2)); css('--dk', rgb(dk)); const eve = mix([[1030, 0], [1110, 1]], t); css('--eve', eve.toFixed(2)); css('--ink', eve > .4 ? '#FFF3D6' : '#1D3A1B');
+      const a = (t - 400) / (1130 - 400); sun.style.transform = `translate(${W * (.04 + a * .9)}px, ${H * (.72 - Math.sin(Math.PI * Math.min(1.04, a)) * .62)}px)`; sun.style.background = t > 960 ? '#FFB65C' : '#FFF1B0';
+      // the shadow: long to the west, short at noon, long to the east; on the rug it lies down
+      const px = x + half * (W < 700 ? .9 : .72), rug = 700 + 3180 + 800 + 40, lie = Math.max(0, Math.min(1, 1.9 - Math.abs(px - rug) / 150)), k = (t - 760) / 330, s = me.clientHeight, step = px / 34;
+      me.style.transform = `translate(${(px - x) * u - me.clientWidth / 2 - lie * 165 * u}px, ${H * .93 - s * .963 - lie * H * .03}px) rotate(${lie * 84}deg) skewX(${(1 - lie) * Math.max(-68, Math.min(68, k * 70))}deg) scaleY(${.34 + Math.min(1, Math.abs(k)) * .2 + lie * .42})`;
+      me.style.opacity = .42 * (1 - eve); const sw = (1 - lie) * 24 * Math.sin(step); legs[0].style.transform = `rotate(${sw}deg)`; legs[1].style.transform = `rotate(${-sw}deg)`;
+      h1.style.transform = `translate3d(${-x * u * 1.05}px,0,0)`; const m = Math.round(t); clock.textContent = `${String(m / 60 | 0).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; clock.dateTime = clock.textContent;
+    };
+    const ask = () => { if (!busy) { busy = true; requestAnimationFrame(go); } };
+    addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); go();
+    const moon = day.querySelector('.moon'); addEventListener('pointermove', (e) => { const q = moon.getBoundingClientRect(), dx = e.clientX - q.left - q.width / 2, dy = e.clientY - q.top - q.height / 2, l = Math.hypot(dx, dy) || 1; const k = Math.min(1, l / 300) * 14; moon.style.transform = `translate(${dx / l * k}px, ${dy / l * k}px)`; }, { passive: true });
+  }
+
   // Pictures open large.
   const links = $$('a[data-lightbox]');
   if (links.length) {

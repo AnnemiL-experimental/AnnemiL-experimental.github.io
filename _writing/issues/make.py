@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The wall of Marginalia: one issue per season, drawn from what was written in it.
+"""The wall of Marginalia: one issue per month (the older ones still per season), drawn from what was written in it.
 Run by _writing/build.py. Styles, script and pictures are in assets/issues/."""
 import datetime as dt, hashlib, html, math, random, re, subprocess, sys
 from pathlib import Path
@@ -35,8 +35,16 @@ for p in essays:
     p.clock, p.id = '', p.slug
 everything = sorted(old + [p for p in essays if not p.when], key=lambda p: (p.date, p.clock or '00'))
 
+LONG = 'January February March April May June July August September October November December'.split()
+
+def within(p, year, name):
+    """An issue holds a season (Winter begins with the December before it), one month ('June'), or a run of short ones ('April–May')."""
+    if name in SEASON.values(): return SEASON[p.date.month] == name and p.date.year + (p.date.month == 12) == year
+    run = [LONG.index(m) + 1 for m in name.split('–')]
+    return p.date.year == year and run[0] <= p.date.month <= run[-1]
+
 def season(year, name):
-    return [p for p in everything if SEASON[p.date.month] == name and p.date.year + (p.date.month == 12) == year]
+    return [p for p in everything if within(p, year, name)]
 
 def marked(p):
     """The post's words, with a landing place for links to the posts put together with it."""
@@ -176,9 +184,11 @@ ISSUES = [  # year, season, slug, theme, ground, ink, accent
     (2025, 'Winter', '2025-winter', '睡莲', '#7E93B8', '#FBE9EE', '#4E7F68'), (2025, 'Spring', '2025-spring', '忘记了怎么走', '#F5F7F2', '#3A4148', '#E88A9A'),
     (2025, 'Summer', '2025-summer', '风声小了很多', '#CDBE9F', '#2F4C8F', '#6E2F33'), (2025, 'Autumn', '2025-autumn', '同一个月亮', '#3A2015', '#F3E3C4', '#D56A27'),
     (2026, 'Winter', '2026-winter', '始终涓涓', '#EEF1EF', '#0C3F59', '#2B8496'), (2026, 'Spring', '2026-spring', '抢救回来了一点点', '#24211E', '#F3EEE4', '#2BE36B'),
-    (2026, 'Summer', '2026-summer', '人类周边', '#C2925C', '#2A190C', '#1F5F8B'),
+    (2026, 'June', '2026-06', '伸手就能抓到', '#122650', '#FFE9A8', '#E9762B'), (2026, 'July', '2026-07', '人类周边', '#C2925C', '#2A190C', '#1F5F8B'),
+    (2026, 'August', '2026-08', '适合睡公园', '#A9CC74', '#1D3A1B', '#F7D51D'),
 ]
 DRAWN = [i for i in ISSUES if i[2]]
+SPLIT = {'2026-summer': ('2026-07', {6: '2026-06', 7: '2026-07', 8: '2026-08'})}  # seasons taken apart into months: where the old address leads
 
 WENKAI = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css">\n'
 
@@ -191,7 +201,7 @@ def page(slug, title, body, fonts, cls, css=None, about=None, lang='en', kind='w
     path = '' if slug == 'index' else f'{slug}/'
     url = f'{b.SITE}/marginalia/{path}'
     title = title if slug == 'index' else f'{title} — Annemi Li'
-    about = b.esc(about) if about else 'Annemi Li — Marginalia, one issue for every season.' if slug == 'index' else 'Annemi Li — Marginalia, every piece by day and by hour.' if slug == 'all' else f'Annemi Li — Marginalia, {slug[5:]} {slug[:4]}.'
+    about = b.esc(about) if about else 'Annemi Li — Marginalia, one issue at a time.' if slug == 'index' else 'Annemi Li — Marginalia, every piece by day and by hour.' if slug == 'all' else f'Annemi Li — Marginalia, {next((f"{i[1]} {i[0]}" for i in DRAWN if i[2] == slug), slug)}.'
     for f in ('dog.svg', 'tail.svg', 'moon.jpg'):
         body = body.replace(f'src="{f}"', f'src="{v(f)}"')
     html = f'''<!DOCTYPE html>
@@ -1426,28 +1436,63 @@ page('2026-spring', '抢救回来了一点点 — Marginalia', bar(2026, 'Spring
 {turn('2026-spring')}
 </main>""", 'family=Noto+Serif+SC:wght@400;600;900&family=Noto+Sans+SC:wght@400;500&family=Bricolage+Grotesque:wght@400;600;800', 'i-opal')
 
-# ─── 2026 summer: the things people left, packed in one box, driven to New York and put on a shelf ───
+# ─── July 2026: the things people left, packed in one box, driven to New York and put on a shelf ───
 import things as box
-items = season(2026, 'Summer'); rows = []
-for what, p in months(items):
-    if what == 'month':
-        if p == 8: rows.append(f'<div class="night"><canvas aria-hidden="true"></canvas>{box.car()}</div>')
-        rows.append(f'<h2 class="mon" id="m{p}">{ {6: "June", 7: "July", 8: "August"}[p] }</h2>')
-        continue
+items = season(2026, 'July'); rows = []
+for p in items:
     n = len(b.plain(p.html)); size = 'short' if n < 26 and '<img' not in p.html and '<video' not in p.html else ''
     rows.append(f'<article class="post k-{p.kind} {size}" id="{p.id}"><div class="meta">{when(p)}</div><div class="said" lang="{p.lang}">{said(p)}</div></article>')
 LEFT = '虽然我和这其中一半以上的人类都不再联系了，主要怪罪于我的性格缺陷，但是每次看到这些东西的时候心里还是很开心'
 packed = next(p for p in items if p.id == 't0716-2229').html
 assert LEFT in packed and all(w in packed for _, w, *_ in box.THINGS)
-page('2026-summer', '人类周边 — Marginalia', bar(2026, 'Summer') + f"""
+page('2026-07', '人类周边 — Marginalia', bar(2026, 'July') + f"""
 <main>
 <section class="hero"><i class="flap f-t"></i><i class="flap f-b"></i><i class="flap f-r"></i><div class="flap f-l"><h1 lang="zh"><span>人类</span><span>周边</span></h1><p class="whose" lang="zh" aria-live="polite"></p></div>
 <div class="inside">{box.paper(1120, 900, 6)}{box.crate(watch)}</div></section>
 <blockquote class="epi" lang="zh"><p>{LEFT}</p><a href="#t0716-2229">16 Jul 2026</a></blockquote>
 <section class="posts">{"".join(rows)}</section>
+<div class="night"><canvas aria-hidden="true"></canvas>{box.car()}</div>
 <div class="home">{box.room(watch)}</div>
-{turn('2026-summer')}
+{turn('2026-07')}
 </main>""", 'family=Noto+Sans+SC:wght@400;500;900&family=Long+Cang&family=Noto+Serif+SC:wght@600&family=Bricolage+Grotesque:wght@400;600;800', 'i-box')
+
+# ─── June 2026: the Big Dipper at the southernmost point, low enough to take hold of ───
+import june26 as june
+items = season(2026, 'June'); rnd = random.Random(622); rows = []
+for p in items:
+    n = len(b.plain(p.html)); size = 'short' if n < 26 and '<img' not in p.html and '<video' not in p.html else ''
+    rows.append(f'<article class="post k-{p.kind} {size}" id="{p.id}" style="--i:{rnd.choice((0, 1, 2, 3, 4, 5))};--s:{min(1, n / 600):.2f}"><div class="meta">{when(p)}</div><div class="said" lang="{p.lang}">{said(p)}</div></article>')
+SOUTH = '这可能是我过去几年与未来几年里能抵达的最南端了。'
+assert SOUTH in next(p for p in items if p.id == 't0619-1633').html and '我感觉伸手就能抓到' in next(p for p in items if p.id == 't0622-0209').html
+page('2026-06', '伸手就能抓到 — Marginalia', bar(2026, 'June') + f"""
+<main>
+<section class="hero low"><canvas aria-hidden="true"></canvas>{june.point()}<h1 lang="zh"><span>伸手</span><span>就能抓到</span></h1></section>
+<blockquote class="epi" lang="zh"><p>{SOUTH}</p><a href="#t0619-1633">19 Jun 2026</a></blockquote>
+<section class="posts"><svg class="chain" aria-hidden="true"></svg>{"".join(rows)}</section>
+<div class="alley">{june.lane()}</div>
+{turn('2026-06')}
+</main>""", 'family=Noto+Sans+SC:wght@200;400;500&family=Bricolage+Grotesque:wght@400;600;800', 'i-low')
+
+# ─── August 2026: one whole day, eight in the morning to the moon in the window ───
+import aug26 as aug
+items = season(2026, 'August'); rows = []
+for p in items:
+    n = len(b.plain(p.html)); size = 'short' if n < 26 and '<img' not in p.html and '<video' not in p.html else ''
+    rows.append(f'<article class="post k-{p.kind} {size}" id="{p.id}"><div class="meta">{when(p)}</div><div class="said" lang="{p.lang}">{said(p)}</div></article>')
+DAY = '早上八点出门去医院，去吃肠粉，去逛书店，去公园晒太阳，去电影院看阮玲玉，去吃中亚菜。晚上七点回到家洗澡，躺床上翻邮件，扭头发现月亮在看我，好，好。'
+assert DAY in next(p for p in items if p.id == 't0825-2022').html and '适合睡公园' in next(p for p in items if p.id == 't0825-1234').html
+page('2026-08', '适合睡公园 — Marginalia', bar(2026, 'August') + f"""
+<main>
+<section class="day"><div class="view"><i class="sun"></i>{aug.far()}{aug.street()}{aug.shadow()}<i class="dusk"></i>{aug.lights()}<h1 lang="zh"><span>适合</span><span><i>睡</i>公园</span></h1><time class="clock">08:00</time></div></section>
+<blockquote class="epi" lang="zh"><p>{DAY}</p><a href="#t0825-2022">25 Aug 2026</a></blockquote>
+<section class="posts">{"".join(rows)}</section>
+{turn('2026-08')}
+</main>
+{aug.shade()}""", 'family=Noto+Sans+SC:wght@400;500;900&family=Noto+Serif+SC:wght@600;900&family=Bricolage+Grotesque:wght@400;600;800', 'i-day')
+
+for old_, (first, by) in SPLIT.items():
+    page(old_, 'Marginalia', f"""<main><p style="padding:3rem;font:400 1.1rem var(--ui)"><a href="/marginalia/{first}/">{next(i[3] for i in DRAWN if i[2] == first)}</a></p></main>
+<script>(() => {{ const to = {{{",".join(f'"{m:02d}":"{x}"' for m, x in by.items())}}}, m = location.hash.match(/^#[tm]?(\\d\\d?)/); location.replace(location.pathname.replace('{old_}', m && to[m[1].padStart(2, '0')] || '{first}') + location.hash); }})();</script>""", 'family=Bricolage+Grotesque:wght@400', 'i-moved', css='read')
 
 assert not {*DECOR, *SCENES} - used, f'no such post for a drawing: { {*DECOR, *SCENES} - used}'
 
@@ -1483,10 +1528,14 @@ def cover(i):
         pic = f'<div class="c-river">{coast(600, 800, 372, 560, 390, 84, 170, 210, 9, .62, more=leaving(150, 404, 92, 548))}</div><b class="c-flow" lang="zh">{t}</b>'
     elif slug == '2026-spring':
         pic = f'<div class="c-ring">{band("rc", 600, 800, 460, (300, 342, 128), 9, 186, 498, 18, .85)}</div><b class="c-saved" lang="zh">抢救回来了<br>一点点</b>'
-    elif slug == '2026-summer':
+    elif slug == '2026-07':
         some = {k: (f, a, z) for k, _, a, z, f in box.THINGS}
         inside = ''.join(f'<g transform="translate({x} {y}) rotate({t}) scale(.45)">{box.draw(k, some[k][0], watch).replace("t" + k, "c" + k)}</g>' for k, x, y, t in (('clothes', 92, 214, -5), ('hippo', 210, 218, 4), ('flask', 78, 312, -8), ('gwatch', 148, 304, 7), ('butterfly', 220, 316, 12)))
         pic = f'<div class="c-crate"><svg viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><rect x="22" y="148" width="256" height="222" fill="#7A5228"/><rect x="28" y="155" width="244" height="208" fill="#7FA3B5"/></svg><svg viewBox="0 0 300 400" aria-hidden="true">{inside}</svg></div><b class="c-packed" lang="zh">{t}</b>'
+    elif slug == '2026-06':
+        pic = f'<div class="c-low">{june.cover()}</div><b class="c-grab" lang="zh">伸手<br>就能抓到</b>'
+    elif slug == '2026-08':
+        pic = f'<div class="c-lawn">{aug.cover()}</div><b class="c-nap" lang="zh"><i>适合</i><i><u>睡</u>公园</i></b>'
     elif slug == '2023-autumn':
         pic = f'<div class="c-roof">{roof("rfc")}</div><div class="c-gull">{gull()}</div><b class="c-paint" lang="zh">挂机的<br>海鸥</b>'
     elif slug == '2021-spring':
@@ -1529,15 +1578,17 @@ def sky(posts=None, start=FROM, span=SPAN):
 def years(tag='span'):
     return ''.join(f'<{tag} style="left:{(max(dt.date(y, 1, 1), FROM) - FROM).days / SPAN * 100:.2f}%">{y}</{tag}>' for y in range(2021, everything[-1].date.year + 1))
 
+def issue_of(p):
+    return next((i for i in DRAWN if within(p, i[0], i[1])), None)
+
 def home_of(p):
     if not p.clock and p.id == getattr(p, 'slug', ''): return f'/marginalia/{p.slug}/'
-    y = p.date.year + (p.date.month == 12)
-    hit = next((i[2] for i in DRAWN if i[0] == y and i[1] == SEASON[p.date.month]), None)
-    return f'/marginalia/{hit or p.date.year}/#{p.id}'
+    hit = issue_of(p)
+    return f'/marginalia/{hit[2] if hit else p.date.year}/#{p.id}'
 
 last = everything[-1]
-open_year, open_season = last.date.year + (last.date.month == 12), SEASON[last.date.month]
-gathering = not any(i[0] == open_year and i[1] == open_season for i in DRAWN)
+open_year, open_season = last.date.year, LONG[last.date.month - 1]
+gathering = not issue_of(last)
 case = ''
 for y in range(2021, open_year + 1):
     li = ''.join(cover(i) for i in DRAWN if i[0] == y)
@@ -1554,7 +1605,7 @@ page('index', 'Marginalia — Annemi Li', f"""<main><header class="top"><h1>Marg
 <ol class="case">{case}</ol>
 <div class="low-board">{room.LOW}</div>{room.CORDS}{room.BADGE}</div>
 <a class="nights" href="/marginalia/all/"><span class="sky">{sky()}</span><b>Everything</b><span>All {len(everything):,} pieces, by the day and the hour they were written</span></a></main>""",
-     FACES + '&family=Long+Cang&family=Zhi+Mang+Xing&family=Liu+Jian+Mao+Cao&family=ZCOOL+KuaiLe&family=ZCOOL+QingKe+HuangYou&family=Ma+Shan+Zheng&family=Playfair+Display:ital,wght@1,900&family=ZCOOL+XiaoWei&family=Noto+Sans+SC:wght@900', 'i-wall')
+     FACES + '&family=Long+Cang&family=Zhi+Mang+Xing&family=Liu+Jian+Mao+Cao&family=ZCOOL+KuaiLe&family=ZCOOL+QingKe+HuangYou&family=Ma+Shan+Zheng&family=Playfair+Display:ital,wght@1,900&family=ZCOOL+XiaoWei&family=Noto+Sans+SC:wght@200;900', 'i-wall')
 
 def chart(posts, start, span, axis):
     return (f'<div class="chart" data-from="{start}" data-span="{span}"><div class="hours" aria-hidden="true"><span>06:00</span><span>noon</span><span>18:00</span><span>midnight</span><span>06:00</span></div>'
@@ -1626,10 +1677,6 @@ def adrift(p):
             f'<div class="chart"><div class="hours" aria-hidden="true"><span>06:00</span><span>noon</span><span>18:00</span><span>midnight</span><span>06:00</span></div><div class="sky adrift">{dots}<a class="peek" hidden></a></div><div class="yrs" aria-hidden="true">{axis}</div></div>'
             f'<div class="losts" lang="{p.lang}">{out}</div>')
 
-def issue_of(p):
-    y = p.date.year + (p.date.month == 12)
-    return next((i for i in DRAWN if i[0] == y and i[1] == SEASON[p.date.month]), None)
-
 def chip(i):
     return f'<a class="chip" href="/marginalia/{i[2]}/" style="--bg:{i[4]};--ink:{i[5]};--acc:{i[6]}"><span>{i[1]} {i[0]}</span><b lang="zh">{b.plain(i[3])}</b></a>' if i else ''
 
@@ -1659,7 +1706,6 @@ def sheet(slug, name, posts, start, span, axis, groups, about, more=''):
     body = ''.join(f'<section class="part" id="{gid}"><header><h2>{gname}</h2>{chips}</header>{"".join(piece(p, dated) for p in ps)}</section>' for gid, gname, chips, ps, dated in groups)
     page(slug, f'{name} — Marginalia', f'{HEAD}<main><div class="name"><h1>{name}</h1><p>{len(posts):,} pieces</p></div>{chart(posts, start, span, axis)}{body}{more}</main>', FACES, 'i-read', css='read', about=about)
 
-LONG = 'January February March April May June July August September October November December'.split()
 all_years = sorted({p.date.year for p in everything})
 for k, y in enumerate(all_years):
     mine = [p for p in everything if p.date.year == y]
@@ -1727,4 +1773,4 @@ for f in OUT.glob('*/index.html'):
         f.unlink()
         if not any(f.parent.iterdir()): f.parent.rmdir()
         print(f'移除 {f.parent.relative_to(ROOT)}')
-print(f'封面墙：{len(DRAWN)} 季')
+print(f'封面墙：{len(DRAWN)} 期')

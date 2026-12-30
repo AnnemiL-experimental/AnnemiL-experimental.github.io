@@ -207,14 +207,6 @@ def notesheep():
     return bg('#F2C9A0') + c(300, 40, 17, '#F2795A') + M(-360, 0, back, d=26) + r(0, 150, 360, 40, '#8A7A6C') + A('night', r(0, 0, 360, 190, '#141C38'), d=32, s='--o:.62') + bob(0, -3, g('translate(212 146)', sheep), d=.7) + bob(0, -3, g('translate(106 146)', me), d=.7, w=-.35)
 
 # ─── summer 2026 ───
-def dipper():
-    """The Big Dipper so low that a hand can take hold of a star."""
-    st = [(62, 52), (104, 40), (142, 54), (178, 72), (188, 108), (244, 112), (246, 74)]
-    link = l('M' + 'L'.join(f'{x} {y}' for x, y in st) + 'L178 72', '#7FA0D8', 1.4)
-    big = ''.join(A('tw', c(x, y, 9, '#BFD3FF', .28), d=2 + i * .3, w=-i) + c(x, y, 3.8, '#FFF8DC') for i, (x, y) in enumerate(st))
-    hills = p('M0 156Q60 128 128 148T250 142T360 150V190H0Z', '#0E1B30') + p('M0 172Q90 154 190 168T360 164V190H0Z', '#081120')
-    hand = bob(-2, -13, p('M214 196C216 170 218 158 224 150C222 138 222 128 226 127C231 126 232 138 234 146L240 121C241 115 248 116 247 122L245 147L255 126C258 121 264 124 262 130L254 152L264 141C268 137 273 141 270 146C262 160 256 170 254 196Z', '#E7B996') + p('M206 200Q234 180 262 200Z', '#C2452F'), d=2.6)
-    return bg('#13264A') + r(0, 90, 360, 100, '#1E3A66', 0) + stars(46, 26, 130) + link + hills + big + hand
 def hedeer():
     """Stop, says the sign, and the deer has stopped; the small bird has things to do."""
     tree = r(300, 40, 16, 96, '#6B4A32') + A('nod', c(278, 40, 34, '#4E8C4A') + c(318, 30, 40, '#5C9C52') + c(346, 52, 30, '#467F44') + c(300, 60, 26, '#6BAA5C'), d=6)
@@ -277,6 +269,62 @@ def pingpong():
     ball = along('M104 92Q142 70 160 116Q200 62 256 92Q214 70 200 116Q160 62 104 92', c(0, 0, 4, '#fff'), d=1.9)
     return bg('#0F1310') + trees + lamp + p('M0 138H360V190H0Z', '#5F5A4C') + e(180, 168, 170, 26, '#8A8470') + l('M0 160H360M0 178H360M60 138L30 190M150 138L140 190M240 138L254 190M320 138L346 190', '#4B473B', 1.4) + man(262, -1, '#1F2430', '#2B2F3A', '#1B1B1D', -.3) + man(100, 1, '#E8788C', '#2B2F3A', '#1B1B1D', 0) + table + man(66, 1, '#7F97AC', '#262A33', '#2B2B2E', -.2) + man(298, -1, '#D8D2C2', '#E9E6DC', '#8A5A3A', -.45) + ball
 
+def draco():
+    """The fan turns its head; so does Draco, whose tail it was feared for."""
+    fan = e(92, 172, 34, 8, '#23272C') + r(76, 26, 32, 142, '#E9ECEE', 14) + ''.join(r(82, 44 + i * 9, 20, 4, '#9AA5AD', 2) for i in range(12)) + c(92, 34, 3, '#48C07A')
+    wind = ''.join(M(210, 0, l(f'M112 {y}q12 -8 24 0t24 0', '#fff', 3), d=1.8, w=-i * .45, k='rise') for i, y in enumerate((62, 86, 108, 78)))
+    spikes = lambda y, m: ''.join(p(f'M{x} {y}l5 {8 * m}l5 {-8 * m}z', '#B8793A') for x in range(206, 288, 9))
+    tail = rock(9, 292, 146, p('M286 136Q326 134 350 158Q354 166 346 164Q322 150 286 156Z', '#D39A55') + l('M304 139l-2 13M318 142l-3 12M332 149l-5 9', '#A8692F', 3), d=1.1)
+    body = p('M200 134Q244 116 292 136Q298 150 288 158Q240 170 204 158Z', '#DDA861') + spikes(128, -1) + ''.join(e(x, 141, 6, 4, '#B8793A') for x in range(220, 284, 14)) + l('M222 156L208 170H198M274 156L288 170H298', '#C98F4B', 7)
+    head = rock(6, 206, 146, p('M210 128Q186 122 172 138Q166 148 178 154Q196 162 212 158Z', '#E3B26C') + p('M186 155Q200 166 212 162L212 152Z', '#5A4030') + ''.join(p(f'M{x} 160l3 9l5 -8z', '#5A4030') for x in (190, 198, 206)) + A('blink', c(188, 138, 4.6, '#20150D') + c(186.6, 136.6, 1.4, '#fff'), d=3.6, s='transform-origin:188px 138px') + l('M172 149Q184 153 196 149', '#8C5A2A', 2), d=2.2)
+    return bg('#F0D7A7') + r(0, 164, 360, 26, '#B98552') + r(196, 24, 130, 80, '#FFF4D8', 4) + p('M196 104L226 64L252 88L282 48L326 104Z', '#7BAA6A') + c(224, 46, 9, '#F29B38') + r(178, 164, 176, 12, '#7F8C5A', 6) + rock(5, 92, 172, fan, d=2.2) + wind + tail + body + head
+def bollard():
+    """One bollard, once upright. A light bump, a bow, a kind owner."""
+    post = lambda x: r(x - 9, 92, 18, 62, '#F2C230', 6) + r(x - 9, 104, 18, 8, '#1E2226') + r(x - 9, 122, 18, 8, '#1E2226')
+    car = M(16, 0, g('translate(-14 0)', p('M20 150V112Q22 100 38 98L58 70Q62 64 72 64H128Q140 64 146 74L160 98Q176 102 176 116V150Z', '#D8553F') + p('M48 98L64 74H94V98ZM100 74H128L142 98H100Z', '#BFE0EA') + r(166, 116, 12, 9, '#FFE9A8', 3) + c(56, 150, 16, '#1E2226') + c(56, 150, 7, '#A9B1B5') + c(142, 150, 16, '#1E2226') + c(142, 150, 7, '#A9B1B5')), d=3.2, k='push')
+    hurt = A('shiver', g('translate(206 154) rotate(48)', r(-9, -62, 18, 62, '#F2C230', 6), r(-9, -50, 18, 8, '#1E2226'), r(-9, -32, 18, 8, '#1E2226'), l('M-5 -20l10 6M5 -20l-10 6', '#C9402F', 3)), d=.2) + p('M190 156l6 -10l5 6l6 -9l5 7l7 -6l3 12z', '#6A6E70')
+    man = rock(3, 312, 156, l('M304 156V122M318 156V122', '#33415C', 9) + p('M292 126Q292 84 311 84T331 126Z', '#F4F1EA') + p('M296 126L299 98H324L327 126Z', '#2F6FA8') + c(311, 68, 14, '#D9A477') + p('M297 66Q296 50 311 50T325 66Q312 58 297 66Z', '#EDEAE2') + l('M306 74q5 5 10 0', '#7A4526', 2) + rock(14, 296, 96, l('M296 96Q284 104 274 96', '#D9A477', 7), d=.7), d=2.4)
+    return bg('#F3CF9C') + r(208, 22, 152, 108, '#4E8A86') + p('M200 34H360V54H200Z', '#F6F0E0') + ''.join(p(f'M{x} 34h20v20q-10 8 -20 0z', '#D8553F') for x in range(200, 360, 40)) + r(226, 66, 50, 46, '#FBE2A0') + r(0, 130, 360, 60, '#8E9294') + l('M0 172H360', '#C9CDCF', 3) + post(244) + post(280) + hurt + car + man
+def highfive():
+    """Walking along, then suddenly up: a branch, a sign, a beam."""
+    leaves = A('nod', ''.join(c(x, y, z, f) for x, y, z, f in ((52, 22, 26, '#4E8C4A'), (84, 14, 30, '#5C9C52'), (112, 30, 20, '#6BAA5C'), (28, 38, 18, '#467F44'))) + l('M0 24Q50 34 118 44', '#6B4A32', 7), d=1.9)
+    beam = r(270, 0, 90, 34, '#8B5E3C') + l('M270 12H360M270 24H360', '#6E472B', 2) + r(330, 34, 14, 134, '#8B5E3C')
+    sign = r(184, 44, 5, 124, '#8C9499') + rock(7, 186, 44, r(152, 24, 70, 26, '#2F7D4F', 4) + l('M164 37H204M196 30L206 37L196 44', '#fff', 4), d=.9)
+    def jump(x, w): return M(0, -34, g(f'translate({x} 168)', l('M-3 -34L-14 -18L-24 -14M4 -34L10 -14L2 -2', '#2B3A55', 9) + p('M-13 -34L-11 -72Q0 -80 12 -72L14 -34Z', '#E8A33C') + l('M10 -68L16 -104', '#E8A33C', 7) + c(17, -109, 5, '#E7B996') + l('M-9 -66L-20 -46', '#E8A33C', 7) + c(0, -88, 11, '#E7B996') + p('M-12 -84Q-15 -102 0 -101T12 -90Q3 -96 -4 -91L-5 -80Z', '#1E1A1A')), d=.6, w=w, k='bob')
+    dust = ''.join(A('ring', f'<ellipse cx="{x}" cy="172" rx="18" ry="4" fill="#8A7F6A" opacity=".35"/>', d=1.2, w=w, s=f'transform-origin:{x}px 172px') for x, w in ((74, 0), (170, -.3), (296, -.7)))
+    return bg('#CFE6EA') + cloud(236, 60, .6) + p('M0 150H360V190H0Z', '#D9CDB4') + l('M0 172H360', '#C2B493', 2) + leaves + beam + sign + dust + jump(74, 0) + jump(170, -.3) + jump(296, -.7)
+def hawstrip():
+    """It was meant for the one who behaved well."""
+    dog = g('translate(6 6)', p('M20 184Q14 110 62 98Q112 92 122 184Z', '#D9A24E') + p('M58 184Q54 130 84 118Q112 132 110 184Z', '#F0CB86') + g('translate(84 82)', p('M-40 -8Q-42 -46 0 -48T42 -8Q42 26 22 36Q0 46 -20 36Q-40 26 -40 -8Z', '#E3B05E') + rock(4, -30, -30, p('M-30 -36Q-56 -28 -52 16Q-46 32 -34 20Q-30 -6 -24 -28Z', '#C1843A'), d=1.7) + rock(4, 30, -30, p('M30 -36Q56 -28 52 16Q46 32 34 20Q30 -6 24 -28Z', '#C1843A'), d=1.7) + p('M-20 6Q0 -10 22 6Q26 32 0 36Q-24 32 -20 6Z', '#F6E1B4') + p('M-8 6Q0 0 10 6Q8 15 1 16Q-6 15 -8 6Z', '#2A1B12') + l('M1 16V22M1 22Q-6 29 -13 24M1 22Q8 29 15 24', '#2A1B12', 2.4) + A('blink', c(-17, -9, 5.4, '#2A1B12') + c(19, -9, 5.4, '#2A1B12') + c(-15, -11, 1.8, '#fff') + c(21, -11, 1.8, '#fff'), d=4.2, s='transform-origin:0px -9px') + l('M-24 -22Q-16 -28 -9 -23M12 -23Q20 -28 27 -22', '#A96F2C', 3)))
+    strip = p('M-11 -50H11V22H-11Z', '#B3231F') + p('M-11 -50q4 -8 8 0q5 -8 9 0q3 -5 5 0V-36H-11Z', '#8E1614') + p('M-15 -14H15V46Q0 52 -15 46Z', '#F4D9A0') + p('M-15 -14l5 -6l5 6l5 -6l5 6l5 -6l5 6V-6H-15Z', '#E8BE74') + '<text y="28" text-anchor="middle" font-size="13" font-weight="800" fill="#B3231F">山楂</text>'
+    hand = M(74, -34, g('translate(214 124) rotate(-16)', strip, p('M-20 26Q-24 12 -8 14L18 18Q26 24 18 30Q28 34 20 41Q26 48 14 50L-10 52Q-26 46 -20 26Z', '#E7B996'), p('M14 24L120 60L108 96L2 50Z', '#3E7F8C')), d=5, k='push')
+    face = g('translate(326 58)', p('M-40 -4Q-42 -46 6 -46H60V60H-8Q-40 36 -40 -4Z', '#E7B996') + p('M-36 -14Q-40 -58 10 -58H60V-24Q16 -34 -4 -16Q-22 -20 -36 -14Z', '#1E1A1A') + c(-20, 0, 3.6, '#1E1A1A') + rock(10, -10, 26, p('M-36 20Q-24 14 -14 22Q-22 36 -34 30Z', '#7E1F24'), d=.5))
+    return bg('#F4E6CE') + r(0, 0, 360, 8, '#D9C39A') + r(0, 170, 360, 20, '#C9A878') + face + hand + dog
+def inkstone():
+    """Grandfather's inkstone, and what the brush writes now."""
+    stone = p('M196 104H336L350 158H182Z', '#2B2D33') + p('M208 112H326L336 148H196Z', '#17181C') + e(294, 128, 26, 10, '#050608') + A('tw', e(288, 125, 10, 3, '#6F7C92'), d=2.4) + p('M182 158H350V170H182Z', '#1B1C21') + bob(-26, 6, g('translate(244 118) rotate(18)', r(-10, -44, 20, 48, '#0B0B0D', 2), r(-10, -36, 20, 12, '#C9A24A')), d=.9)
+    paper = p('M18 30H166L174 166H10Z', '#FBF6E8') + l('M46 32L40 164M92 32V164M138 32L144 164', '#E9B9A8', 1.4)
+    wob = ''.join(A('nod', l(d_, '#17181C', w), d=q) for d_, w, q in (('M52 58q18 -6 34 4M68 46q-4 26 -14 40M60 84q18 -14 28 6', 6, 1.7), ('M106 56q20 8 30 -4M122 46q8 20 -8 42M104 90q18 -6 36 6', 6, 2.1), ('M48 118q16 -10 38 2M70 108q-10 22 4 42M50 142q20 8 36 -6', 6, 1.5)))
+    brush = rock(5, 118, 122, l('M106 128q8 -10 14 6q6 12 18 0', '#17181C', 6) + g('translate(142 128) rotate(24)', p('M-6 -26Q0 6 1 12Q7 0 7 -26Z', '#17181C') + r(-6, -120, 13, 96, '#B98A4A', 5) + r(-7, -32, 15, 9, '#7A4E22', 2)), d=.7)
+    return bg('#A9805A') + ''.join(l(f'M0 {y}q90 6 180 0t180 0', '#94694A', 2) for y in range(14, 190, 22)) + paper + wob + stone + brush
+def crossroads():
+    """Half past midnight, squatting at the crossroads, turning a ring. No ghost came; the wind was soft."""
+    light = lambda x, on, w: r(x, 44, 4, 100, '#20262E') + r(x - 7, 20, 18, 46, '#12161B', 5) + ''.join(c(x + 2, 29 + i * 14, 5, f) if i == on else c(x + 2, 29 + i * 14, 5, '#2C343D') for i, f in enumerate(('#F0533F', '#F2C230', '#4CC98A')))
+    cross = ''.join(p(f'M{x} 128h12l-6 8h-14z', '#7D8AA0') for x in range(120, 250, 22))
+    who = g('translate(108 166)', p('M-26 2Q-34 -34 -8 -48Q14 -54 24 -30L26 2Z', '#1A2130') + p('M2 -22Q22 -34 32 -18L30 2H6Z', '#2A3550') + r(8, -2, 26, 7, '#0C0F15', 3) + c(4, -60, 14, '#C99B78') + p('M-11 -56Q-14 -78 4 -77T19 -62Q8 -68 0 -62L-3 -50Z', '#0C0F15') + l('M-8 -36Q12 -24 30 -36', '#1A2130', 9) + c(33, -38, 5, '#C99B78'))
+    ring = g('translate(142 116)', c(0, 0, 26, '#FFE6A8', .16) + A('breathe', '<ellipse rx="7" ry="8" fill="none" stroke="#F4E3B0" stroke-width="3"/>', d=2, s='transform-origin:0 0'))
+    wind = ''.join(M(420, -8, l(f'M-60 {y}q20 -12 40 0t40 0t40 0', '#A9C3E6', 2), d=d_, w=-i * 2.2, k='mv').replace('<path', '<path opacity=".5"') for i, (y, d_) in enumerate(((54, 9), (84, 11), (106, 8), (150, 12), (40, 13))))
+    leaf = ''.join(M(400, 30, rock(40, 0, y, e(0, y, 6, 3, '#7FA36A'), d=1.1), d=10 + i, w=-i * 3.4, fx=-20) for i, y in enumerate((60, 96, 120)))
+    return bg('#121B30') + ''.join(r(x, y, w, 128 - y, '#1A2742') for x, y, w in ((0, 40, 60), (66, 62, 48), (210, 50, 56), (272, 30, 50), (328, 66, 32))) + ''.join(r(x, y, 7, 9, '#F2C878') for x, y in ((14, 56), (40, 82), (84, 80), (228, 70), (286, 48), (300, 88), (340, 84))) + r(0, 118, 360, 72, '#232D42') + p('M140 118H220L330 190H30Z', '#2C3850') + p('M0 138H360V160H0Z', '#2C3850') + cross + light(306, 0, 0) + light(48, 2, 0) + wind + leaf + who + ring
+def tomaine():
+    """North, all the way, until the road gives up."""
+    pine = lambda x, y, s, f: g(f'translate({x} {y}) scale({s})', r(-3, -8, 6, 12, '#4A3626'), p('M0 -70L16 -40H8L22 -20H-22L-8 -40H-16ZM-26 -4L0 -34L26 -4Z', f))
+    going = ''.join(M(dx, 96, pine(x, 112, .5, f), d=4.2, w=-i * .7, k='rise') for i, (x, dx, f) in enumerate(((150, -170, '#2F6B52'), (212, 170, '#2F6B52'), (140, -210, '#3F8062'), (222, 210, '#3F8062'), (156, -130, '#255A45'), (206, 130, '#255A45'))))
+    dash = ''.join(M(0, 80, r(177, 112, 6, 14, '#F4E3B0'), d=1.6, w=-i * .4, k='rise') for i in range(4))
+    light = g('translate(180 104)', p('M-7 0L-5 -34H5L7 0Z', '#fff') + r(-6, -24, 12, 6, '#D8432F') + r(-5, -42, 10, 9, '#2B3540') + p('M-7 -42L0 -50L7 -42Z', '#D8432F') + A('sway', p('M0 -38L-120 -62V-20Z', '#FFF1B0', ) + p('M0 -38L120 -62V-20Z', '#FFF1B0'), d=5).replace('fill="#FFF1B0"', 'fill="#FFF1B0" opacity=".45"'))
+    wheel = p('M96 190Q104 150 180 148T264 190Z', '#17191E') + rock(4, 180, 196, '<path d="M126 196A56 56 0 0 1 234 196" fill="none" stroke="#33373F" stroke-width="11"/>' + r(160, 172, 40, 18, '#33373F', 6), d=1.7)
+    return bg('#F0B78E') + p('M0 60Q90 40 180 58T360 48V120H0Z', '#F7D3AE') + p('M0 104H360V122H0Z', '#5C93A8') + light + p('M0 112Q90 104 160 112H200Q280 104 360 112V190H0Z', '#5E9470') + p('M170 112H190L300 190H60Z', '#565B63') + dash + going + wheel + p('M0 0H360V12Q180 26 0 12Z', '#17191E')
+
 SCENES = {
     '2021-0213-1956': book, '2021-0325-2248': shards, '2021-0325-2230': pigeons, '2021-0729-0207': glassdance, '2021-0817-1947': planet,
     '2021-0916-0011': wall, '2021-1113-2206': sisyphus, '2021-1209-0111': moonbathe, '2022-0128-0428': mended, '2022-0516-2315': moonwatch,
@@ -285,7 +333,8 @@ SCENES = {
     '2024-1025-1834': tidalbore, '2024-1106-1420': entropy, '2025-0218-2027': foxiron, '2025-0320-0018': garagerain, '2025-0721-0158': curtain,
     '2025-1110-2127': ski, '2025-1019-0004': wolf, '2025-1116-0116': ripples, '2025-1108-1419': deeppig,
     '2026-0102-2215': orchidspine, '2026-0115-0723': catbolt, '2025-1223-0424': wormmecha, '2026-0115-1913': nodeer,
-    '2026-0622-0209': dipper, '2026-0624-1604': hedeer, '2026-0627-1319': fishcry, '2026-0630-0611': pots, '2026-0701-0112': ashroach, '2026-0708-0015': bagshoes,
+    '2026-0603-1259': draco, '2026-0620-2023': bollard, '2026-0629-2047': highfive, '2026-0806-1443': hawstrip, '2026-0821-2138': inkstone, '2026-0828-0022': crossroads, '2026-0828-1052': tomaine,
+    '2026-0624-1604': hedeer, '2026-0627-1319': fishcry, '2026-0630-0611': pots, '2026-0701-0112': ashroach, '2026-0708-0015': bagshoes,
     '2026-0716-2256': halftv, '2026-0803-0559': wheelrain, '2026-0818-0157': pingpong,
     '2026-0321-2247': lantern, '2026-0318-0326': ufowhale, '2026-0531-1828': notesheep,
 }
