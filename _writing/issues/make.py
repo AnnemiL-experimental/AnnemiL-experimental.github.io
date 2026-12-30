@@ -176,6 +176,7 @@ ISSUES = [  # year, season, slug, theme, ground, ink, accent
     (2025, 'Winter', '2025-winter', '睡莲', '#7E93B8', '#FBE9EE', '#4E7F68'), (2025, 'Spring', '2025-spring', '忘记了怎么走', '#F5F7F2', '#3A4148', '#E88A9A'),
     (2025, 'Summer', '2025-summer', '风声小了很多', '#CDBE9F', '#2F4C8F', '#6E2F33'), (2025, 'Autumn', '2025-autumn', '同一个月亮', '#3A2015', '#F3E3C4', '#D56A27'),
     (2026, 'Winter', '2026-winter', '始终涓涓', '#EEF1EF', '#0C3F59', '#2B8496'), (2026, 'Spring', '2026-spring', '抢救回来了一点点', '#24211E', '#F3EEE4', '#2BE36B'),
+    (2026, 'Summer', '2026-summer', '人类周边', '#C2925C', '#2A190C', '#1F5F8B'),
 ]
 DRAWN = [i for i in ISSUES if i[2]]
 
@@ -1425,6 +1426,29 @@ page('2026-spring', '抢救回来了一点点 — Marginalia', bar(2026, 'Spring
 {turn('2026-spring')}
 </main>""", 'family=Noto+Serif+SC:wght@400;600;900&family=Noto+Sans+SC:wght@400;500&family=Bricolage+Grotesque:wght@400;600;800', 'i-opal')
 
+# ─── 2026 summer: the things people left, packed in one box, driven to New York and put on a shelf ───
+import things as box
+items = season(2026, 'Summer'); rows = []
+for what, p in months(items):
+    if what == 'month':
+        if p == 8: rows.append(f'<div class="night"><canvas aria-hidden="true"></canvas>{box.car()}</div>')
+        rows.append(f'<h2 class="mon" id="m{p}">{ {6: "June", 7: "July", 8: "August"}[p] }</h2>')
+        continue
+    n = len(b.plain(p.html)); size = 'short' if n < 26 and '<img' not in p.html and '<video' not in p.html else ''
+    rows.append(f'<article class="post k-{p.kind} {size}" id="{p.id}"><div class="meta">{when(p)}</div><div class="said" lang="{p.lang}">{said(p)}</div></article>')
+LEFT = '虽然我和这其中一半以上的人类都不再联系了，主要怪罪于我的性格缺陷，但是每次看到这些东西的时候心里还是很开心'
+packed = next(p for p in items if p.id == 't0716-2229').html
+assert LEFT in packed and all(w in packed for _, w, *_ in box.THINGS)
+page('2026-summer', '人类周边 — Marginalia', bar(2026, 'Summer') + f"""
+<main>
+<section class="hero"><i class="flap f-t"></i><i class="flap f-b"></i><i class="flap f-r"></i><div class="flap f-l"><h1 lang="zh"><span>人类</span><span>周边</span></h1><p class="whose" lang="zh" aria-live="polite"></p></div>
+<div class="inside">{box.paper(1120, 900, 6)}{box.crate(watch)}</div></section>
+<blockquote class="epi" lang="zh"><p>{LEFT}</p><a href="#t0716-2229">16 Jul 2026</a></blockquote>
+<section class="posts">{"".join(rows)}</section>
+<div class="home">{box.room(watch)}</div>
+{turn('2026-summer')}
+</main>""", 'family=Noto+Sans+SC:wght@400;500;900&family=Long+Cang&family=Noto+Serif+SC:wght@600&family=Bricolage+Grotesque:wght@400;600;800', 'i-box')
+
 assert not {*DECOR, *SCENES} - used, f'no such post for a drawing: { {*DECOR, *SCENES} - used}'
 
 def cover(i):
@@ -1459,6 +1483,10 @@ def cover(i):
         pic = f'<div class="c-river">{coast(600, 800, 372, 560, 390, 84, 170, 210, 9, .62, more=leaving(150, 404, 92, 548))}</div><b class="c-flow" lang="zh">{t}</b>'
     elif slug == '2026-spring':
         pic = f'<div class="c-ring">{band("rc", 600, 800, 460, (300, 342, 128), 9, 186, 498, 18, .85)}</div><b class="c-saved" lang="zh">抢救回来了<br>一点点</b>'
+    elif slug == '2026-summer':
+        some = {k: (f, a, z) for k, _, a, z, f in box.THINGS}
+        inside = ''.join(f'<g transform="translate({x} {y}) rotate({t}) scale(.45)">{box.draw(k, some[k][0], watch).replace("t" + k, "c" + k)}</g>' for k, x, y, t in (('clothes', 92, 214, -5), ('hippo', 210, 218, 4), ('flask', 78, 312, -8), ('gwatch', 148, 304, 7), ('butterfly', 220, 316, 12)))
+        pic = f'<div class="c-crate"><svg viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><rect x="22" y="148" width="256" height="222" fill="#7A5228"/><rect x="28" y="155" width="244" height="208" fill="#7FA3B5"/></svg><svg viewBox="0 0 300 400" aria-hidden="true">{inside}</svg></div><b class="c-packed" lang="zh">{t}</b>'
     elif slug == '2023-autumn':
         pic = f'<div class="c-roof">{roof("rfc")}</div><div class="c-gull">{gull()}</div><b class="c-paint" lang="zh">挂机的<br>海鸥</b>'
     elif slug == '2021-spring':

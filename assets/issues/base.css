@@ -57,7 +57,8 @@ em.zh { font-style: normal; text-emphasis: filled dot; text-emphasis-position: u
 .v-breathe { animation-name: v-breathe; animation-direction: alternate; } @keyframes v-breathe { to { transform: scale(.72); } }
 .v-smooth { animation-name: v-smooth; } @keyframes v-smooth { 0%, 8%, 100% { opacity: 1; } 70%, 90% { opacity: .08; } }
 .v-ember { animation-name: v-ember; animation-direction: alternate; } @keyframes v-ember { from { opacity: .5; } to { opacity: 1; } } .v-gone { animation-name: v-gone; animation-duration: 12s; } @keyframes v-gone { 0%, 45%, 100% { opacity: 1; } 65%, 92% { opacity: .08; } }
-.v-drop, .v-ring { animation-name: v-ring; } @keyframes v-ring { from { transform: scale(.1); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+.v-drop, .v-step { animation-name: v-step; animation-duration: var(--d); animation-delay: var(--w, 0s); animation-iteration-count: infinite; } @keyframes v-step { 0%, 50%, 100% { transform: none; } 25% { transform: translate(5px, -13px) rotate(7deg); } }
+.v-ring { animation-name: v-ring; } @keyframes v-ring { from { transform: scale(.1); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
 .v-billow { animation-name: v-billow; animation-direction: alternate; } @keyframes v-billow { from { transform: skewX(0) scaleX(1); } to { transform: skewX(-13deg) scaleX(1.06); } }
 .v-bloom { animation-name: v-bloomin; animation-direction: alternate; } @keyframes v-bloomin { 0%, 15% { transform: scale(.35) rotate(-50deg); } 70%, 100% { transform: none; } }
 .v-flash { opacity: 0; animation-name: v-flash; } @keyframes v-flash { 0%, 13%, 24%, 100% { opacity: 0; } 15%, 19%, 22% { opacity: 1; } 17% { opacity: .2; } }

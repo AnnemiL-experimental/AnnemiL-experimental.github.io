@@ -206,6 +206,77 @@ def notesheep():
     back = ''.join(g(f'translate({o} 0)', r(20, 84, 74, 66, '#B5806A'), ''.join(r(a, b_, 9, 11, '#F2DDA8') for a in (30, 48, 66, 80) for b_ in (94, 116)), tree(130, 1), r(168, 100, 60, 50, '#A8745E'), p('M184 150V122Q198 108 212 122V150Z', '#5C3A2E'), lamp(252), tree(312, .9)) for o in (0, 360))
     return bg('#F2C9A0') + c(300, 40, 17, '#F2795A') + M(-360, 0, back, d=26) + r(0, 150, 360, 40, '#8A7A6C') + A('night', r(0, 0, 360, 190, '#141C38'), d=32, s='--o:.62') + bob(0, -3, g('translate(212 146)', sheep), d=.7) + bob(0, -3, g('translate(106 146)', me), d=.7, w=-.35)
 
+# ─── summer 2026 ───
+def dipper():
+    """The Big Dipper so low that a hand can take hold of a star."""
+    st = [(62, 52), (104, 40), (142, 54), (178, 72), (188, 108), (244, 112), (246, 74)]
+    link = l('M' + 'L'.join(f'{x} {y}' for x, y in st) + 'L178 72', '#7FA0D8', 1.4)
+    big = ''.join(A('tw', c(x, y, 9, '#BFD3FF', .28), d=2 + i * .3, w=-i) + c(x, y, 3.8, '#FFF8DC') for i, (x, y) in enumerate(st))
+    hills = p('M0 156Q60 128 128 148T250 142T360 150V190H0Z', '#0E1B30') + p('M0 172Q90 154 190 168T360 164V190H0Z', '#081120')
+    hand = bob(-2, -13, p('M214 196C216 170 218 158 224 150C222 138 222 128 226 127C231 126 232 138 234 146L240 121C241 115 248 116 247 122L245 147L255 126C258 121 264 124 262 130L254 152L264 141C268 137 273 141 270 146C262 160 256 170 254 196Z', '#E7B996') + p('M206 200Q234 180 262 200Z', '#C2452F'), d=2.6)
+    return bg('#13264A') + r(0, 90, 360, 100, '#1E3A66', 0) + stars(46, 26, 130) + link + hills + big + hand
+def hedeer():
+    """Stop, says the sign, and the deer has stopped; the small bird has things to do."""
+    tree = r(300, 40, 16, 96, '#6B4A32') + A('nod', c(278, 40, 34, '#4E8C4A') + c(318, 30, 40, '#5C9C52') + c(346, 52, 30, '#467F44') + c(300, 60, 26, '#6BAA5C'), d=6)
+    sign = r(66, 50, 6, 96, '#8C9499') + p('M52 20H86L104 38V66L86 84H52L34 66V38Z', '#fff') + p('M53 24H85L100 39V65L85 80H53L38 65V39Z', '#C9302C') + '<text x="69" y="60" font-size="20" font-weight="800" text-anchor="middle" fill="#fff" font-family="Bricolage Grotesque, Arial, sans-serif">STOP</text>'
+    leg = lambda x, f: r(x, 128, 6, 38, f) + r(x, 160, 6, 6, '#3A2618')
+    deer = leg(168, '#8D5C36') + leg(222, '#8D5C36') + p('M150 118Q150 98 178 98H222Q244 98 242 122Q240 138 220 136H172Q152 136 150 118Z', '#B87B4A') + p('M170 134Q196 142 226 133Q220 140 196 140Q176 140 170 134Z', '#EFD9BC') + ''.join(c(x, y, 2.4, '#F2E2C8') for x, y in ((182, 106), (194, 110), (206, 105), (218, 110), (230, 106), (200, 119), (214, 120), (188, 119))) + leg(160, '#A66C40') + leg(230, '#A66C40') + rock(10, 242, 108, p('M238 104Q252 98 252 110Q248 118 240 114Z', '#fff'), d=.5)
+    head = rock(4, 158, 108, p('M150 114C146 96 146 84 152 74H168C170 88 172 98 178 106Z', '#B87B4A') + p('M168 70Q190 58 192 64Q190 76 170 78ZM150 70Q132 56 128 62Q132 76 150 78Z', '#A66C40') + p('M146 74Q146 58 159 58T172 74Q172 92 160 98Q147 92 146 74Z', '#C68A57') + p('M152 88Q159 82 167 88Q166 98 160 99Q153 98 152 88Z', '#EFD9BC') + e(160, 91, 4, 3, '#2A1A12') + A('blink', c(151, 76, 2.8, '#1C120C') + c(168, 76, 2.8, '#1C120C'), d=4.5, s='transform-origin:160px 76px'), d=3.4)
+    bird = along('M330 168Q318 150 306 168Q294 150 282 168Q270 152 258 168', e(0, -6, 8, 6, '#8A5A3A') + c(-7, -12, 4.6, '#6E452B') + p('M-11 -12L-17 -10L-11 -9Z', '#E3A23B') + p('M6 -8L18 -13L10 -3Z', '#6E452B') + l('M-2 -1V4M3 -1V4', '#3A2618', 1.4) + c(-8, -13, 1, '#fff'), d=5)
+    return bg('#BFE0EC') + cloud(200, 34, .6) + p('M0 118Q120 104 220 112T360 108V190H0Z', '#8DBB63') + tree + p('M0 154H360V190H0Z', '#8E9499') + r(0, 150, 360, 6, '#C9CDCF') + l('M12 176H58M92 176H138M172 176H218M252 176H298', '#EDEFF0', 3) + sign + deer + head + bird
+def fishcry():
+    """A fish cries on the stones until there is a sea."""
+    rnd = random.Random(27); stones = ''.join(e(rnd.randint(0, 360), rnd.randint(150, 192), rnd.randint(14, 32), rnd.randint(9, 17), rnd.choice(['#8C8378', '#A79C8E', '#6F675E', '#BBB0A1'])) for _ in range(40))
+    fish = p('M112 108C132 70 206 62 244 96L282 70Q288 104 284 140L244 114C206 148 136 146 112 108Z', '#E9762B') + p('M112 108C134 124 200 130 244 106L240 114C206 148 136 146 112 108Z', '#F7B074') + p('M176 74Q200 48 216 78Z', '#C9561A') + l('M190 92q8 14 0 30M208 92q7 12 0 26M174 92q9 16 0 34', '#C9561A', 2.4) + c(142, 98, 9, '#fff') + c(143, 101, 4.6, '#1B1512') + l('M131 86L149 90', '#8A3610', 3.4) + p('M113 112Q124 106 131 118Q122 128 115 120Z', '#6E1F14')
+    tears = ''.join(A('shed', p(f'M{x} {y}q-6 9 0 12q6 -3 0 -12Z', '#8FD3F0'), d=1.5, w=-i * .3, s=f'--x:{dx}px;--y:{70}px') for i, (x, y, dx) in enumerate(((140, 106, -26), (147, 108, -6), (136, 104, -44), (150, 106, 14), (143, 108, -14))))
+    wave = lambda y, f, o: p(f'M-60 {y}' + 'q15 -9 30 0t30 0' * 8 + 'V230H-60Z', f).replace('/>', f' opacity="{o}"/>')
+    sea = M(0, -52, bob(14, 0, wave(196, '#2B7FA8', .85), d=3) + bob(-14, 0, wave(206, '#1B5F86', .9), d=4), d=9, k='push')
+    return bg('#F2D9B8') + c(306, 38, 20, '#F7A35C') + p('M0 130Q90 118 180 128T360 122V190H0Z', '#C9B394') + stones + bob(0, -5, fish, d=.35) + tears + sea
+def pots():
+    """Five, six, seven, eight, nine pots in the cupboard, breathing."""
+    def pot(x, y, w, h, f, dk, d, lid=True):
+        k = w / 2
+        return g(f'translate({x} {y})', A('breathe', (rock(5, k, 0, p(f'M{-k} {-h}Q0 {-h - w * .34:.0f} {k} {-h}Z', dk) + c(0, round(-h - w * .2), 4, '#1F1B19'), d=d / 2) if lid else e(0, -h, k, 5, '#1F1B19')) + p(f'M{-k} {-h}H{k}V-8Q{k} 0 {k - 9} 0H{-k + 9}Q{-k} 0 {-k} -8Z', f) + r(-k - 9, -h + 7, 9, 6, dk, 3) + r(k, -h + 7, 9, 6, dk, 3) + r(-k + 6, -h + 6, 5, h - 18, '#fff', 2.5).replace('/>', ' opacity=".35"/>') + ''.join(e(i * w * .17, -h * .52, 2.6, 3.4, '#1F1B19') for i in (-1, 1)) + e(0, -h * .26, w * .07, 3.6, '#1F1B19'), d=d, s='transform-origin:0 0'),
+                 ''.join(M(q, -17, c(0, round(-h - w * .3), 3.4, '#fff', .55), d=d, w=-d * i / 2, k='rise') for i, q in enumerate((-9, 8))))
+    pan = g('translate(300 168)', A('breathe', p('M-36 -16H30Q28 0 12 0H-20Q-34 0 -36 -16Z', '#2B2E33') + r(28, -17, 40, 7, '#17191C', 3) + e(-12, -9, 2.4, 3, '#E8E4DA') + e(6, -9, 2.4, 3, '#E8E4DA'), d=2.2, s='transform-origin:0 0'))
+    shelf = r(0, 0, 360, 190, '#5A3D28') + r(12, 10, 336, 170, '#38251A') + r(12, 86, 336, 8, '#7A5538') + r(12, 168, 336, 12, '#7A5538')
+    return shelf + pot(62, 86, 58, 34, '#C8402E', '#8E2519', 2.6) + pot(142, 86, 46, 26, '#D9D5CC', '#9B968B', 2) + pot(214, 86, 62, 40, '#3E7CA6', '#22536F', 3.1) + pot(298, 86, 50, 30, '#E3A83A', '#A87416', 2.3) + pot(70, 168, 74, 46, '#4C8A63', '#2C5E40', 3.4) + pot(160, 168, 60, 34, '#8E8B94', '#5C5963', 2.5) + pot(230, 168, 44, 40, '#D98A9A', '#A6566A', 1.9) + pan
+def ashroach():
+    """The open car park, no lamps, only the moon, and two very shiny guests at a cigarette end."""
+    def bug(w): return A('shiver', e(0, 0, 25, 11, '#2A1610') + p('M-20 -6Q0 -14 23 -3Q6 1 -20 -6Z', '#8A5230') + l('M-22 0H22', '#120804', 1.4) + c(26, 0, 7, '#1C0E08') + c(29, -3, 1.6, '#F5E7C8') + ''.join(l(f'M{x} {8 * m}l{q} {11 * m}l{-5} {5 * m}', '#1C0E08', 2.4) for x, q in ((-13, -7), (0, -2), (12, 6)) for m in (-1, 1)) + rock(8, 30, 0, l('M31 -3Q48 -18 62 -12M31 3Q50 10 60 20', '#1C0E08', 1.8), d=.4), d=.14, w=w)
+    cars = p('M8 96Q10 78 26 76L40 62H84L100 76Q120 78 120 96Z', '#22334C') + p('M44 66H82L93 76H34Z', '#3C567A') + c(34, 96, 10, '#0B1018') + c(96, 96, 10, '#0B1018') + g('translate(236 4)', p('M8 92Q10 74 26 72L40 58H84L100 72Q120 74 120 92Z', '#2C2A44') + p('M44 62H82L93 72H34Z', '#4A4870') + c(34, 92, 10, '#0B1018') + c(96, 92, 10, '#0B1018'))
+    butt = r(160, 134, 26, 10, '#E8A54B', 3) + r(184, 134, 22, 10, '#F4F1EA', 2) + A('ember', c(207, 139, 5, '#FF6A2B'), d=1.4) + M(8, -46, l('M209 130q-7 -9 0 -18t0 -18', '#C9D3E0', 2.4), d=3.4, k='rise')
+    return bg('#101B30') + stars(20, 5, 50) + c(182, 32, 17, '#FFF3CF') + c(182, 32, 32, '#FFF3CF', .14) + p('M0 98H360V190H0Z', '#2A3547') + p('M140 98H226L292 190H76Z', '#3C4A60') + l('M22 190L74 104M338 190L286 104', '#8D9AAF', 3) + cars + butt + bob(7, 0, g('translate(112 152) rotate(-14)', bug(0)), d=.7) + bob(-7, 0, g('translate(258 152) scale(-1 1) rotate(-14)', bug(-.1)), d=.6)
+def bagshoes():
+    """Zhenjiang in the snow, two plastic bags over the shoes."""
+    def step(w): return A('step', p('M-22 -70H12L14 -8Q40 -8 42 8V14H-22Z', '#33415C') + p('M-28 -44Q-6 -54 18 -44L20 -10Q46 -12 50 8Q50 18 42 18H-24Q-32 18 -28 6Z', '#F7F9FA').replace('/>', ' opacity=".88"/>') + l('M-26 -40Q-4 -48 18 -40M-20 -26L-16 4M4 -30L6 0M22 0Q34 2 42 12', '#AEBBC3', 2) + p('M-10 -46L-20 -58L-4 -52L8 -60L4 -46Z', '#EAF0F2') + '<text x="-4" y="-14" font-size="13" font-weight="700" fill="#D5402F" text-anchor="middle" transform="rotate(-4)">谢谢</text>', d=1.6, w=w)
+    roofs = p('M0 74L20 58H96L120 74ZM136 66L152 50H226L246 66ZM262 76L280 58H350L372 76Z', '#4C5563') + p('M0 70L20 52H96L120 70Q60 60 0 70ZM136 62L152 44H226L246 62Q190 52 136 62ZM262 72L280 52H350L372 72Q316 62 262 72Z', '#fff') + r(8, 74, 104, 60, '#C8CDD2') + r(144, 66, 94, 68, '#B9C0C7') + r(270, 76, 94, 58, '#C8CDD2') + r(174, 92, 32, 42, '#F2B354') + r(36, 88, 18, 20, '#F2C878') + r(306, 90, 18, 20, '#F2C878')
+    prints = ''.join(e(x, y, 13, 4.500, '#B9C9D4') for x, y in ((24, 168), (66, 176), (104, 166)))
+    return bg('#8FA2B4') + roofs + p('M0 128Q90 120 180 128T360 124V190H0Z', '#EDF3F6') + prints + g('translate(176 154)', step(0)) + g('translate(236 162)', step(-.8)) + snow(46, 12)
+def halftv():
+    """Black and white on the left, colour on the right, split down the middle; the ticker runs along the bottom."""
+    def scene(sky, hill, sun, wall, roof, coat, skin): return r(66, 28, 228, 124, sky) + c(268, 50, 13, sun) + p('M66 116Q120 82 180 110T294 100V152H66Z', hill) + r(226, 92, 52, 44, wall) + p('M218 94L252 68L286 94Z', roof) + r(246, 110, 14, 26, roof) + bob(0, -4, g('translate(30 0)', c(150, 78, 20, skin) + p('M129 76Q130 54 150 54T171 76Q160 64 150 66Q138 64 129 76Z', '#1E1A1A') + c(143, 80, 2.4, '#1E1A1A') + c(158, 80, 2.4, '#1E1A1A') + l('M145 88q6 5 12 0', '#1E1A1A', 2) + p('M116 140Q118 102 150 102T184 140Z', coat)), d=1.2)
+    grey = scene('#C9C9C9', '#7E7E7E', '#F2F2F2', '#DCDCDC', '#565656', '#3C3C3C', '#BDBDBD'); col = scene('#7CC7EE', '#5CB04E', '#FFD23F', '#FFF1D6', '#E5432D', '#E0398B', '#F2C39B')
+    tick = M(-228, 0, ''.join(r(294 + i * 38, 145, 26, 5, '#fff', 2) for i in range(12)), d=7, fx=0)
+    return ('<defs><clipPath id="tva"><path d="M66 28H180V152H66Z"/></clipPath><clipPath id="tvb"><path d="M180 28H294V152H180Z"/></clipPath><clipPath id="tvc"><path d="M66 28H294V152H66Z"/></clipPath></defs>' + bg('#D9C6A8') + r(0, 158, 360, 32, '#8A5F3C') + l('M150 18L122 -6M210 18L238 -6', '#2A2A2E', 3) + r(50, 14, 260, 152, '#2A2A2E', 12) + r(62, 24, 236, 132, '#0E0E10', 6)
+            + f'<g clip-path="url(#tva)">{grey}' + ''.join(A('flick', r(66, y, 114, 1.6, '#fff', 0).replace('/>', ' opacity=".35"/>'), d=.5, w=-y / 90) for y in range(32, 150, 13)) + f'</g><g clip-path="url(#tvb)">{col}</g><g clip-path="url(#tvc)">{r(66, 141, 114, 11, "#2B2B2B")}{r(180, 141, 114, 11, "#D8261C")}{tick}</g>' + r(76, 34, 26, 11, '#fff', 2) + r(179, 28, 2, 124, '#0E0E10') + r(82, 166, 20, 12, '#2A2A2E') + r(258, 166, 20, 12, '#2A2A2E'))
+def wheelrain():
+    """High up at night: is it a cheap suitcase on the paving stones, or is it raining?"""
+    q = random.Random(3); win = ''.join(r(x, y, 7, 9, '#FFD98A').replace('/>', f' opacity="{q.uniform(.4, 1):.2f}"/>') for x in range(14, 350, 15) for y in range(44, 140, 17) if q.random() < .22)
+    tower = lambda x, y, w: r(x, y, w, 190 - y, '#1A2A44')
+    rain = ''.join(M(-26, 210, l(f'M{x} -20l-3 22', '#9FC0E4', 1.6), d=q.uniform(.6, 1.1), w=-q.uniform(0, 1), fx=0, fy=-10) for x in range(0, 390, 11))
+    case = r(-20, -58, 40, 50, '#D8513F', 6) + l('M-10 -52V-14M0 -52V-14M10 -52V-14', '#A9342A', 2.6) + l('M-8 -58V-84H8V-58', '#C9CED6', 3) + ''.join(spin(x, -4, c(x, -4, 6, '#101318') + l(f'M{x - 4} -4H{x + 4}', '#8E97A3', 2), d=.5) for x in (-13, 13))
+    stones = ''.join(p(f'M{x} 168h26q3 0 3 4v5h-32v-5q0 -4 3 -4Z', f) for x, f in zip(range(0, 360, 32), ['#5C6B80', '#6B7A90'] * 6))
+    return bg('#22375A') + tower(0, 60, 70) + tower(78, 34, 58) + tower(144, 74, 60) + tower(210, 24, 64) + tower(282, 52, 78) + win + rain + r(0, 160, 360, 30, '#3A475A') + stones + M(400, 0, A('shiver', g('translate(0 166) rotate(14)', case), d=.12), d=8, fx=-50) + ''.join(A('ring', f'<ellipse cx="{x}" cy="182" rx="11" ry="3" fill="none" stroke="#9FC0E4" stroke-width="1.500"/>', d=1.3, w=-x / 80, s=f'transform-origin:{x}px 182px') for x in (40, 118, 190, 262, 330))
+def pingpong():
+    """Half past one in the park under the lamp, four people of a certain age."""
+    def man(x, m, shirt, trousers, hair, w): return g(f'translate({x} 156) scale({m} 1)', l('M-4 -34L-9 0M4 -34L11 0', trousers, 9) + l('M-12 2H-4M8 2H17', '#15171B', 5) + p('M-12 -36L-10 -70Q0 -78 11 -70L13 -36Z', shirt) + c(1, -84, 9.500, '#E2B48E') + p('M-9 -84Q-10 -96 1 -96T11 -86Q4 -91 -9 -84Z', hair) + l('M-7 -64L-16 -48', shirt, 7) + rock(26, 8, -64, l('M8 -64L25 -56', shirt, 7) + l('M25 -56L32 -62', '#E2B48E', 5) + e(39, -69, 8, 9.500, '#D8303A', 20), d=.55, w=w))
+    trees = p('M22 160Q34 100 20 44L40 40Q46 100 44 160Z', '#6E5324') + p('M300 160Q312 100 340 30L356 40Q328 104 322 160Z', '#2F2716') + ''.join(c(x, y, z, f) for x, y, z, f in ((10, 22, 34, '#2C3B1E'), (52, 10, 30, '#3B4C22'), (90, 0, 26, '#26331A'), (350, 10, 40, '#1E2A17'), (300, 2, 30, '#26331A')))
+    lamp = r(196, 20, 4, 90, '#8C9298') + c(198, 18, 6, '#F4FBFF') + c(198, 18, 24, '#DCEFFF', .2) + p('M198 18L64 176H332Z', '#CFE4F2').replace('/>', ' opacity=".12"/>')
+    table = p('M126 108H234L258 126H102Z', '#2F6FC4') + p('M102 126H258V132H102Z', '#1D4A88') + l('M180 108V126', '#fff', 1.4) + l('M114 117H246', '#fff', 1.2) + p('M178 98H183V122H178Z', '#E8EEF2') + l('M124 132L134 164M236 132L226 164', '#8C9298', 5)
+    ball = along('M104 92Q142 70 160 116Q200 62 256 92Q214 70 200 116Q160 62 104 92', c(0, 0, 4, '#fff'), d=1.9)
+    return bg('#0F1310') + trees + lamp + p('M0 138H360V190H0Z', '#5F5A4C') + e(180, 168, 170, 26, '#8A8470') + l('M0 160H360M0 178H360M60 138L30 190M150 138L140 190M240 138L254 190M320 138L346 190', '#4B473B', 1.4) + man(262, -1, '#1F2430', '#2B2F3A', '#1B1B1D', -.3) + man(100, 1, '#E8788C', '#2B2F3A', '#1B1B1D', 0) + table + man(66, 1, '#7F97AC', '#262A33', '#2B2B2E', -.2) + man(298, -1, '#D8D2C2', '#E9E6DC', '#8A5A3A', -.45) + ball
+
 SCENES = {
     '2021-0213-1956': book, '2021-0325-2248': shards, '2021-0325-2230': pigeons, '2021-0729-0207': glassdance, '2021-0817-1947': planet,
     '2021-0916-0011': wall, '2021-1113-2206': sisyphus, '2021-1209-0111': moonbathe, '2022-0128-0428': mended, '2022-0516-2315': moonwatch,
@@ -214,5 +285,7 @@ SCENES = {
     '2024-1025-1834': tidalbore, '2024-1106-1420': entropy, '2025-0218-2027': foxiron, '2025-0320-0018': garagerain, '2025-0721-0158': curtain,
     '2025-1110-2127': ski, '2025-1019-0004': wolf, '2025-1116-0116': ripples, '2025-1108-1419': deeppig,
     '2026-0102-2215': orchidspine, '2026-0115-0723': catbolt, '2025-1223-0424': wormmecha, '2026-0115-1913': nodeer,
+    '2026-0622-0209': dipper, '2026-0624-1604': hedeer, '2026-0627-1319': fishcry, '2026-0630-0611': pots, '2026-0701-0112': ashroach, '2026-0708-0015': bagshoes,
+    '2026-0716-2256': halftv, '2026-0803-0559': wheelrain, '2026-0818-0157': pingpong,
     '2026-0321-2247': lantern, '2026-0318-0326': ufowhale, '2026-0531-1828': notesheep,
 }
