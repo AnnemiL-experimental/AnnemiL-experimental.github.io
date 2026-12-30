@@ -1,0 +1,14 @@
+/* 想坐k3去紅場餵鴿子: the words come up from behind the hills; the train goes on in front of them. */
+body { background: #E9E4DC; color: #1F2B33; font: 500 1.1rem/2.05 'Noto Serif TC', 'Noto Serif SC', 'Songti TC', serif; }
+.bar { color: #1F2B33; } .sky12 { position: fixed; inset: 0; z-index: -1; background: linear-gradient(#BACDD6, #F6E2CC 72%); }
+.ride12 { position: relative; } .land12 { position: sticky; bottom: 0; z-index: 2; height: 46svh; pointer-events: none; margin-top: -46svh; overflow: hidden; }
+.land12 > svg, .rail12 { position: absolute; left: 0; top: 0; height: 100%; width: auto; will-change: transform; } .far12 { aspect-ratio: 4600 / 460; } .near12 { aspect-ratio: 8200 / 460; }
+.land12 .train12 { left: auto; right: 9vw; aspect-ratio: 2600 / 460; will-change: auto; animation: tr12 .5s ease-in-out infinite alternate; } @keyframes tr12 { to { transform: translateY(-1px); } }
+.rail12 { width: calc(100% + 48px); background: linear-gradient(#5C6266 0 0) 0 87.6% / 100% 1.25% no-repeat, linear-gradient(90deg, #6B5647 20px, transparent 20px) 0 90.7% / 48px 3.13% repeat-x, linear-gradient(transparent 85.9%, #8D867C 85.9%, #6F6A64); }
+.hero12 { height: 58svh; display: flex; align-items: center; padding: 3rem clamp(1.4rem, 6vw, 7rem) 0; } .hero12 h1 { margin: 0; font: 900 min(10vw, 17.5svh)/1.12 'Noto Sans TC', 'PingFang TC', sans-serif; letter-spacing: -.03em; color: #A8231C; } .hero12 h1 span { display: block; white-space: nowrap; }
+.words12 { position: relative; z-index: 1; padding: 50svh clamp(1.4rem, 6vw, 7rem) 68svh; }
+.post { max-width: 42rem; margin-bottom: 24svh; } .post:nth-of-type(even) { margin-left: auto; } .post:last-child { margin-bottom: 0; } .post .meta { color: #A8231C; margin-bottom: .3rem; } .short .said { font-size: clamp(1.35rem, 2vw, 1.75rem); line-height: 1.8; }
+.end12 { position: relative; z-index: 3; height: 100svh; min-height: 34rem; overflow: hidden; background: #B9AEB6; cursor: pointer; } .end12 svg, .end12 canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.turn { background: #A8231C; color: #FFF3E2; position: relative; z-index: 3; } .turn b { font-weight: 900; }
+@media (max-aspect-ratio: 1/1) { .hero12 h1 { font-size: 14.5vw; } }
+@media (max-width: 800px) { .land12 { height: 38svh; margin-top: -38svh; } .land12 .train12 { right: -22vw; } .hero12 { height: 62svh; } .hero12 h1 { font-size: 17.4vw; } .words12 { padding-top: 40svh; padding-bottom: 54svh; } .post { margin-bottom: 18svh; } }
