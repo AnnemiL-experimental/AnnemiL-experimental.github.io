@@ -191,6 +191,7 @@ ISSUES = [  # year, season, slug, theme, ground, ink, accent
     (2026, 'April', '2026-04', '差不多该结束了', '#DDD5C2', '#17191B', '#F0D21E'), (2026, 'May', '2026-05', '连续相', '#F6B9A6', '#23304E', '#1FA568'),
     (2026, 'June', '2026-06', '伸手就能抓到', '#122650', '#FFE9A8', '#E9762B'), (2026, 'July', '2026-07', '人类周边', '#C2925C', '#2A190C', '#1F5F8B'),
     (2026, 'August', '2026-08', '适合睡公园', '#A9CC74', '#1D3A1B', '#F7D51D'), (2026, 'September', '2026-09', '把它拧好', '#C6CDCA', '#1C2B4A', '#F08A1D'),
+    (2026, 'October', '2026-10', '宇宙诞生时的余晖', '#0B0910', '#FFB04A', '#DC4B1B'),
 ]
 DRAWN = [i for i in ISSUES if i[2]]
 SPLIT = {'2021-winter': ('2021-02', {12: '2021-01', 1: '2021-01', 2: '2021-02'}), '2021-spring': ('2021-04', {3: '2021-03', 4: '2021-04', 5: '2021-04'}), '2021-summer': ('2021-08', {6: '2021-07', 7: '2021-07', 8: '2021-08'}), '2021-autumn': ('2021-11', {9: '2021-09', 10: '2021-10', 11: '2021-11'}), '2022-winter': ('2021-12', {12: '2021-12', 1: '2022-01', 2: '2022-01'}), '2022-spring': ('2022-03', {3: '2022-03', 4: '2022-03', 5: '2022-05'}), '2022-summer': ('2022-08', {6: '2022-06', 7: '2022-06', 8: '2022-08'}), '2022-autumn': ('2022-11', {9: '2022-09', 10: '2022-09', 11: '2022-11'}), '2023-winter': ('2023-01', {12: '2022-12', 1: '2023-01', 2: '2023-02'}), '2023-spring': ('2023-04', {3: '2023-04', 4: '2023-04', 5: '2023-05'}), '2023-summer': ('2023-07', {6: '2023-06', 7: '2023-07', 8: '2023-07'}), '2023-autumn': ('2023-10', {9: '2023-09', 10: '2023-10', 11: '2023-10'}), '2024-winter': ('2024-01', {12: '2023-12', 1: '2024-01', 2: '2024-02'}), '2024-spring': ('2024-03', {3: '2024-03', 4: '2024-04', 5: '2024-05'}), '2024-summer': ('2024-06', {6: '2024-06', 7: '2024-07', 8: '2024-08'}), '2024-autumn': ('2024-11', {9: '2024-09', 10: '2024-10', 11: '2024-11'}), '2025-winter': ('2025-02', {12: '2024-12', 1: '2025-01', 2: '2025-02'}), '2025-spring': ('2025-04', {3: '2025-03', 4: '2025-04', 5: '2025-05'}), '2025-summer': ('2025-07', {6: '2025-06', 7: '2025-07', 8: '2025-08'}), '2025-autumn': ('2025-10', {9: '2025-09', 10: '2025-10', 11: '2025-11'}), '2026-winter': ('2026-01', {12: '2025-12', 1: '2026-01', 2: '2026-02'}), '2026-spring': ('2026-03', {3: '2026-03', 4: '2026-04', 5: '2026-05'}), '2026-summer': ('2026-07', {6: '2026-06', 7: '2026-07', 8: '2026-08'})}  # seasons taken apart into months: where the old address leads
@@ -1988,6 +1989,30 @@ page('2026-09', '把它拧好 — Marginalia', sept.defs() + bar(2026, 'Septembe
 {turn('2026-09')}
 </main>""", 'family=ZCOOL+QingKe+HuangYou&family=Noto+Sans+SC:wght@400;500;700&family=Bricolage+Grotesque:wght@400;600;800', 'i-screw')
 
+# ─── October 2026: a stimulation is a big bang; the page cools down from it ───
+import oct26 as glow
+glow.bake(ART); items = season(2026, 'October'); rows = []; side = 0
+GLOW = '我们就是一个脑配一条脊髓，产生一些无意义的杂乱的聒噪的信号，像电视机的雪花点。我们都是宇宙诞生时的余晖。'
+HUTS = '可能我是这世界上仅剩的还会想念那几间茅草房子的人。'
+SUTRA = '观自在菩萨行深般若波罗蜜多时照见五蕴皆空度一切苦厄舍利子色不异空空不异色色即是空空即是色'
+by_id = {p.id: p for p in items}
+assert GLOW in by_id['t1006-0644'].html and HUTS in by_id['t1003-0517'].html and '伊苏林迪竹节虫' in by_id['t1025-1145'].html and '刻着心经' in by_id['t1027-1109'].html
+SCENES15 = {'t1015-1543': f'<div class="band15 night15" data-vid="{v("glow/brains.mp4")}">{glow.desk(fox(1240, 372, .8))}</div>', 't1025-1145': f'<div class="band15 fen">{glow.reeds()}</div>', 't1027-1109': f'<div class="band15 ring15b"><canvas data-text="{SUTRA}" role="img" aria-label="A silver bangle with the Heart Sutra on it, turning."></canvas></div>'}
+leg = []
+for i, p in enumerate(items):
+    n = len(b.plain(p.html)); bg, ink_, warm = glow.heat(i / (len(items) - 1)); shots = '<img' in p.html or '<video' in p.html
+    leg.append(f'<article class="post k-{p.kind} {"wide15" if n > 700 else "l" if side % 2 else "r"} {"full" if n > 64 or shots else "bare"}" id="{p.id}" style="--b:{bg};--k:{ink_};--w:{warm}"><p class="meta">{when(p)}</p><div class="said" lang="{p.lang}">{said(p)}</div></article>'); side += 1
+    if p.id in SCENES15: rows.append(f'<div class="leg15">{"".join(leg)}</div>{SCENES15.pop(p.id)}'); leg = []
+rows.append(f'<div class="leg15">{"".join(leg)}</div>'); assert not SCENES15
+page('2026-10', '宇宙诞生时的余晖 — Marginalia', bar(2026, 'October') + f"""
+<main>
+<section class="hero15" data-brain="{v("glow/brain.jpg")}"><canvas aria-hidden="true"></canvas><h1 lang="zh" aria-label="宇宙诞生时的余晖"><span><i>宇</i><i>宙</i><i>诞</i><i>生</i></span><span><i>时</i><i>的</i><i>余</i><i>晖</i></span></h1></section>
+<blockquote class="epi" lang="zh"><p>{GLOW}</p><a href="#t1006-0644">6 Oct 2026</a></blockquote>
+<section class="posts"><svg class="trace15" aria-hidden="true"><defs><linearGradient id="tr15" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="9000">{"".join(f'<stop offset="{o}" stop-color="#{c}"/>' for o, c in glow.WARM)}</linearGradient></defs><path/></svg>{"".join(rows)}</section>
+<section class="hill15"><img src="{v("glow/hill.jpg")}" alt="A mountainside at night after a fire: terraced fields still glowing, a few thatched huts, a bare tree." loading="lazy"><canvas data-embers="{glow.embers()}" aria-hidden="true"></canvas><blockquote class="last15" lang="zh"><p>{HUTS}</p><a href="#t1003-0517">3 Oct 2026</a></blockquote></section>
+{turn('2026-10')}
+</main><script defer src="{v('glow.js')}"></script>""", 'family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&family=Bricolage+Grotesque:wght@400;600;800', 'i-glow')
+
 # ─── December 2020 and January 2021: doors without locks ───
 import jan21 as ajar
 ajar.bake(ART)
@@ -2095,6 +2120,8 @@ def cover(i):
         pic = f'<div class="c-low">{june.cover()}</div><b class="c-grab" lang="zh">伸手<br>就能抓到</b>'
     elif slug == '2026-08':
         pic = f'<div class="c-lawn">{aug.cover()}</div><b class="c-nap" lang="zh"><i>适合</i><i><u>睡</u>公园</i></b>'
+    elif slug == '2026-10':
+        pic = f'<div class="c-low"><img src="{v("glow/cover.jpg")}" alt="" loading="lazy"></div><b class="c-glow" lang="zh"><i>宇宙诞生</i><i>时的余晖</i></b>'
     elif slug == '2026-09':
         pic = f'<div class="c-low">{sept.cover()}</div>'
     elif slug == '2023-10':
