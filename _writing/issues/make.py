@@ -176,7 +176,7 @@ ISSUES = [  # year, season, slug, theme, ground, ink, accent
     (2021, 'Winter', '2021-winter', '一篮茶叶', '#A9BAC0', '#16262C', '#4F7A3A'), (2021, 'Spring', '2021-spring', '见信如晤', '#F3EFE3', '#1D3A78', '#D8372B'),
     (2021, 'Summer', '2021-summer', '下雨了，该跳tango了', '#2E3338', '#F2F4F5', '#E3192F'), (2021, 'Autumn', '2021-autumn', '世纪末烟火', '#12233F', '#FFE3A6', '#C98645'),
     (2022, 'Winter', '2022-winter', '非常精彩的一年', '#EADFE0', '#5B2438', '#1F6FD6'), (2022, 'Spring', '2022-spring', '国际小狗日', '#BFE0EE', '#5A3217', '#E5432D'),
-    (2022, 'Summer', '2022-summer', '红橙蓝白', '#F2542D', '#FFFFFF', '#1D5FD1'), (2022, 'September–October', '2022-09', '还是农村好', '#14204A', '#FBF3DF', '#7A2F25'), (2022, 'November', '2022-11', '做梦梦见', '#3B3A39', '#F1ECDF', '#1D3BD0'),
+    (2022, 'June–July', '2022-06', '静谧城堡', '#C3D3CC', '#23343A', '#C4492F'), (2022, 'August', '2022-08', '红橙蓝白', '#F2542D', '#FFFFFF', '#1D5FD1'), (2022, 'September–October', '2022-09', '还是农村好', '#14204A', '#FBF3DF', '#7A2F25'), (2022, 'November', '2022-11', '做梦梦见', '#3B3A39', '#F1ECDF', '#1D3BD0'),
     (2022, 'December', '2022-12', '黑色小熊印花睡衣', '#1A191F', '#F1E9D8', '#B77F4F'),
     (2023, 'January', '2023-01', '北方一片苍茫', '#E6ECEE', '#3B4A50', '#8FAE6B'), (2023, 'February', '2023-02', '只會說我想你了', '#CF3B2E', '#FBF1DF', '#2F7F79'), (2023, 'March–April', '2023-04', '表还在走', '#CFD8D9', '#1C2327', '#1F3FD0'), (2023, 'May', '2023-05', '在那个世界里', '#191D4A', '#FFF3D6', '#FFC95E'),
     (2023, 'June', '2023-06', '像我的人生', '#CFE6B2', '#4E3A66', '#E8921A'), (2023, 'July–August', '2023-07', '画杯子', '#E9C46A', '#3A2413', '#1B3C8C'), (2023, 'September', '2023-09', '屋主精神状态', '#E3CFA4', '#8E2F1C', '#2F5E6B'), (2023, 'October–November', '2023-10', '挂机的海鸥', '#8E9AA3', '#FFFFFF', '#F6C945'),
@@ -192,7 +192,7 @@ ISSUES = [  # year, season, slug, theme, ground, ink, accent
     (2026, 'August', '2026-08', '适合睡公园', '#A9CC74', '#1D3A1B', '#F7D51D'),
 ]
 DRAWN = [i for i in ISSUES if i[2]]
-SPLIT = {'2022-autumn': ('2022-11', {9: '2022-09', 10: '2022-09', 11: '2022-11'}), '2023-winter': ('2023-01', {12: '2022-12', 1: '2023-01', 2: '2023-02'}), '2023-spring': ('2023-04', {3: '2023-04', 4: '2023-04', 5: '2023-05'}), '2023-summer': ('2023-07', {6: '2023-06', 7: '2023-07', 8: '2023-07'}), '2023-autumn': ('2023-10', {9: '2023-09', 10: '2023-10', 11: '2023-10'}), '2024-winter': ('2024-01', {12: '2023-12', 1: '2024-01', 2: '2024-02'}), '2024-spring': ('2024-03', {3: '2024-03', 4: '2024-04', 5: '2024-05'}), '2024-summer': ('2024-06', {6: '2024-06', 7: '2024-07', 8: '2024-08'}), '2024-autumn': ('2024-11', {9: '2024-09', 10: '2024-10', 11: '2024-11'}), '2025-winter': ('2025-02', {12: '2024-12', 1: '2025-01', 2: '2025-02'}), '2025-spring': ('2025-04', {3: '2025-03', 4: '2025-04', 5: '2025-05'}), '2025-summer': ('2025-07', {6: '2025-06', 7: '2025-07', 8: '2025-08'}), '2025-autumn': ('2025-10', {9: '2025-09', 10: '2025-10', 11: '2025-11'}), '2026-winter': ('2026-01', {12: '2025-12', 1: '2026-01', 2: '2026-02'}), '2026-spring': ('2026-03', {3: '2026-03', 4: '2026-04', 5: '2026-05'}), '2026-summer': ('2026-07', {6: '2026-06', 7: '2026-07', 8: '2026-08'})}  # seasons taken apart into months: where the old address leads
+SPLIT = {'2022-summer': ('2022-08', {6: '2022-06', 7: '2022-06', 8: '2022-08'}), '2022-autumn': ('2022-11', {9: '2022-09', 10: '2022-09', 11: '2022-11'}), '2023-winter': ('2023-01', {12: '2022-12', 1: '2023-01', 2: '2023-02'}), '2023-spring': ('2023-04', {3: '2023-04', 4: '2023-04', 5: '2023-05'}), '2023-summer': ('2023-07', {6: '2023-06', 7: '2023-07', 8: '2023-07'}), '2023-autumn': ('2023-10', {9: '2023-09', 10: '2023-10', 11: '2023-10'}), '2024-winter': ('2024-01', {12: '2023-12', 1: '2024-01', 2: '2024-02'}), '2024-spring': ('2024-03', {3: '2024-03', 4: '2024-04', 5: '2024-05'}), '2024-summer': ('2024-06', {6: '2024-06', 7: '2024-07', 8: '2024-08'}), '2024-autumn': ('2024-11', {9: '2024-09', 10: '2024-10', 11: '2024-11'}), '2025-winter': ('2025-02', {12: '2024-12', 1: '2025-01', 2: '2025-02'}), '2025-spring': ('2025-04', {3: '2025-03', 4: '2025-04', 5: '2025-05'}), '2025-summer': ('2025-07', {6: '2025-06', 7: '2025-07', 8: '2025-08'}), '2025-autumn': ('2025-10', {9: '2025-09', 10: '2025-10', 11: '2025-11'}), '2026-winter': ('2026-01', {12: '2025-12', 1: '2026-01', 2: '2026-02'}), '2026-spring': ('2026-03', {3: '2026-03', 4: '2026-04', 5: '2026-05'}), '2026-summer': ('2026-07', {6: '2026-06', 7: '2026-07', 8: '2026-08'})}  # seasons taken apart into months: where the old address leads
 
 WENKAI = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css">\n'
 
@@ -903,7 +903,31 @@ page('2021-autumn', '世纪末烟火 — Marginalia', bar(2021, 'Autumn') + f"""
 {turn('2021-autumn')}
 </main>""", 'family=Zhi+Mang+Xing&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Bricolage+Grotesque:wght@400;600;800', 'i-isle')
 
-# ─── 2022 summer: four plastic cars, and the four that went back ───
+# ─── June and July 2022: the castle in the head ───
+import jun22 as keep
+keep.write(ART)
+items = season(2022, 'June–July'); rows = []
+KEEPSAKE = next(p for p in items if p.id == 't0605-2315'); LINE = '想在脑内建一座静谧城堡来承载时间静默流淌的片段。'; assert LINE in b.plain(KEEPSAKE.html)
+assert not {*keep.ROOMS, keep.ICE, keep.DARK} - {p.id for p in items} and items[-1].id == keep.DARK
+NICHE = ('#B9CBC6', '#E3C9B4', '#9DB7B8', '#A9BCC6', '#D9C08F', '#B7C3C7', '#C9BFA6', '#BFCBC4', '#D5E1E3', '#E6B9A6', '#C3CFC0', '#A7C5C3', '#CDB1A6', '#D8C9A0')
+mix = lambda a, z, t: '#' + ''.join(f'{round(int(a[i:i+2], 16) + (int(z[i:i+2], 16) - int(a[i:i+2], 16)) * t):02X}' for i in (1, 3, 5))
+q = random.Random(77); st = ''
+for r in range(16):
+    for _ in range(5):
+        x = q.uniform(0, 600); w = q.choice((26, 38, 52, 70)); k = q.random()
+        st += f"<path d='M{x:.0f} {r * 26 + 13}h{w}' opacity='{q.uniform(.25, .8):.2f}'/>" if k < .6 else f"<rect x='{x:.0f}' y='{r * 26 + 2}' width='{w}' height='22' rx='2' fill='%23{q.choice(('FFFFFF', '8E9A98'))}' stroke='none' opacity='{q.uniform(.1, .3):.2f}'/>"
+STONE = "url(&quot;data:image/svg+xml," + f"<svg xmlns='http://www.w3.org/2000/svg' width='680' height='416' fill='none' stroke='%238E9A98' stroke-width='2' stroke-linecap='round'>{st}</svg>".replace('"', "'").replace('<', '%3C').replace('>', '%3E').replace('#', '%23').replace('%2523', '%23') + "&quot;)"
+for i, p in enumerate(items):
+    pic = keep.art(p.id); cls = ' '.join(filter(None, ('odd' if i % 2 else '', '' if pic else 'lone', 'ice7' if p.id == keep.ICE else '', 'dark7' if p.id == keep.DARK else '', 'short' if len(b.plain(p.html)) < 62 else '')))
+    rows.append(f'<article class="post room7 {cls}" id="{p.id}" style="--bg:{mix("#EFEBDF", "#AFC3BF", i / 14)};--n:{NICHE[i % len(NICHE)]}"><b class="nich7" aria-hidden="true"></b>{'<b class="nich7 far" aria-hidden="true"></b>' if pic else ""}<div class="fall7" aria-hidden="true"></div><div class="gut7" aria-hidden="true"><i></i></div><div class="say7"><p class="meta">{when(p)}</p><div class="said" lang="{p.lang}">{said(p)}</div></div>{pic}{keep.skater() if p.id == keep.ICE else ""}</article>')
+page('2022-06', '静谧城堡 — Marginalia', bar(2022, 'June–July') + f"""
+<main style="--st:{STONE}">
+<section class="hero7">{keep.view('0 -40 1600 960', 'xMidYMid slice')}<h1 lang="zh">静谧城堡</h1><blockquote class="epi" lang="zh"><p>{LINE}</p><a href="#{KEEPSAKE.id}">5 Jun 2022</a></blockquote></section>
+<section class="house7">{"".join(rows)}<div class="lake7 odd" aria-hidden="true">{keep.lake()}<div class="fall7"></div></div>{keep.BOAT}</section>
+{turn('2022-06')}
+</main><script defer src="{v('castle.js')}"></script>""", 'family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Bricolage+Grotesque:wght@400;600;800', 'i-keep')
+
+# ─── August 2022: four plastic cars, and the four that went back ───
 PAINT = {'red': ('#E3262E', '#A3121C', '#FF8A86'), 'orange': ('#F58A1F', '#B95C0B', '#FFC98A'), 'blue': ('#1D5FD1', '#103A86', '#86B4FF'), 'white': ('#FBFAF6', '#C4C9D0', '#FFFFFF')}
 CAR = 'M8 100V76Q8 68 17 67L62 65L88 34Q92 30 99 30H170Q177 30 182 35L212 65L286 70Q296 71 296 80V102Q296 112 286 112H18Q8 112 8 100Z'
 def car(c, cls=''):
@@ -915,26 +939,22 @@ def gone(cls=''):
     return f'<svg class="car gone {cls}" viewBox="0 0 304 146" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-dasharray="11 9" stroke-linecap="round"><path d="{CAR}"/><circle cx="74" cy="114" r="27"/><circle cx="230" cy="114" r="27"/></g></svg>'
 LANES = [('红', 'red', 'white'), ('橙', 'orange', 'blue'), ('蓝', 'blue', 'orange'), ('白', 'white', 'red')]
 
-items = season(2022, 'Summer'); rows, band = [], ''
+items = season(2022, 'August'); rows, band = [], ''
 CARS = 't0818-2333'
-for what, p in months(items):
-    if what == 'month':
-        rows.append(('</section>' if rows else '') + f'<section class="band m{p}" id="m{p}"><h2 class="mon">{ {6: "June", 7: "July", 8: "August"}[p] }</h2>')
-        continue
-    if p is items[-1]:
-        last = f'<section class="band end"><article class="post" id="{p.id}"><p class="meta">{when(p)}</p><div class="said" lang="{p.lang}">{said(p)}</div></article></section>'
-        continue
+for i, p in enumerate(items[:-1]):
+    if i in (0, 2, 5): rows.append(('</section>' if rows else '') + f'<section class="band m{ {0: 6, 2: 7, 5: 8}[i] }">')
     n = len(b.plain(p.html)); extra = ''
     if p.id == CARS:
         extra = '<div class="four">' + ''.join(car(c) for _, c, _ in LANES) + ''.join(gone() for _ in LANES) + '</div>'
     rows.append(f'<article class="post k-{p.kind} {"cars" if extra else "short" if n < 60 else "long" if n > 230 else ""}" id="{p.id}">{extra}<div><p class="meta">{when(p)}</p><div class="said" lang="{p.lang}">{said(p)}</div></div></article>')
+p = items[-1]; last = f'<section class="band end"><article class="post" id="{p.id}"><p class="meta">{when(p)}</p><div class="said" lang="{p.lang}">{said(p)}</div></article></section>'
 KEEP = re.search(r'關關去年兒童節.*?明晃晃的私心。', next(p for p in items if p.id == CARS).html, re.S)[0]
-page('2022-summer', '红橙蓝白 — Marginalia', bar(2022, 'Summer') + f"""
+page('2022-08', '红橙蓝白 — Marginalia', bar(2022, 'August') + f"""
 <main>
 <section class="hero"><h1 class="lanes" lang="zh">{"".join(f'<span class="lane on-{g}"><b class="is-{c}">{z}</b><button class="go" aria-label="The {c} car: pull it back and let go">{car(c)}</button>{gone()}</span>' for z, c, g in LANES)}</h1></section>
 <blockquote class="epi" lang="zh-Hant"><p>{KEEP}</p><a href="#{CARS}">18 Aug 2022</a></blockquote>
 {"".join(rows)}</section>{last}
-{turn('2022-summer')}
+{turn('2022-08')}
 </main>""", 'family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Bricolage+Grotesque:wght@400;600;800', 'i-cars')
 
 # ─── 2023 winter: cabbages under the snow ───
@@ -1921,7 +1941,9 @@ def cover(i):
         pic = f'<canvas data-lilies data-from=".13" aria-hidden="true"></canvas><b class="c-lily" lang="zh">{t}</b>'
     elif slug == '2021-autumn':
         pic = f'<div class="c-isle">{isle("isc")}</div><b class="c-fire" lang="zh">世纪末<br>烟火</b>'
-    elif slug == '2022-summer':
+    elif slug == '2022-06':
+        pic = f'<div class="c-low"><img src="{v("castle/cover.jpg")}" alt="" loading="lazy"></div><b class="c-keep" lang="zh"><i>静谧</i><i>城堡</i></b>'
+    elif slug == '2022-08':
         pic = '<div class="c-lanes" lang="zh">' + ''.join(f'<span class="on-{g}"><b class="is-{c}">{z}</b>{car(c)}</span>' for z, c, g in LANES) + '</div>'
     elif slug == '2023-01':
         drift = '<svg viewBox="0 0 300 200"><path d="M0 150Q50 128 110 142T220 136T300 146V200H0Z" fill="#fff"/></svg>'
