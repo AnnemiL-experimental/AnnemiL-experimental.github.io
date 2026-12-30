@@ -1,0 +1,25 @@
+/* 在那个世界里: a stage seen by whoever stands on it. The posts are sheets of music paper. */
+body { background: #0B0B12; color: #1B1D2A; font: 400 1.06rem/1.95 'Noto Sans SC', 'PingFang SC', sans-serif; }
+.bar { color: #FFF3D6; }
+.gig { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; height: 100lvh; z-index: 0; opacity: 0; transition: opacity .8s; pointer-events: none; } .gig.on { opacity: 1; }
+main { position: relative; z-index: 1; }
+.hall5 { min-height: 100svh; padding: 15svh 0 0 5vw; }
+.hall5 h1 { width: max-content; font: 900 clamp(5rem, 11.2vw, 12.5rem)/1.12 'Noto Sans SC', 'PingFang SC', sans-serif; letter-spacing: .01em; color: transparent; background: radial-gradient(circle, #FFF6D8 0 26%, #FFC95E 40%, #A8481E88 52%, #3A1C2A 60%) 0 0 / .068em .068em; -webkit-background-clip: text; background-clip: text; animation: bulbs 3.2s steps(1) infinite; }
+.hall5 h1 span { display: block; }
+@keyframes bulbs { 0%, 91%, 95%, 100% { opacity: 1; } 93%, 97% { opacity: .82; } }
+.epi { margin-top: 1.6rem; color: #FFF3D6; } .epi p { font-size: 1.6rem; font-weight: 500; line-height: 1.7; margin-bottom: .8rem; }
+.posts { padding: 70svh 0 0 5vw; }
+.post { width: min(34rem, 38vw); margin-bottom: 26svh; padding: 1.5rem 1.8rem 1.7rem; background: #F8F5EA; box-shadow: 0 14px 34px rgba(0, 0, 0, .42); }
+.post.first { margin-top: 74svh; }
+.post .meta { color: #5E5B58; margin-bottom: .7rem; }
+.short .said { font-size: 1.42rem; font-weight: 700; line-height: 1.65; }
+.tn { display: block; max-width: 100%; margin: 0 0 .7rem; padding: 0; border: 0; background: none; cursor: pointer; overflow: hidden; }
+.tune { display: block; max-width: none; height: 50px; width: auto; } .tune path { fill: none; stroke: #2A2D3E; stroke-width: 1.5; stroke-linecap: round; } .tune .ln path { stroke: #A9A596; stroke-width: 1; } .tune .ln .clef { stroke: #2A2D3E; stroke-width: 1.7; } .tune .bm { stroke-width: 4; stroke-linecap: butt; } .tune ellipse { fill: #2A2D3E; }
+.tn:hover .tune ellipse, .tune .hot ellipse { fill: #D8362B; } .tn:hover .tune g:not(.ln) path, .tune .hot path { stroke: #D8362B; }
+.last5 { height: 235svh; }
+.turn { position: relative; z-index: 2; background: #1D2150; color: #FFF3D6; }
+@media (max-width: 800px), (max-aspect-ratio: 6/5) {
+  .hall5 { padding: 5rem 1.3rem 0; } .hall5 h1 { font-size: min(27vw, 10.5rem); } .epi { margin-top: 1rem; } .epi p { font-size: 1.3rem; }
+  .posts { padding: 60svh 1rem 0; } .post { width: auto; max-width: 38rem; margin-bottom: 52svh; padding: 1.2rem 1.2rem 1.4rem; } .post.first { margin-top: 70svh; } .short .said { font-size: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) { .hall5 h1 { animation: none; } }

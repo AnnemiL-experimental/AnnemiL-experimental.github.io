@@ -870,7 +870,53 @@ def aliensupper():
     return bg('#1B2144') + stars(46, 6) + ship + c(48, 46, 20, '#E9A05E') + e(48, 46, 34, 6, '#F3D3A0', -14) + e(236, 158, 40, 5, '#10152E') + r(0, 164, 360, 26, '#4A3F6E') + r(0, 164, 360, 4, '#6B5F94') + et + tofu
 
 
+def darkmoon():
+    """A fiftieth birthday for a record: the far side turns under the needle."""
+    q = random.Random(50); pits = ''.join(c(round(150 + a * math.cos(t)), round(98 + a * math.sin(t)), w, '#00000030') + c(round(149 + a * math.cos(t)), round(97 + a * math.sin(t)), w * .7, '#FFFFFF1E') for _ in range(26) for a, t, w in ((q.uniform(24, 70), q.uniform(0, 6.28), q.uniform(2, 8)),))
+    disc = c(150, 98, 82, '#101218') + ''.join(f'<circle cx="150" cy="98" r="{a}" fill="none" stroke="#2A2E38" stroke-width="1"/>' for a in range(76, 82, 2)) + spin(150, 98, c(150, 98, 74, '#D9D4C4'), pits, p('M150 24A74 74 0 0 1 150 172Q182 98 150 24Z', '#1B1D26'), p('M150 24A74 74 0 0 0 150 172Q118 98 150 24Z', '#D9D4C400'), c(150, 98, 4, '#101218'), d=9)
+    tone = rock(1.1, 290, 40, c(290, 40, 17, '#8E9296'), c(290, 40, 9, '#D9DCDD'), l('M290 40V118L222 140', '#D9DCDD', 6), g('translate(222 140) rotate(68)', r(-7, -4, 14, 22, '#D8432E', 2)), d=1.6)
+    return bg('#23283A') + stars(30, 3, 190) + r(40, 6, 300, 184, '#6E4530', 8) + r(48, 14, 284, 176, '#8A5A3C', 6) + ''.join(l(f'M54 {y}q70 -5 140 0t132 0', '#7A4E34', 2) for y in range(28, 186, 16)) + disc + tone + c(306, 162, 9, '#D9DCDD') + A('glow', c(278, 164, 3.4, '#FF6A4A'), d=1.8, s='--o:1')
+def brackets():
+    """Nobody he likes is any good, bracket, nobody she likes either, bracket, no more brackets."""
+    br = lambda x, s, f, w=9: l(f'M{180 - x} {95 - s}Q{180 - x - s * .42:.0f} 95 {180 - x} {95 + s}', f, w) + l(f'M{180 + x} {95 - s}Q{180 + x + s * .42:.0f} 95 {180 + x} {95 + s}', f, w)
+    fs = ('#F2C24B', '#4FB3C8', '#D9576A', '#A9BF94', '#F2F1EA'); out = ''.join(A('swapb', br(30 + i * 27, 30 + i * 13, f), d=7, w=-1.6 + i * .34) for i, f in enumerate(fs))
+    heart = rock(7, 180, 116, p('M180 122Q146 98 150 78Q158 60 180 76Q202 60 210 78Q214 98 180 122Z', '#E5483E'), p('M158 82Q162 72 172 76Q160 80 162 94Q156 90 158 82Z', '#FFFFFF66'), l('M170 90l-4 -5M170 90l4 -5M190 90l-4 -5M190 90l4 -5M172 102q8 6 16 0', '#5B1418', 2.6), d=.5)
+    walls = rock(5, 20, 190, l('M20 190V40', '#8E9296', 6), l('M20 60L64 52', '#8E9296', 6), d=1.6) + g('translate(360 0) scale(-1 1)', rock(5, 20, 190, l('M20 190V40', '#8E9296', 6), l('M20 60L64 52', '#8E9296', 6), d=1.6, w=-.8))
+    return bg('#2B2F5B') + r(0, 170, 360, 20, '#1F2247') + out + heart + walls
+def sofaday():
+    """Yesterday the bed, today the sofa, from four o'clock the wine."""
+    win = r(26, 14, 108, 82, '#F6EBD2', 3) + r(33, 21, 94, 68, '#8FC4DC') + M(82, 0, c(38, 40, 10, '#FFE08A'), d=14, k='push') + A('night', r(33, 21, 94, 68, '#1D2350'), d=14, s='--o:.9') + r(77, 21, 6, 68, '#F6EBD2')
+    dial = c(306, 44, 26, '#F6EBD2') + c(306, 44, 22, '#FFFDF6') + ''.join(c(round(306 + 18 * math.cos(i * math.pi / 6)), round(44 + 18 * math.sin(i * math.pi / 6)), 1.3, '#8A5A3C') for i in range(12)) + spin(306, 44, l('M306 44V28', '#2A2024', 2.4), d=3) + spin(306, 44, l('M306 44H317', '#2A2024', 3.2), d=36)
+    couch = r(56, 92, 236, 62, '#3E7A70', 16) + r(66, 128, 216, 34, '#4F9084', 8) + r(40, 108, 34, 58, '#356A62', 13) + r(274, 108, 34, 58, '#356A62', 13) + r(62, 164, 10, 14, '#5B3A28') + r(276, 164, 10, 14, '#5B3A28')
+    me_ = p('M124 134Q170 108 206 122L258 128Q268 134 260 142L196 144L126 146Z', '#26272C') + p('M118 146Q110 116 140 114Q176 112 188 126L186 146Z', '#A9BF94') + p('M88 116Q70 118 66 136Q64 158 76 164Q88 156 92 144Q116 146 122 132Q122 112 104 108Q92 108 88 116Z', '#1D181A') + e(106, 124, 14, 15, '#EBC3A2', -20) + p('M90 118Q96 104 112 108Q120 112 120 120Q108 114 98 122L92 136Z', '#1D181A') + l('M106 126h5M115 123h4', '#2A1A16', 2.2) + bob(0, -2, l('M150 126Q152 104 136 98', '#A9BF94', 11), g('translate(134 94) rotate(-24)', r(-8, -15, 17, 28, '#17181C', 3), A('blink', r(-6, -12, 13, 22, '#BFE6FF', 1), d=1.7)), d=1.3)
+    wine = r(300, 160, 60, 8, '#8A5A3C', 2) + l('M330 168V190', '#6E4530', 6) + p('M312 160V134Q312 128 316 124V108H324V124Q328 128 328 134V160Z', '#26503E') + r(312, 138, 16, 13, '#F2E9D0') + g('translate(344 160)', l('M0 0V-14M-7 0H7', '#E9F0F0', 2), p('M-9 -32H9Q10 -14 0 -13Q-10 -14 -9 -32Z', '#E9F0F0'), p('M-8 -24H8Q7 -15 0 -14Q-7 -15 -8 -24Z', '#A3213A'))
+    return bg('#E3A877') + r(0, 166, 360, 24, '#B97A4E') + win + dial + e(174, 178, 130, 7, '#9A6240') + couch + me_ + wine
+def threedoors():
+    """Three things, not one: each opens by itself."""
+    def door(x, f, dk, inside, w): return r(x - 41, 26, 82, 140, '#F4EAD4', 2) + r(x - 34, 33, 68, 133, inside[0]) + inside[1] + f'<g class="v-ajar3" style="transform-origin:{x - 34}px 100px;animation-delay:{w}s">' + r(x - 34, 33, 68, 133, f) + r(x - 25, 44, 50, 46, dk, 2) + r(x - 25, 102, 50, 50, dk, 2) + c(x + 24, 98, 4, '#F2C24B') + '</g>'
+    sky = p('M46 120Q70 104 94 118V166H46Z', '#4F8A5B') + c(78, 66, 9, '#FFF3C0') + p('M66 166L72 118H78L88 166Z', '#E3D2A8')
+    book_ = r(152, 112, 56, 5, '#8A5A3C') + ''.join(r(154 + i * 10, 112 - h, 9, h, f, 1) for i, (h, f) in enumerate(((36, '#D8432E'), (42, '#F2E9D0'), (32, '#4FB3C8'), (40, '#E9B44C'), (35, '#7A5A8E')))) + r(152, 158, 56, 5, '#8A5A3C') + ''.join(r(154 + i * 11, 158 - h, 9, h, f, 1) for i, (h, f) in enumerate(((30, '#4F8A5B'), (37, '#E9B44C'), (33, '#D9576A'), (28, '#F2E9D0'))))
+    seat = l('M262 166V128H304V166', '#8A5A3C', 6) + r(258, 122, 50, 9, '#B9713A', 3) + rock(2, 283, 122, p('M266 122Q264 98 283 96Q302 98 300 122Z', '#F2F1EA'), c(283, 90, 10, '#F2F1EA'), p('M275 84L273 72L281 80ZM291 84L293 72L285 80Z', '#F2F1EA'), l('M279 90v1M287 90v1', '#2A1A16', 2.6), d=2)
+    return '<style>.v-ajar3{animation:v-ajar3 9s infinite}@keyframes v-ajar3{0%,12%,88%,100%{transform:none}34%,66%{transform:scaleX(.16) skewY(-9deg)}}</style>' + bg('#6E8FA0') + r(0, 166, 360, 24, '#4E6B7A') + door(76, '#D8562F', '#B9421F', ('#9CCBE0', sky), 0) + door(180, '#E9B44C', '#C9922E', ('#3A2A40', book_), -7) + door(284, '#4F8A5B', '#3B6E48', ('#F6DDB0', seat), -4.6)
+def crackle():
+    """Cracked under the glaze, and people queue to look; cracked right through, and they walk round it."""
+    vase = p('M88 50H112Q110 66 122 78Q138 96 128 122Q122 136 100 136Q78 136 72 122Q62 96 78 78Q90 66 88 50Z', '#A9D0C2'); net = l('M90 62L98 74L112 66M98 74L92 90L78 92M92 90L106 102L126 92M106 102L100 118L82 116M100 118L112 132M106 102L118 112L128 110M72 104L82 116L78 126M98 74L116 84L124 82', '#4F7A6E', 1.6)
+    case_ = p('M100 0L48 146H152Z', '#FFF3C033') + r(58, 146, 84, 34, '#F2EADA', 2) + e(100, 146, 34, 5, '#D9CDB4') + vase + p('M84 84Q76 98 80 112Q74 98 84 84Z', '#FFFFFF88') + net + r(44, 34, 112, 112, '#FFFFFF18') + l('M44 146V34H156V146', '#FFFFFF77', 2)
+    look = lambda x, f, h, w: bob(0, -3, p(f'M{x - 16} 190Q{x - 17} 152 {x} 150Q{x + 17} 152 {x + 16} 190Z', f) + c(x, 140, 12, h), d=2.2, w=-w)
+    shard = ''.join(g(f'translate({x} {y}) rotate({t})', p(d, f), l(d, '#7FA89C', 1)) for x, y, t, d, f in ((262, 172, 10, 'M-20 4L-8 -14L10 -10L16 5Z', '#A9D0C2'), (290, 176, -20, 'M-12 3L-3 -9L11 2Z', '#8FBBAC'), (240, 178, 40, 'M-9 2L3 -8L9 4Z', '#A9D0C2'), (278, 164, 60, 'M-10 0Q0 -10 12 -2L4 6Z', '#C3E0D5'), (306, 180, 0, 'M-6 2L2 -6L7 2Z', '#8FBBAC'), (226, 184, 15, 'M-5 1L1 -5L6 2Z', '#C3E0D5')))
+    walker = along('M182 176Q214 178 234 158T300 156T384 176', g('translate(0 -2) scale(.74)', rock(13, 0, -52, l('M0 -52L-3 -4H8', '#3E4166', 13), d=.5), rock(13, 0, -52, l('M0 -52L3 -4H14', '#5B5E86', 13), d=.5, w=-.5), p('M-17 -48Q-19 -100 0 -104Q19 -100 17 -48Z', '#7FA37A'), rock(12, 0, -92, l('M0 -92L4 -54', '#6B8E68', 9), d=.5), r(-5, -112, 10, 14, '#D9A984', 4), c(2, -122, 13, '#E2B794'), p('M-13 -118Q-15 -138 1 -138Q15 -138 14 -126Q4 -130 -2 -122L-4 -112Q-12 -112 -13 -118Z', '#2A2024')), d=8)
+    return bg('#3A3550') + r(0, 164, 360, 26, '#5B4E66') + r(196, 0, 5, 164, '#2C2840') + case_ + look(50, '#D8562F', '#2A2024', 0) + look(100, '#4FB3C8', '#1D181A', .8) + look(152, '#E9B44C', '#5B3A28', 1.5) + walker + e(264, 180, 56, 7, '#4A3F58') + shard
+def fallslamp():
+    """Starting over: a lamp with a waterfall on it, going round."""
+    q = random.Random(30); strip = lambda dx: g(f'translate({dx} 0)', r(0, 44, 200, 84, '#2F7FA8'), p('M0 44H200V66Q170 58 140 68T80 62T30 70T0 64Z', '#8FD0E0'), p('M0 74Q20 66 40 74V128H0ZM160 70Q180 64 200 74V128H160Z', '#2F6B4C'), ''.join(r(44 + i * 9, 66 + (i * 7) % 9, 7, 62, ('#F4FBFF', '#CFEBF4', '#E3F5FA')[i % 3], 3) for i in range(13)), e(102, 126, 66, 9, '#FFFFFFBB'), ''.join(c(q.randint(46, 158), q.randint(108, 122), q.randint(3, 7), '#FFFFFF88') for _ in range(9)))
+    shade = '<clipPath id="flamp"><path d="M112 44H248L262 128H98Z"/></clipPath>' + '<g clip-path="url(#flamp)">' + g('translate(98 0)', M(-200, 0, strip(0), strip(200), strip(400), d=13)) + ''.join(M(0, 60, l(f'M{x} 70v18', '#FFFFFFAA', 2), d=1.1, w=-w) for x, w in ((140, 0), (162, .4), (188, .7), (206, .2), (226, .9))) + p('M98 40H134L122 130H92Z', '#0000002E') + p('M226 40H262V130H242Z', '#0000002E') + '</g>'
+    glow_ = '<radialGradient id="flampg"><stop offset=".25" stop-color="#FFC46A" stop-opacity=".55"/><stop offset="1" stop-color="#FFC46A" stop-opacity="0"/></radialGradient>' + A('glow', e(180, 88, 190, 120, 'url(#flampg)'), d=3, s='--o:.95')
+    base = r(108, 38, 144, 8, '#C9973E', 3) + r(92, 126, 176, 9, '#C9973E', 3) + p('M160 135H200L206 160H154Z', '#8A5A34') + r(136, 158, 88, 9, '#C9973E', 3)
+    mate = g('translate(292 166)', p('M-9 0L-7 -20H7L9 0Z', '#F2E9D0'), e(0, -20, 7, 2.4, '#D9CDB4')) + g('translate(318 166)', p('M-9 0L-7 -20H7L9 0Z', '#F2E9D0'), e(0, -20, 7, 2.4, '#D9CDB4'))
+    return bg('#4A2430') + ''.join(r(x, 0, 14, 166, '#57303A') for x in range(6, 360, 40)) + glow_ + r(0, 166, 360, 24, '#7A3E2C') + r(0, 166, 360, 4, '#A85E3E') + shade + base + mate
+
 SCENES = {
+    '2023-0301-0010': darkmoon, '2023-0517-2323': brackets, '2023-0521-2218': sofaday, '2023-0526-1356': threedoors, '2023-0529-0558': crackle, '2023-0530-0025': fallslamp,
     '2023-1225-1228': wobbly, '2024-0127-1401': snowbins, '2024-0108-2028': notpicture, '2024-0117-1932': beggar, '2024-0217-2125': desiredhen, '2024-0223-0115': aliensupper,
     '2024-0317-0701': xianfood, '2024-0320-1331': machine, '2024-0324-1907': knitting, '2024-0427-1326': openmic, '2024-0503-0511': airpods, '2024-0523-0722': threelabs,
     '2024-0706-0309': desklight, '2024-0807-2250': ironatoms, '2024-0821-1058': gamer, '2024-0825-1324': bugcurtain, '2024-0623-1921': tractor, '2024-0605-1305': trashday,

@@ -177,7 +177,7 @@ ISSUES = [  # year, season, slug, theme, ground, ink, accent
     (2021, 'Summer', '2021-summer', '下雨了，该跳tango了', '#2E3338', '#F2F4F5', '#E3192F'), (2021, 'Autumn', '2021-autumn', '世纪末烟火', '#12233F', '#FFE3A6', '#C98645'),
     (2022, 'Winter', '2022-winter', '非常精彩的一年', '#EADFE0', '#5B2438', '#1F6FD6'), (2022, 'Spring', '2022-spring', '国际小狗日', '#BFE0EE', '#5A3217', '#E5432D'),
     (2022, 'Summer', '2022-summer', '红橙蓝白', '#F2542D', '#FFFFFF', '#1D5FD1'), (2022, 'Autumn', '2022-autumn', '做梦梦见', '#3B3A39', '#F1ECDF', '#1D3BD0'),
-    (2023, 'Winter', '2023-winter', '北方一片苍茫', '#E6ECEE', '#3B4A50', '#8FAE6B'), (2023, 'Spring', '2023-spring', '表还在走', '#CFD8D9', '#1C2327', '#1F3FD0'),
+    (2023, 'Winter', '2023-winter', '北方一片苍茫', '#E6ECEE', '#3B4A50', '#8FAE6B'), (2023, 'March–April', '2023-04', '表还在走', '#CFD8D9', '#1C2327', '#1F3FD0'), (2023, 'May', '2023-05', '在那个世界里', '#191D4A', '#FFF3D6', '#FFC95E'),
     (2023, 'June', '2023-06', '像我的人生', '#CFE6B2', '#4E3A66', '#E8921A'), (2023, 'July–August', '2023-07', '画杯子', '#E9C46A', '#3A2413', '#1B3C8C'), (2023, 'September', '2023-09', '屋主精神状态', '#E3CFA4', '#8E2F1C', '#2F5E6B'), (2023, 'October–November', '2023-10', '挂机的海鸥', '#8E9AA3', '#FFFFFF', '#F6C945'),
     (2023, 'December', '2023-12', '以后还长', '#2C2A30', '#F7F3E8', '#FFC98A'), (2024, 'January', '2024-01', '第一日', '#14161A', '#F4CF2E', '#2F55E0'), (2024, 'February', '2024-02', '一亩三分苦', '#DCE3B4', '#2C4A22', '#D8322A'), (2024, 'March', '2024-03', '掌管揉面的神', '#B92D1C', '#FFF3DF', '#F7C548'), (2024, 'April', '2024-04', '又开回来了', '#1F6E73', '#FFF9EC', '#E9B44C'), (2024, 'May', '2024-05', '长达三天的暑假', '#9A1D30', '#F9DD96', '#E7BC5A'),
     (2024, 'June', '2024-06', '美国秦岭', '#0E6B45', '#FFFFFF', '#FFD23F'), (2024, 'July', '2024-07', '学狗刨', '#2F93AD', '#FFF9EC', '#F0B93A'), (2024, 'August', '2024-08', '山顶就山顶吧', '#96193A', '#FFF4E0', '#6FAEE0'),
@@ -191,7 +191,7 @@ ISSUES = [  # year, season, slug, theme, ground, ink, accent
     (2026, 'August', '2026-08', '适合睡公园', '#A9CC74', '#1D3A1B', '#F7D51D'),
 ]
 DRAWN = [i for i in ISSUES if i[2]]
-SPLIT = {'2023-summer': ('2023-07', {6: '2023-06', 7: '2023-07', 8: '2023-07'}), '2023-autumn': ('2023-10', {9: '2023-09', 10: '2023-10', 11: '2023-10'}), '2024-winter': ('2024-01', {12: '2023-12', 1: '2024-01', 2: '2024-02'}), '2024-spring': ('2024-03', {3: '2024-03', 4: '2024-04', 5: '2024-05'}), '2024-summer': ('2024-06', {6: '2024-06', 7: '2024-07', 8: '2024-08'}), '2024-autumn': ('2024-11', {9: '2024-09', 10: '2024-10', 11: '2024-11'}), '2025-winter': ('2025-02', {12: '2024-12', 1: '2025-01', 2: '2025-02'}), '2025-spring': ('2025-04', {3: '2025-03', 4: '2025-04', 5: '2025-05'}), '2025-summer': ('2025-07', {6: '2025-06', 7: '2025-07', 8: '2025-08'}), '2025-autumn': ('2025-10', {9: '2025-09', 10: '2025-10', 11: '2025-11'}), '2026-winter': ('2026-01', {12: '2025-12', 1: '2026-01', 2: '2026-02'}), '2026-spring': ('2026-03', {3: '2026-03', 4: '2026-04', 5: '2026-05'}), '2026-summer': ('2026-07', {6: '2026-06', 7: '2026-07', 8: '2026-08'})}  # seasons taken apart into months: where the old address leads
+SPLIT = {'2023-spring': ('2023-04', {3: '2023-04', 4: '2023-04', 5: '2023-05'}), '2023-summer': ('2023-07', {6: '2023-06', 7: '2023-07', 8: '2023-07'}), '2023-autumn': ('2023-10', {9: '2023-09', 10: '2023-10', 11: '2023-10'}), '2024-winter': ('2024-01', {12: '2023-12', 1: '2024-01', 2: '2024-02'}), '2024-spring': ('2024-03', {3: '2024-03', 4: '2024-04', 5: '2024-05'}), '2024-summer': ('2024-06', {6: '2024-06', 7: '2024-07', 8: '2024-08'}), '2024-autumn': ('2024-11', {9: '2024-09', 10: '2024-10', 11: '2024-11'}), '2025-winter': ('2025-02', {12: '2024-12', 1: '2025-01', 2: '2025-02'}), '2025-spring': ('2025-04', {3: '2025-03', 4: '2025-04', 5: '2025-05'}), '2025-summer': ('2025-07', {6: '2025-06', 7: '2025-07', 8: '2025-08'}), '2025-autumn': ('2025-10', {9: '2025-09', 10: '2025-10', 11: '2025-11'}), '2026-winter': ('2026-01', {12: '2025-12', 1: '2026-01', 2: '2026-02'}), '2026-spring': ('2026-03', {3: '2026-03', 4: '2026-04', 5: '2026-05'}), '2026-summer': ('2026-07', {6: '2026-06', 7: '2026-07', 8: '2026-08'})}  # seasons taken apart into months: where the old address leads
 
 WENKAI = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css">\n'
 
@@ -255,21 +255,21 @@ def months(items):
         out.append(('post', p))
     return out
 
-# 2023 spring
-items = season(2023, 'Spring'); rows = []; last = None
+# March and April 2023
+items = season(2023, 'March–April'); rows = []; last = None
 for p in items:
     gap = (p.date - last).days if last else 0
     if gap > 1:
         rows.append(f'<div class="gap" style="--d:{min(gap, 14)}"><span>{gap} days</span></div>')
     last = p.date
     rows.append(f'<article class="post k-{p.kind}" id="{p.id}">{dial(p.clock)}<p class="meta">{when(p)}</p><div class="said" lang="{p.lang}">{said(p)}</div></article>')
-page('2023-spring', '表还在走 — Marginalia', bar(2023, 'Spring') + f'''
+page('2023-04', '表还在走 — Marginalia', bar(2023, 'March–April') + f'''
 <div class="corner" aria-hidden="true">{watch('mini')}</div>
 <main>
 <section class="hero">{bag('表还在走')}
 <blockquote class="epi" lang="zh-Hant"><p>多奇怪，<br>人不走了，<br>錶還在走。</p><a href="#t0407-1319">7 Apr 2023</a></blockquote></section>
 <section class="posts">{"".join(rows)}</section>
-{turn('2023-spring')}
+{turn('2023-04')}
 </main>''', 'family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@300;400;500&family=Bricolage+Grotesque:wght@400;600;800', 'i-watch')
 
 # 2025 autumn: the page browns from butter to coffee as the season goes on
@@ -1255,6 +1255,25 @@ page('2025-02', '睡莲 — Marginalia', bar(2025, 'February') + f"""
 {turn('2025-02')}
 </main>""", 'family=Noto+Serif+SC:wght@300;400;600&family=Noto+Serif+TC:wght@300;400;600&family=Noto+Sans+SC:wght@400;500&family=Bricolage+Grotesque:wght@400;600;800', 'i-lily')
 
+# ─── May 2023: the dream of the 28th, from the stage ───
+import may23 as gig
+gig.write(ROOT)
+items = season(2023, 'May'); GIG = next(p for p in items if p.id == 't0528-1128').html
+assert '在那个世界里' in GIG and '做了自己想做的事，还有很多人爱着我。真好。' in GIG
+FIRST = ('t0502-0621', 't0507-1932', 't0508-1613', 't0521-1644', 't0524-0122', 't0528-1128'); assert all(any(p.id == k for p in items) for k in FIRST)
+han = lambda p: re.sub('[^\u4e00-\u9fff]', '', re.sub('<figcaption.*?</figcaption>', '', p.html, flags=re.S) and b.plain(p.html))
+SUNG = [p for p in items if p.id != 't0524-0122' and len(han(p)) >= 5 and '<img' not in p.html]; TUNE = dict(zip((p.id for p in SUNG), gig.tones([han(p) for p in SUNG], str(HERE / 'tones.json')))); rows = []
+for p in items:
+    tn = f'<button class="tn" type="button" aria-label="Play this sentence as a tune" data-t="{"".join(map(str, TUNE[p.id][:18]))}">{gig.stave(TUNE[p.id])}</button>' if p.id in TUNE else ''
+    rows.append(f'<article class="post k-{p.kind}{" short" if len(b.plain(p.html)) < 60 and "<img" not in p.html else ""}{" first" if p.id in FIRST[1:] else ""}" id="{p.id}"><p class="meta">{when(p)}</p>{tn}<div class="said" lang="{p.lang}">{said(p)}</div></article>')
+page('2023-05', '在那个世界里 — Marginalia', f'<canvas class="gig" data-src="/assets/issues/band/" data-seats="{gig.seats()}" role="img" aria-label="A stage seen from behind a school band: classroom, rainy sports ground, basement bar, open field, empty hall, and last a New Year gala. The microphone in the middle is waiting."></canvas>' + bar(2023, 'May') + f"""
+<main>
+<section class="hall5"><h1 lang="zh"><span>在那个</span><span>世界里</span></h1><blockquote class="epi" lang="zh"><p>做了自己想做的事，<br>还有很多人爱着我。<br>真好。</p><a href="#t0528-1128">28 May 2023</a></blockquote></section>
+<section class="posts">{"".join(rows)}</section>
+<div class="last5"></div>
+{turn('2023-05')}
+</main><script defer src="{v('band.js')}"></script>""", 'family=Noto+Sans+SC:wght@400;500;700;900&family=Bricolage+Grotesque:wght@400;600;800', 'i-gig')
+
 # ─── June 2023: everything eaten that month goes round, and the cake in the middle does not hold ───
 import jun23 as feast
 items = season(2023, 'June'); LIKE = next(p for p in items if p.id == 't0608-1204').html
@@ -1806,7 +1825,7 @@ assert not {*DECOR, *SCENES} - used, f'no such post for a drawing: { {*DECOR, *S
 def cover(i):
     y, s, slug, t, bg, ink, acc = i
     n = len(season(y, s))
-    if slug == '2023-spring':
+    if slug == '2023-04':
         pic = f'<div class="c-bag">{watch("still")}</div><b class="c-hand" lang="zh">{t}</b>'
     elif slug == '2025-10':
         pic = f'<div class="c-low">{octo.cover()}</div><b class="c-same" lang="zh">同一个<br>月亮</b>'
@@ -1901,6 +1920,8 @@ def cover(i):
         pic = f'<div class="c-room">{study("sc", False, "-70 108 1100 1467")}</div><b class="c-lull" lang="zh">{t}</b>'
     elif slug == '2022-autumn':
         pic = f'{garden()}<div class="c-coat">{coat("cc", False, "190 200 1120 1493")}</div><b class="c-dream" lang="zh"><i>做梦</i><i>梦见</i></b>'
+    elif slug == '2023-05':
+        pic = f'<div class="c-low"><img src="{v("band/cover.jpg")}" alt="" loading="lazy"></div><b class="c-band" lang="zh"><i>在那个</i><i>世界里</i></b>'
     elif slug == '2023-06':
         pic = f'<div class="c-low">{feast.cover()}</div><b class="c-mango" lang="zh"><i>像我的</i><i>人生</i></b>'
     elif slug == '2023-07':
