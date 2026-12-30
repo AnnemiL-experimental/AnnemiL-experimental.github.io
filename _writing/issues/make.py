@@ -176,7 +176,7 @@ ISSUES = [  # year, season, slug, theme, ground, ink, accent
     (2021, 'Winter', '2021-winter', '一篮茶叶', '#A9BAC0', '#16262C', '#4F7A3A'), (2021, 'Spring', '2021-spring', '见信如晤', '#F3EFE3', '#1D3A78', '#D8372B'),
     (2021, 'Summer', '2021-summer', '下雨了，该跳tango了', '#2E3338', '#F2F4F5', '#E3192F'), (2021, 'Autumn', '2021-autumn', '世纪末烟火', '#12233F', '#FFE3A6', '#C98645'),
     (2022, 'Winter', '2022-winter', '非常精彩的一年', '#EADFE0', '#5B2438', '#1F6FD6'), (2022, 'Spring', '2022-spring', '国际小狗日', '#BFE0EE', '#5A3217', '#E5432D'),
-    (2022, 'Summer', '2022-summer', '红橙蓝白', '#F2542D', '#FFFFFF', '#1D5FD1'), (2022, 'Autumn', '2022-autumn', '做梦梦见', '#3B3A39', '#F1ECDF', '#1D3BD0'),
+    (2022, 'Summer', '2022-summer', '红橙蓝白', '#F2542D', '#FFFFFF', '#1D5FD1'), (2022, 'September–October', '2022-09', '还是农村好', '#14204A', '#FBF3DF', '#7A2F25'), (2022, 'November', '2022-11', '做梦梦见', '#3B3A39', '#F1ECDF', '#1D3BD0'),
     (2022, 'December', '2022-12', '黑色小熊印花睡衣', '#1A191F', '#F1E9D8', '#B77F4F'),
     (2023, 'January', '2023-01', '北方一片苍茫', '#E6ECEE', '#3B4A50', '#8FAE6B'), (2023, 'February', '2023-02', '只會說我想你了', '#CF3B2E', '#FBF1DF', '#2F7F79'), (2023, 'March–April', '2023-04', '表还在走', '#CFD8D9', '#1C2327', '#1F3FD0'), (2023, 'May', '2023-05', '在那个世界里', '#191D4A', '#FFF3D6', '#FFC95E'),
     (2023, 'June', '2023-06', '像我的人生', '#CFE6B2', '#4E3A66', '#E8921A'), (2023, 'July–August', '2023-07', '画杯子', '#E9C46A', '#3A2413', '#1B3C8C'), (2023, 'September', '2023-09', '屋主精神状态', '#E3CFA4', '#8E2F1C', '#2F5E6B'), (2023, 'October–November', '2023-10', '挂机的海鸥', '#8E9AA3', '#FFFFFF', '#F6C945'),
@@ -192,7 +192,7 @@ ISSUES = [  # year, season, slug, theme, ground, ink, accent
     (2026, 'August', '2026-08', '适合睡公园', '#A9CC74', '#1D3A1B', '#F7D51D'),
 ]
 DRAWN = [i for i in ISSUES if i[2]]
-SPLIT = {'2023-winter': ('2023-01', {12: '2022-12', 1: '2023-01', 2: '2023-02'}), '2023-spring': ('2023-04', {3: '2023-04', 4: '2023-04', 5: '2023-05'}), '2023-summer': ('2023-07', {6: '2023-06', 7: '2023-07', 8: '2023-07'}), '2023-autumn': ('2023-10', {9: '2023-09', 10: '2023-10', 11: '2023-10'}), '2024-winter': ('2024-01', {12: '2023-12', 1: '2024-01', 2: '2024-02'}), '2024-spring': ('2024-03', {3: '2024-03', 4: '2024-04', 5: '2024-05'}), '2024-summer': ('2024-06', {6: '2024-06', 7: '2024-07', 8: '2024-08'}), '2024-autumn': ('2024-11', {9: '2024-09', 10: '2024-10', 11: '2024-11'}), '2025-winter': ('2025-02', {12: '2024-12', 1: '2025-01', 2: '2025-02'}), '2025-spring': ('2025-04', {3: '2025-03', 4: '2025-04', 5: '2025-05'}), '2025-summer': ('2025-07', {6: '2025-06', 7: '2025-07', 8: '2025-08'}), '2025-autumn': ('2025-10', {9: '2025-09', 10: '2025-10', 11: '2025-11'}), '2026-winter': ('2026-01', {12: '2025-12', 1: '2026-01', 2: '2026-02'}), '2026-spring': ('2026-03', {3: '2026-03', 4: '2026-04', 5: '2026-05'}), '2026-summer': ('2026-07', {6: '2026-06', 7: '2026-07', 8: '2026-08'})}  # seasons taken apart into months: where the old address leads
+SPLIT = {'2022-autumn': ('2022-11', {9: '2022-09', 10: '2022-09', 11: '2022-11'}), '2023-winter': ('2023-01', {12: '2022-12', 1: '2023-01', 2: '2023-02'}), '2023-spring': ('2023-04', {3: '2023-04', 4: '2023-04', 5: '2023-05'}), '2023-summer': ('2023-07', {6: '2023-06', 7: '2023-07', 8: '2023-07'}), '2023-autumn': ('2023-10', {9: '2023-09', 10: '2023-10', 11: '2023-10'}), '2024-winter': ('2024-01', {12: '2023-12', 1: '2024-01', 2: '2024-02'}), '2024-spring': ('2024-03', {3: '2024-03', 4: '2024-04', 5: '2024-05'}), '2024-summer': ('2024-06', {6: '2024-06', 7: '2024-07', 8: '2024-08'}), '2024-autumn': ('2024-11', {9: '2024-09', 10: '2024-10', 11: '2024-11'}), '2025-winter': ('2025-02', {12: '2024-12', 1: '2025-01', 2: '2025-02'}), '2025-spring': ('2025-04', {3: '2025-03', 4: '2025-04', 5: '2025-05'}), '2025-summer': ('2025-07', {6: '2025-06', 7: '2025-07', 8: '2025-08'}), '2025-autumn': ('2025-10', {9: '2025-09', 10: '2025-10', 11: '2025-11'}), '2026-winter': ('2026-01', {12: '2025-12', 1: '2026-01', 2: '2026-02'}), '2026-spring': ('2026-03', {3: '2026-03', 4: '2026-04', 5: '2026-05'}), '2026-summer': ('2026-07', {6: '2026-06', 7: '2026-07', 8: '2026-08'})}  # seasons taken apart into months: where the old address leads
 
 WENKAI = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css">\n'
 
@@ -1563,6 +1563,25 @@ def coat(u, title=True, box='-250 0 2000 2000'):
 <g class="grown">{bloom('wine', 790, 1262, .78)}{bloom('navy', 708, 1190, .82, 40)}{bloom('peach', 1010, 1210, .98, 12)}{bloom('olive', 768, 1066, .96, 20)}{bloom('cream', 796, 944, .7, 70)}{bloom('orange', 700, 926, .7, 10)}{bloom('cream', 736, 818 if not title else 834, .56, 140)}{bloom('peach', 742, 1390, .95, 200)}{bloom('olive', 800, 1560, .9, 80)}{bloom('wine', 700, 1580, .8, 10)}{bloom('cream', 760, 1730, 1, 50)}{bloom('orange', 820, 1880, .9, 0)}{bloom('navy', 690, 1880, .9, 90)}
 {fly('morpho', 176 if title else 452, 446 if title else 700, 1.3 if title else 1.45, -26)}{fly('helena', 1316 if title else 1040, 430 if title else 700, 1.2 if title else 1.35, 24)}{fly('violet', 1410 if title else 1122, 494 if title else 770, .8, 8)}{fly('helena', 372, 1040, 1.6, -30)}{fly('emerald', 606, 990, .84, -8)}{fly('ghost', 640, 1246, 1, -36)}{fly('night', 868, 900, .84, 38)}{fly('ghost', 884, 1050, .72, 24)}{fly('morpho', 912, 1340, 1, 70)}{fly('morpho', 1290, 1000, 1.2, 34)}{fly('violet', 480, 1500, 1.2, -20) if title else ''}{fly('helena', 1060, 1640, 1.3, 30)}</g></svg>"""
 
+# ─── September and October 2022: the terrace, and the tree that stays green ───
+import sep22 as field
+field.write(ART)
+items = season(2022, 'September–October'); rows = []
+FULL = next(p for p in items if p.id == 't0917-1829'); LINE = '人生在世三萬天，喝酒能喝兩萬九千九百九十九天。'; assert LINE in b.plain(FULL.html)
+assert items[0].id == 't0902-1937' and '还是农村好' in items[0].html and any(p.id == 't1009-1931' and '常青樹' in p.html for p in items) and not {*field.SHAPES} - {p.id for p in items}
+for p in items:
+    rows.append(f'<article class="post up9{" short" if len(b.plain(p.html)) < 45 else ""}" id="{p.id}" data-moon="{field.phase(p.date):.4f}"><div class="say9"><p class="meta">{when(p)}</p><div class="said" lang="{p.lang}">{said(p)}</div></div>{field.stars(p.id) if p.id in field.SHAPES else ""}</article>')
+q = random.Random(9); dots = ''.join(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r if not 90 < x < 830 or not 150 < y < 560 else .7}" opacity="{o:.2f}"/>' for x, y, r, o in ((q.uniform(0, 1600), q.uniform(0, 1) ** 1.3 * 760, q.choice((.7, .9, 1.1, 1.5, 2)), q.uniform(.35, 1)) for _ in range(330)))
+drift = ''.join(f'<b style="left:{q.uniform(12, 108):.0f}%;--c:{q.choice(("#E09A3A", "#C8702B", "#E8B84D"))};--d:{q.uniform(7, 13):.1f}s;--w:-{q.uniform(0, 12):.1f}s"></b>' for _ in range(14))
+page('2022-09', '还是农村好 — Marginalia', bar(2022, 'September–October') + f"""
+<div class="sky9" aria-hidden="true"><i class="dusk9"></i><i class="dark9"></i><i class="morn9"></i><svg class="dots9" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" fill="#FFF6D8">{dots}</svg></div>{field.moon()}
+<main>
+<section class="hero9"><h1 lang="zh"><span>还是</span><span>农村好</span></h1><blockquote class="epi" lang="zh-Hant"><p>人生在世三萬天，<br>喝酒能喝兩萬九千九百九十九天。</p><a href="#{FULL.id}">17 Sep 2022</a></blockquote></section>
+<section class="posts">{"".join(rows)}</section>
+{turn('2022-09')}
+</main>
+{field.ground()}<div class="veil9" aria-hidden="true"></div><div class="drift9" aria-hidden="true">{drift}</div>{field.front()}<script defer src="{v('field.js')}"></script>""", 'family=Noto+Serif+SC:wght@400;500;600;900&family=Noto+Serif+TC:wght@400;500;600;900&family=Bricolage+Grotesque:wght@400;600;800', 'i-field')
+
 LENS = 'M50 0C51 11 62 17 84 23C95 27 96 40 96 50C96 64 94 75 84 79C62 85 51 90 50 100C49 90 38 85 16 79C6 75 4 64 4 50C4 40 5 27 16 23C38 17 49 11 50 0Z'
 def split(n, uid):
     """The pleat, open, with what has grown at its edges."""
@@ -1571,26 +1590,23 @@ def split(n, uid):
     right = f'<svg class="edge rt" viewBox="-160 -260 330 620" aria-hidden="true">{bloom(rk[3], 0, 60, 1.02, n * 25)}{bloom(rk[4], 40, -92, .7, n * 50)}{fly(fk[2], -30, 236, 1.2, 28)}{fly(fk[3], -6, -190, .82, 18)}</svg>'
     return (f'<svg class="lens" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="{uid}"><stop offset="0" stop-color="#2142DC"/><stop offset=".62" stop-color="#162CA6"/><stop offset="1" stop-color="#050822"/></radialGradient></defs><path d="{LENS}" fill="url(#{uid})"/><path d="{LENS}" fill="none" stroke="#97938E" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>', left + right)
 
-items = season(2022, 'Autumn'); rows = []; dreams = k = 0
-for what, p in months(items):
-    if what == 'month':
-        rows.append(f'<h2 class="mon" id="m{p}">{ {9: "September", 10: "October", 11: "November"}[p] }</h2>'); k = 0
-        continue
+items = season(2022, 'November'); rows = []; dreams = k = 0
+for p in items:
     t = b.plain(p.html); q = len(t); body = f'<p class="meta">{when(p)}</p><div class="said" lang="{p.lang}">{said(p)}</div>'
     if '夢見' in t or '夢境' in t:
         dreams += 1; a, z = split(dreams, f'ln{dreams}')
         rows.append(f'<article class="post dream {"big" if q < 30 else ""}" id="{p.id}">{a}<div class="in">{body}</div>{z}</article>'); k = 0
     else:
         rows.append(f'<article class="post awake {"short" if q < 45 else ""} {"rt" if k % 2 else "lf"}" id="{p.id}">{body}</article>'); k += 1
-assert dreams == 7, dreams
+assert dreams == 6, dreams
 BLUR = next(p for p in items if p.id == 't1119-0741')
 DAZE = re.search(r'睡到分不清現在是白天還是晚上', BLUR.html)[0]
-page('2022-autumn', '做梦梦见 — Marginalia', garden() + bar(2022, 'Autumn') + f"""
+page('2022-11', '做梦梦见 — Marginalia', garden() + bar(2022, 'November') + f"""
 <main>
 <section class="hero"><h1 class="sr" lang="zh">做梦梦见</h1>{coat("ct")}</section>
 <blockquote class="epi" lang="zh-Hant">{split(0, "ln0")[0]}<p>{DAZE}</p><a href="#{BLUR.id}">19 Nov 2022</a></blockquote>
 <section class="posts">{"".join(rows)}</section>
-{turn('2022-autumn')}
+{turn('2022-11')}
 </main>""", 'family=Noto+Serif+SC:wght@400;500;900&family=Noto+Serif+TC:wght@400;500;600;900&family=Bricolage+Grotesque:wght@400;600;800', 'i-dream')
 
 # ─── 2026 spring: the opal ring that came back out of the robot vacuum (gallery 2026-03-23, 2026-03-25) ───
@@ -1952,7 +1968,9 @@ def cover(i):
         pic = f'<div class="c-low">{boe.cover()}</div>'
     elif slug == '2025-07':
         pic = f'<div class="c-room">{study("sc", False, "-70 108 1100 1467")}</div><b class="c-lull" lang="zh">{t}</b>'
-    elif slug == '2022-autumn':
+    elif slug == '2022-09':
+        pic = f'<div class="c-low"><img src="{v("field/cover.jpg")}" alt="" loading="lazy"></div><b class="c-farm" lang="zh"><i>还是</i><i>农村好</i></b>'
+    elif slug == '2022-11':
         pic = f'{garden()}<div class="c-coat">{coat("cc", False, "190 200 1120 1493")}</div><b class="c-dream" lang="zh"><i>做梦</i><i>梦见</i></b>'
     elif slug == '2022-12':
         pic = f'<div class="c-low">{bears.cover()}</div><b class="c-pj" lang="zh"><i>黑色<br>小熊</i><i>印花<br>睡衣</i></b>'

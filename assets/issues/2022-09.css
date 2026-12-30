@@ -1,0 +1,24 @@
+/* 还是农村好: a terrace in the country. The words rise from behind the hill, as the moon does. */
+:root { --night: 0; --dawn: 0; }
+body { background: #0D1738; color: #FBF3DF; font: 400 1.12rem/2 'Noto Serif SC', 'Noto Serif TC', 'Songti SC', serif; }
+.sky9 { position: fixed; z-index: -3; inset: 0; height: 100lvh; } .sky9 i { position: absolute; inset: 0; will-change: opacity; }
+.dusk9 { background: linear-gradient(#33406F 0%, #6B5C8C 30%, #C9767A 52%, #F0A56C 68%, #FFD48C 82%); } .dark9 { background: linear-gradient(#070D24 0%, #101C46 45%, #2B3F73 78%, #3D5080 100%); opacity: var(--night); } .morn9 { background: linear-gradient(#23376B 0%, #4C6298 36%, #A58FA9 58%, #F2B79B 72%, #FFE0AE 84%); opacity: var(--dawn); }
+.sky9 svg.dots9 { position: absolute; inset: 0; width: 100%; height: 100%; opacity: calc(var(--night) * (1 - var(--dawn) * .85)); will-change: opacity; }
+.moon9 { position: fixed; z-index: -2; right: 9vw; top: 9svh; width: clamp(5.6rem, 11svh, 8rem); will-change: transform; }
+.land { position: fixed; z-index: 1; bottom: 0; left: 50%; width: max(100vw, 125svh); translate: -50% 0; overflow: visible; pointer-events: none; } .near9 { z-index: 3; }
+.land .straw9 { opacity: 0; }
+.veil9 { position: fixed; z-index: 2; left: 0; right: 0; bottom: 0; height: calc(max(100vw, 125svh) * .1925); background: linear-gradient(#0A143000, #0A1430 34%); opacity: calc(.5 * var(--night) * (1 - var(--dawn) * .8)); pointer-events: none; }
+.tail9 { transform-box: fill-box; transform-origin: 30% 0; animation: swish 3.4s ease-in-out infinite alternate; } .herd9 > g:nth-child(2) .tail9 { animation-duration: 2.3s; } @keyframes swish { 0%, 55% { transform: none; } 75% { transform: rotate(16deg); } 100% { transform: rotate(-10deg); } }
+.lock9 { transform-box: fill-box; transform-origin: 50% 0; animation: lock9 4.2s ease-in-out infinite alternate; } @keyframes lock9 { from { transform: skewX(-2deg); } to { transform: skewX(3deg); } }
+.deers9 { opacity: 0; transition: opacity 2.4s; } .stag .deers9 { opacity: 1; }
+.drift9 { position: fixed; z-index: 2; inset: 0; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 1.4s; } .falling .drift9 { opacity: 1; } .drift9 b { position: absolute; top: 52%; width: 13px; height: 8px; border-radius: 90% 10% 90% 10%; background: var(--c); animation: drift9 var(--d) var(--w) linear infinite; animation-play-state: paused; } .falling .drift9 b { animation-play-state: running; } @keyframes drift9 { from { transform: translate(0, 0) rotate(0); opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } to { transform: translate(-22vw, 40vh) rotate(720deg); opacity: 0; } }
+.hero9 { position: relative; min-height: 100svh; padding: 13svh 1.2rem 0 clamp(1.2rem, 7vw, 8rem); } .hero9 h1 { font: 900 min(12.4vw, 25svh)/1.08 'Noto Serif SC', serif; letter-spacing: -.02em; text-shadow: 0 2px 22px rgba(38, 28, 74, .35); }
+.epi { margin: 2.4svh 0 0 .4rem; font-size: clamp(1.2rem, 1.9vw, 1.9rem); font-weight: 600; line-height: 1.6; } .epi a { font: 400 .8rem/2.4 var(--ui); }
+.posts { position: relative; padding: 24svh 0 62svh; display: grid; gap: 40svh; }
+.up9 { width: min(100%, 82rem); margin: 0 auto; padding: 0 clamp(1.2rem, 7vw, 8rem); display: grid; grid-template-columns: minmax(0, 34rem) minmax(0, 1fr); gap: 5vw; align-items: center; scroll-margin-top: 14svh; }
+.up9 .meta { color: #D9DDF3; margin-bottom: .4rem; } .short .said { font-size: clamp(1.5rem, 2.3vw, 2.1rem); line-height: 1.65; font-weight: 500; }
+.sign9 { width: min(100%, 23rem); justify-self: center; overflow: visible; } .sign9 .ln9 { fill: none; stroke: #DCE5FF; stroke-width: 1.5; opacity: .62; stroke-dasharray: 1 1.1; stroke-dashoffset: 1.05; } .in .sign9 .ln9 { stroke-dashoffset: 0; transition: stroke-dashoffset 1.5s calc(.3s + var(--i) * .3s) ease-in-out; }
+.sign9 g g { animation: wink9 4.6s var(--t) ease-in-out infinite alternate; animation-play-state: paused; } .in .sign9 g g { animation-play-state: running; } @keyframes wink9 { 0%, 60% { opacity: 1; } 100% { opacity: .45; } }
+.turn { position: relative; z-index: 5; background: #7A2F25; color: #FFF1D6; }
+@media (max-width: 800px) { .hero9 { padding-top: 15svh; } .hero9 h1 { font-size: 25vw; line-height: 1.12; } .hero9 h1 span { display: block; } .moon9 { width: 4.6rem; right: 1.4rem; top: 3.6rem; } .up9 { grid-template-columns: 1fr; gap: 1.6rem; } .sign9 { width: 11.5rem; justify-self: end; order: -1; } .posts { gap: 30svh; } body { font-size: 1.04rem; line-height: 1.9; } }
+@media (prefers-reduced-motion: reduce) { .tail9, .lock9, .drift9 b, .sign9 g g { animation: none; } .drift9 { display: none; } .sign9 .ln9 { stroke-dashoffset: 0; } }
