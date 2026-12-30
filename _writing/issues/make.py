@@ -175,8 +175,8 @@ def sheet_svg():
 ISSUES = [  # year, season, slug, theme, ground, ink, accent
     (2021, 'Winter', '2021-winter', '一篮茶叶', '#A9BAC0', '#16262C', '#4F7A3A'), (2021, 'Spring', '2021-spring', '见信如晤', '#F3EFE3', '#1D3A78', '#D8372B'),
     (2021, 'Summer', '2021-summer', '下雨了，该跳tango了', '#2E3338', '#F2F4F5', '#E3192F'), (2021, 'Autumn', '2021-autumn', '世纪末烟火', '#12233F', '#FFE3A6', '#C98645'),
-    (2022, 'Winter', '2022-winter', '非常精彩的一年', '#EADFE0', '#5B2438', '#1F6FD6'), (2022, 'Spring', '2022-spring', '国际小狗日', '#BFE0EE', '#5A3217', '#E5432D'),
-    (2022, 'June–July', '2022-06', '静谧城堡', '#C3D3CC', '#23343A', '#C4492F'), (2022, 'August', '2022-08', '红橙蓝白', '#F2542D', '#FFFFFF', '#1D5FD1'), (2022, 'September–October', '2022-09', '还是农村好', '#14204A', '#FBF3DF', '#7A2F25'), (2022, 'November', '2022-11', '做梦梦见', '#3B3A39', '#F1ECDF', '#1D3BD0'),
+    (2022, 'Winter', '2022-winter', '非常精彩的一年', '#EADFE0', '#5B2438', '#1F6FD6'), (2022, 'March–April', '2022-03', '国际小狗日', '#BFE0EE', '#5A3217', '#E5432D'),
+    (2022, 'May', '2022-05', '凌晨四点', '#14234A', '#FF8A6E', '#F4B93E'), (2022, 'June–July', '2022-06', '静谧城堡', '#C3D3CC', '#23343A', '#C4492F'), (2022, 'August', '2022-08', '红橙蓝白', '#F2542D', '#FFFFFF', '#1D5FD1'), (2022, 'September–October', '2022-09', '还是农村好', '#14204A', '#FBF3DF', '#7A2F25'), (2022, 'November', '2022-11', '做梦梦见', '#3B3A39', '#F1ECDF', '#1D3BD0'),
     (2022, 'December', '2022-12', '黑色小熊印花睡衣', '#1A191F', '#F1E9D8', '#B77F4F'),
     (2023, 'January', '2023-01', '北方一片苍茫', '#E6ECEE', '#3B4A50', '#8FAE6B'), (2023, 'February', '2023-02', '只會說我想你了', '#CF3B2E', '#FBF1DF', '#2F7F79'), (2023, 'March–April', '2023-04', '表还在走', '#CFD8D9', '#1C2327', '#1F3FD0'), (2023, 'May', '2023-05', '在那个世界里', '#191D4A', '#FFF3D6', '#FFC95E'),
     (2023, 'June', '2023-06', '像我的人生', '#CFE6B2', '#4E3A66', '#E8921A'), (2023, 'July–August', '2023-07', '画杯子', '#E9C46A', '#3A2413', '#1B3C8C'), (2023, 'September', '2023-09', '屋主精神状态', '#E3CFA4', '#8E2F1C', '#2F5E6B'), (2023, 'October–November', '2023-10', '挂机的海鸥', '#8E9AA3', '#FFFFFF', '#F6C945'),
@@ -192,7 +192,7 @@ ISSUES = [  # year, season, slug, theme, ground, ink, accent
     (2026, 'August', '2026-08', '适合睡公园', '#A9CC74', '#1D3A1B', '#F7D51D'),
 ]
 DRAWN = [i for i in ISSUES if i[2]]
-SPLIT = {'2022-summer': ('2022-08', {6: '2022-06', 7: '2022-06', 8: '2022-08'}), '2022-autumn': ('2022-11', {9: '2022-09', 10: '2022-09', 11: '2022-11'}), '2023-winter': ('2023-01', {12: '2022-12', 1: '2023-01', 2: '2023-02'}), '2023-spring': ('2023-04', {3: '2023-04', 4: '2023-04', 5: '2023-05'}), '2023-summer': ('2023-07', {6: '2023-06', 7: '2023-07', 8: '2023-07'}), '2023-autumn': ('2023-10', {9: '2023-09', 10: '2023-10', 11: '2023-10'}), '2024-winter': ('2024-01', {12: '2023-12', 1: '2024-01', 2: '2024-02'}), '2024-spring': ('2024-03', {3: '2024-03', 4: '2024-04', 5: '2024-05'}), '2024-summer': ('2024-06', {6: '2024-06', 7: '2024-07', 8: '2024-08'}), '2024-autumn': ('2024-11', {9: '2024-09', 10: '2024-10', 11: '2024-11'}), '2025-winter': ('2025-02', {12: '2024-12', 1: '2025-01', 2: '2025-02'}), '2025-spring': ('2025-04', {3: '2025-03', 4: '2025-04', 5: '2025-05'}), '2025-summer': ('2025-07', {6: '2025-06', 7: '2025-07', 8: '2025-08'}), '2025-autumn': ('2025-10', {9: '2025-09', 10: '2025-10', 11: '2025-11'}), '2026-winter': ('2026-01', {12: '2025-12', 1: '2026-01', 2: '2026-02'}), '2026-spring': ('2026-03', {3: '2026-03', 4: '2026-04', 5: '2026-05'}), '2026-summer': ('2026-07', {6: '2026-06', 7: '2026-07', 8: '2026-08'})}  # seasons taken apart into months: where the old address leads
+SPLIT = {'2022-spring': ('2022-03', {3: '2022-03', 4: '2022-03', 5: '2022-05'}), '2022-summer': ('2022-08', {6: '2022-06', 7: '2022-06', 8: '2022-08'}), '2022-autumn': ('2022-11', {9: '2022-09', 10: '2022-09', 11: '2022-11'}), '2023-winter': ('2023-01', {12: '2022-12', 1: '2023-01', 2: '2023-02'}), '2023-spring': ('2023-04', {3: '2023-04', 4: '2023-04', 5: '2023-05'}), '2023-summer': ('2023-07', {6: '2023-06', 7: '2023-07', 8: '2023-07'}), '2023-autumn': ('2023-10', {9: '2023-09', 10: '2023-10', 11: '2023-10'}), '2024-winter': ('2024-01', {12: '2023-12', 1: '2024-01', 2: '2024-02'}), '2024-spring': ('2024-03', {3: '2024-03', 4: '2024-04', 5: '2024-05'}), '2024-summer': ('2024-06', {6: '2024-06', 7: '2024-07', 8: '2024-08'}), '2024-autumn': ('2024-11', {9: '2024-09', 10: '2024-10', 11: '2024-11'}), '2025-winter': ('2025-02', {12: '2024-12', 1: '2025-01', 2: '2025-02'}), '2025-spring': ('2025-04', {3: '2025-03', 4: '2025-04', 5: '2025-05'}), '2025-summer': ('2025-07', {6: '2025-06', 7: '2025-07', 8: '2025-08'}), '2025-autumn': ('2025-10', {9: '2025-09', 10: '2025-10', 11: '2025-11'}), '2026-winter': ('2026-01', {12: '2025-12', 1: '2026-01', 2: '2026-02'}), '2026-spring': ('2026-03', {3: '2026-03', 4: '2026-04', 5: '2026-05'}), '2026-summer': ('2026-07', {6: '2026-06', 7: '2026-07', 8: '2026-08'})}  # seasons taken apart into months: where the old address leads
 
 WENKAI = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css">\n'
 
@@ -526,21 +526,21 @@ def dog(cls=''):
 LID = ('<svg class="lid" viewBox="0 0 260 260" role="img" aria-label="The lid of a yogurt cup, half licked clean"><path d="M206 60L250 18Q262 40 236 92Z" fill="#E59DAD"/><circle cx="126" cy="136" r="112" fill="#F3B9C4"/><circle cx="126" cy="136" r="112" fill="none" stroke="#D98799" stroke-width="5"/><circle cx="126" cy="136" r="98" fill="none" stroke="#E59DAD" stroke-width="2"/>'
        '<path d="M44 108C54 58 118 36 166 56C212 76 226 128 206 168C196 190 180 170 184 146C188 122 168 116 158 136C148 160 154 186 136 190C116 194 126 156 118 140C108 122 90 134 88 156C86 176 66 180 54 160C44 144 40 124 44 108Z" fill="#fff"/><path d="M66 104C78 76 116 62 148 68" stroke="#E8EEF0" stroke-width="9" stroke-linecap="round" fill="none"/></svg>')
 
-items = season(2022, 'Spring'); rows = []
+items = season(2022, 'March–April'); rows = []
 for what, p in months(items):
     if what == 'month':
         rows.append(f'<h2 class="mon" id="m{p}">{ {3: "March", 4: "April", 5: "May"}[p] }</h2>')
         continue
     n = len(b.plain(p.html))
     rows.append(f'<article class="post k-{p.kind} {"story" if p.id == "t0324-0256" else "short" if n < 34 else ""}" id="{p.id}"><p class="meta">{when(p)}</p><div class="said" lang="{p.lang}">{said(p)}</div></article>')
-page('2022-spring', '国际小狗日 — Marginalia', bar(2022, 'Spring') + f"""
+page('2022-03', '国际小狗日 — Marginalia', bar(2022, 'March–April') + f"""
 <main>
 <section class="hero"><h1 lang="zh"><span>国际</span><span>小狗日</span></h1>{dog()}</section>
 <div class="walk"><div class="prints" aria-hidden="true"></div>
 <blockquote class="epi" lang="zh"><p>虽然我还在原地，但是小狗应该开开心心地摇着尾巴活下去。</p><a href="#t0324-0256">24 Mar 2022</a></blockquote>
 <section class="posts">{"".join(rows)}</section></div>
 <section class="home">{LID}{dog("spin")}</section>
-{turn('2022-spring')}
+{turn('2022-03')}
 </main>""", 'family=ZCOOL+QingKe+HuangYou&family=Noto+Sans+SC:wght@400;500;700&family=Bricolage+Grotesque:wght@400;600;800', 'i-dog')
 
 # ─── 2021 summer: two people dancing on wet asphalt ───
@@ -902,6 +902,31 @@ page('2021-autumn', '世纪末烟火 — Marginalia', bar(2021, 'Autumn') + f"""
 <div class="bench"><section class="posts">{"".join(rows)}</section><aside>{SHELF}</aside></div>
 {turn('2021-autumn')}
 </main>""", 'family=Zhi+Mang+Xing&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Bricolage+Grotesque:wght@400;600;800', 'i-isle')
+
+# ─── May 2022: open at four in the morning ───
+import may22 as four
+four.write(ART)
+items = season(2022, 'May'); last = items[-1]; assert last.id == 't0526-0545' and not set(four.THINGS) - {p.id for p in items}
+WAFFLE = next(p for p in items if p.id == 't0516-0255'); LINE = 'Boston有凌晨四点开在加油站和玉米地旁边的waffle house吗？'; assert LINE in b.plain(WAFFLE.html)
+DAWN = (('#0B1430', '#1B2C55'), ('#0E1938', '#22345F'), ('#13214A', '#2F4270'), ('#182854', '#3B4A78'), ('#1F3262', '#4B5480'), ('#2A3F6E', '#6A5F86'), ('#BFCBD8', '#F2C3A4'), ('#D3DEE0', '#F9D29C'))
+rows, row, k = [], [], 0
+def seat(p, i, wide=False):
+    n = len(b.plain(p.html)); return f'<article class="post booth8 {"wide" if wide else ""} {"short" if n < 60 else ""}" id="{p.id}"><div class="pane8"><div class="say8"><p class="meta">{when(p)}</p><div class="said" lang="{p.lang}">{said(p)}</div></div>{four.outside(i, len(rows) > 5)}</div>{four.on_table(p.id)}<div class="top8" aria-hidden="true"></div></article>'
+def shut():
+    global row
+    if row: a, z = DAWN[len(rows)]; rows.append(f'<section class="booths8 {"day" if len(rows) > 5 else ""}" style="--a:{a};--b:{z}">{"".join(row)}<div class="floor8" aria-hidden="true"></div></section>'); row = []
+for i, p in enumerate(items[:-1]):
+    if p is WAFFLE: shut(); row = [seat(p, i, True)]; shut(); continue
+    row.append(seat(p, i))
+    if len(row) == 2: shut()
+assert not row and len(rows) == len(DAWN)
+page('2022-05', '凌晨四点 — Marginalia', bar(2022, 'May') + f"""
+<main>
+<section class="hero8">{four.night('0 0 1600 900')}<h1 lang="zh">凌晨四点</h1><blockquote class="epi" lang="zh"><p>{LINE}</p><a href="#{WAFFLE.id}">16 May 2022</a></blockquote></section>
+{"".join(rows)}
+<section class="last8"><article class="post" id="{last.id}"><p class="meta">{when(last)}</p><div class="said" lang="{last.lang}">{said(last)}</div></article>{four.dawn()}</section>
+{turn('2022-05')}
+</main><script defer src="{v('four.js')}"></script>""", 'family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Bricolage+Grotesque:wght@400;600;800', 'i-four')
 
 # ─── June and July 2022: the castle in the head ───
 import jun22 as keep
@@ -1976,7 +2001,9 @@ def cover(i):
         pic = f'<div class="c-roof">{roof("rfc")}</div><div class="c-gull">{gull()}</div><b class="c-paint" lang="zh">挂机的<br>海鸥</b>'
     elif slug == '2021-spring':
         pic = f'<canvas class="city" aria-hidden="true"></canvas><b class="c-letter" lang="zh">{t}</b>{stamp(2).replace("sm2", "smc")}'
-    elif slug == '2022-spring':
+    elif slug == '2022-05':
+        pic = f'<div class="c-low"><img src="{v("four/cover.jpg")}" alt="" loading="lazy"></div><b class="c-four" lang="zh">凌晨四点</b>'
+    elif slug == '2022-03':
         pic = f'<b class="c-pup" lang="zh">国际<br>小狗日</b>{dog()}'
     elif slug == '2021-summer':
         rd = random.Random(81)
