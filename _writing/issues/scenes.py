@@ -398,7 +398,56 @@ def ballooning():
     wind = ''.join(M(460, -14, l(f'M-80 {y}q22 -10 44 0t44 0', '#fff', 2), d=6 + i, w=-i * 2.1).replace('<path', '<path opacity=".6"') for i, y in enumerate((40, 78, 118, 150)))
     return bg('#F6C48C') + c(286, 92, 28, '#FBE7B4') + p('M0 128Q60 112 130 124T270 116T360 126V190H0Z', '#E39A6A') + p('M0 152Q90 136 180 150T360 146V190H0Z', '#8FA765') + wind + along('M-30 142C50 60 110 150 190 96S320 40 420 66', sp, d=11, w=-4.4) + grass_
 
+# ── winter 2026 ──
+def frozenpipe():
+    ice = lambda x, h_, w: A('tw', p(f'M{x - 5} 118L{x} {118 + h_}L{x + 5} 118Z', '#DDF1FA'), d=2.6, w=-w)
+    pipe = l('M22 178V112H150V60H206V112H338V178', '#7D5532', 20).replace('/>', ' stroke-linejoin="round"/>') + l('M22 178V112H150V60H206V112H338V178', '#C98A52', 14).replace('/>', ' stroke-linejoin="round"/>') + l('M18 176V108H146V56H202', '#F0C08E', 3)
+    frost = p('M60 100Q76 94 92 101T124 99V122Q108 128 92 122T60 123ZM232 100Q250 94 268 101T312 99V122Q290 128 270 122T232 123Z', '#EAF6FB') + ice(72, 26, 0) + ice(90, 40, .7) + ice(108, 22, 1.4) + ice(246, 30, .4) + ice(268, 44, 1.1) + ice(290, 24, 1.8)
+    tap_ = c(178, 60, 17, '#B5392A') + ''.join(g(f'translate(178 60) rotate({k * 60})', r(-3, -22, 6, 12, '#B5392A', 3)) for k in range(6)) + c(178, 60, 6, '#7F2A20')
+    plane = lambda f: g(f'scale({f} 1)', p('M-24 0Q-8 -7 18 -5Q26 -2 18 3H-24L-32 -10H-26Z', '#fff'), p('M-4 0L-14 14H-6L8 1Z', '#C9D6E0'), l('M-8 -2H14', '#7E93A6', 1.6))
+    return bg('#54708F') + snow(26, 14) + M(520, 0, g('translate(-70 26)', plane(1)), d=7) + M(-520, 0, g('translate(430 40)', plane(-1)), d=7, w=-3.5) + A('shiver', pipe, frost, tap_, d=.16)
+def doors():
+    def door(x, f, d_, w, op=''):
+        inner = r(x, 34, 58, 126, '#FFE7AE') if op else r(x, 34, 58, 126, '#1B2230')
+        leaf = r(x, 34, 58, 126, f) + r(x + 9, 46, 40, 42, d_, 2) + r(x + 9, 98, 40, 50, d_, 2) + c(x + 50, 96, 3, '#E9C98B')
+        return r(x - 6, 26, 70, 134, '#2C3344') + inner + (A('nod', leaf, d=6, s=f'transform-origin:{x}px 90px') if False else (g(f'translate({x} 0) scale(.34 1) translate({-x} 0)', leaf) if op else leaf)) + (A('glow', p(f'M{x} 160H{x + 58}L{x + 96} 190H{x - 38}Z', '#FFE7AE'), d=4, s='--o:.75') if op else '')
+    man = g('translate(134 176)', p('M-15 0Q-18 -34 0 -38Q18 -34 15 0Z', '#5A6B8A'), c(0, -47, 10, '#E2B08C'), p('M-11 -46Q-12 -60 0 -60T11 -46Q4 -52 -11 -46Z', '#1E1A1A'), p('M-15 0Q0 -12 24 -3L22 3H-15Z', '#2B3038'))
+    axe = l('M168 176L176 118', '#B9793C', 5) + p('M170 118Q180 108 194 112Q192 124 194 134Q182 130 172 130Z', '#C5392A') + p('M194 112Q198 122 194 134L190 132Q192 122 190 113Z', '#E9EDEF'); picks = l('M100 176l-20 -8M98 180l-22 -2', '#C9CED4', 2.4)
+    return bg('#3B465C') + r(0, 160, 360, 30, '#2A3142') + door(20, '#8E4A38', '#7A3D2D', 0) + door(108, '#3E6B63', '#325951', 0) + door(196, '#B98A3C', '#A07530', 0) + door(284, '#54628A', '#465378', 0, 'open') + picks + bob(0, 1.5, man, d=4) + axe
+def leafhead():
+    leaf = lambda x, y, t, s_, f, w: g(f'translate({x} {y}) rotate({t}) scale({s_})', rock(5, 0, 0, p('M0 0Q-17 -18 0 -46Q17 -18 0 0Z', f), l('M0 0V-36M0 -12L-6 -19M0 -12L6 -19M0 -22L-5 -28M0 -22L5 -28', '#2F5E33', 1.4), d=3, w=-w))
+    head = p('M112 190Q116 160 104 142Q88 116 100 84Q116 46 164 44Q214 46 224 90Q226 100 236 116Q240 124 228 126Q230 136 224 140Q226 150 218 156Q206 160 192 158V190Z', '#E9BE9C')
+    greens = ['#5C9A5B', '#7FB267', '#3F7F4C', '#94C47A']; pts = [(118, 96, -64), (124, 80, -44), (138, 70, -26), (154, 64, -10), (170, 64, 8), (186, 70, 26), (198, 82, 46), (146, 92, -30), (166, 90, 4), (184, 98, 34), (132, 108, -58), (204, 100, 66)]
+    return bg('#F4DFA8') + head + ''.join(leaf(x, y, t, 1.05 + (i % 3) * .16, greens[i % 4], i * .4) for i, (x, y, t) in enumerate(pts)) + l('M206 112Q212 108 218 112', '#3B2A20', 3) + M(90, 130, leaf(222, 60, 80, .7, '#94C47A', 1), d=8, fy=-10) + M(-120, 150, leaf(98, 60, -80, .6, '#5C9A5B', 2), d=10, w=-5, fy=-10)
+def icehair():
+    back = p('M118 190Q92 120 112 74Q130 30 180 30Q232 32 248 76Q264 124 242 190Z', '#17181D'); face = p('M136 96Q136 60 180 60Q224 60 224 98Q222 146 180 152Q138 146 136 96Z', '#F2CDB2') + p('M134 100Q136 52 182 52Q228 54 226 100Q214 78 180 76Q146 78 134 100Z', '#17181D')
+    ic = lambda x, y, h_, w: g(f'translate({x} {y})', A('swing', p(f'M-5 -34Q0 -42 5 -34L3 {h_}Q0 {h_ + 8} -3 {h_}Z', '#CFEAF6'), l(f'M-1.500 -28V{h_ - 8}', '#fff', 1.6), d=1.4, w=-w, s='transform-origin:0px -36px'))
+    glint = lambda x, y, w: A('tw', p(f'M{x} {y - 9}L{x + 2} {y - 2}L{x + 9} {y}L{x + 2} {y + 2}L{x} {y + 9}L{x - 2} {y + 2}L{x - 9} {y}L{x - 2} {y - 2}Z', '#fff'), d=1.4, w=-w)
+    return bg('#86AFC9') + snow(20, 9) + back + face + ''.join(ic(x, y, h_, i * .3) for i, (x, y, h_) in enumerate(((112, 138, 34), (124, 150, 26), (104, 112, 30), (236, 150, 28), (248, 134, 36), (258, 110, 30)))) + e(162, 106, 5, 6, '#17181D') + e(200, 106, 5, 6, '#17181D') + e(180, 130, 6, 7, '#8E3B34') + e(150, 122, 9, 5, '#EE9A8C') + e(212, 122, 9, 5, '#EE9A8C') + bob(10, -8, c(180, 162, 11, '#EAF4F9'), c(194, 160, 8, '#EAF4F9'), d=2) + glint(116, 92, 0) + glint(250, 92, .6) + glint(236, 176, 1)
+def crabstance():
+    # he is very tall and very thin, so the bench is at his knees unless he does this
+    leg = l('M158 106L82 74L64 176L46 178M172 106L248 74L266 176L284 178', '#2E3440', 9).replace('/>', ' stroke-linejoin="round"/>')
+    man = p('M154 110Q148 40 156 34Q165 30 174 34Q182 40 176 110Z', '#5A7A8E') + r(162, 24, 6, 12, '#E2B08C') + e(165, 17, 9, 11.5, '#E2B08C') + p('M155 17Q154 3 165 3T175 17Q170 11 164 11T155 17Z', '#1E1A1A') + l('M157 40L112 62L136 90M173 40L218 62L196 90', '#5A7A8E', 6).replace('/>', ' stroke-linejoin="round"/>') + c(137, 91, 4, '#E2B08C') + c(195, 91, 4, '#E2B08C')
+    crab = g('translate(318 156) scale(.8)', e(0, 0, 22, 14, '#D9532F'), l('M-18 6L-32 12M-16 10L-26 20M18 6L32 12M16 10L26 20', '#B5401F', 4), l('M-18 -6L-30 -18M18 -6L30 -18', '#D9532F', 5), p('M-30 -18L-40 -30L-28 -28L-22 -32Z', '#D9532F'), p('M30 -18L40 -30L28 -28L22 -32Z', '#D9532F'), l('M-6 -12V-20M6 -12V-20', '#B5401F', 2.4), c(-6, -21, 3, '#17181D'), c(6, -21, 3, '#17181D'))
+    bench = r(0, 92, 360, 11, '#3A3F47') + r(20, 48, 78, 44, '#C9CED4', 4) + r(28, 56, 62, 28, '#22303C', 2) + A('patrol', r(56, 57, 5, 11, '#E9EDEF'), d=3, s='--x:22px') + A('blink', c(60, 80, 3.4, '#FF4A2E'), d=.7) + r(250, 74, 62, 18, '#F4F1E8', 2) + l('M258 80h40M258 86h26', '#A9A294', 2)
+    return bg('#E3E8E6') + r(0, 178, 360, 12, '#B9C2BF') + bench + M(9, 0, leg, man, d=1.6, k='bob') + M(-14, 0, crab, d=1.6, k='bob')
+def earphone():
+    ear = lambda s_, f: g(f'scale({s_})', p('M-10 -16Q4 -26 14 -12Q20 2 10 10Q6 24 -4 22Q-12 18 -10 8Z', f), l('M-3 -10Q6 -14 9 -5Q10 3 3 6Q-1 9 1 14', '#A8674C', 2.6))
+    cells = ''.join(g(f'translate({x} {y})', r(-15, -15, 30, 30, f, 8), rock(9, 0, 0, ear(.6, '#F2C9AE'), d=1.3 + (i % 4) * .3, w=-i * .23)) for i, ((x, y), f) in enumerate(zip([(x, y) for y in (40, 78, 116, 154) for x in (143, 180, 217)], ['#4C6FA8', '#D9532F', '#3E8A6A', '#17181D', '#E0A92E', '#8A5BA8', '#2B8496', '#C5485E', '#5A6B8A', '#7FA66A', '#B5742C', '#D9789A'])))
+    waves = ''.join(A('ring', f'<circle cx="{x}" cy="96" r="30" fill="none" stroke="#F4E2A8" stroke-width="2.500"/>', d=3, w=-w, s=f'transform-origin:{x}px 96px') for x, w in ((56, 0), (56, 1.5)))
+    say = p('M18 70Q18 56 32 56H80Q94 56 94 70V104Q94 118 80 118H66L74 134L52 118H32Q18 118 18 104Z', '#F4F1E8') + l('M32 78h48M32 92h34', '#5B6470', 5)
+    return bg('#26314A') + waves + r(116, 10, 128, 176, '#0E1118', 18) + r(122, 18, 116, 160, '#DCE4EE', 11) + cells + bob(0, 5, g('translate(276 74)', ear(1.5, '#F2C9AE')), d=2.4) + bob(0, 5, g('translate(320 128)', ear(1.1, '#E2B08C')), d=2, w=-1) + say
+def mercury():
+    q = random.Random(4)
+    drop = lambda x, y, a, b_: e(x + 3, y + b_ * .7, a * 1.02, b_ * .5, '#7C8088') + e(x, y, a, b_, '#C6CCD4') + e(x + a * .12, y + b_ * .2, a * .76, b_ * .62, '#6E7681') + e(x - a * .1, y - b_ * .12, a * .7, b_ * .56, '#AEB6C0') + e(x - a * .34, y - b_ * .42, a * .24, b_ * .2, '#fff')
+    boards = ''.join(l(f'M0 {y}H360', '#8E8478', 1.6) for y in (92, 112, 136, 164))
+    roll = ''.join(M(dx, dy, drop(196, 122, a, a * .7), d=d_, w=-q.uniform(0, 5), k='shed') for dx, dy, a, d_ in ((-170, 40, 9, 5), (-120, 56, 7, 4.2), (150, 50, 10, 5.4), (120, 20, 6, 4), (-60, 60, 8, 4.6), (60, 62, 6, 3.8), (-190, 6, 5, 4.4), (160, 4, 7, 5)))
+    still_ = ''.join(drop(x, y, a, a * .66) for x, y, a in ((44, 160, 13), (84, 176, 7), (300, 170, 16), (334, 146, 8), (110, 132, 9), (262, 178, 7), (20, 126, 6), (286, 118, 5)))
+    tube = g('translate(196 60) rotate(24)', r(-7, -92, 14, 82, '#E8F1F5', 7), l('M0 -84V-18', '#AEB6C0', 4), ''.join(l(f'M-7 {y}h6', '#6E7681', 1.4) for y in range(-82, -18, 9)), p('M-7 -14L-3 -2L0 -12L4 0L7 -14Z', '#E8F1F5'))
+    return bg('#B5A999') + r(0, 0, 360, 74, '#D5CBBB') + r(0, 74, 360, 6, '#9A8F80') + boards + tube + l('M194 60Q198 84 196 116', '#AEB6C0', 7) + l('M193 60Q196 84 194 112', '#fff', 1.8) + roll + drop(196, 124, 46, 19) + still_
+
 SCENES = {
+    '2025-1214-0724': frozenpipe, '2026-0106-0852': doors, '2026-0122-1400': leafhead, '2026-0123-1224': icehair, '2026-0205-0142': crabstance, '2026-0205-1132': earphone, '2026-0211-1307': mercury,
     '2021-0213-1956': book, '2021-0325-2248': shards, '2021-0325-2230': pigeons, '2021-0729-0207': glassdance, '2021-0817-1947': planet,
     '2021-0916-0011': wall, '2021-1113-2206': sisyphus, '2021-1209-0111': moonbathe, '2022-0128-0428': mended, '2022-0516-2315': moonwatch,
     '2022-0605-2315': castle, '2022-1107-0107': camp, '2022-1129-1143': erhu, '2022-1217-0106': skytram, '2023-0325-0545': cyborgbrain,

@@ -213,9 +213,9 @@
 
   if (document.querySelector('.way')) {
     const r = Math.min(2, devicePixelRatio || 1);
-    // The way: one mountain for each week, as high as that week's writing. The penguin is where you are reading. It gets there.
+    // The way: thirteen mountains for January's thirty-one days, each as high as what was written there. The penguin is where you are reading. It gets there.
     const box = document.querySelector('.run'), way = document.querySelector('.way'), c = way.getContext('2d'), mouth = document.querySelector('.mouth'), ps = $$('.post', box), DAY = 88, WEEKS = 13, END = 90;
-    const dayOf = (p) => { const m = /^t(\d\d)(\d\d)-(\d\d)(\d\d)/.exec(p.id); return m && { 12: 0, '01': 31, '02': 62 }[m[1]] + +m[2] - 1 + (+m[3] + m[4] / 60) / 24; };
+    const dayOf = (p) => { const m = /^t(\d\d)(\d\d)-(\d\d)(\d\d)/.exec(p.id); return m && (+m[2] - 1 + (+m[3] + m[4] / 60) / 24) * 90 / 31; };
     let last = 0; const days = ps.map((p) => last = dayOf(p) ?? last), week = Array(WEEKS).fill(0); ps.forEach((p, i) => { week[Math.min(WEEKS - 1, Math.floor(days[i] / 7))] += +p.dataset.n; });
     const most = Math.max(...week), high = week.map((n) => 62 + 112 * Math.sqrt(n / most));
     const noise = (x) => Math.sin(x / 17) * 1.6 + Math.sin(x / 41 + 2) * 3 + Math.sin(x / 7.3) * .7, smooth = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }, mix = (a, b, t) => a + (b - a) * t;
@@ -650,40 +650,103 @@ const mark = marks[body.className.split(' ')[0]];
     addEventListener('pointermove', (e) => { const o = home.getBoundingClientRect(); if (o.top > innerHeight || o.bottom < 0) return; $$('.eye', home).forEach((y) => { const q = y.getBoundingClientRect(), a = e.clientX - q.left - q.width / 2, c = e.clientY - q.top - q.height / 2, l = Math.hypot(a, c) || 1, k = Math.min(1, l / 160); y.querySelector('.pup').style.transform = `translate(${a / l * k * 5}px, ${c / l * k * 2}px)`; }); }, { passive: true });
   }
 
+  // December 2025: the water stands as high as you have read; when it reaches the arks they float.
+  const gauge = document.querySelector('.gauge');
+  if (gauge) {
+    const sea = gauge.querySelector('.sea'), boats = $$('.bw', gauge), voy = document.querySelector('.voy'); let lvl = null, now = false;
+    const rise = () => { now = false; const o = voy.getBoundingClientRect(), p = Math.max(0, Math.min(1, (innerHeight * .5 - o.top) / (o.height - innerHeight * .5))), y = 1010 - p * 650, want = still || lvl === null ? y : lvl + (y - lvl) * .09; lvl = want; sea.setAttribute('transform', `translate(0 ${lvl.toFixed(1)})`); boats.forEach((b, i) => { b.style.transform = `translate(${b.classList.contains('b1') ? 352 : 150}px, ${Math.min(b.classList.contains('b1') ? 912 : 930, lvl + 22).toFixed(1)}px)`; }); gauge.classList.toggle('aground', lvl > 890); gauge.firstElementChild.setAttribute('viewBox', innerWidth < 800 ? `-120 ${(Math.min(930, lvl) - 262).toFixed(1)} 740 356` : '0 0 500 1000'); if (Math.abs(y - lvl) > .4) ask(); };
+    const ask = () => { if (!now) { now = true; requestAnimationFrame(rise); } }; addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); rise();
+    // on a phone the two arks sail one above the other
+    const two = document.querySelector('.aboard svg'), fit = () => { const t = innerWidth < 800; two.setAttribute('viewBox', t ? '-40 -300 860 1250' : '0 0 1600 900'); two.querySelector('.fl1').setAttribute('transform', t ? 'translate(-14 -90)' : 'translate(792 388) scale(.9)'); two.querySelector('.fl0').setAttribute('transform', t ? 'translate(-14 380)' : 'translate(64 412) scale(.9)'); two.querySelector('.far').setAttribute('transform', t ? 'translate(0 -440)' : ''); two.querySelector('.mid').setAttribute('display', t ? 'inline' : 'none'); }; fit(); addEventListener('resize', fit);
+  }
+
+  // February 2026: pull the saw along the pencil line, then the fire. Moving up and down saws; afterwards the pointer is the torch, and a press pickles the copper clean.
+  const smith = document.querySelector('.smith');
+  if (smith && window.COPPER) {
+    const K = window.COPPER, cv = smith.querySelector('.metal'), g = cv.getContext('2d'), sawEl = smith.querySelector('.saw'), N = 620, T = K.make(N, false, true), tex = document.createElement('canvas'), tx = tex.getContext('2d'), wood = document.createElement('canvas'), img = tx.createImageData(N, N);
+    tex.width = tex.height = N; const redo = (x0, y0, x1, y1) => { x0 = Math.max(0, x0 | 0); y0 = Math.max(0, y0 | 0); x1 = Math.min(N, Math.ceil(x1)); y1 = Math.min(N, Math.ceil(y1)); if (x1 <= x0 || y1 <= y0) return; const d = tx.createImageData(x1 - x0, y1 - y0); K.paint(T, d.data, x1 - x0, x0, y0, x1, y1); tx.putImageData(d, x0, y0); };
+    { const w = 860, h2 = 540, c = wood.getContext('2d'), d = c.createImageData(w, h2); wood.width = w; wood.height = h2; for (let j = 0; j < h2; j++) for (let i = 0; i < w; i++) { const u = i / 86, v = j / 86, n = K.fbm(u, v * 1.6, 41), gr = K.noise(u * .8, v * 30 + 3 * K.noise(u * .5, v * .7, 47), 42) + .6 * K.noise(u * 1.6, v * 62, 48), st = K.ss(.6, .95, K.fbm(u * .7 + 4, v * 1.1, 43)), sp = K.ss(.93, .97, K.noise(u * 9, v * 14, 44)), pale = K.ss(.6, .8, K.fbm(u * .8, v * .8 + 9, 45)), L = .62 + .3 * n + .2 * gr - .34 * st - .3 * sp + .2 * pale, o = (j * w + i) * 4; d.data[o] = 142 * L; d.data[o + 1] = 114 * L; d.data[o + 2] = 92 * L; d.data[o + 3] = 255; } c.putImageData(d, 0, 0); }
+    // the letters are cut from the same brass
+    { const n = 420, B = K.make(n, true), c = document.createElement('canvas'); c.width = c.height = n; const q = c.getContext('2d'), d = q.createImageData(n, n); K.paint(B, d.data, n, 0, 0, n, n); q.putImageData(d, 0, 0); smith.querySelector('h1').style.backgroundImage = `url(${c.toDataURL('image/jpeg', .86)})`; }
+    const O = K.OUT, sum = [0]; O.forEach((p, i) => { if (i) sum.push(sum[i - 1] + Math.hypot(p[0] - O[i - 1][0], p[1] - O[i - 1][1])); }); const LEN = sum[sum.length - 1];
+    const line = new Path2D(); O.forEach((p, i) => i ? line.lineTo(...p) : line.moveTo(...p)); line.closePath(); const rest = new Path2D(); rest.rect(-.095, -.095, 1.19, 1.19); rest.addPath(line);
+    let W, H, s, cx, cy, r = Math.min(2, devicePixelRatio || 1), k = 0, off = 0, stroke = 0, at = null, hand = -1e4, seen = true, last = 0, fire = false, sweep = 0; const dust = [], TOUR = [[.05, .3], [.2, .5], [.12, .62], [.38, .72], [.42, .95], [.44, .6], [.36, .36], [.42, .08], [.56, .2], [.74, .32], [.92, .44], [.8, .6], [.66, .78], [.86, .5], [.6, .5], [.2, .4], [.4, .8], [.5, .1]];
+    const size = () => { W = smith.clientWidth; H = smith.clientHeight; cv.width = W * r; cv.height = H * r; const tall = W < 800; s = tall ? Math.min(W * .92, H * .5) : Math.min(H * .84, W * .5); cx = tall ? W * .5 : W * .725; cy = tall ? H * .68 : H * .51; smith.style.setProperty('--s', s + 'px'); };
+    const px = (p) => [cx + (p[0] - .5) / 1.2 * s, cy + (p[1] - .5) / 1.2 * s], tip = (l) => { let i = 1; while (i < sum.length - 1 && sum[i] < l) i++; const t = (l - sum[i - 1]) / (sum[i] - sum[i - 1] || 1), a = O[i - 1], b = O[i]; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; };
+    const into = () => { g.translate(cx, cy); g.scale(s / 1.2, s / 1.2); g.translate(-.5, -.5); }, sheet = () => g.drawImage(tex, -.1, -.1, 1.2, 1.2);
+    const heat = (u, v, amt, free) => { const R = .15 * N / 1.2, X = (u + .1) / 1.2 * N, Y = (v + .1) / 1.2 * N, x0 = Math.max(0, X - R * 2 | 0), x1 = Math.min(N, X + R * 2 | 0), y0 = Math.max(0, Y - R * 2 | 0), y1 = Math.min(N, Y + R * 2 | 0); for (let j = y0; j < y1; j++) for (let i = x0; i < x1; i++) { const w = Math.exp(-((i - X) ** 2 + (j - Y) ** 2) / (R * R)); if (w < .03) continue; const o = j * N + i; if (free) T.H[o] = Math.min(1.5, T.H[o] + amt * w * .5); else T.H[o] += (K.goal(i / N * 1.2 - .1, j / N * 1.2 - .1) - T.H[o]) * Math.min(1, amt * w * 1.7); } redo(x0, y0, x1, y1); };
+    const flame = (x, y, ms) => { const f = 1 + .1 * Math.sin(ms / 31) + .07 * Math.sin(ms / 13), z = s / 700; g.save(); g.translate(x, y); g.globalCompositeOperation = 'lighter'; const q = g.createRadialGradient(0, 0, 0, 0, 0, 120 * z); q.addColorStop(0, 'rgba(255,190,90,.75)'); q.addColorStop(.35, 'rgba(255,110,30,.28)'); q.addColorStop(1, 'rgba(255,80,0,0)'); g.fillStyle = q; g.fillRect(-130 * z, -130 * z, 260 * z, 260 * z); g.rotate(-.72); g.scale(z, z); [[200 * f, 26, 'rgba(70,120,255,.55)'], [150 * f, 17, 'rgba(120,180,255,.7)'], [84 * f, 8, 'rgba(235,250,255,.95)']].forEach(([l, w, c], i) => { const e = 236, a = e - l; g.fillStyle = c; g.beginPath(); g.moveTo(e, -w * .55); g.quadraticCurveTo(e - l * .45, -w * 1.25, a + (i ? 40 : 0), 0); g.quadraticCurveTo(e - l * .45, w * 1.25, e, w * .55); g.fill(); }); g.globalCompositeOperation = 'source-over'; const m = g.createLinearGradient(0, -16, 0, 16); m.addColorStop(0, '#F2D79A'); m.addColorStop(.5, '#B98B3E'); m.addColorStop(1, '#5E431A'); g.fillStyle = m; g.fillRect(232, -15, 46, 30); g.fillRect(276, -9, 520, 18); g.fillStyle = '#2A1D0C'; g.fillRect(232, -10, 4, 20); g.restore(); };
+    const draw = (ms) => {
+      g.setTransform(r, 0, 0, r, 0, 0); const q = Math.max(W / 860, H / 540); g.drawImage(wood, (W - 860 * q) / 2, (H - 540 * q) / 2, 860 * q, 540 * q);
+      const u1 = s / 700, e = off * off * (3 - 2 * off);
+      if (off < 1) { g.save(); g.translate(e * s * .5, e * s * .9); g.translate(cx, cy); g.rotate(e * .5); g.translate(-cx, -cy); g.save(); into(); g.shadowColor = 'rgba(18,10,4,.6)'; g.shadowBlur = 22 * u1 * r; g.shadowOffsetX = 10 * u1 * r; g.shadowOffsetY = 14 * u1 * r; g.fillStyle = '#A8633C'; g.fill(k < 1 ? (() => { const a = new Path2D(); a.rect(-.095, -.095, 1.19, 1.19); return a; })() : rest, 'evenodd'); g.restore(); g.save(); into(); g.beginPath(); if (k < 1) { g.rect(-.095, -.095, 1.19, 1.19); g.clip(); } else g.clip(rest, 'evenodd'); sheet(); g.strokeStyle = 'rgba(255,214,170,.7)'; g.lineWidth = .006; g.strokeRect(-.095, -.095, 1.19, 1.19); g.restore(); g.restore(); }
+      if (k < 1) { g.save(); into(); g.lineWidth = .0035; g.strokeStyle = 'rgba(40,26,20,.75)'; g.stroke(line); g.lineJoin = 'round'; g.beginPath(); const l = k * LEN; O.forEach((p, i) => { if (sum[i] <= l) i ? g.lineTo(...p) : g.moveTo(...p); }); g.lineTo(...tip(l)); g.save(); g.translate(.0025, .003); g.lineWidth = .008; g.strokeStyle = 'rgba(255,220,180,.8)'; g.stroke(); g.restore(); g.lineWidth = .007; g.strokeStyle = '#21140C'; g.stroke(); g.restore(); }
+      else { g.save(); into(); g.save(); g.shadowColor = 'rgba(18,10,4,.65)'; g.shadowBlur = 26 * u1 * r; g.shadowOffsetX = 12 * u1 * r; g.shadowOffsetY = 18 * u1 * r; g.fillStyle = '#5A3420'; g.fill(line); g.restore(); g.save(); g.clip(line); sheet(); g.lineWidth = .012; g.strokeStyle = 'rgba(20,10,6,.55)'; g.save(); g.translate(-.004, -.005); g.stroke(line); g.restore(); g.lineWidth = .007; g.strokeStyle = 'rgba(255,206,160,.75)'; g.save(); g.translate(.002, .003); g.stroke(line); g.restore(); g.restore(); g.restore(); }
+      g.fillStyle = '#E9A062'; dust.forEach((d) => { g.globalAlpha = Math.min(1, d[4]); g.fillRect(d[0], d[1], d[5], d[5]); }); g.globalAlpha = 1;
+    };
+    const go = (ms) => {
+      if (!seen) return; const dt = Math.min(.05, (ms - last) / 1000 || .016), idle = ms - hand > 2600; last = ms;
+      if (k < 1) { const v = idle ? .055 : 0; k = Math.min(1, k + v * dt + stroke * .00016); const y = idle ? Math.sin(ms / 170) * s * .1 : Math.max(-1, Math.min(1, ((at ? at[1] : cy) - cy) / (s * .5))) * s * .12, p = px(tip(k * LEN)), z = s * .5 / 360; if (idle || stroke > .5) for (let i = 0; i < 2; i++) dust.push([p[0], p[1], (Math.random() - .5) * 1.6, .4 + Math.random() * 1.2, 1.6 + Math.random() * 3, 1 + Math.random() * 1.8]); stroke *= .5; sawEl.style.transform = `translate(${p[0]}px,${p[1]}px) rotate(18deg) translate(${-60 * z}px,${-190 * z + y}px)`; sawEl.style.transformOrigin = '0 0'; }
+      else { if (off < 1) off = Math.min(1, off + dt / 1.5); if (!fire) { fire = true; smith.classList.add('fire'); } }
+      dust.forEach((d) => { if (d[3] > 0) { d[0] += d[2]; d[1] += d[3]; d[3] += .05; if (d[3] > 2.6) d[3] = 0; } d[4] -= dt; }); while (dust.length && dust[0][4] <= 0) dust.shift();
+      let hot = null; if (off >= 1) { if (!idle && at) { hot = [((at[0] - cx) * 1.2 / s) + .5, ((at[1] - cy) * 1.2 / s) + .5]; heat(hot[0], hot[1], dt * 1.1, true); } else if (sweep < TOUR.length - 1) { sweep += dt * .85; const i = Math.min(TOUR.length - 2, Math.floor(sweep)), t = Math.min(1, sweep - i); hot = [0, 1].map((j) => TOUR[i][j] + (TOUR[i + 1][j] - TOUR[i][j]) * t); heat(hot[0], hot[1], dt * 3.2, false); } }
+      draw(ms); if (hot) flame(...px(hot), ms); requestAnimationFrame(go);
+    };
+    redo(0, 0, N, N); size(); addEventListener('resize', () => { size(); if (still) draw(0); });
+    smith.addEventListener('pointermove', (e) => { const b = smith.getBoundingClientRect(), y = e.clientY - b.top; if (at) stroke += Math.abs(y - at[1]); at = [e.clientX - b.left, y]; hand = performance.now(); });
+    smith.addEventListener('pointerdown', () => { if (off >= 1) { T.H.fill(0); redo(0, 0, N, N); sweep = 0; } });
+    if (still) { K.finish(T); redo(0, 0, N, N); k = off = 1; smith.classList.add('fire'); draw(0); } else { new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was) requestAnimationFrame(go); }).observe(smith); requestAnimationFrame(go); }
+    $$('.dy').forEach((d) => { const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { d.classList.add('met'); o.disconnect(); } }, { rootMargin: '0px 0px -45% 0px' }); o.observe(d); });
+    // worn at last: the orchid over the vertebra, on a chain
+    const worn = document.querySelector('.worn'), wc = worn.querySelector('canvas'), w2 = wc.getContext('2d'); let A = still ? 0 : .32, vA = 0, on = false, lx = null, made = null;
+    const cut = (P, holes, mat, n) => { const c = document.createElement('canvas'), q = c.getContext('2d'); c.width = c.height = n; const d = q.createImageData(n, n); K.paint(mat, d.data, n, 0, 0, n, n); const t = document.createElement('canvas'); t.width = t.height = n; t.getContext('2d').putImageData(d, 0, 0); const p = new Path2D(), M = (a) => a.forEach((v, i) => { const x = (v[0] + .1) / 1.2 * n, y = (v[1] + .1) / 1.2 * n; i ? p.lineTo(x, y) : p.moveTo(x, y); }); M(P); p.closePath(); if (holes) { M(holes); p.closePath(); } q.save(); q.clip(p, 'evenodd'); q.drawImage(t, 0, 0); q.lineWidth = n * .012; q.strokeStyle = 'rgba(20,10,6,.5)'; q.save(); q.translate(-n * .003, -n * .004); q.stroke(p); q.restore(); q.lineWidth = n * .006; q.strokeStyle = 'rgba(255,226,180,.8)'; q.save(); q.translate(n * .002, n * .003); q.stroke(p); q.restore(); q.restore(); return c; };
+    const hang = () => {
+      if (!on) return; if (!made) made = [cut(K.BONE, K.HOLE, K.make(420, true), 420), cut(K.OUT, null, K.finish(K.make(520, false, true)), 520)];
+      const W2 = worn.clientWidth, H2 = worn.clientHeight, tall = W2 < 800; if (wc.width !== Math.round(W2 * r) || wc.height !== Math.round(H2 * r)) { wc.width = W2 * r; wc.height = H2 * r; }
+      vA += -Math.sin(A) * .0022 - vA * .006; A += vA; const X = W2 * (tall ? .5 : .66), len = H2 * (tall ? .3 : .34), S = Math.min(H2 * .42, W2 * (tall ? .74 : .34)); w2.setTransform(r, 0, 0, r, 0, 0); w2.clearRect(0, 0, W2, H2);
+      const ex = X + Math.sin(A) * len, ey = Math.cos(A) * len; [-1, 1].forEach((d) => { const bx = X + d * W2 * (tall ? .2 : .1), n = Math.round(Math.hypot(bx - ex, ey + 30) / 9); for (let i = 0; i < n; i++) { const t = i / n, x = bx + (ex - bx) * t, y = -30 + (ey + 30) * t + Math.sin(t * Math.PI) * 9, an = Math.atan2(ey + 30, ex - bx); w2.save(); w2.translate(x, y); w2.rotate(an); w2.lineWidth = 1.8; w2.strokeStyle = i % 2 ? '#8A672C' : '#D9B45E'; w2.beginPath(); w2.ellipse(0, 0, 5.6, i % 2 ? 1.2 : 3.2, 0, 0, 7); w2.stroke(); w2.restore(); } });
+      w2.save(); w2.translate(ex, ey); w2.rotate(-A * 1.15); w2.shadowColor = 'rgba(60,34,14,.4)'; w2.shadowBlur = 24 * r; w2.shadowOffsetX = 18 * r; w2.shadowOffsetY = 26 * r; w2.drawImage(made[0], -S * .56, S * .3, S * 1.1, S * 1.1); w2.shadowOffsetX = 5 * r; w2.shadowOffsetY = 8 * r; w2.shadowBlur = 9 * r; w2.save(); w2.rotate(-.05); w2.drawImage(made[1], -S * .48, -S * .11, S, S); w2.restore(); w2.shadowColor = 'transparent'; w2.lineWidth = 3.4; w2.strokeStyle = '#D9B45E'; w2.beginPath(); w2.arc(0, 1, 8, 0, 7); w2.stroke(); w2.restore(); if (!still) requestAnimationFrame(hang);
+    };
+    new IntersectionObserver(([e]) => { const was = on; on = e.isIntersecting; if (on && !was) requestAnimationFrame(hang); }).observe(worn);
+    worn.addEventListener('pointermove', (e) => { if (lx !== null) vA += Math.max(-.02, Math.min(.02, (e.clientX - lx) * .00035)); lx = e.clientX; }); worn.addEventListener('pointerleave', () => lx = null);
+  }
+
   // April 2026: point the laser. Into the ball it makes a measurement; ten of them, none to be believed, then a line.
   const bench = document.querySelector('.bench');
   if (bench) {
-    const svg = bench.querySelector('.lab'), q = (s) => svg.querySelector(s), M = [792, 474], PORT = [475, 468], run = q('.run'), rr = q('.rr'), dots = q('.dots'), fit = q('.fit');
-    const frame = () => { const w = bench.clientWidth, h = bench.clientHeight; svg.setAttribute('viewBox', w / h < .95 ? '205 -260 690 1130' : '0 0 1600 900'); bench.classList.toggle('tall', w / h < .95); }; frame(); addEventListener('resize', frame);
+    const svg = bench.querySelector('.lab'), q = (s) => svg.querySelector(s), M = [792, 474], PORT = [566, 468], run = q('.run'), rr = q('.rr'), dots = q('.dots'), fit = q('.fit');
+    const frame = () => { const w = bench.clientWidth, h = bench.clientHeight; svg.setAttribute('viewBox', w / h < .95 ? '40 -480 800 1600' : '0 0 1600 900'); bench.classList.toggle('tall', w / h < .95); }; frame(); addEventListener('resize', frame);
     const X = [.04, .14, .25, .35, .46, .56, .67, .77, .88, .97], px = (x) => 1042 + x * 182, py = (y) => 274 - y * 96;
     const line = (P) => { const n = P.length, a = P.reduce((s, p) => s + p[0], 0) / n, b = P.reduce((s, p) => s + p[1], 0) / n, xy = P.reduce((s, p) => s + (p[0] - a) * (p[1] - b), 0), xx = P.reduce((s, p) => s + (p[0] - a) ** 2, 0), yy = P.reduce((s, p) => s + (p[1] - b) ** 2, 0), k = xy / xx; return { k, c: b - k * a, r: xy * xy / (xx * yy) }; };
     // the good set: the residue is shrunk until R² is what it was
     const good = (() => { const e = [.3, -.5, .2, .6, -.7, .1, .5, -.6, -.1, .4], P = X.map((x, i) => [x, e[i]]), f = line(P), z = P.map(([x, y]) => y - f.k * x - f.c), ss = z.reduce((s, v) => s + v * v, 0), a = X.reduce((s, x) => s + x, 0) / 10, xx = X.reduce((s, x) => s + (x - a) ** 2, 0) * .85 * .85, g = Math.sqrt(xx * (1 / .9888 - 1) / ss); return X.map((x, i) => [x, .07 + .85 * x + z[i] * g]); })();
-    let pts = [], done = false, inn = 0, at = [560, 560], hand = 0, seen = true, last = 0, wait = 0, hot = false;
+    let pts = [], done = false, inn = 0, at = [640, 560], hand = 0, seen = true, last = 0, wait = 0, hot = false;
+    // five at 660 nm, five at 800 nm; the second is there all the same, only nobody can see it
+    const wave = (n) => { bench.classList.toggle('nir', n === 800); $$('.nm', svg).forEach((t) => t.textContent = n + ' nm'); };
     const show = () => {
-      const P = done ? good : pts; dots.innerHTML = P.map(([x, y]) => `<circle cx="${px(x).toFixed(1)}" cy="${py(y).toFixed(1)}" r="5" fill="${done ? '#17716B' : '#24292E'}"/>`).join('');
+      const P = done ? good : pts; dots.innerHTML = P.map(([x, y], i) => `<circle cx="${px(x).toFixed(1)}" cy="${py(y).toFixed(1)}" r="5" fill="${i < 5 ? '#D9351F' : '#4A2138'}"/>`).join('');
       if (P.length > 2) { const f = line(P); rr.textContent = `R² = ${f.r.toFixed(done ? 4 : 2)}`; fit.setAttribute('d', `M${px(0)} ${py(f.c).toFixed(1)}L${px(1)} ${py(f.c + f.k).toFixed(1)}`); } else { rr.textContent = ''; fit.setAttribute('d', ''); }
     };
     const shot = () => {
-      if (done) return; pts.push([X[pts.length], .08 + Math.random() * .84]); show();
+      if (done) return; pts.push([X[pts.length], .08 + Math.random() * .84]); show(); if (pts.length === 5) setTimeout(() => wave(800), 300);
       if (!still) run.animate([{ strokeDashoffset: 7, opacity: 1 }, { strokeDashoffset: -100, opacity: 1 }], { duration: 700, easing: 'ease-in' });
-      if (pts.length === 10) { wait = 1; setTimeout(() => { done = true; wait = 0; show(); bench.classList.add('done'); }, 1300); }
+      if (pts.length === 10) { wait = 1; setTimeout(() => { done = true; wait = 0; show(); bench.classList.add('done'); wave(660); }, 1300); }
     };
     const aim = () => {
       let [x, y] = at; x = Math.min(x, 740); let end = [x, y]; const d = Math.hypot(x - PORT[0], y - PORT[1]), now = d < 46; if (now) end = PORT;
-      else if (Math.hypot(x - 326, y - 446) < 142) { const a = [M[0] - x, M[1] - y], l = Math.hypot(...a); let t = 0; while (Math.hypot(x + a[0] / l * t - 326, y + a[1] / l * t - 446) < 142) t += 4; end = [x + a[0] / l * t, y + a[1] / l * t]; }
+      else if (x < 440 || Math.hypot(x - 440, y - 446) < 116) { const a = [M[0] - x, M[1] - y], l = Math.hypot(...a), from = Math.max(0, (440 - x) / a[0] * l); let t = from; while (Math.hypot(x + a[0] / l * t - 440, y + a[1] / l * t - 446) < 116) t += 4; end = [x + a[0] / l * t, y + a[1] / l * t]; }
       const D = `M${M}L${end.map((v) => v.toFixed(1))}`; q('.b2').setAttribute('d', D); q('.bg2').setAttribute('d', D); q('.spot').setAttribute('cx', end[0]); q('.spot').setAttribute('cy', end[1]);
       q('.mirror').setAttribute('transform', `rotate(${(Math.atan2(end[1] - M[1], end[0] - M[0]) * 90 / Math.PI + (end[1] < M[1] ? 180 : 0) - 90 + 14).toFixed(1)})`);
       if (now !== hot) { hot = now; bench.classList.toggle('hot', hot); } return now;
     };
     const go = (ms) => {
       if (!seen) return; const dt = Math.min(60, ms - last); last = ms;
-      if (ms - hand > 4000) { const t = ms / 1000, k = (t % 9) / 9, S = [[600, 330], [560, 640], PORT, PORT, PORT, [470, 700], [640, 300], [600, 330]], i = Math.min(6, Math.floor(k * 7)), f = Math.max(0, Math.min(1, (k * 7 - i) * 2 - .6)), w = f * f * (3 - 2 * f); g_ = 1 - Math.pow(.9, dt / 16.7); at = at.map((v, j) => v + (S[i][j] + (S[i + 1][j] - S[i][j]) * w - v) * g_); }
+      if (ms - hand > 4000) { const t = ms / 1000, k = (t % 9) / 9, S = [[640, 330], [640, 640], PORT, PORT, PORT, [610, 700], [680, 300], [640, 330]], i = Math.min(6, Math.floor(k * 7)), f = Math.max(0, Math.min(1, (k * 7 - i) * 2 - .6)), w = f * f * (3 - 2 * f); g_ = 1 - Math.pow(.9, dt / 16.7); at = at.map((v, j) => v + (S[i][j] + (S[i + 1][j] - S[i][j]) * w - v) * g_); }
       if (aim() && !wait) { inn += dt; if (inn > 460) { inn = 0; shot(); } } else if (!hot) inn = 200;
       requestAnimationFrame(go);
     };
     const move = (e) => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); at = [p.x, p.y]; hand = performance.now(); if (still) aim(); };
-    bench.addEventListener('pointermove', move); bench.addEventListener('pointerdown', (e) => { move(e); if (done) { done = false; pts = []; bench.classList.remove('done'); show(); } });
+    bench.addEventListener('pointermove', move); bench.addEventListener('pointerdown', (e) => { move(e); if (at[0] > 1300 && at[1] > 490 && at[1] < 630) { wave(bench.classList.contains('nir') ? 660 : 800); return; } if (done) { done = false; pts = []; wave(660); bench.classList.remove('done'); show(); } });
     if (still) { at = PORT; aim(); done = true; bench.classList.add('done'); show(); } else { new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was) requestAnimationFrame(go); }).observe(bench); requestAnimationFrame(go); }
 
     const leave = document.querySelector('.leave'); let mine = false; leave.addEventListener('click', () => { mine = true; leave.classList.toggle('go'); });

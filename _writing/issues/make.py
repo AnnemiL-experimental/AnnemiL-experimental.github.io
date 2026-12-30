@@ -183,13 +183,14 @@ ISSUES = [  # year, season, slug, theme, ground, ink, accent
     (2024, 'Summer', '2024-summer', '美国秦岭', '#0E6B45', '#FFFFFF', '#FFD23F'), (2024, 'Autumn', '2024-autumn', '阿贝贝', '#FFB3C6', '#D81E3A', '#1F9A5B'),
     (2025, 'Winter', '2025-winter', '睡莲', '#7E93B8', '#FBE9EE', '#4E7F68'), (2025, 'Spring', '2025-spring', '忘记了怎么走', '#F5F7F2', '#3A4148', '#E88A9A'),
     (2025, 'Summer', '2025-summer', '风声小了很多', '#CDBE9F', '#2F4C8F', '#6E2F33'), (2025, 'Autumn', '2025-autumn', '同一个月亮', '#3A2015', '#F3E3C4', '#D56A27'),
-    (2026, 'Winter', '2026-winter', '始终涓涓', '#EEF1EF', '#0C3F59', '#2B8496'), (2026, 'March', '2026-03', '抢救回来了一点点', '#24211E', '#F3EEE4', '#2BE36B'),
+    (2025, 'December', '2025-12', '所有工作人员正常下班', '#A63C2B', '#F7F1E1', '#2F5158'),
+    (2026, 'January', '2026-01', '始终涓涓', '#EEF1EF', '#0C3F59', '#2B8496'), (2026, 'February', '2026-02', '手拉线锯是生活', '#8C4A32', '#F6E3B4', '#D9B45E'), (2026, 'March', '2026-03', '抢救回来了一点点', '#24211E', '#F3EEE4', '#2BE36B'),
     (2026, 'April', '2026-04', '差不多该结束了', '#DDD5C2', '#17191B', '#F0D21E'), (2026, 'May', '2026-05', '连续相', '#F6B9A6', '#23304E', '#1FA568'),
     (2026, 'June', '2026-06', '伸手就能抓到', '#122650', '#FFE9A8', '#E9762B'), (2026, 'July', '2026-07', '人类周边', '#C2925C', '#2A190C', '#1F5F8B'),
     (2026, 'August', '2026-08', '适合睡公园', '#A9CC74', '#1D3A1B', '#F7D51D'),
 ]
 DRAWN = [i for i in ISSUES if i[2]]
-SPLIT = {'2026-spring': ('2026-03', {3: '2026-03', 4: '2026-04', 5: '2026-05'}), '2026-summer': ('2026-07', {6: '2026-06', 7: '2026-07', 8: '2026-08'})}  # seasons taken apart into months: where the old address leads
+SPLIT = {'2026-winter': ('2026-01', {12: '2025-12', 1: '2026-01', 2: '2026-02'}), '2026-spring': ('2026-03', {3: '2026-03', 4: '2026-04', 5: '2026-05'}), '2026-summer': ('2026-07', {6: '2026-06', 7: '2026-07', 8: '2026-08'})}  # seasons taken apart into months: where the old address leads
 
 WENKAI = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css">\n'
 
@@ -783,22 +784,19 @@ def coast(w, h, base, sea, mx, amp, top, wide, seed, k=1.0, more=''):
             f'<path d="M{line}V{h + 20}H-20Z" fill="url(#{seed}-o)" stroke="#CFE8E8" stroke-width="{7 * k:.0f}"/><g fill="none" stroke-linecap="round">{waves}</g>'
             f'{more}</svg>')
 
-items = season(2026, 'Winter'); rows = []
-for what, p in months(items):
-    if what == 'month':
-        rows.append(f'<h2 class="mon" id="m{p}">{ {12: "December", 1: "January", 2: "February"}[p] }</h2>')
-        continue
+items = season(2026, 'January'); rows = []
+for p in items:
     n = len(b.plain(p.html)); size = 'short' if n < 30 and '<img' not in p.html and '<video' not in p.html else ''
     here = f'<div class="nap"><canvas class="rings" aria-hidden="true"></canvas><button class="pet" aria-pressed="false" aria-label="Pet the cat: it purrs, with sound">{cat()}</button></div>' if p.id == 't0105-1439' else ''
     rows.append(f'<article class="post k-{p.kind} {size}" id="{p.id}" data-n="{n + 40 * p.html.count("<img")}"><p class="meta">{when(p)}</p><div class="said" lang="{p.lang}">{said(p)}</div>{here}</article>')
 assert 'class="pet"' in ''.join(rows)
 land = coast(1600, 1000, 400, 690, 930, 150, 90, 360, 4, more=leaving(655, 470, 120, 676, ((1210, 580), (1262, 594), (1330, 574), (1405, 588))))
-page('2026-winter', '始终涓涓 — Marginalia', bar(2026, 'Winter') + f"""
+page('2026-01', '始终涓涓 — Marginalia', bar(2026, 'January') + f"""
 <main>
 <section class="hero">{land}<h1 lang="zh">始终涓涓</h1></section>
 <div class="run"><blockquote class="epi" lang="zh"><p>其实怎么样都是我。</p><p>我始终涓涓。</p><a href="#t0110-1437">10 Jan 2026</a></blockquote>
-<section class="posts">{"".join(rows)}</section><div class="mouth"></div><canvas class="way" role="img" aria-label="An Adélie penguin crosses thirteen mountains, one for each week, and comes to the sea"></canvas></div>
-{turn('2026-winter')}
+<section class="posts">{"".join(rows)}</section><div class="mouth"></div><canvas class="way" role="img" aria-label="An Adélie penguin crosses thirteen mountains and comes to the sea"></canvas></div>
+{turn('2026-01')}
 </main>""", 'family=Zhi+Mang+Xing&family=Noto+Serif+SC:wght@400;600;900&family=Bricolage+Grotesque:wght@400;600;800', 'i-river')
 
 # ─── 2023 autumn: the seagull that stayed forty-five minutes ───
@@ -1434,6 +1432,45 @@ page('2026-03', '抢救回来了一点点 — Marginalia', bar(2026, 'March') + 
 {turn('2026-03')}
 </main>""", 'family=Noto+Serif+SC:wght@400;600;900&family=Noto+Sans+SC:wght@400;500&family=Bricolage+Grotesque:wght@400;600;800', 'i-opal')
 
+# ─── December 2025: two arks, finished on time ───
+import dec25 as dec
+items = season(2025, 'December'); rows = []
+for p in items:
+    n = len(b.plain(p.html)); size = 'short' if n < 26 and '<img' not in p.html and '<video' not in p.html else ''
+    rows.append(f'<article class="post k-{p.kind} {size}" id="{p.id}"><div class="meta">{when(p)}</div><div class="said" lang="{p.lang}">{said(p)}</div></article>')
+ARKS = '造好的那一天，所有工作人员正常下班，我们目送着他们离开，然后登船，然后世界就毁灭了。'
+assert ARKS in next(p for p in items if p.id == 't1231-0420').html and all(f'id="{k}"' in ''.join(rows) for k, _ in dec.ROOMS)
+back_, fore_ = dec.yard()
+page('2025-12', '所有工作人员正常下班 — Marginalia', bar(2025, 'December') + f"""
+<main>
+<section class="dock">{back_}<svg class="ark k2" viewBox="-20 -20 1040 470" aria-hidden="true">{dec.blocks()}{dec.ark("k2", dec.GREEN, "正常下班", 150, 4)}</svg><svg class="ark k1" viewBox="-20 -20 1040 470" aria-hidden="true">{dec.blocks()}{dec.ark("k1", dec.RED, "所有工作人员", 134, 3)}</svg>{fore_}{dec.crew()}<h1 class="vh" lang="zh">所有工作人员正常下班</h1></section>
+<blockquote class="epi" lang="zh"><p>{ARKS}</p><a href="#t1231-0420">31 Dec 2025</a></blockquote>
+<div class="voy"><section class="posts">{"".join(rows)}</section><div class="gauge aground">{dec.flood()}</div></div>
+<section class="aboard">{dec.sea()}</section>
+{turn('2025-12')}
+</main>""", 'family=Noto+Sans+SC:wght@400;500;900&family=Bricolage+Grotesque:wght@400;600;800', 'i-ark')
+
+# ─── February 2026: a copper sheet, a saw pulled by hand, then fire; a vertebra for each day ───
+import itertools, feb26 as feb
+items = season(2026, 'February'); rows = []
+for d, ps in itertools.groupby(items, key=lambda p: p.date):
+    ps = list(ps); inner = ''
+    for p in ps:
+        n = len(b.plain(p.html)); size = 'short' if n < 26 and '<img' not in p.html and '<video' not in p.html else ''
+        inner += f'<article class="post k-{p.kind} {size}" id="{p.id}"><div class="meta">{when(p)}</div><div class="said" lang="{p.lang}">{said(p)}</div></article>'
+    rows.append(f'<div class="dy"><div>{inner}</div><div class="spine">{feb.bone(len(ps))}</div></div>')
+SAW, LIFE = '激光切割是工作，手拉线锯是生活。', '这才是生活啊（瘫'
+assert SAW in next(p for p in items if p.id == 't0207-1253').html and LIFE in next(p for p in items if p.id == 't0217-1720').html
+page('2026-02', '手拉线锯是生活 — Marginalia', bar(2026, 'February') + f"""
+{feb.defs()}<main>
+<section class="smith"><canvas class="metal" role="img" aria-label="A copper sheet on a stained workbench. A jeweller's saw cuts an orchid with a vertebra in the middle out of it; then a torch turns it orange, red, purple, blue and black."></canvas>{feb.tools()}<h1 lang="zh"><span>手拉</span><span>线锯</span><span>是生活</span></h1>{feb.saw()}</section>
+<blockquote class="epi" lang="zh"><p>{SAW}</p><a href="#t0207-1253">7 Feb 2026</a></blockquote>
+<section class="posts">{"".join(rows)}</section>
+<section class="worn"><canvas aria-hidden="true"></canvas><a href="#t0217-1720" lang="zh">{LIFE}</a></section>
+{turn('2026-02')}
+</main>
+<script src="{v("copper.js")}"></script>""", 'family=Noto+Sans+SC:wght@400;500;900&family=Bricolage+Grotesque:wght@400;600;800', 'i-smith')
+
 # ─── April 2026: the last month in the optics lab ───
 import april26 as april
 items = season(2026, 'April'); rnd = random.Random(414); rows = []
@@ -1557,8 +1594,12 @@ def cover(i):
     elif slug == '2023-winter':
         drift = '<svg viewBox="0 0 300 200"><path d="M0 150Q50 128 110 142T220 136T300 146V200H0Z" fill="#fff"/></svg>'
         pic = f'<div class="c-field">{genhe().split("<div")[0]}{drift}</div><b class="c-vast" lang="zh">北方<br>一片苍茫</b>'
-    elif slug == '2026-winter':
+    elif slug == '2026-01':
         pic = f'<div class="c-river">{coast(600, 800, 372, 560, 390, 84, 170, 210, 9, .62, more=leaving(150, 404, 92, 548))}</div><b class="c-flow" lang="zh">{t}</b>'
+    elif slug == '2025-12':
+        pic = f'<div class="c-low">{dec.cover()}</div>'
+    elif slug == '2026-02':
+        pic = f'<img src="{v("copper.jpg")}" alt=""><b class="c-sawn" lang="zh">手拉线锯<br>是生活</b>'
     elif slug == '2026-04':
         pic = f'<div class="c-low">{april.cover()}</div>'
     elif slug == '2026-05':
