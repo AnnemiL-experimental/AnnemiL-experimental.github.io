@@ -181,7 +181,7 @@ ISSUES = [  # year, season, slug, theme, ground, ink, accent
     (2023, 'Summer', '2023-summer', '画杯子', '#E9C46A', '#3A2413', '#1B3C8C'), (2023, 'Autumn', '2023-autumn', '挂机的海鸥', '#8E9AA3', '#FFFFFF', '#F6C945'),
     (2024, 'Winter', '2024-winter', '第一日', '#14161A', '#F4CF2E', '#2F55E0'), (2024, 'Spring', '2024-spring', '掌管揉面的神', '#B92D1C', '#FFF3DF', '#F7C548'),
     (2024, 'Summer', '2024-summer', '美国秦岭', '#0E6B45', '#FFFFFF', '#FFD23F'), (2024, 'Autumn', '2024-autumn', '阿贝贝', '#FFB3C6', '#D81E3A', '#1F9A5B'),
-    (2025, 'Winter', '2025-winter', '睡莲', '#7E93B8', '#FBE9EE', '#4E7F68'), (2025, 'March', '2025-03', '难怪天空要叫天空', '#DE9E99', '#FFFFFF', '#5E9AD0'), (2025, 'April', '2025-04', '忘记了怎么走', '#F5F7F2', '#3A4148', '#E88A9A'), (2025, 'May', '2025-05', '捕鱼大师', '#1C6B7C', '#FFFFFF', '#D6338A'),
+    (2024, 'December', '2024-12', '忘记在了烘干机里', '#D9D5CB', '#26282B', '#B5423A'), (2025, 'January', '2025-01', '神祇或者邪教头子', '#8E1626', '#F7EAD3', '#170D1B'), (2025, 'February', '2025-02', '睡莲', '#7E93B8', '#FBE9EE', '#4E7F68'), (2025, 'March', '2025-03', '难怪天空要叫天空', '#DE9E99', '#FFFFFF', '#5E9AD0'), (2025, 'April', '2025-04', '忘记了怎么走', '#F5F7F2', '#3A4148', '#E88A9A'), (2025, 'May', '2025-05', '捕鱼大师', '#1C6B7C', '#FFFFFF', '#D6338A'),
     (2025, 'June', '2025-06', '被一伙武装分子包围了', '#7FA357', '#17191B', '#A8683C'), (2025, 'July', '2025-07', '风声小了很多', '#CDBE9F', '#2F4C8F', '#6E2F33'), (2025, 'August', '2025-08', '请叫我波音杀手', '#16191B', '#FFD23B', '#F0A32B'), (2025, 'September', '2025-09', '松鼠不会恐高吗', '#5B7030', '#FFF6DC', '#B5762E'), (2025, 'October', '2025-10', '同一个月亮', '#1C2756', '#F3EBD6', '#D56A27'), (2025, 'November', '2025-11', '拖了大半年没修窗户', '#C3CDD2', '#1B2430', '#54729A'),
     (2025, 'December', '2025-12', '所有工作人员正常下班', '#A63C2B', '#F7F1E1', '#2F5158'),
     (2026, 'January', '2026-01', '始终涓涓', '#EEF1EF', '#0C3F59', '#2B8496'), (2026, 'February', '2026-02', '手拉线锯是生活', '#8C4A32', '#F6E3B4', '#D9B45E'), (2026, 'March', '2026-03', '抢救回来了一点点', '#24211E', '#F3EEE4', '#2BE36B'),
@@ -190,7 +190,7 @@ ISSUES = [  # year, season, slug, theme, ground, ink, accent
     (2026, 'August', '2026-08', '适合睡公园', '#A9CC74', '#1D3A1B', '#F7D51D'),
 ]
 DRAWN = [i for i in ISSUES if i[2]]
-SPLIT = {'2025-spring': ('2025-04', {3: '2025-03', 4: '2025-04', 5: '2025-05'}), '2025-summer': ('2025-07', {6: '2025-06', 7: '2025-07', 8: '2025-08'}), '2025-autumn': ('2025-10', {9: '2025-09', 10: '2025-10', 11: '2025-11'}), '2026-winter': ('2026-01', {12: '2025-12', 1: '2026-01', 2: '2026-02'}), '2026-spring': ('2026-03', {3: '2026-03', 4: '2026-04', 5: '2026-05'}), '2026-summer': ('2026-07', {6: '2026-06', 7: '2026-07', 8: '2026-08'})}  # seasons taken apart into months: where the old address leads
+SPLIT = {'2025-winter': ('2025-02', {12: '2024-12', 1: '2025-01', 2: '2025-02'}), '2025-spring': ('2025-04', {3: '2025-03', 4: '2025-04', 5: '2025-05'}), '2025-summer': ('2025-07', {6: '2025-06', 7: '2025-07', 8: '2025-08'}), '2025-autumn': ('2025-10', {9: '2025-09', 10: '2025-10', 11: '2025-11'}), '2026-winter': ('2026-01', {12: '2025-12', 1: '2026-01', 2: '2026-02'}), '2026-spring': ('2026-03', {3: '2026-03', 4: '2026-04', 5: '2026-05'}), '2026-summer': ('2026-07', {6: '2026-06', 7: '2026-07', 8: '2026-08'})}  # seasons taken apart into months: where the old address leads
 
 WENKAI = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css">\n'
 
@@ -508,23 +508,6 @@ page('2024-summer', '美国秦岭 — Marginalia', f'<div class="scene" aria-hid
 <section class="posts">{"".join(rows)}</section>
 {turn('2024-summer')}
 </main>""", 'family=Overpass:wght@400;700;800&family=Noto+Sans+SC:wght@400;500;700;900&family=Bricolage+Grotesque:wght@400;600;800', 'i-road')
-
-# ─── 2025 winter: one painting too long for the window ───
-items = season(2025, 'Winter'); rows = []
-for what, p in months(items):
-    if what == 'month':
-        rows.append(f'<div class="band" id="m{p}"><canvas data-lilies data-from="{ {12: 0, 1: .3, 2: .62}[p] }" aria-hidden="true"></canvas><h2>{ {12: "December", 1: "January", 2: "February"}[p] }</h2></div>')
-        continue
-    n = len(b.plain(p.html)); size = 'essay' if not p.clock else 'long' if n > 420 else 'mid' if n > 130 else 'short'
-    rows.append(f'<article class="post k-{p.kind} {size}" id="{p.id}"><p class="meta">{when(p)}</p><div class="said" lang="{p.lang}">{said(p)}</div></article>')
-page('2025-winter', '睡莲 — Marginalia', bar(2025, 'Winter') + f"""
-<main>
-<section class="walk"><div class="room"><div class="strip"><div class="entry"><h1 lang="zh">睡莲</h1>
-<blockquote class="epi" lang="zh-Hant"><p>我感嘆這世界上到底有多少幅睡蓮啊！怎麼感覺比向日葵還多。</p><a href="#eleventh-year">24 Feb 2025</a></blockquote></div>
-<canvas class="lilies" data-lilies role="img" aria-label="A very long painting of a lily pond, too wide to see at once"></canvas></div><i class="floor"></i></div></section>
-<section class="posts">{"".join(rows)}</section>
-{turn('2025-winter')}
-</main>""", 'family=Noto+Serif+SC:wght@300;400;600&family=Noto+Serif+TC:wght@300;400;600&family=Noto+Sans+SC:wght@400;500&family=Bricolage+Grotesque:wght@400;600;800', 'i-lily')
 
 # the wall
 def small_maze(w=11, h=12, seed=7):
@@ -1267,6 +1250,47 @@ page('2025-05', '捕鱼大师 — Marginalia', bar(2025, 'May') + f"""
 {turn('2025-05')}
 </main>""", 'family=Noto+Sans+SC:wght@400;500;700;900&family=Pacifico&family=Bricolage+Grotesque:wght@400;600;800', 'i-pond')
 
+# ─── February 2025: one painting too long for the window ───
+items = season(2025, 'February'); rows = []
+for i, p in enumerate(items):
+    if i in (13, 26): rows.append(f'<div class="band"><canvas data-lilies data-from="{.3 if i == 13 else .62}" aria-hidden="true"></canvas></div>')
+    n = len(b.plain(p.html)); size = 'essay' if not p.clock else 'long' if n > 420 else 'mid' if n > 130 else 'short'
+    rows.append(f'<article class="post k-{p.kind} {size}" id="{p.id}"><p class="meta">{when(p)}</p><div class="said" lang="{p.lang}">{said(p)}</div></article>')
+page('2025-02', '睡莲 — Marginalia', bar(2025, 'February') + f"""
+<main>
+<section class="walk"><div class="room"><div class="strip"><div class="entry"><h1 lang="zh">睡莲</h1>
+<blockquote class="epi" lang="zh-Hant"><p>我感嘆這世界上到底有多少幅睡蓮啊！怎麼感覺比向日葵還多。</p><a href="#eleventh-year">24 Feb 2025</a></blockquote></div>
+<canvas class="lilies" data-lilies role="img" aria-label="A very long painting of a lily pond, too wide to see at once"></canvas></div><i class="floor"></i></div></section>
+<section class="posts">{"".join(rows)}</section>
+{turn('2025-02')}
+</main>""", 'family=Noto+Serif+SC:wght@300;400;600&family=Noto+Serif+TC:wght@300;400;600&family=Noto+Sans+SC:wght@400;500&family=Bricolage+Grotesque:wght@400;600;800', 'i-lily')
+
+# ─── December 2024: inside the dryer. January 2025: a very small cult ───
+import dec24 as dryer, jan25 as chapel
+items = season(2024, 'December')
+assert '忘记在了烘干机里' in next(p for p in items if p.id == 't1207-0521').html and '新年快乐，好好苟活。' in b.plain(next(p for p in items if p.id == 't1231-0541').html)
+rows = [f'<article class="post lab24 k-{p.kind}{" short" if len(b.plain(p.html)) < 50 and "<img" not in p.html else " long" if len(b.plain(p.html)) > 420 else ""}" id="{p.id}"><div class="said" lang="{p.lang}">{said(p)}</div><p class="meta">{when(p)}{dryer.care(i)}</p></article>' for i, p in enumerate(items)]
+page('2024-12', '忘记在了烘干机里 — Marginalia', bar(2024, 'December') + f"""
+<canvas class="cv24" role="img" aria-label="A dryer; the clothes inside go round"></canvas><script type="application/json" id="wash24">{dryer.data()}</script>
+<main>
+<section class="hero"><h1 lang="zh">忘记在了<br>烘干机里</h1><button class="go24" type="button" aria-label="Start the dryer"></button></section>
+<blockquote class="epi lab24" lang="zh"><p>新年快乐，好好苟活。</p><a href="#t1231-0541">31 Dec 2024</a></blockquote>
+<section class="posts">{"".join(rows)}</section>
+<div class="end24">{dryer.pile()}</div>
+{turn('2024-12')}
+</main>""", 'family=Noto+Sans+SC:wght@400;500;700;900&family=Bricolage+Grotesque:wght@400;600;800', 'i-dryer')
+
+items = season(2025, 'January'); CULT = b.plain(next(p for p in items if p.id == 't0121-0151').html)
+assert '神祇或者邪教头子' in CULT and '对不起。' in CULT and '没关系。' in CULT and '好幸福，好自由，好像有点儿回到以前了。' in b.plain(next(p for p in items if p.id == 't0131-1838').html)
+page('2025-01', '神祇或者邪教头子 — Marginalia', bar(2025, 'January') + f"""
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rag1" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="rag2" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".016" numOctaves="1" seed="9"/><feDisplacementMap in="SourceGraphic" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<main>
+<section class="hero">{chapel.wood()}<h1 lang="zh">神祇或者邪教头子</h1>{chapel.congregation()}</section>
+<section class="nave1"><blockquote class="epi" lang="zh"><p>好幸福，好自由，<br>好像有点儿回到以前了。</p><a href="#t0131-1838">31 Jan 2025</a></blockquote>{"".join(r.replace("</article>", chapel.peeker(i) + "</article>") for i, r in enumerate(plain_rows(items)))}</section>
+<div class="exit1"><div class="frame1">{chapel.outside()}<div class="dr1 l">{chapel.leaf(False)}</div><div class="dr1 r">{chapel.leaf(True)}</div></div></div>
+{turn('2025-01')}
+</main>""", 'family=Noto+Serif+SC:wght@900&family=Noto+Sans+SC:wght@500;700;900&family=Bricolage+Grotesque:wght@400;600;800', 'i-chapel')
+
 # ─── June 2025: deer on both sides of the pavement. August 2025: thirteen hours at the airport ───
 import jun25 as jun, aug25 as boe
 (ART / 'lawn.svg').write_text(jun.lawn(), encoding='utf-8')
@@ -1669,7 +1693,11 @@ def cover(i):
         pic = f'<div class="c-temple">{temple()}</div><b class="c-carved" lang="zh">{t}</b>'
     elif slug == '2024-summer':
         pic = f'<div class="c-hills">{ridges(1400)}</div><div class="c-sign"><b lang="zh">{t}</b>{ARROW}</div>'
-    elif slug == '2025-winter':
+    elif slug == '2024-12':
+        pic = f'<div class="c-low">{dryer.cover()}</div><b class="c-dry" lang="zh">忘记在了<br>烘干机里</b>'
+    elif slug == '2025-01':
+        pic = f'<div class="c-low">{chapel.cover()}</div><b class="c-cult" lang="zh">神祇或者<br>邪教头子</b>'
+    elif slug == '2025-02':
         pic = f'<canvas data-lilies data-from=".13" aria-hidden="true"></canvas><b class="c-lily" lang="zh">{t}</b>'
     elif slug == '2021-autumn':
         pic = f'<div class="c-isle">{isle("isc")}</div><b class="c-fire" lang="zh">世纪末<br>烟火</b>'
