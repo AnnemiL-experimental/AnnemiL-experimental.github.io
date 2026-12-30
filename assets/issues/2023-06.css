@@ -1,0 +1,20 @@
+/* 像我的人生: a turntable of everything eaten in June, round a cake that slides apart. */
+body { background: #CFE6B2; color: #2E2340; font: 400 1.06rem/1.95 'Noto Sans SC', 'PingFang SC', sans-serif; }
+.bar { color: #4E3A66; }
+.board8 { position: fixed; inset: 0; height: 100vh; height: 100lvh; overflow: hidden; z-index: 0; pointer-events: none; } .round8 { position: absolute; left: 0; top: 0; aspect-ratio: 1000 / 640; transform-origin: 50% 50%; will-change: transform; }
+.top8 { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .cake8 { position: absolute; left: 34%; top: 3.2%; width: 32%; z-index: 8; overflow: visible; }
+.dish8 { position: absolute; left: 0; top: 0; width: 17%; transform-origin: 50% 90%; will-change: transform; overflow: visible; } .hand8 { position: absolute; left: 0; top: 0; width: 62%; z-index: 40; overflow: visible; transform: translateX(300%); }
+.bite8 { opacity: 0; transition: opacity .3s; } .full .bite8 { opacity: 1; }
+.stm8 { animation: stm8 3s var(--w) ease-in-out infinite alternate; } @keyframes stm8 { from { transform: translateY(5px) skewX(-6deg); opacity: .2; } to { transform: translateY(-6px) skewX(6deg); opacity: .75; } }
+main { position: relative; z-index: 1; } .lid8 { display: none; }
+.hall8 { min-height: 100svh; box-sizing: border-box; padding: 17svh 0 0 6vw; } .hall8 h1 { font: 400 clamp(5rem, 11.4vw, 12rem)/1.02 'ZCOOL KuaiLe', 'Noto Sans SC', sans-serif; color: #4E3A66; width: 3.2em; }
+.epi { margin-top: 1.8rem; } .epi p { font-size: 1.7rem; font-weight: 700; color: #2E2340; }
+.posts { padding: 22svh 0 8svh 6vw; } .post { width: min(33rem, 35vw); margin-bottom: 34svh; } .post .meta { color: #5A6E3C; margin-top: .9rem; }
+.short .said { font-weight: 700; font-size: 1.5rem; line-height: 1.65; } .said img { border-radius: 4px; }
+.leave8 { height: 205svh; } .turn { position: relative; z-index: 2; background: #4E3A66; color: #F3EBD9; }
+@media (prefers-reduced-motion: reduce) { .stm8 { animation: none; } }
+@media (max-width: 800px) {
+  .hall8 { padding: 5rem 1.3rem 0; } .hall8 h1 { font-size: 27vw; } .epi { margin-top: 1rem; } .epi p { font-size: 1.4rem; }
+  .board8 { z-index: 3; } .lid8 { display: block; position: fixed; left: 0; right: 0; top: 0; height: 47svh; z-index: 2; background: linear-gradient(#CFE6B2 90%, #CFE6B200); opacity: 0; transition: opacity .3s; pointer-events: none; }
+  .bar { z-index: 6; } .posts { padding: 30svh 1.3rem 4svh; } .post { width: auto; margin-bottom: 20svh; } .short .said { font-size: 1.28rem; } .turn { z-index: 4; }
+}

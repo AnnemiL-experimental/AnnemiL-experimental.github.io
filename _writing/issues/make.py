@@ -178,7 +178,7 @@ ISSUES = [  # year, season, slug, theme, ground, ink, accent
     (2022, 'Winter', '2022-winter', '非常精彩的一年', '#EADFE0', '#5B2438', '#1F6FD6'), (2022, 'Spring', '2022-spring', '国际小狗日', '#BFE0EE', '#5A3217', '#E5432D'),
     (2022, 'Summer', '2022-summer', '红橙蓝白', '#F2542D', '#FFFFFF', '#1D5FD1'), (2022, 'Autumn', '2022-autumn', '做梦梦见', '#3B3A39', '#F1ECDF', '#1D3BD0'),
     (2023, 'Winter', '2023-winter', '北方一片苍茫', '#E6ECEE', '#3B4A50', '#8FAE6B'), (2023, 'Spring', '2023-spring', '表还在走', '#CFD8D9', '#1C2327', '#1F3FD0'),
-    (2023, 'Summer', '2023-summer', '画杯子', '#E9C46A', '#3A2413', '#1B3C8C'), (2023, 'September', '2023-09', '屋主精神状态', '#E3CFA4', '#8E2F1C', '#2F5E6B'), (2023, 'October–November', '2023-10', '挂机的海鸥', '#8E9AA3', '#FFFFFF', '#F6C945'),
+    (2023, 'June', '2023-06', '像我的人生', '#CFE6B2', '#4E3A66', '#E8921A'), (2023, 'July–August', '2023-07', '画杯子', '#E9C46A', '#3A2413', '#1B3C8C'), (2023, 'September', '2023-09', '屋主精神状态', '#E3CFA4', '#8E2F1C', '#2F5E6B'), (2023, 'October–November', '2023-10', '挂机的海鸥', '#8E9AA3', '#FFFFFF', '#F6C945'),
     (2023, 'December', '2023-12', '以后还长', '#2C2A30', '#F7F3E8', '#FFC98A'), (2024, 'January', '2024-01', '第一日', '#14161A', '#F4CF2E', '#2F55E0'), (2024, 'February', '2024-02', '一亩三分苦', '#DCE3B4', '#2C4A22', '#D8322A'), (2024, 'March', '2024-03', '掌管揉面的神', '#B92D1C', '#FFF3DF', '#F7C548'), (2024, 'April', '2024-04', '又开回来了', '#1F6E73', '#FFF9EC', '#E9B44C'), (2024, 'May', '2024-05', '长达三天的暑假', '#9A1D30', '#F9DD96', '#E7BC5A'),
     (2024, 'June', '2024-06', '美国秦岭', '#0E6B45', '#FFFFFF', '#FFD23F'), (2024, 'July', '2024-07', '学狗刨', '#2F93AD', '#FFF9EC', '#F0B93A'), (2024, 'August', '2024-08', '山顶就山顶吧', '#96193A', '#FFF4E0', '#6FAEE0'),
     (2024, 'September', '2024-09', '有点冒犯了', '#21443A', '#E6C878', '#C9573E'), (2024, 'October', '2024-10', '高速上那头野猪', '#141A2A', '#FFF3D6', '#E08A2B'), (2024, 'November', '2024-11', '阿贝贝', '#FFB3C6', '#D81E3A', '#1F9A5B'),
@@ -191,7 +191,7 @@ ISSUES = [  # year, season, slug, theme, ground, ink, accent
     (2026, 'August', '2026-08', '适合睡公园', '#A9CC74', '#1D3A1B', '#F7D51D'),
 ]
 DRAWN = [i for i in ISSUES if i[2]]
-SPLIT = {'2023-autumn': ('2023-10', {9: '2023-09', 10: '2023-10', 11: '2023-10'}), '2024-winter': ('2024-01', {12: '2023-12', 1: '2024-01', 2: '2024-02'}), '2024-spring': ('2024-03', {3: '2024-03', 4: '2024-04', 5: '2024-05'}), '2024-summer': ('2024-06', {6: '2024-06', 7: '2024-07', 8: '2024-08'}), '2024-autumn': ('2024-11', {9: '2024-09', 10: '2024-10', 11: '2024-11'}), '2025-winter': ('2025-02', {12: '2024-12', 1: '2025-01', 2: '2025-02'}), '2025-spring': ('2025-04', {3: '2025-03', 4: '2025-04', 5: '2025-05'}), '2025-summer': ('2025-07', {6: '2025-06', 7: '2025-07', 8: '2025-08'}), '2025-autumn': ('2025-10', {9: '2025-09', 10: '2025-10', 11: '2025-11'}), '2026-winter': ('2026-01', {12: '2025-12', 1: '2026-01', 2: '2026-02'}), '2026-spring': ('2026-03', {3: '2026-03', 4: '2026-04', 5: '2026-05'}), '2026-summer': ('2026-07', {6: '2026-06', 7: '2026-07', 8: '2026-08'})}  # seasons taken apart into months: where the old address leads
+SPLIT = {'2023-summer': ('2023-07', {6: '2023-06', 7: '2023-07', 8: '2023-07'}), '2023-autumn': ('2023-10', {9: '2023-09', 10: '2023-10', 11: '2023-10'}), '2024-winter': ('2024-01', {12: '2023-12', 1: '2024-01', 2: '2024-02'}), '2024-spring': ('2024-03', {3: '2024-03', 4: '2024-04', 5: '2024-05'}), '2024-summer': ('2024-06', {6: '2024-06', 7: '2024-07', 8: '2024-08'}), '2024-autumn': ('2024-11', {9: '2024-09', 10: '2024-10', 11: '2024-11'}), '2025-winter': ('2025-02', {12: '2024-12', 1: '2025-01', 2: '2025-02'}), '2025-spring': ('2025-04', {3: '2025-03', 4: '2025-04', 5: '2025-05'}), '2025-summer': ('2025-07', {6: '2025-06', 7: '2025-07', 8: '2025-08'}), '2025-autumn': ('2025-10', {9: '2025-09', 10: '2025-10', 11: '2025-11'}), '2026-winter': ('2026-01', {12: '2025-12', 1: '2026-01', 2: '2026-02'}), '2026-spring': ('2026-03', {3: '2026-03', 4: '2026-04', 5: '2026-05'}), '2026-summer': ('2026-07', {6: '2026-06', 7: '2026-07', 8: '2026-08'})}  # seasons taken apart into months: where the old address leads
 
 WENKAI = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css">\n'
 
@@ -628,17 +628,17 @@ page('2021-summer', '下雨了，该跳tango了 — Marginalia', '<canvas class=
 
 # ─── 2023 summer: paper cups drawn on with markers; each drawing belongs to a post ───
 DOODLES = {  # id: (label, marker drawing in a 120 x 100 box)
+    't0714-1244': ('A fox with nine tails and glasses, reading', '<g fill="#EE9A3A"><path d="M60 66Q14 74 6 54Q20 58 30 50Q30 62 60 66Z"/><path d="M60 62Q18 48 14 24Q28 36 40 34Q38 50 60 62Z"/><path d="M60 58Q36 28 42 6Q52 20 62 22Q56 40 60 58Z"/><path d="M62 58Q86 28 80 6Q70 20 60 22Q66 40 62 58Z"/><path d="M62 62Q104 48 108 24Q94 36 82 34Q84 50 62 62Z"/><path d="M62 66Q108 74 116 54Q102 58 92 50Q92 62 62 66Z"/></g><path d="M40 56L38 36L52 46H70L84 36L82 56Q84 74 61 84Q38 74 40 56Z" fill="#EE9A3A"/><path d="M42 64Q52 60 61 74Q70 60 80 64Q74 78 61 84Q48 78 42 64Z" fill="#fff"/><circle cx="51" cy="58" r="7" fill="#fff"/><circle cx="71" cy="58" r="7" fill="#fff"/><path d="M58 58H64M51 58V59M71 58V59M59 75H63"/><path d="M34 90L61 84L88 90V98L61 93L34 98Z" fill="#fff"/>'),
+    't0726-1330': ('The three characters de, de and de', '<g fill="#17130F" stroke="none" font-weight="900" text-anchor="middle"><text x="24" y="62" font-size="40">的</text><text x="62" y="44" font-size="40" fill="#D9342B">地</text><text x="96" y="76" font-size="40" fill="#1F4FB0">得</text></g><path d="M10 82Q30 92 48 80M80 14L92 22L108 4" />'),
+    't0708-1507': ('A paper bag full of crisps', '<path d="M26 34L32 94H88L94 34L82 42L70 32L58 42L46 32L36 42Z" fill="#D9A066"/><path d="M40 36Q34 14 50 12Q62 16 56 34M62 36Q60 8 78 8Q92 14 82 38" fill="#F6B21B"/><path d="M48 60Q60 52 72 60Q74 72 60 74Q46 72 48 60Z" fill="#fff"/>'),
+    't0710-1649': ('Three tubs of pudding with straws', '<path d="M8 54H40L36 90H12ZM44 44H76L72 90H48ZM80 54H112L108 90H84Z" fill="#fff"/><path d="M6 46H42V54H6ZM42 36H78V44H42ZM78 46H114V54H78Z" fill="#F29BB4"/><path d="M28 46L34 20M64 36L72 6M100 46L106 20" stroke="#2F9E62"/><path d="M14 70H34M50 64H70M86 70H106"/>'),
+    't0728-0128': ('A big carton of juice at night', '<path d="M34 34H74V94H34Z" fill="#F6B21B"/><path d="M74 34L90 24V84L74 94ZM34 34L48 18H86L90 24L74 34Z" fill="#fff"/><path d="M48 18V8H86V18"/><circle cx="54" cy="66" r="12" fill="#E5432D"/><path d="M54 54Q54 46 62 44M14 12Q4 24 16 32Q2 32 4 18Q6 10 14 12Z"/><path d="M104 40V44M102 42H106M20 60V64M18 62H22"/>'),
+    't0731-1329': ('A tall building on a screen, and a window with a tree', '<path d="M10 14H110V76H10Z" fill="#17130F"/><path d="M50 72V44H54V34H58V22H60V16H62V22H64V34H68V44H72V72Z" fill="#fff" stroke="#fff" stroke-width="1"/><path d="M60 76V90M36 92H84"/><path d="M22 26V27M92 30V31M34 48V49M86 56V57" stroke="#fff"/>'),
+    't0802-1655': ('A hard hat with a crack in it', '<path d="M22 66Q22 24 60 22Q98 24 98 66Z" fill="#F6B21B"/><path d="M50 24V46M70 24V46M10 66H110Q110 78 98 78H22Q10 78 10 66Z" fill="#F6B21B"/><path d="M82 34L76 46L84 50L78 62"/><path d="M42 90Q50 84 56 90T70 90T84 90"/>'),
     't0817-1929': ('A penguin walking away from the others', '<path d="M52 24C40 28 37 52 41 74Q58 84 74 73C79 50 74 27 62 23Q56 21 52 24Z" fill="#17130F"/><path d="M50 40Q46 58 52 74Q62 78 66 70Q70 50 62 38Q55 34 50 40Z" fill="#fff" stroke="none"/><path d="M40 46L30 64M75 45L87 60M50 80L45 86M64 80L67 86"/><path d="M62 28L76 31L63 34Z" fill="#F08A24"/><path d="M8 88H112M94 84L103 70L112 84"/>'),
-    't0608-1204': ('A cake that has fallen over', '<path d="M18 82Q14 58 34 52Q50 40 72 52Q96 50 104 70Q112 84 92 86H30Q20 88 18 82Z" fill="#FFF3D6"/><path d="M34 52Q28 70 40 72Q48 62 56 74Q66 84 72 68Q84 78 96 66" /><circle cx="52" cy="38" r="8" fill="#F6B21B"/><circle cx="82" cy="42" r="7" fill="#F6B21B"/><path d="M12 90H112M22 34L30 42M100 30L94 40M64 18V28"/>'),
-    't0613-1830': ('A lidded tea bowl', '<path d="M30 46Q32 78 52 80H68Q88 78 90 46Z" fill="#fff"/><path d="M26 44Q60 26 94 44Q60 54 26 44Z" fill="#fff"/><path d="M52 30Q60 24 68 30M34 88Q60 96 86 88Q90 82 86 80H34Q30 82 34 88Z" fill="#fff"/><path d="M44 58Q50 52 52 62Q58 70 64 58Q70 54 74 64" stroke="#1F4FB0"/><path d="M48 16Q44 10 50 4M66 18Q62 10 68 4" stroke="#7B8A6A"/>'),
-    't0604-1152': ('A copper hot pot', '<path d="M18 56H102Q100 80 78 82H42Q20 80 18 56Z" fill="#D9822B"/><path d="M50 54L54 16H66L70 54Z" fill="#D9822B"/><path d="M46 82L42 94H78L74 82M12 60Q6 56 14 52M108 60Q114 56 106 52M54 10Q50 4 56 0M66 10Q62 4 68 0"/><path d="M26 54Q32 46 38 54M80 54Q88 46 94 54" stroke="#C8322B"/>'),
     't0714-1217': ('A cat looking at spilled cat food', '<path d="M22 70Q16 40 28 26L36 36H50L58 26Q68 42 62 60Q74 66 70 86H26Q18 84 22 70Z" fill="#EE9A3A"/><path d="M35 48V52M51 48V52M43 55L40 58M43 55L46 58"/><path d="M70 82Q88 84 86 66"/><g fill="#7A4A22" stroke-width="2"><circle cx="82" cy="90" r="3"/><circle cx="92" cy="86" r="3"/><circle cx="100" cy="92" r="3"/><circle cx="108" cy="86" r="3"/><circle cx="96" cy="78" r="3"/></g>'),
     't0716-2121': ('A big beer and a tiny teacup', '<path d="M58 14H98L92 88H64Z" fill="#F6B21B"/><path d="M56 14Q54 2 68 6Q78-2 86 6Q102 2 100 16Q92 26 84 18Q74 28 68 18Q60 24 56 14Z" fill="#fff"/><path d="M16 68H42Q42 88 34 88H24Q16 88 16 68Z" fill="#fff"/><path d="M42 72Q50 74 41 82M20 42L30 48L20 54M34 42H44"/>'),
-    't0625-1619': ('A curly person in sunglasses who does not want to study', '<path d="M34 40Q24 34 32 26Q30 14 42 16Q48 4 58 12Q70 4 76 14Q90 14 86 28Q94 36 84 42Z" fill="#5A3217"/><path d="M36 34Q34 60 60 62Q84 60 82 34Q60 24 36 34Z" fill="#FBE0C4"/><path d="M38 38H56Q56 50 47 50T38 38ZM62 38H80Q80 50 71 50T62 38ZM56 40H62" fill="#17130F"/><path d="M52 56H66"/><path d="M26 94Q28 66 60 66Q92 66 94 94Z" fill="#2F6FDE"/>'),
-    't0625-0704': ('Ice cream melting in a shopping bag', '<path d="M26 40H94L88 94H32Z" fill="#fff"/><path d="M44 40Q44 16 60 16Q76 16 76 40"/><path d="M46 58Q46 46 60 46Q74 46 74 58Q80 66 72 70Q70 84 66 72Q58 78 54 70Q48 82 46 70Q40 64 46 58Z" fill="#F29BB4"/><path d="M40 94Q36 104 48 102H80Q90 100 82 94" fill="#F29BB4"/>'),
     't0807-1600': ('A paper crown and a grape cake', '<path d="M26 60H94V86H26Z" fill="#FFF3D6"/><path d="M26 68Q36 76 44 68T62 68T80 68T94 66" /><g fill="#9BC53D"><circle cx="38" cy="52" r="8"/><circle cx="54" cy="50" r="8"/><circle cx="70" cy="50" r="8"/><circle cx="84" cy="53" r="8"/></g><path d="M34 34L30 8L46 22L60 4L74 22L90 8L86 34Z" fill="#F6B21B"/><path d="M18 88H102"/>'),
-    't0627-1524': ('A dish with two horses', '<ellipse cx="60" cy="50" rx="52" ry="42" fill="#fff"/><ellipse cx="60" cy="50" rx="42" ry="33" stroke="#1F4FB0"/><path d="M30 64L34 50Q30 40 38 34L44 38Q50 46 62 44Q70 46 68 64M40 52V66M60 54V66M68 48Q76 50 74 58" stroke="#1F4FB0"/><path d="M62 36Q64 26 72 24L78 29Q82 36 90 36Q94 44 90 54M72 36V44M84 44V56" stroke="#1F4FB0"/>'),
-    't0603-1814': ('An aeroplane', '<path d="M12 60Q8 50 22 50H78Q104 50 108 60Q104 68 80 68H30Q16 70 12 60Z" fill="#fff"/><path d="M16 52L8 30H20L34 50M54 58L40 88H52L78 60M56 50L48 34H56L74 50" fill="#E5432D"/><path d="M90 56H100M38 58H40M46 58H48M70 58H72M78 58H80"/>'),
     't0729-1627': ('A birthday cake with one rose and one candle', '<path d="M24 50Q60 40 96 50V84Q60 96 24 84Z" fill="#fff"/><path d="M24 50Q60 62 96 50M74 46V16"/><path d="M74 14Q68 8 74 0Q80 8 74 14Z" fill="#F08A24"/><path d="M46 44Q32 40 38 30Q42 18 54 24Q66 26 60 38Q56 48 46 44Z" fill="#B9705E"/><path d="M44 36Q46 28 52 32Q54 38 48 38"/>'),
     't0709-2259': ('Someone being hugged around the waist', '<path d="M46 34Q32 30 38 18Q44 6 56 12Q66 20 58 32Q54 38 46 34Z" fill="#fff"/><path d="M36 22Q36 6 52 6Q64 10 60 24Q52 16 36 22Z" fill="#17130F"/><path d="M34 94Q32 46 50 42Q64 42 66 94Z" fill="#2F9E62"/><path d="M78 54Q68 50 72 40Q80 32 88 38Q96 46 88 54Z" fill="#fff"/><path d="M70 40Q74 28 88 32Q96 40 92 52Q88 40 70 40Z" fill="#5A3217"/><path d="M70 94Q70 60 82 58Q96 60 96 94Z" fill="#F29BB4"/><path d="M78 66Q60 78 36 68" stroke-width="9" stroke="#17130F"/><path d="M78 66Q60 78 36 68" stroke-width="4" stroke="#F29BB4"/>'),
     't0715-1235': ('Many dishes and an empty rice bowl', '<path d="M34 52H86Q84 80 68 82H52Q36 80 34 52Z" fill="#fff"/><path d="M50 82L48 90H72L70 82M80 48L108 22M88 50L112 30"/><ellipse cx="60" cy="52" rx="26" ry="6" fill="#fff"/><path d="M6 40Q16 50 28 40Z" fill="#C8322B"/><path d="M8 72Q16 82 28 72Z" fill="#2F9E62"/><path d="M12 14Q24 26 38 14Z" fill="#F6B21B"/><path d="M60 14Q56 8 62 4Q72 2 70 12Q66 18 64 22M64 30V31"/>'),
@@ -654,9 +654,9 @@ def pyramid(rows_, link=True):
     for r_ in rows_:
         out += '<div class="tier">' + ''.join(f'<a href="#{k}">{cup(k)}</a>' if link else f'<span>{cup(k)}</span>' for k in r_) + '</div>'
     return out
-KEYS = ['t0716-2121', 't0817-1929', 't0625-1619', 't0608-1204', 't0709-2259', 't0714-1217', 't0613-1830', 't0807-1600', 't0603-1814', 't0627-1524', 't0604-1152', 't0625-0704', 't0729-1627', 't0715-1235', 't0830-1704']
+KEYS = ['t0716-2121', 't0817-1929', 't0714-1244', 't0708-1507', 't0709-2259', 't0714-1217', 't0726-1330', 't0807-1600', 't0731-1329', 't0728-0128', 't0710-1649', 't0802-1655', 't0729-1627', 't0715-1235', 't0830-1704']
 PYR = [KEYS[0:1], KEYS[1:3], KEYS[3:6], KEYS[6:10], KEYS[10:15]]
-items = season(2023, 'Summer'); rows = []; side = 0
+items = season(2023, 'July–August'); rows = []; side = 0
 assert all(any(p.id == k for p in items) for k in KEYS)
 for what, p in months(items):
     if what == 'month':
@@ -664,13 +664,13 @@ for what, p in months(items):
         continue
     side += 1; c = f'<div class="mug">{cup(p.id)}</div>' if p.id in DOODLES else ''
     rows.append(f'<article class="post k-{p.kind} {"has" if c else ""} {"flip" if side % 2 else ""}" id="{p.id}">{c}<div class="text"><p class="meta">{when(p)}</p><div class="said" lang="{p.lang}">{said(p)}</div></div></article>')
-page('2023-summer', '画杯子 — Marginalia', bar(2023, 'Summer') + f"""
+page('2023-07', '画杯子 — Marginalia', bar(2023, 'July–August') + f"""
 <main>
 <section class="hero"><div class="say"><h1 lang="zh">画杯子</h1><blockquote class="epi" lang="zh"><p>最近喜欢画杯子</p><a href="#t0714-0139">14 Jul 2023</a></blockquote></div>
 <div class="stacked"><div class="pyr">{pyramid(PYR)}</div><div class="pyr mirror" aria-hidden="true">{re.sub(r' role="img" aria-label="[^"]*"', '', pyramid(PYR[::-1][:2], False))}</div></div></section>
 <section class="posts">{"".join(rows)}</section>
 <section class="yours"><div class="blank">{cup()}<canvas aria-label="A blank paper cup you can draw on"></canvas></div><div class="pens" role="group" aria-label="Markers"><button style="--c:#17130F" aria-label="Black" aria-pressed="true"></button><button style="--c:#D9342B" aria-label="Red"></button><button style="--c:#2F9E62" aria-label="Green"></button><button style="--c:#2F6FDE" aria-label="Blue"></button><button style="--c:#F6B21B" aria-label="Yellow"></button><button class="new">New cup</button></div></section>
-{turn('2023-summer')}
+{turn('2023-07')}
 </main>""", 'family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;700&family=Bricolage+Grotesque:wght@400;600;800', 'i-cups')
 
 # ─── 2026 winter: small waters that reach the sea; the cat with the duck (gallery 2026-01-07_0212) naps by its own post ───
@@ -1263,6 +1263,20 @@ page('2025-02', '睡莲 — Marginalia', bar(2025, 'February') + f"""
 <section class="posts">{"".join(rows)}</section>
 {turn('2025-02')}
 </main>""", 'family=Noto+Serif+SC:wght@300;400;600&family=Noto+Serif+TC:wght@300;400;600&family=Noto+Sans+SC:wght@400;500&family=Bricolage+Grotesque:wght@400;600;800', 'i-lily')
+
+# ─── June 2023: everything eaten that month goes round, and the cake in the middle does not hold ───
+import jun23 as feast
+items = season(2023, 'June'); LIKE = next(p for p in items if p.id == 't0608-1204').html
+assert '像我的人生' in LIKE and '快乐了' in next(p for p in items if p.id == 't0604-1152').html
+assert all(any(p.id == k for p in items) for k, _ in feast.DISHES if k)
+page('2023-06', '像我的人生 — Marginalia', bar(2023, 'June') + f"""
+<div class="board8" aria-hidden="true">{feast.stage()}</div><div class="lid8" aria-hidden="true"></div>
+<main>
+<section class="hall8"><h1 lang="zh">像我的人生</h1><blockquote class="epi" lang="zh"><p>快乐了</p><a href="#t0604-1152">4 Jun 2023</a></blockquote></section>
+<section class="posts">{"".join(plain_rows(items))}</section>
+<div class="leave8"></div>
+{turn('2023-06')}
+</main>""", 'family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700;900&family=Bricolage+Grotesque:wght@400;600;800', 'i-mango')
 
 # ─── September 2023: a flat, and the state of mind of whoever lives in it ───
 import sep23 as home
@@ -1896,8 +1910,10 @@ def cover(i):
         pic = f'<div class="c-room">{study("sc", False, "-70 108 1100 1467")}</div><b class="c-lull" lang="zh">{t}</b>'
     elif slug == '2022-autumn':
         pic = f'{garden()}<div class="c-coat">{coat("cc", False, "190 200 1120 1493")}</div><b class="c-dream" lang="zh"><i>做梦</i><i>梦见</i></b>'
-    elif slug == '2023-summer':
-        pic = f'<div class="c-cups">{pyramid([KEYS[2:3], KEYS[1:2] + KEYS[5:6]], False)}</div><b class="c-marker" lang="zh">{t}</b>'
+    elif slug == '2023-06':
+        pic = f'<div class="c-low">{feast.cover()}</div><b class="c-mango" lang="zh"><i>像我的</i><i>人生</i></b>'
+    elif slug == '2023-07':
+        pic = f'<div class="c-cups">{pyramid([['t0714-1244'], ['t0817-1929', 't0714-1217']], False)}</div><b class="c-marker" lang="zh">{t}</b>'
     else:
         k = (y * 4 + 'WinterSpringSummerAutumn'.index(s)) % 3
         pic = f'<b class="c-type p{k}" lang="zh" style="--l:{len(t)}">{t}</b>'
@@ -1940,7 +1956,7 @@ for y in range(2021, open_year + 1):
         li += (f'<li class="next"><a href="/marginalia/{last.date.year}/"><span>{open_season} {y}, <br>still being gathered</span>'
                f'<svg viewBox="-90 -90 210 312" role="img" aria-label="The little plush fox, keeping the place.">{fox(0, 0)}</svg></a></li>')
     case += f'<li class="yr {"up" if y >= 2025 else "down"}{" fill" if y in (2024, open_year) else ""}" style="--o:{open_year - y};--m:{max(1, sum(i[0] == y for i in DRAWN))}"><ol>{li}</ol><h2>{y}</h2></li>'
-nav = '<nav class="ways" aria-label="Marginalia">{}<a href="/marginalia/' + undated[0].slug + '/">Undated</a><a href="/marginalia/feed.xml">RSS</a><a href="/">annemi.studio</a></nav>'
+nav = '<nav class="ways" aria-label="Marginalia">{}<a href="/marginalia/' + undated[0].slug + '/">Undated</a><a href="/marginalia/rss/">RSS</a><a href="/">annemi.studio</a></nav>'
 FACES = 'family=Bricolage+Grotesque:wght@400;600;800&family=Noto+Serif+SC:wght@200;400;600;900'
 import room
 under = '<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 11C40 4 88 6 132 9S236 15 297 6"/></svg>'
@@ -2049,6 +2065,11 @@ def piece(p, dated):
 def sheet(slug, name, posts, start, span, axis, groups, about, more=''):
     body = ''.join(f'<section class="part" id="{gid}"><header><h2>{gname}</h2>{chips}</header>{"".join(piece(p, dated) for p in ps)}</section>' for gid, gname, chips, ps, dated in groups)
     page(slug, f'{name} — Marginalia', f'{HEAD}<main><div class="name"><h1>{name}</h1><p>{len(posts):,} pieces</p></div>{chart(posts, start, span, axis)}{body}{more}</main>', FACES, 'i-read', css='read', about=about)
+
+FEED = f'{b.SITE}/marginalia/feed.xml'
+page('rss', 'RSS — Marginalia', f"""{HEAD}<main><div class="name"><h1>RSS</h1></div><div class="sub-feed"><p>Paste this address into a feed reader, and new pieces arrive there by themselves.</p>
+<p class="addr"><code>{FEED}</code><button type="button" data-copy="{FEED}">Copy</button></p>
+<ol>{"".join(f'<li><a href="/marginalia/{p.slug}/"><time datetime="{p.date}">{p.date.day} {b.MONTHS[p.date.month - 1].title()} {p.date.year}</time><span lang="{p.lang}">{b.esc(p.name)}</span></a></li>' for p in sorted(essays, key=lambda p: p.date, reverse=True)[:30])}</ol></div></main>""", FACES, 'i-read', css='read', about='Annemi Li — Marginalia, by RSS.')
 
 all_years = sorted({p.date.year for p in everything})
 for k, y in enumerate(all_years):

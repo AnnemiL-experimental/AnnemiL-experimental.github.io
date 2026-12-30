@@ -39,6 +39,22 @@ PIANO = '''<path d="M1066 252Q1062 236 1080 232Q1108 230 1106 246V258H1064Z" fil
 
 CDS = '''<g stroke="#D9D4CB" stroke-width="1"><path d="M1144 232l46-4l4 56h-46Z" fill="#6D4630"/><path d="M1150 232l46-3l4 55h-47Z" fill="#7F5236"/></g><path d="M1155 234l43-3l2 53h-43Z" fill="#C98952"/><path d="M1156 262l43-3l1 25h-43Z" fill="#8E5836"/><circle cx="1178" cy="250" r="7" fill="#F0C58C"/><path d="M1155 234l43-3l2 53h-43Z" fill="none" stroke="#F4EFE6" stroke-width="1.6"/>'''
 
+def record(x, y, t=-3):
+    """Wish You Were Here, in its sleeve: two men in suits shake hands between the film-studio sheds, and one of them is on fire."""
+    man = lambda f, d, hair: (f'<path d="M-5.4 -23Q-6.4 -31 0 -31.5Q6.4 -31 5.4 -23L4.6 -13H-4.6Z" fill="{f}"/><path d="M-4.4 -14L-5 0H-1.2L0 -11L1.2 0H5L4.4 -14Z" fill="{d}"/><path d="M-1.4 -31L0 -25L1.4 -31Z" fill="#F3EFE6"/><path d="M-6 0.6h5v1.6h-5zM1 .6h5v1.6h-5z" fill="#1A1614"/>'
+                              f'<ellipse cx="0" cy="-35.6" rx="3.3" ry="4" fill="#D9A98A"/><path d="M-3.5 -35Q-4 -40.4 0 -40.6Q4 -40.4 3.5 -35Q2.6 -38 0 -38Q-2.6 -38 -3.5 -35Z" fill="{hair}"/>')
+    fire = ''.join(f'<path class="lick" style="--w:{-i * .23:.2f}s" d="{d}" fill="{f}"/>' for i, (d, f) in enumerate((
+        ('M61 74Q58 62 62 54Q61 47 65 40Q66 30 72 22Q71 32 76 36Q80 44 77 54Q80 64 75 74Z', '#E2571E'), ('M70 34Q70 24 77 14Q76 24 81 28Q82 36 77 42Z', '#F08A24'), ('M63 70Q61 60 66 54Q66 46 70 40Q72 50 75 56Q76 66 72 72Z', '#F7B733'), ('M66 66Q66 58 69 53Q72 60 71 68Z', '#FFE9A0'))))
+    shed = lambda pts, f: f'<path d="M{pts}Z" fill="{f}"/>'
+    windows = ''.join(f'<path d="M{8 + i * 8} {42 + i * 1.7:.1f}v{12 - i * 1.6:.1f}h4v{-(11.4 - i * 1.6):.1f}Z" fill="#8E7B62"/><path d="M{96 - i * 8} {42 + i * 1.7:.1f}v{12 - i * 1.6:.1f}h-4v{-(11.4 - i * 1.6):.1f}Z" fill="#A08C70"/>' for i in range(4))
+    pic = ('<rect x="6" y="6" width="92" height="92" fill="#BFD3DC"/><rect x="6" y="6" width="92" height="30" fill="#A9C4D2"/><path d="M6 98V62H98V98Z" fill="#B9A98E"/><path d="M40 62H64L92 98H14Z" fill="#CBBCA0"/><path d="M6 78Q40 74 98 80V98H6Z" fill="#C2B296"/>'
+           + shed('6 22L42 46V64L6 74', '#D8C4A0') + shed('6 18L42 44V47L6 24', '#B79E78') + shed('98 22L62 46V64L98 74', '#E6D5B4') + shed('98 18L62 44V47L98 24', '#C2AA84') + '<path d="M42 48h20v15H42Z" fill="#CDBB9C"/><path d="M47 52h10v11H47Z" fill="#9A866A"/>' + windows
+           + '<ellipse cx="42" cy="83" rx="11" ry="2" fill="#6B5A44" opacity=".45"/><ellipse cx="66" cy="83" rx="12" ry="2" fill="#6B5A44" opacity=".45"/>'
+           + f'<g transform="translate(40 82)">{man("#4A4744", "#3A3735", "#3A2A20")}</g>{fire}<g transform="translate(66 82)">{man("#5E4632", "#4A3728", "#4A2E1C")}</g><path d="M44 54L53.4 58.6" stroke="#4A4744" stroke-width="3.4" stroke-linecap="round"/><path d="M62 54L54.6 58.6" stroke="#5E4632" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="54" cy="58.8" rx="2" ry="1.5" fill="#D9A98A"/>'
+           + '<path class="lick" style="--w:-.4s" d="M66 58Q66 50 71 46Q71 52 74 56Q74 64 69 68Q66 64 66 58Z" fill="#F7B733" opacity=".9"/><path class="lick" style="--w:-.7s" d="M62 72Q62 66 65 63Q67 68 66 74Z" fill="#F08A24"/>')
+    disc = '<circle cx="86" cy="52" r="48" fill="#111215"/>' + ''.join(f'<circle cx="86" cy="52" r="{r}" fill="none" stroke="#2E3036" stroke-width=".8"/>' for r in (44, 40, 36, 32, 28, 24)) + '<path d="M86 52L128 28A48 48 0 0 1 134 50Z" fill="#fff" opacity=".12"/>'
+    return f'<g class="lp" transform="translate({x} {y}) rotate({t} 52 104) scale(1.2)">{disc}<rect x="1.5" y="2" width="104" height="104" fill="#000" opacity=".18"/><rect width="104" height="104" fill="#FBFAF6"/>{pic}<rect width="104" height="104" fill="none" stroke="#D8D4C8" stroke-width=".8"/></g>'
+
 def small():
     """What stands low, under the sentence on the wall."""
     s = ''
@@ -54,10 +70,12 @@ def small():
     s += f'<path d="M416 238h22v8h-22Z" fill="#DCE3E2"/><path d="M392 246h70v7h-70Z" fill="#E08A5C"/>{beads}<path d="M392 252h70v28q0 4-4 4h-62q-4 0-4-4Z" fill="#DCEAEA" opacity=".38" stroke="#fff" stroke-width="1.4"/>'
     # the hourglass
     s += '<path d="M482 212h36v7h-36ZM480 277h40v7h-40Z" fill="#86B7DC"/><path d="M486 219h28q0 18-11 27q0 3 0 4q11 9 11 27h-28q0-18 11-27v-4q-11-9-11-27Z" fill="#E7F1F6" stroke="#A9CCE3" stroke-width="2"/><path class="sand" d="M489 230h22q-2 9-9 15h-4q-7-6-9-15Z" fill="#5E9DCB"/><path d="M489 276q2-10 11-13q9 3 11 13Z" fill="#5E9DCB"/><path class="grain" d="M500 245V264" stroke="#5E9DCB" stroke-width="1.6" stroke-dasharray="3 3"/>'
+    # the record leans on the wall behind the glasses
+    s += record(520, 159, -2)
     # glasses, folded
     s += '<g fill="none" stroke="#B23A34" stroke-width="4"><ellipse cx="556" cy="271" rx="15" ry="11"/><ellipse cx="592" cy="271" rx="15" ry="11"/><path d="M571 268q3-4 6 0M541 268l-5-7h60"/></g><ellipse cx="556" cy="271" rx="13" ry="9" fill="#fff" opacity=".35"/><ellipse cx="592" cy="271" rx="13" ry="9" fill="#fff" opacity=".35"/>'
     # the blue lorry
-    s += '<path d="M632 250h26q4 0 5 4l5 14v10h-36Z" fill="#1F3E9A"/><path d="M641 254h15l5 12h-20Z" fill="#BCD0EA"/><path d="M668 262h52v16h-52Z" fill="#E45CA6"/><path d="M668 262h52v4h-52Z" fill="#F29AC9"/><path d="M676 273q7-7 14 0t14 0t12-1" fill="none" stroke="#fff" stroke-width="2"/>' + ''.join(f'<circle cx="{x}" cy="279" r="5.4" fill="#17181B"/><circle cx="{x}" cy="279" r="2" fill="#C9CDD0"/>' for x in (643, 660, 682, 700, 712))
+    s += '<g transform="translate(1300 0) scale(-1 1)"><path d="M632 250h26q4 0 5 4l5 14v10h-36Z" fill="#1F3E9A"/><path d="M641 254h15l5 12h-20Z" fill="#BCD0EA"/></g><path d="M668 262h52v16h-52Z" fill="#E45CA6"/><path d="M668 262h52v4h-52Z" fill="#F29AC9"/><path d="M676 273q7-7 14 0t14 0t12-1" fill="none" stroke="#fff" stroke-width="2"/>' + ''.join(f'<circle cx="{x}" cy="279" r="5.4" fill="#17181B"/><circle cx="{x}" cy="279" r="2" fill="#C9CDD0"/>' for x in (643, 660, 682, 700, 712))
     return s
 
 TOP = (f'<svg class="top-l" viewBox="0 0 736 301" aria-hidden="true"><g transform="translate(14 0)">{small()}</g>{plank(736, 284)}</svg>'

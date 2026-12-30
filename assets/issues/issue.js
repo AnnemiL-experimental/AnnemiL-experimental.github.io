@@ -1320,6 +1320,30 @@ gl_FragColor=vec4(col,1.);}`;
     fit(); addEventListener('resize', () => { fit(); if (still) requestAnimationFrame(run); }); if (still) addEventListener('scroll', () => requestAnimationFrame(run), { passive: true }); requestAnimationFrame(run);
   }
 
+  document.querySelectorAll('[data-copy]').forEach((el) => el.addEventListener('click', async () => { try { await navigator.clipboard.writeText(el.dataset.copy); el.textContent = 'Copied'; } catch { getSelection().selectAllChildren(el.previousElementSibling); } }));
+
+  // June 2023: a turntable. Each post brings its dish to the front; the cake in the middle gives way a little at a time, and is eaten anyway.
+  if (body.classList.contains('i-mango')) {
+    const round = document.querySelector('.round8'), spin8 = round.querySelector('.spin8'), cakeEl = round.querySelector('.cake8'), handEl = round.querySelector('.hand8'), lid = document.querySelector('.lid8'), leave = document.querySelector('.leave8'), calm8 = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const dish8 = [...round.querySelectorAll('.dish8')], bits = [...cakeEl.querySelectorAll('.pc8')].map((el) => { const [a, x, y, t, sx, sy, ox, oy] = el.dataset.p.split(' ').map(Number); return { el, a, x, y, t, sx, sy, ox, oy, sq: el.classList.contains('sq8'), was: -1 }; });
+    const posts8 = [...document.querySelectorAll('.post')], c8 = (t) => Math.max(0, Math.min(1, t)), e8 = (t) => t * t * (3 - 2 * t); let marks = [], from8 = 0, to8 = 1, now = null, going = false, T = 0, W = 0, H = 0, small = false;
+    const measure = () => { W = innerWidth; H = innerHeight; small = W < 801; T = small ? Math.min(W * 1.22, H * .6) : Math.min(W * .57, H * 1.04); round.style.width = T + 'px'; const line = H * (small ? .66 : .5);
+      const mid = posts8.map((p) => p.offsetTop + p.offsetParent.offsetTop * (p.offsetParent !== document.body) + Math.min(p.offsetHeight / 2, H * .24) - line);
+      const has = new Map(posts8.map((p, i) => [p.id, mid[i]])); const known = dish8.map((d, i) => [has.get(d.dataset.k), i]).filter((v) => v[0] !== undefined); marks = [[known[0][0] - H, -1.2], ...known, [mid[mid.length - 1] + H * .6, 12.2]]; from8 = has.get('t0608-1204') + H * .2; to8 = mid[mid.length - 1]; };
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const draw = () => { going = false; const y = scrollY; let k = 0; while (k < marks.length - 2 && y > marks[k + 1][0]) k++; const [y0, i0] = marks[k], [y1, i1] = marks[k + 1];
+      const goal = { a: lerp(i0, i1, e8(c8((y - y0) / Math.max(1, y1 - y0)))), f: c8((y - from8) / (to8 - from8)), h: c8(y / (H * .85)), e: c8((y - leave.offsetTop + H * .45) / (H * 1.05)) };
+      if (!now || calm8) now = { ...goal }; let far = false; for (const q in goal) { const d = goal[q] - now[q]; if (Math.abs(d) > .0006) { now[q] += d * .13; far = true; } else now[q] = goal[q]; }
+      const h = e8(now.h), e = e8(c8(now.e / .5)), z = small ? lerp(lerp(1.35, 1, h), 1.45, e) : lerp(lerp(1.5, 1, h), 1.45, e), cx = small ? .5 * W : lerp(lerp(.63, .705, h), .52, e) * W, cy = small ? lerp(lerp(.7, .27, h), .56, e) * H : lerp(lerp(.72, .56, h), .6, e) * H;
+      round.style.transform = `translate3d(${(cx - T / 2).toFixed(1)}px,${(cy - T * .32).toFixed(1)}px,0) scale(${z.toFixed(4)})`; lid.style.opacity = small && now.h > .75 && now.e < .02 ? 1 : 0;
+      spin8.setAttribute('transform', `rotate(${(-now.a * 30).toFixed(2)})`); const u = T / 1000, near = e8(c8((now.h - .15) / .7)) * (1 - e * .0);
+      dish8.forEach((d, i) => { const a8 = Math.PI / 2 - (now.a - i) * Math.PI / 6, s8 = Math.sin(a8), top8 = Math.max(0, s8) ** 24, k8 = (.9 + .2 * (s8 + 1) / 2 + .22 * top8) * near; d.style.transform = `translate3d(${((500 + 318 * Math.cos(a8) - 85) * u).toFixed(1)}px,${((312 + 152 * s8 + 22 * top8 - 152) * u).toFixed(1)}px,0) scale(${Math.max(.001, k8).toFixed(3)})`; d.style.zIndex = s8 < -.12 ? 1 : 3 + Math.round((s8 + 1) * 10); });
+      for (const b of bits) { const t = e8(c8((now.f - b.a) / .26)); if (t === b.was) continue; b.was = t; if (b.sq) { b.el.style.opacity = c8(t * 4); b.el.setAttribute('transform', `translate(${b.ox} ${b.oy}) scale(${.4 + .6 * t} ${t}) translate(${-b.ox} ${-b.oy})`); continue; } const drop = b.sx === 1 && b.sy === 1 ? t * t : t; b.el.setAttribute('transform', `translate(${(b.ox + b.x * t).toFixed(1)} ${(b.oy + b.y * drop).toFixed(1)}) rotate(${(b.t * t).toFixed(1)}) scale(${lerp(1, b.sx, t).toFixed(3)} ${lerp(1, b.sy, t).toFixed(3)}) translate(${-b.ox} ${-b.oy})`); }
+      const inn = e8(c8((now.e - .42) / .26)), up = e8(c8((now.e - .74) / .26)); handEl.style.transform = `translate3d(${(lerp(lerp(1150, 548, inn), 590, up) * u).toFixed(1)}px,${(lerp(lerp(60, 66, inn), -52, up) * u).toFixed(1)}px,0) rotate(${(up * 5).toFixed(1)}deg)`; handEl.classList.toggle('full', now.e > .74);
+      if (far) wake(); };
+    const wake = () => { if (!going) { going = true; requestAnimationFrame(draw); } }; measure(); draw(); addEventListener('scroll', wake, { passive: true }); addEventListener('resize', () => { measure(); wake(); }); addEventListener('load', () => { measure(); wake(); }); if (window.ResizeObserver) new ResizeObserver(() => { measure(); wake(); }).observe(document.querySelector('.posts'));
+  }
+
   // September 2023: the page is one long flat. Reading walks you through it, and things go back where they belong; then out of the door.
   if (body.classList.contains('i-flat')) {
     const stage = document.querySelector('.stage9'), print9 = document.querySelector('.print9'), flat = stage.querySelector('.flat9'), fluff = stage.querySelector('.blur9'), bits = [...flat.querySelectorAll('.ob9')].map((el) => ({ el, x: +el.dataset.x })), [lie, sink, door] = flat.querySelectorAll('.me9'), leave = document.querySelector('.leave9'), calm9 = matchMedia('(prefers-reduced-motion: reduce)').matches;
