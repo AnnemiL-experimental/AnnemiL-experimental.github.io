@@ -2262,6 +2262,19 @@ for y in range(2021, open_year + 1):
         li += (f'<li class="next"><a href="/marginalia/{last.date.year}/"><span>{open_season} {y}, <br>still being gathered</span>'
                f'<svg viewBox="-90 -90 210 312" role="img" aria-label="The little plush fox, keeping the place.">{fox(0, 0)}</svg></a></li>')
     case += f'<li class="yr {"up" if y >= 2025 else "down"}{" fill" if y in (2024, open_year) else ""}" style="--o:{open_year - y};--m:{max(1, sum(i[0] == y for i in DRAWN))}"><ol>{li}</ol><h2>{y}</h2></li>'
+    if y == 2023: case += '<!--town-->'
+def town():                                                                      # the way into the city: the gate of 西工大 on the shelf, the number 10 going by
+    f = lambda n: f'/assets/city/{n}?v={hashlib.md5((b.ROOT / "assets/city" / n).read_bytes()).hexdigest()[:8]}'
+    at = lambda y, z: 13.5 * (.5 - ((y - 4.95) * .98558 - (z - 4.4) * .16918) / 13.5)
+    road = at(-.16, 7.3)
+    wheel = lambda i, x: f'<g transform="translate({x} {road - .485:.3f})"><g class="roll"><g mask="url(#tw)"><image href="{f("wheel.jpg")}" x="-.53" y="-.53" width="1.06" height="2.12"/></g></g></g>'
+    bus = (f'<g class="ten"><ellipse cx="0" cy="{road - .06:.3f}" rx="5" ry=".34" fill="#0A0C18" opacity=".5"/><g mask="url(#tb)"><image href="{f("bus.jpg")}" x="-5.2" y="{road + .374 - 3.9:.3f}" width="10.4" height="7.8"/></g>{wheel(0, -2.75)}{wheel(1, 2.55)}'
+           f'<text x="-3.72" y="{road - 2.69:.3f}" font-size=".2" fill="#FF9A3D">10路</text></g>')
+    return (f'<li class="yr down town"><a href="/city/" aria-label="人间: 大学南路"><svg viewBox="38 0 18 13.5" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>'
+            f'<mask id="tb" maskUnits="userSpaceOnUse" x="-5.2" y="{road + .374 - 3.9:.3f}" width="10.4" height="3.9"><image href="{f("bus.jpg")}" x="-5.2" y="{road + .374 - 7.8:.3f}" width="10.4" height="7.8"/></mask>'
+            f'<mask id="tw" maskUnits="userSpaceOnUse" x="-.53" y="-.53" width="1.06" height="1.06"><image href="{f("wheel.jpg")}" x="-.53" y="-1.59" width="1.06" height="2.12"/></mask></defs>'
+            f'<image href="{f("stop.jpg")}" x="38" y="0" width="18" height="13.5"/><text class="gate" x="49.17" y="{at(5.30, 1.79) + .34:.3f}" font-size=".98">西北工业大学</text>'
+            f'<text x="39.4" y="{at(2.85, 3.16) + .09:.3f}" font-size=".26" fill="#fff">10路</text><text x="39.4" y="{at(2.5, 3.16) + .05:.3f}" font-size=".135" fill="#fff">西工大南门</text>{bus}</svg></a><h2 lang="zh">人间</h2></li>')
 nav = '<nav class="ways" aria-label="Marginalia">{}<a href="/marginalia/' + undated[0].slug + '/">Undated</a><a href="/marginalia/rss/">RSS</a><a href="/">annemi.studio</a></nav>'
 FACES = 'family=Bricolage+Grotesque:wght@400;600;800&family=Noto+Serif+SC:wght@200;400;600;900'
 import room
@@ -2269,9 +2282,9 @@ under = '<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"
 import wall as street
 SPRAYED = next(p for p in everything if p.id == 't0715-0003' and p.date.year == 2021); assert '好好生活' in SPRAYED.html
 ASKED = next(p for p in everything if p.id == 't0214-1803' and p.date.year == 2022); assert '写这个世界会好吗' in ASKED.html
-page('index', 'Marginalia — Annemi Li', f"""<main><header class="top"><h1>Marginalia</h1>{nav.format('<a href="/marginalia/all/">Everything</a>')}</header>
+page('index', 'Marginalia — Annemi Li', f"""<main><header class="top"><h1>Marginalia</h1>{nav.format('<a href="/marginalia/all/">Everything</a><a href="/city/" lang="zh">人间</a>')}</header>
 <div class="shelf"><div class="top-board">{room.TOP}<p class="word" lang="zh"><span><i>写下的每个字都是我的个人历史，</i><i>我的碑铭。</i></span><span><i>在我的身后，</i><i>所有人都逐渐忘记我，</i></span><span><i>但只要还有人<em>读到我的文字{under}</em>，</i><i>就是在与我相识。</i></span></p></div>
-<ol class="case">{case}<li class="brk" aria-hidden="true"></li></ol>
+<ol class="case">{case.replace("<!--town-->", town())}<li class="brk" aria-hidden="true"></li></ol>
 <div class="low-board">{room.LOW}</div>{room.CORDS}{room.BADGE}</div>
 <a class="nights" href="/marginalia/all/"><span class="sky">{sky()}</span><b>Everything</b><span>All {len(everything):,} pieces, by the day and the hour they were written</span></a>
 <section class="walk"><div class="street"><div class="road9"><a class="nite" href="{home_of(SPRAYED)}" aria-label="好好生活 我爱你" lang="zh">{street.wall()}</a><a class="noon" href="{home_of(ASKED)}" aria-label="这个世界会好吗？" lang="zh">{street.day()}<i></i></a></div></div></section></main>""",

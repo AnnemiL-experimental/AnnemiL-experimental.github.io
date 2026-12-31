@@ -10,6 +10,7 @@ def name(k, x, f): return f'{k}{"l" if x < 0 else "s" if x > 4 else "r"}{f}'
 def bake():
     jobs = [dict(out=f'{ART}/s{k}.jpg', w=1680, h=1620, scene=j, kid=3, phase=0, cx=0, cy=CY, span=H, frames=0, cols=1) for j, k in enumerate(SEQ)]
     jobs += [dict(out=f'{ART}/u{k}.jpg', w=1680, h=1620, scene=SEQ.index(k), kid=3, phase=0, cx=0, cy=CY + H / math.cos(.17), span=H, frames=0, cols=1) for k in (6, 7, 8)]
+    jobs.append(dict(out=f'{ART}/stop.jpg', w=1440, h=1080, scene=3, kid=3, phase=0, cx=5, cy=CY, span=H, frames=0, cols=1))      # the piece of street that stands on the shelf of Marginalia, x 38 to 56
     for k, x, f in WINDOWS:
         y = 4.05 + (f + .5) * 2.95 + .1; jobs.append(dict(out=f'{ART}/w{name(k, x, f)}.jpg', w=260, h=210, scene=SEQ.index(k), kid=3, phase=1, cx=x, cy=y - 4.64 * math.tan(.17) * -1 if 0 else y + (4.4 + .1) * math.tan(.17), span=1.75, frames=0, cols=1))
     jobs = [j for j in jobs if not pathlib.Path(j['out']).exists()]
