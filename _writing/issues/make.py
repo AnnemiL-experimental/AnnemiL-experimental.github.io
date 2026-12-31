@@ -192,6 +192,7 @@ ISSUES = [  # year, season, slug, theme, ground, ink, accent
     (2026, 'June', '2026-06', '伸手就能抓到', '#122650', '#FFE9A8', '#E9762B'), (2026, 'July', '2026-07', '人类周边', '#C2925C', '#2A190C', '#1F5F8B'),
     (2026, 'August', '2026-08', '适合睡公园', '#A9CC74', '#1D3A1B', '#F7D51D'), (2026, 'September', '2026-09', '把它拧好', '#C6CDCA', '#1C2B4A', '#F08A1D'),
     (2026, 'October', '2026-10', '宇宙诞生时的余晖', '#0B0910', '#FFB04A', '#DC4B1B'), (2026, 'November', '2026-11', '后现代玻璃花窗', '#0A0B14', '#F4F6FF', '#2B5BE0'),
+    (2026, 'December', '2026-12', '想跟着大象迁徙', '#CBD1DB', '#1D232D', '#C22A20'),
 ]
 DRAWN = [i for i in ISSUES if i[2]]
 SPLIT = {'2021-winter': ('2021-02', {12: '2021-01', 1: '2021-01', 2: '2021-02'}), '2021-spring': ('2021-04', {3: '2021-03', 4: '2021-04', 5: '2021-04'}), '2021-summer': ('2021-08', {6: '2021-07', 7: '2021-07', 8: '2021-08'}), '2021-autumn': ('2021-11', {9: '2021-09', 10: '2021-10', 11: '2021-11'}), '2022-winter': ('2021-12', {12: '2021-12', 1: '2022-01', 2: '2022-01'}), '2022-spring': ('2022-03', {3: '2022-03', 4: '2022-03', 5: '2022-05'}), '2022-summer': ('2022-08', {6: '2022-06', 7: '2022-06', 8: '2022-08'}), '2022-autumn': ('2022-11', {9: '2022-09', 10: '2022-09', 11: '2022-11'}), '2023-winter': ('2023-01', {12: '2022-12', 1: '2023-01', 2: '2023-02'}), '2023-spring': ('2023-04', {3: '2023-04', 4: '2023-04', 5: '2023-05'}), '2023-summer': ('2023-07', {6: '2023-06', 7: '2023-07', 8: '2023-07'}), '2023-autumn': ('2023-10', {9: '2023-09', 10: '2023-10', 11: '2023-10'}), '2024-winter': ('2024-01', {12: '2023-12', 1: '2024-01', 2: '2024-02'}), '2024-spring': ('2024-03', {3: '2024-03', 4: '2024-04', 5: '2024-05'}), '2024-summer': ('2024-06', {6: '2024-06', 7: '2024-07', 8: '2024-08'}), '2024-autumn': ('2024-11', {9: '2024-09', 10: '2024-10', 11: '2024-11'}), '2025-winter': ('2025-02', {12: '2024-12', 1: '2025-01', 2: '2025-02'}), '2025-spring': ('2025-04', {3: '2025-03', 4: '2025-04', 5: '2025-05'}), '2025-summer': ('2025-07', {6: '2025-06', 7: '2025-07', 8: '2025-08'}), '2025-autumn': ('2025-10', {9: '2025-09', 10: '2025-10', 11: '2025-11'}), '2026-winter': ('2026-01', {12: '2025-12', 1: '2026-01', 2: '2026-02'}), '2026-spring': ('2026-03', {3: '2026-03', 4: '2026-04', 5: '2026-05'}), '2026-summer': ('2026-07', {6: '2026-06', 7: '2026-07', 8: '2026-08'})}  # seasons taken apart into months: where the old address leads
@@ -2047,6 +2048,25 @@ page('2026-11', '后现代玻璃花窗 — Marginalia', bar(2026, 'November') + 
 {turn('2026-11')}
 </main><script defer src="{v('pane.js')}"></script>""", 'family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&family=Bricolage+Grotesque:wght@400;600;800', 'i-pane')
 
+# ─── December 2026: following the elephants ───
+import json, dec26 as herd; herd.bake(ART); items = season(2026, 'December'); by_id = {p.id: p for p in items}
+AWAY = 'All in all, 我想大学南路，想亮马桥，想采寿里。'
+YET = ('谁知道这是不是真的last human feeling year呢', '但我知道后天可以跟小九看电影，圣诞节可以跟徐瀚培吃好吃的', '末日赶紧来吧')
+assert AWAY in by_id['t1204-0555'].html and all(x in by_id['t1215-1359'].html for x in YET) and b.plain(by_id['t1216-2303'].html).strip() == '想跟着大象迁徙' and all(x in by_id for x in ('t1210-1503', 't1211-1721', 't1211-1918', 't1213-1255'))
+cut17 = [p.id for p in items].index('t1216-2303'); size17 = [(len(b.plain(p.html)), p.html.count('<img') + p.html.count('<video')) for p in items]
+rows17 = [f'<article class="post {d} k-{p.kind}{" big" if n < 46 and not k else ""}{" long" if n > 420 else ""}" id="{p.id}"><p class="meta">{when(p)}</p><div class="said" lang="{p.lang}">{said(p)}</div></article>' for p, (n, k), d in zip(items, size17, herd.place(size17))]
+def lane17(got): return f'<div class="lane17"><svg class="track17" aria-hidden="true"></svg>{"".join(got)}</div>'
+page('2026-12', '想跟着大象迁徙 — Marginalia', bar(2026, 'December') + f"""
+<main>
+<section class="night17"><div class="sky17"></div><div class="hero17"><h1 lang="zh"><span>想跟着</span><span>大象</span><span>迁徙</span></h1></div>
+<blockquote class="epi" lang="zh"><p>{AWAY}</p><a href="#t1204-0555">4 Dec 2026</a></blockquote>{lane17(rows17[:cut17])}</section>
+<section class="yard17"><picture><source media="(max-aspect-ratio: 1/1)" srcset="{v("herd/yard-tall.jpg")}"><img src="{v("herd/yard.jpg")}" alt="Manzhouli in the snow: an elephant sitting on the ground, seen from behind. A calf has sat down on one side of him, a small person with a plush fox on the other. Goods wagons on the horizon." loading="lazy"></picture>{rows17[cut17]}</section>
+<section class="day17">{lane17(rows17[cut17 + 1:])}</section>
+<section class="bed17"><picture><source media="(max-aspect-ratio: 1/1)" srcset="{v("herd/bed-tall.jpg")}"><img src="{v("herd/bed.jpg")}" alt="An elephant asleep in the snow, her trunk curled round two tabby cats in their beds, a white cat shaped like a rice ball, and somebody in a green scarf with a plush fox." loading="lazy"></picture><blockquote class="last17" lang="zh">{"".join(f"<p>{x}</p>" for x in YET)}<a href="#t1215-1359">15 Dec 2026</a></blockquote></section>
+{turn('2026-12')}
+<canvas class="herd17" aria-hidden="true" data-src='{json.dumps({k: v(f"herd/{k}.jpg") for k in ("walk", "calf", "me", "shelf", "pot", "wire")})}'></canvas>
+</main><script defer src="{v('herd.js')}"></script>""", 'family=Noto+Serif+SC:wght@900&family=Noto+Sans+SC:wght@400;500;700&family=Hanken+Grotesk:wght@400;500;700', 'i-herd')
+
 # ─── December 2020 and January 2021: doors without locks ───
 import jan21 as ajar
 ajar.bake(ART)
@@ -2154,6 +2174,8 @@ def cover(i):
         pic = f'<div class="c-low">{june.cover()}</div><b class="c-grab" lang="zh">伸手<br>就能抓到</b>'
     elif slug == '2026-08':
         pic = f'<div class="c-lawn">{aug.cover()}</div><b class="c-nap" lang="zh"><i>适合</i><i><u>睡</u>公园</i></b>'
+    elif slug == '2026-12':
+        pic = f'<div class="c-low"><img src="{v("herd/cover.jpg")}" alt="" loading="lazy"></div><b class="c-herd" lang="zh"><i>想跟着</i><i>大象迁徙</i></b>'
     elif slug == '2026-11':
         pic = f'<div class="c-low"><img src="{v("glass/cover.jpg")}" alt="" loading="lazy"></div>'
     elif slug == '2026-10':
