@@ -2279,7 +2279,8 @@ def town():                                                                     
 # the other stops, photographs pinned to a cork board: name, page, left, top, width, height in a board of 492 by 415, how crooked it hangs, where the pin went in, the pin
 PINNED = [('实验室', 'lab', 208, 150, 90, 120, 1.8, 50, '#2F8A5B'), ('根河', 'genhe', 36, 22, 126, 146, -2.6, 47, '#E9E4D6'), ('临江西路', 'linjiang', 322, 24, 144, 113, 2.4, 54, '#2F6FB0'), ('涠洲岛', 'weizhou', 160, 28, 168, 120, 1.4, 50, '#C8372D'),
           ('亮马河', 'liangma', 30, 178, 174, 95, 1.2, 46, '#C8372D'), ('望平街', 'wangping', 298, 152, 168, 111, -1.8, 52, '#E3B23A'),
-          ('高新四路', 'gaoxin', 38, 284, 178, 114, -1.6, 51, '#2F8A5B'), ('八楼天台', 'rooftop', 374, 266, 94, 122, 3, 45, '#C8372D'), ('Madison', 'madison', 226, 274, 138, 124, -.8, 49, '#E9E4D6')]
+          ('高新四路', 'gaoxin', 30, 290, 140, 90, -1.6, 51, '#2F8A5B'), ('八楼天台', 'rooftop', 386, 270, 86, 112, 3, 45, '#C8372D'), ('Madison', 'madison', 272, 280, 110, 99, -.8, 49, '#E9E4D6'),
+          ('采寿里', 'caishouli', 176, 278, 90, 114, 1.6, 52, '#E3B23A')]
 def pinned():
     one = lambda t, p, x, y, w, h, r, n, c: (f'<div class="shot" style="left:{x / 4.92:.2f}%;top:{y / 4.15:.2f}%;width:{w / 4.92:.2f}%;height:{h / 4.15:.2f}%;--r:{r}deg;--x:{n}%;--c:{c}">'
         f'<a href="/city/{p}/" title="{t}" aria-label="{t}"><img loading="lazy" decoding="async" alt="" src="/assets/city/frame-{p}.jpg?v={hashlib.md5((b.ROOT / "assets/city" / f"frame-{p}.jpg").read_bytes()).hexdigest()[:8]}"><i></i></a></div>')

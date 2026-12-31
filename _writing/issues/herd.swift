@@ -20,5 +20,5 @@ for j in try! JSONDecoder().decode([Job].self, from: Data(contentsOf: URL(fileUR
     for y in 0..<h { for x in 0..<w { let s = (y * w + x) * 4, a = Int(px[s + 3]), t = ((oy + y) * W + ox + x) * 4; for k in 0..<3 { all[t + k] = UInt8((Int(px[s + k]) * a + 96 * (255 - a)) / 255) }
       if j.frames > 0 { let m = ((h * rows + oy + y) * W + ox + x) * 4; for k in 0..<3 { all[m + k] = px[s + 3] } } } } }
   let im = CGImage(width: W, height: H, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: W * 4, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.noneSkipLast.rawValue), provider: CGDataProvider(data: Data(all) as CFData)!, decode: nil, shouldInterpolate: false, intent: .defaultIntent)!
-  let o = CGImageDestinationCreateWithURL(URL(fileURLWithPath: j.out) as CFURL, UTType.jpeg.identifier as CFString, 1, nil)!; CGImageDestinationAddImage(o, im, [kCGImageDestinationLossyCompressionQuality: j.frames > 0 ? 0.66 : 0.8] as CFDictionary); CGImageDestinationFinalize(o)
+  let o = CGImageDestinationCreateWithURL(URL(fileURLWithPath: j.out) as CFURL, (j.out.hasSuffix(".png") ? UTType.png : UTType.jpeg).identifier as CFString, 1, nil)!; CGImageDestinationAddImage(o, im, [kCGImageDestinationLossyCompressionQuality: j.frames > 0 ? 0.66 : 0.8] as CFDictionary); CGImageDestinationFinalize(o)
 }

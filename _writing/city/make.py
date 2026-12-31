@@ -120,7 +120,18 @@ def lab():                                                                      
     sprites(d / 'm.metal', [dict(out=f'{ART}/lab-{n}.jpg', w=x, h=y, scene=1, kid=k, phase=0, cx=0, cy=c, span=s, frames=f, cols=5 if f > 1 else 1) for n, k, x, y, c, s, f in LABS])
 LABS = [('lies', 1, 620, 290, .30, 1.0, 10), ('mine', 2, 340, 420, .86, 2.1, 20), ('his', 3, 340, 420, .86, 2.1, 20), ('muse', 4, 340, 420, .86, 2.1, 10), ('muses', 5, 340, 420, .86, 2.1, 10), ('turns', 6, 380, 380, .60, 1.6, 20), ('crab', 7, 560, 360, .70, 1.8, 10), ('hears', 8, 380, 380, .60, 1.6, 10), ('stool', 9, 380, 380, .60, 1.6, 1), ('prof', 10, 340, 420, .86, 2.1, 20), ('nods', 11, 340, 420, .86, 2.1, 10), ('box', 12, 340, 420, .86, 2.1, 20), ('gives', 13, 340, 420, .86, 2.1, 10), ('smiles', 14, 340, 420, .86, 2.1, 20), ('leaves', 15, 340, 420, .86, 2.1, 20), ('waves', 16, 340, 420, .86, 2.1, 20), ('fox', 17, 200, 200, .06, .5, 1), ('stands', 18, 340, 420, .86, 2.1, 1), ('mouse', 19, 240, 130, .08, .28, 10), ('types', 20, 380, 380, .60, 1.6, 10), ('mate', 21, 340, 420, .86, 2.1, 10)]
 lab()
-STOPS = [('', '大学南路'), ('gaoxin/', '高新四路'), ('liangma/', '亮马河'), ('genhe/', '根河'), ('weizhou/', '涠洲岛'), ('madison/', 'Madison'), ('lab/', '实验室'), ('wangping/', '望平街'), ('linjiang/', '临江西路'), ('rooftop/', '八楼天台')]
+KEYS = [12, 9.8, 7.9, 6.2, 4.8, 3.4, 2, 0, -2.2, -4.6, -7.2, -9.8, -12.4]                             # 采寿里: where the camera has stood
+def lilong():                                                                         # 采寿里: the walk in, at noon, after rain and by night; how far away everything is; me at nine, at twelve, grown
+    st = (HERE / 'street.metal').read_text(); hd = (HERE.parent / 'issues/herd.metal').read_text(); boys = (HERE / 'boys.metal').read_text(); folk = (HERE / 'folk.metal').read_text(); d = pathlib.Path(tempfile.mkdtemp()); i = folk.index('static float3 rzz(')
+    (d / 'w.metal').write_text(st[:st.index('static float bloom(')] + folk[i:folk.index('static Pose mixq(')] + (HERE / 'lilong.metal').read_text())
+    sprites(d / 'w.metal', [dict(out=f'{ART}/cs-{n}{k}.{"png" if j == 3 else "jpg"}', w=w, h=h, scene=j, kid=4, phase=z, cx=0, cy=0, span=1, frames=0, cols=1) for j, n, w, h in ((0, 'noon', 1440, 1080), (1, 'rain', 1440, 1080), (2, 'night', 1440, 1080), (3, 'far', 1440, 1080)) for k, z in enumerate(KEYS)])
+    a = 'if (u.scene == 1) return person(p, u.phase);'; c = '  switch (int(m)) {'; e = 'float ya = u.scene == 4 ? .28 : .34; float pi = .07;'; assert all(hd.count(x) == 1 for x in (a, c, e))
+    w = hd.replace(a, 'if (u.scene == 1) return moves(p, u.phase, u.kid);').replace(e, 'float ya = 0.; float pi = .05;').replace(c, '  if (m > 59.5 && m < 110.) return things(p, m); if (m > 13.5 && m < 14.5) return float3(1., .95, .8);' + c)
+    k = w.index('static float2 map('); w = w[:k] + boys[boys.index('struct Pose'):boys.index('static float2 figure(')] + folk + (HERE / 'lilong-moves.metal').read_text() + w[k:]; (d / 'm.metal').write_text(w)
+    sprites(d / 'm.metal', [dict(out=f'{ART}/cs-{n}.jpg', w=x, h=y, scene=1, kid=k, phase=0, cx=0, cy=c, span=s, frames=f, cols=5) for n, k, x, y, c, s, f in WHO])
+WHO = [('nine', 1, 360, 480, .82, 1.8, 20), ('looks', 2, 360, 480, .82, 1.8, 10), ('twelve', 3, 480, 600, 1.08, 2.4, 20), ('goes', 4, 440, 600, .86, 1.9, 20), ('sways', 5, 440, 600, .86, 1.9, 20), ('stands', 6, 440, 600, .86, 1.9, 10)]
+lilong()
+STOPS = [('', '大学南路'), ('gaoxin/', '高新四路'), ('liangma/', '亮马河'), ('genhe/', '根河'), ('weizhou/', '涠洲岛'), ('madison/', 'Madison'), ('lab/', '实验室'), ('caishouli/', '采寿里'), ('wangping/', '望平街'), ('linjiang/', '临江西路'), ('rooftop/', '八楼天台')]
 def stops(here): return '<nav class="stops"><a href="/marginalia/">Marginalia</a>' + ''.join(f'<a href="/city/{u}" lang="zh">{t}</a>' for u, t in STOPS if u != here) + '</nav>'
 def v(p): f = ROOT / p; return f'/{p}?v={hashlib.md5(f.read_bytes()).hexdigest()[:8]}'
 
@@ -308,3 +319,15 @@ marks = ''.join(f'<a class="notes" data-on="{o}" href="/marginalia/{u}" aria-lab
 <h1 lang="zh">实验室</h1><p class="said" lang="zh">{MINE}</p>{stops("lab/")}
 <main class="walk"><div class="view lab"><canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas><div class="marks">{marks}</div></div></main>
 <script>window.CITY = {json.dumps(dict(off=[v(f"assets/city/lab-off{j}.jpg") for j in range(11)], on=[v(f"assets/city/lab-on{j}.jpg") for j in range(11)], stair=v("assets/city/lab-stair11.jpg"), front=v("assets/city/lab-front11.jpg"), folk={n[0]: v(f"assets/city/lab-{n[0]}.jpg") for n in LABS}))}</script><script defer src="{v("assets/city/lab.js")}"></script></body></html>''')
+# ─── the eleventh stop ───
+LONGT = [(0, 1, -4.15, 1.45, 0, 1.8, '2021/#t0515-1630', '15 May 2021', 0), (7, 7, -4.15, 1.45, 0, 1.8, '2021/#t0815-2302', '15 Aug 2021', 0), (10, 10, 2.8, 5.45, -24.3, 1.8, '2026/#t1204-0555', '4 Dec 2026', 1)]          # from which leg to which, where, how big
+for *_, u, t, _l in LONGT: assert (w := re.match(r'(\d{4})/#t(\d\d)(\d\d)-(\d\d)(\d\d)$', u)) and f'## {w[1]}-{w[2]}-{w[3]} {w[4]}:{w[5]}' in (ROOT / f'_writing/old/wechat-{w[1]}.md').read_text(), u
+marks = ''.join(f'<a class="notes" data-at="{i} {j} {x} {y} {z} {w}"{" data-lit=1" if l else ""} href="/marginalia/{u}" aria-label="{t}"></a>' for i, j, x, y, z, w, u, t, l in LONGT)
+(ROOT / 'city/caishouli').mkdir(exist_ok=True)
+(ROOT / 'city/caishouli/index.html').write_text(f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>采寿里 — Annemi Li</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="{v("assets/city/city.css")}"></head><body>
+<h1 lang="zh">采寿里</h1>{stops("caishouli/")}
+<main class="walk"><div class="view lilong"><canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas><div class="marks">{marks}</div></div></main>
+<script>window.CITY = {json.dumps(dict(keys=KEYS, **{n: [v(f"assets/city/cs-{n}{j}.{"png" if n == "far" else "jpg"}") for j in range(len(KEYS))] for n in ("noon", "rain", "night", "far")}, folk={n[0]: v(f"assets/city/cs-{n[0]}.jpg") for n in WHO}))}</script><script defer src="{v("assets/city/caishouli.js")}"></script></body></html>''')
