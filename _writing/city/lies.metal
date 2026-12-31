@@ -1,0 +1,10 @@
+// lying down in the snow to look: phase 0 on my feet, by .3 sitting, by .55 on my back, then what falls on me
+static Pose mixp(Pose a, Pose b, float k) { Pose r; r.hip = mix(a.hip, b.hip, k); r.sh = mix(a.sh, b.sh, k); r.kl = mix(a.kl, b.kl, k); r.fl = mix(a.fl, b.fl, k); r.kr = mix(a.kr, b.kr, k); r.fr = mix(a.fr, b.fr, k); r.el = mix(a.el, b.el, k); r.hl = mix(a.hl, b.hl, k); r.er = mix(a.er, b.er, k); r.hr = mix(a.hr, b.hr, k); r.head = mix(a.head, b.head, k); r.tilt = mix(a.tilt, b.tilt, k); return r; }
+static float2 lies(float3 p, float ph) {
+  Pose st = {float3(-.05, .90, 0), float3(-.02, 1.33, 0), float3(.03, .48, .10), float3(.0, .06, .11), float3(.02, .48, -.10), float3(-.03, .06, -.11), float3(.0, 1.08, .26), float3(.12, .90, .24), float3(.0, 1.08, -.26), float3(.12, .90, -.24), float3(.02, 1.555, 0), 0.};
+  Pose si = {float3(-.10, .17, 0), float3(-.20, .60, 0), float3(.26, .46, .12), float3(.46, .07, .13), float3(.30, .44, -.12), float3(.56, .07, -.13), float3(-.02, .42, .27), float3(.24, .40, .16), float3(-.02, .42, -.27), float3(.24, .40, -.12), float3(-.20, .825, 0), .22};
+  Pose li = {float3(-.05, .13, 0), float3(-.50, .15, 0), float3(.36, .16, .11), float3(.76, .08, .16), float3(.36, .17, -.11), float3(.78, .08, -.14), float3(-.44, .10, .36), float3(-.30, .07, .60), float3(-.46, .10, -.36), float3(-.40, .08, -.62), float3(-.73, .17, 0), 1.35};
+  Pose s = ph < .3 ? mixp(st, si, smoothstep(0., 1., ph / .3)) : mixp(si, li, smoothstep(0., 1., clamp((ph - .3) / .25, 0., 1.))); float2 r = figure(p, s, 0);
+  float3 d = normalize(s.sh - s.hip), nn = float3(d.y, -d.x, 0); float2 f = fox(rz(p - s.sh - nn * .17 + d * .10, -.2)); f.x *= .9; r = un(r, f);
+  float sn = clamp((ph - .58) / .4, 0., 1.); if (sn > 0.) { float3 q = p - float3(0, .012 + .045 * sn, 0); float2 a = figure(q, s, 0); float face = length(p - s.head - float3(.04, .06, .02)) - .13; float w = max(a.x, -face) + .05 * (1. - sn) + .045 * (noise(p * float3(7, 7, 7)) - .5) + .02 * (noise(p * 22.) - .5); r = un(r, float2(w * .8, 90)); }
+  return r; }
