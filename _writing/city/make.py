@@ -1,6 +1,6 @@
 """大学南路: one street, one day, from the sentence of 2024. python3 -B _writing/city/make.py
 The street is modelled in street.metal and drawn by ../issues/herd.swift; delete a picture in assets/city/ to have it drawn again."""
-import hashlib, html, json, math, pathlib, re, subprocess, tempfile
+import hashlib, html, json, math, pathlib, re, subprocess, sys, tempfile
 HERE = pathlib.Path(__file__).parent; ROOT = HERE.parent.parent; ART = ROOT / 'assets/city'; CY, H, W = 4.95, 13.5, 14.0
 SEQ = [0, 1, 2, 9, 10, 11, 4, 3, 5, 6, 7, 8]; LONG = len(SEQ) * W                              # the same order as in street.metal
 ART.mkdir(exist_ok=True)
@@ -131,7 +131,12 @@ def lilong():                                                                   
     sprites(d / 'm.metal', [dict(out=f'{ART}/cs-{n}.jpg', w=x, h=y, scene=1, kid=k, phase=0, cx=0, cy=c, span=s, frames=f, cols=5) for n, k, x, y, c, s, f in WHO])
 WHO = [('nine', 1, 360, 480, .82, 1.8, 20), ('looks', 2, 360, 480, .82, 1.8, 10), ('twelve', 3, 480, 600, 1.08, 2.4, 20), ('goes', 4, 440, 600, .86, 1.9, 20), ('sways', 5, 440, 600, .86, 1.9, 20), ('stands', 6, 440, 600, .86, 1.9, 10)]
 lilong()
-STOPS = [('', '大学南路'), ('gaoxin/', '高新四路'), ('liangma/', '亮马河'), ('genhe/', '根河'), ('weizhou/', '涠洲岛'), ('madison/', 'Madison'), ('lab/', '实验室'), ('caishouli/', '采寿里'), ('wangping/', '望平街'), ('linjiang/', '临江西路'), ('rooftop/', '八楼天台')]
+def rooms():                                                                          # 夜里的窗: sixteen rooms on one sheet
+    st = (HERE / 'street.metal').read_text(); hd = (HERE.parent / 'issues/herd.metal').read_text(); d = pathlib.Path(tempfile.mkdtemp()); cut = lambda a, z: hd[hd.index(a):hd.index(z, hd.index(a))]
+    (d / 'w.metal').write_text(st[:st.index('static float bloom(')] + cut('static float3 ry(', 'static float3 rx(') + cut('static float2 fox(', 'static float2 person(') + (HERE / 'rooms.metal').read_text())
+    sprites(d / 'w.metal', [dict(out=f'{ART}/nt-rooms.jpg', w=2560, h=2160, scene=0, kid=4, phase=0, cx=0, cy=0, span=1, frames=0, cols=1)])
+rooms()
+STOPS = [('', '大学南路'), ('gaoxin/', '高新四路'), ('liangma/', '亮马河'), ('genhe/', '根河'), ('weizhou/', '涠洲岛'), ('madison/', 'Madison'), ('lab/', '实验室'), ('caishouli/', '采寿里'), ('wangping/', '望平街'), ('linjiang/', '临江西路'), ('rooftop/', '八楼天台'), ('night/', '夜里')]
 def stops(here): return '<nav class="stops"><a href="/marginalia/">Marginalia</a>' + ''.join(f'<a href="/city/{u}" lang="zh">{t}</a>' for u, t in STOPS if u != here) + '</nav>'
 def v(p): f = ROOT / p; return f'/{p}?v={hashlib.md5(f.read_bytes()).hexdigest()[:8]}'
 
@@ -331,3 +336,42 @@ marks = ''.join(f'<a class="notes" data-at="{i} {j} {x} {y} {z} {w}"{" data-lit=
 <h1 lang="zh">采寿里</h1>{stops("caishouli/")}
 <main class="walk"><div class="view lilong"><canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas><div class="marks">{marks}</div></div></main>
 <script>window.CITY = {json.dumps(dict(keys=KEYS, **{n: [v(f"assets/city/cs-{n}{j}.{"png" if n == "far" else "jpg"}") for j in range(len(KEYS))] for n in ("noon", "rain", "night", "far")}, folk={n[0]: v(f"assets/city/cs-{n[0]}.jpg") for n in WHO}))}</script><script defer src="{v("assets/city/caishouli.js")}"></script></body></html>''')
+
+def drift():                                                                          # 夜里: my bed, the whale that lifts it, and the fish that cried the sea
+    if all((ROOT / f'{ART}/nt-{n}.jpg').exists() for n in ('bed', 'whale', 'fish')): return
+    st = (HERE / 'street.metal').read_text(); hd = (HERE.parent / 'issues/herd.metal').read_text(); boys = (HERE / 'boys.metal').read_text(); d = pathlib.Path(tempfile.mkdtemp())
+    a = 'if (u.scene == 1) return person(p, u.phase);'; c = '  switch (int(m)) {'; e = 'float ya = u.scene == 4 ? .28 : .34; float pi = .07;'; assert all(hd.count(x) == 1 for x in (a, c, e))
+    w = hd.replace(a, 'if (u.scene == 1) return u.kid == 0 ? bed(p, u.phase) : u.kid == 1 ? whale(p, u.phase) : fish(p, u.phase);').replace(e, 'float ya = u.kid == 0 ? .16 : u.kid == 1 ? .30 : .10; float pi = u.kid == 0 ? .24 : u.kid == 1 ? .16 : .02;')
+    w = w.replace(c, c + ' case 100: return float3(.82, .80, .76); case 101: return float3(.34, .19, .10) * (.8 + .4 * noise(p * float3(3, 30, 30))); case 102: return float3(.86, .85, .82); case 103: return fract(p.x * 3.4) < .5 ? float3(.16, .34, .56) : float3(.84, .84, .80); case 104: { float3 q = swim(p, u.phase); float g = smoothstep(-.02, -.16, q.y + .05 * q.x + .03 * noise(q * 9.)) * smoothstep(-.7, .1, q.x); float3 k = mix(float3(.055, .085, .12), float3(.11, .15, .19), noise(q * 5.)); k = mix(k, float3(.62, .66, .66) * (.62 + .38 * smoothstep(-.5, .3, sin(atan2(q.z, -q.y) * 26.))), g); return mix(k, float3(.70, .72, .70), .55 * step(.76, noise(q * 21. + 3.)) * smoothstep(.2, 1.2, q.x)); } case 105: return mix(float3(.90, .50, .22), float3(.96, .83, .62), smoothstep(.04, -.16, p.y)) * (.86 + .2 * smoothstep(.3, .5, length(fract(float2(p.x * 11. + .5 * fmod(floor(p.y * 13.), 2.), p.y * 13.)) - .5))); case 106: return float3(.88, .38, .16); case 107: return float3(.015, .015, .02); case 108: return float3(.95, .95, .93); case 109: return float3(.55, .85, 1.0);')
+    assert w.count('sp * sh * (m >= 60 ? 1.1') == 1; w = w.replace('sp * sh * (m >= 60 ? 1.1', 'sp * sh * (m >= 107 ? 1.1 : m >= 100 ? .10')
+    cyl = st[st.index('static float cyl('):]; cyl = cyl[:cyl.index('\n') + 1]; bx = st[st.index('static float box('):]; bx = bx[:bx.index('\n') + 1]; k = w.index('static float2 map(')
+    w = w[:k] + ('' if 'static float cyl(' in hd else cyl) + ('' if 'static float box(' in hd else bx) + boys[boys.index('struct Pose'):boys.index('static float2 brink(')] + (HERE / 'drift.metal').read_text() + w[k:]; (d / 'd.metal').write_text(w)
+    sprites(d / 'd.metal', [dict(out=f'{ART}/nt-bed.jpg', w=960, h=560, scene=1, kid=0, phase=0, cx=0, cy=.21, span=1.62, frames=1, cols=1), dict(out=f'{ART}/nt-whale.jpg', w=640, h=280, scene=1, kid=1, phase=0, cx=-.10, cy=-.02, span=2.05, frames=20, cols=4), dict(out=f'{ART}/nt-fish.jpg', w=176, h=128, scene=1, kid=2, phase=0, cx=-.10, cy=.06, span=.98, frames=12, cols=4)])
+drift()
+# ─── every piece a window: a house for each month, lit from the minute it was written ───
+sys.dont_write_bytecode = True; sys.path.insert(0, str(HERE.parent)); import build as b
+SEEN = {}                                                                             # windows that look like what was written behind them: which room, and 1 never goes out, 2 split by lightning, 4 mended, 8 birds on the sill
+def seen(when, has, room=None, flag=0): SEEN[when] = (has, room, flag)
+for w in ('2025-10-15 16:33', '2025-07-26 00:47'): seen(w, '橘', 9)
+for w, has in (('2025-11-02 23:08', '劈裂'), ('2025-11-10 19:57', '没修窗户'), ('2025-11-10 21:27', '雷劈裂'), ('2025-12-14 22:07', '再不修窗户')): seen(w, has, 4, 2)
+seen('2026-05-07 19:44', '终于修好了', 4, 4); seen('2025-07-25 20:04', '海鸥桑', 0, 8); seen('2025-07-04 15:49', '绿绿的书架', 10); seen('2023-07-31 13:29', '八小时版的帝国大厦', 11); seen('2026-07-21 02:11', '坐在窗台弹吉他', 12); seen('2025-09-03 22:27', 'led灯带', 13); seen('2024-08-25 13:24', '遮光窗帘', 14); seen('2026-07-30 09:45', '有盏灯留畀我', 15, 1)
+def windows():
+    old = sorted((p for f in sorted((b.HERE / 'old').glob('*.md')) for p in b.read_old(f, False)), key=lambda p: (p.date, p.clock)); months, n, met = {}, {}, set()
+    for p in old:
+        k = f'{p.date} {p.clock}'; n[k] = n.get(k, 0) + 1; r = int(hashlib.md5(f'{k}{n[k]}'.encode()).hexdigest()[:6], 16); room = {'poem': 8, 'essay': 1, 'travel': 2, 'note': (0, 1, 8)[r % 3]}.get(p.kind, 3 if p.images and r % 5 < 2 else (4, 5, 6, 7, 0, 4)[r // 7 % 6]); flag = 0
+        if k in SEEN and k not in met: has, q, flag = SEEN[k]; assert has in p.html, k; room = room if q is None else q; met.add(k)
+        h, m = map(int, p.clock.split(':')); months.setdefault((p.date.year, p.date.month), []).append([p.date.day, h * 60 + m, room | flag << 4] + ([n[k]] if n[k] > 1 else []))
+    for y in {y for y, _ in months}:                                                  # every window opens onto something
+        ids = set(re.findall(r'<article[^>]* id="(t\d{4}-\d{4}(?:-\d+)?)"', (ROOT / f'marginalia/{y}/index.html').read_text())); want = {f't{m:02}{d:02}-{t // 60:02}{t % 60:02}' + (f'-{k[0]}' if k else '') for (yy, m), l in months.items() if yy == y for d, t, _, *k in l}; assert want <= ids, (y, sorted(want - ids)[:5])
+    assert met == set(SEEN), set(SEEN) - met; return [[y, m, l] for (y, m), l in months.items()]
+NIGHT = windows(); print(sum(len(l) for *_, l in NIGHT), 'windows in', len(NIGHT), 'houses')
+(ROOT / 'city/night').mkdir(exist_ok=True)
+(ROOT / 'city/night/index.html').write_text(f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>夜里 — Annemi Li</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@400;700;900&family=Noto+Serif+SC:wght@400;600&display=swap">
+<link rel="stylesheet" href="{v("assets/city/city.css")}"><link rel="stylesheet" href="{v("assets/city/night.css")}"></head><body>
+<h1 lang="zh">夜里</h1>{stops("night/")}
+<main class="walk"><div class="view homes"><canvas tabindex="0" role="application" aria-label="A city adrift at night, a window for every piece. Enter opens the nearest one."></canvas><i class="orb" hidden></i><p class="tip" hidden></p><a class="all" href="/marginalia/all/">Everything</a>
+<div class="dial" role="slider" tabindex="0" aria-label="The hour" aria-valuemin="0" aria-valuemax="1439" aria-valuenow="1125"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/>{"".join(f'<path d="M50 9v{8 if i % 3 == 0 else 4}" transform="rotate({i * 30} 50 50)"/>' for i in range(12))}<path class="hand h" d="M50 55V27"/><path class="hand m" d="M50 57V14"/><circle class="pin" cx="50" cy="50" r="3.5"/></svg><b>18:45</b></div></div>
+<section class="letter" hidden aria-label="What was written"><header><a class="day" href="/marginalia/all/"></a><button class="prev" aria-label="The one before"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="next" aria-label="The one after"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button class="shut" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div class="inside" tabindex="0"></div></section></main>
+<script>window.CITY = {json.dumps(dict(months=NIGHT, rooms=v("assets/city/nt-rooms.jpg"), bed=v("assets/city/nt-bed.jpg"), whale=v("assets/city/nt-whale.jpg"), fish=v("assets/city/nt-fish.jpg"), bus=v("assets/city/bus.jpg"), wheel=v("assets/city/wheel.jpg")), separators=(",", ":"))}</script><script defer src="{v("assets/city/night.js")}"></script></body></html>''')

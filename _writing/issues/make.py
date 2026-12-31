@@ -2271,16 +2271,16 @@ def town():                                                                     
     wheel = lambda i, x: f'<g transform="translate({x} {road - .485:.3f})"><g class="roll"><g mask="url(#tw)"><image href="{f("wheel.jpg")}" x="-.53" y="-.53" width="1.06" height="2.12"/></g></g></g>'
     bus = (f'<g class="ten"><ellipse cx="0" cy="{road - .06:.3f}" rx="5" ry=".34" fill="#0A0C18" opacity=".5"/><g mask="url(#tb)"><image href="{f("bus.jpg")}" x="-5.2" y="{road + .374 - 3.9:.3f}" width="10.4" height="7.8"/></g>{wheel(0, -2.75)}{wheel(1, 2.55)}'
            f'<text x="-3.72" y="{road - 2.69:.3f}" font-size=".2" fill="#FF9A3D">10路</text></g>')
-    return (f'<div class="shot south" style="left:{30 / 4.4:.2f}%;top:{44 / 9:.2f}%;width:{380 / 4.4:.2f}%;height:{262 / 9:.2f}%;--r:-.7deg;--x:50%;--c:#C8372D"><a href="/city/" title="大学南路" aria-label="大学南路"><svg viewBox="38 0 18 13.5" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>'
+    return (f'<div class="shot south" style="left:{30 / 4.4:.2f}%;top:{40 / 9:.2f}%;width:{380 / 4.4:.2f}%;height:{226 / 9:.2f}%;--r:-.7deg;--x:50%;--c:#C8372D"><a href="/city/" title="大学南路" aria-label="大学南路"><svg viewBox="38 0 18 13.5" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>'
             f'<mask id="tb" maskUnits="userSpaceOnUse" x="-5.2" y="{road + .374 - 3.9:.3f}" width="10.4" height="3.9"><image href="{f("bus.jpg")}" x="-5.2" y="{road + .374 - 7.8:.3f}" width="10.4" height="7.8"/></mask>'
             f'<mask id="tw" maskUnits="userSpaceOnUse" x="-.53" y="-.53" width="1.06" height="1.06"><image href="{f("wheel.jpg")}" x="-.53" y="-1.59" width="1.06" height="2.12"/></mask></defs>'
             f'<image href="{f("stop.jpg")}" x="38" y="0" width="18" height="13.5"/><text class="gate" x="49.17" y="{at(5.30, 1.79) + .34:.3f}" font-size=".98">西北工业大学</text>'
             f'<text x="39.4" y="{at(2.85, 3.16) + .09:.3f}" font-size=".26" fill="#fff">10路</text><text x="39.4" y="{at(2.5, 3.16) + .05:.3f}" font-size=".135" fill="#fff">西工大南门</text>{bus}</svg><i></i></a></div>')
 # the city, all of it on one cork board two shelves high: name, page, left, top, width, height in a board of 440 by 900, how crooked it hangs, where the pin went in, the pin
-PINNED = [('采寿里', 'caishouli', 28, 326, 106, 134, -2.2, 52, '#E3B23A'), ('涠洲岛', 'weizhou', 146, 322, 180, 126, 1.4, 50, '#2F6FB0'), ('实验室', 'lab', 338, 328, 80, 108, 2.2, 50, '#2F8A5B'),
-          ('亮马河', 'liangma', 26, 474, 200, 108, 1.1, 46, '#C8372D'), ('临江西路', 'linjiang', 240, 458, 176, 132, -1.8, 54, '#E9E4D6'),
-          ('根河', 'genhe', 30, 598, 126, 146, -2.4, 47, '#E9E4D6'), ('望平街', 'wangping', 176, 606, 216, 138, 1.6, 52, '#E3B23A'),
-          ('高新四路', 'gaoxin', 26, 760, 164, 105, 1.3, 51, '#2F8A5B'), ('Madison', 'madison', 202, 756, 118, 106, -1.4, 49, '#2F6FB0'), ('八楼天台', 'rooftop', 332, 752, 84, 110, 2.6, 45, '#C8372D')]
+PINNED = [('采寿里', 'caishouli', 28, 280, 94, 120, -2.2, 52, '#E3B23A'), ('涠洲岛', 'weizhou', 134, 280, 170, 118, 1.4, 50, '#2F6FB0'), ('实验室', 'lab', 320, 284, 88, 118, 2.2, 50, '#2F8A5B'),
+          ('亮马河', 'liangma', 26, 414, 196, 106, 1.1, 46, '#C8372D'), ('临江西路', 'linjiang', 238, 410, 178, 118, -1.8, 54, '#E9E4D6'),
+          ('根河', 'genhe', 30, 534, 108, 124, -2.4, 47, '#E9E4D6'), ('望平街', 'wangping', 152, 540, 182, 116, 1.4, 52, '#E3B23A'), ('八楼天台', 'rooftop', 346, 540, 76, 100, 2.6, 45, '#C8372D'),
+          ('夜里', 'night', 26, 674, 236, 184, .9, 50, '#2F6FB0'), ('高新四路', 'gaoxin', 274, 662, 146, 93, -1.5, 51, '#2F8A5B'), ('Madison', 'madison', 284, 768, 116, 100, 1.8, 49, '#C8372D')]
 def pinned():
     one = lambda t, p, x, y, w, h, r, n, c: (f'<div class="shot" style="left:{x / 4.4:.2f}%;top:{y / 9:.2f}%;width:{w / 4.4:.2f}%;height:{h / 9:.2f}%;--r:{r}deg;--x:{n}%;--c:{c}">'
         f'<a href="/city/{p}/" title="{t}" aria-label="{t}"><img loading="lazy" decoding="async" alt="" src="/assets/city/frame-{p}.jpg?v={hashlib.md5((b.ROOT / "assets/city" / f"frame-{p}.jpg").read_bytes()).hexdigest()[:8]}"><i></i></a></div>')
