@@ -5471,7 +5471,7 @@ Here nothing is held apart: love, desire, the beautiful and the good, each remai
 
 ## 2026-11-07 03:07
 
-![一条 2021 年的微博截图，头像和名字打了码：那已是過去，與人交心的日子，如今我們才是相依為命……什麼是骨肉血親，我們姓名不同性格各異的兩個人，冥冥中走到一起，就是骨肉血親](/gallery/marginalia/2026/2026-11-07_0307.jpg)
+![一条 2021 年的微博截图，@medsforu：那已是過去，與人交心的日子，如今我們才是相依為命……什麼是骨肉血親，我們姓名不同性格各異的兩個人，冥冥中走到一起，就是骨肉血親](/gallery/marginalia/2026/2026-11-07_0307_w.jpg)
 
 ## 2026-11-07 13:53
 
@@ -5483,7 +5483,7 @@ Here nothing is held apart: love, desire, the beautiful and the good, each remai
 
 ## 2026-11-07 19:43
 
-![一篇微博长文的截图，头像和名字打了码，写好友刘宁死去之后的事，最后一句是“那迟到了一年的眼泪才被吹下来”](/gallery/marginalia/2026/2026-11-07_1943_long.jpg)
+![一篇微博长文的截图，@氛围帅哥杰西卡，写好友刘宁死去之后的事，最后一句是“那迟到了一年的眼泪才被吹下来”](/gallery/marginalia/2026/2026-11-07_1943_w_long.jpg)
 
 ## 2026-11-07 20:37
 
@@ -5618,7 +5618,7 @@ writo
 
 ## 2026-11-16 18:16
 
-![一篇微博长文的截图，头像和名字打了码，开头是“我喜欢冬天，我很多关于爱情的记忆都在冬天”，最后配了一张糖葫芦的照片](/gallery/marginalia/2026/2026-11-16_1816_long.jpg)
+![一篇微博长文的截图，@王欠男，开头是“我喜欢冬天，我很多关于爱情的记忆都在冬天”，最后配了一张糖葫芦的照片](/gallery/marginalia/2026/2026-11-16_1816_w_long.jpg)
 
 李逼被封杀竟然是六七年前的事情了
 
@@ -5630,7 +5630,7 @@ writo
 
 ## 2026-11-18 09:02
 
-![一条微博截图，头像和名字打了码：有些痛苦注定只能你自己咬牙吃下去，命运其实喂了你无数次，你一直在逃脱，所以它不停重复，吃下去，品位它，把眼泪和鼻涕吞下去，你才能跳出来，才能云淡风轻说也就那样](/gallery/marginalia/2026/2026-11-18_0902.jpg)
+![一条微博截图，@氛围帅哥杰西卡：有些痛苦注定只能你自己咬牙吃下去，命运其实喂了你无数次，你一直在逃脱，所以它不停重复，吃下去，品位它，把眼泪和鼻涕吞下去，你才能跳出来，才能云淡风轻说也就那样](/gallery/marginalia/2026/2026-11-18_0902_w.jpg)
 
 ## 2026-11-18 12:58
 
@@ -6486,6 +6486,8 @@ Certainly this is the best one in my life yet.
 
 九昨天去Counterfictional Futures, 玩得很开心，甚至今天还随身带着昨天领的书，还拿出来分享给我看，我说我下周会去，因为好像有什么robotic pornography, 他说人家肯定不会把我们聚集到一块给我们放黄片的啦！我说我知道呀，但是很有意思啊！他说确实，他昨天感觉很多人都很有趣，晚场喝酒本来想去的，但是没有理由让他去，所以他就回家睡觉了。他说高中以后他就没有喝酒的理由了，他的酒量是4个standard drinks. 我说我本科的时候考试周会去镇上的酒吧喝一个pitcher的long island tea和两三四个tequila, 他掏出手机开始问Jay这是多少个standard drinks. Jay说8.5，我说应该不止。吃完饭，我们一起收拾桌子，他问我现在怎么看他，还像刚认识的时候一样觉得我可以fully understand this person吗，我表示本来就不是understand的呀，他问那是什么，我说我要想一下，然后他去放盘子，回来又说他是不会放弃问我的，又去放剩下的盘子，我说我有答案的，是confidence of that im gonna understand this person. 电影开场前他又在叽叽喳喳的，提到一句话who are you actually, 在all of a sudden里两个主角互相问了这个问题，我就说这真的是个很值得问的问题，who are you actually? 然后他回了我一大堆形容词。然后电影开场了。然后我回到家发了如下信息：
 
+![英文短信截图，对方的名字打了码，全是我发的：btw let me show you something；一页个人陈述，Part of my personal statement；The reason why I’m sending this is a bit weird tho cuz when I went through your GitHub repositories I found a short essay that you wrote about some insights on DL and I feel like there’s some shared aspirations or? Idk. Just feel familiar.；“A complexity just over the horizon”；少年意气；我还是认为你的生命真的很美。Complexity of selfish greedy lazy balabala (who the fuck could even remember all those words i rly can’t) 是很美的。Period.](/gallery/marginalia/2026/2026-12-03_0121.jpg)
+
 ## 2026-12-03 06:39
 
 又睡了三四个小时醒了……最近每每躺下尝试入睡的时候就觉得心脏在啸叫，中午吃了点红烧肉，会还没开完就全吐干净了，随机出现的皮肤过敏和角膜炎，站在桌子前看图没多久就头晕目眩，neurologist appt安排在12/29, 十几年来每年我都在怀疑自己能不能活到明年，每年都活到了。
@@ -6629,7 +6631,7 @@ Helen七十岁了，当之无愧的pioneer, intense 这个词在她身上只能�
 
 ## 2026-12-08 07:06
 
-![一篇微博长文的截图，头像、名字和二维码打了码，开头是“有时突然想起什么，比如现在，躺我旁边的老婆，看综艺或者短剧，我转头激情诉说”，最后是“保持幽默和激情，朋友们，不幸必然会过去，也会再来。”](/gallery/marginalia/2026/2026-12-08_0706_long.jpg)
+![一篇微博长文的截图，@比斯文TWO，开头是“有时突然想起什么，比如现在，躺我旁边的老婆，看综艺或者短剧，我转头激情诉说”，最后是“保持幽默和激情，朋友们，不幸必然会过去，也会再来。”](/gallery/marginalia/2026/2026-12-08_0706_w_long.jpg)
 
 ## 2026-12-08 08:03
 
@@ -6642,6 +6644,8 @@ Helen七十岁了，当之无愧的pioneer, intense 这个词在她身上只能�
 ## 2026-12-08 19:30
 
 为什么6206年了还能看到这种东西
+
+![一个文件图标，文件名是 README.docx](/gallery/marginalia/2026/2026-12-08_1930.jpg)
 
 ## 2026-12-08 21:33 · New York · Haidilao Hot Pot
 
@@ -6723,7 +6727,7 @@ Vulnerability is the most humane thing
 
 谁敢想这是五年前的post
 
-![一条微博截图，头像和名字打了码：中间层叙事已经被绞杀干净了，现在的情况是这样的，有这么一个简单的政治光谱，左或者右，你选一个，手上最少要沾点血，不能这么干净。](/gallery/marginalia/2026/2026-12-12_0727.jpg)
+![一条微博截图，@上帝含几把：中间层叙事已经被绞杀干净了，现在的情况是这样的，有这么一个简单的政治光谱，左或者右，你选一个，手上最少要沾点血，不能这么干净。](/gallery/marginalia/2026/2026-12-12_0727_w.jpg)
 
 ## 2026-12-12 08:26 {随笔}
 
@@ -6813,7 +6817,7 @@ science and progress can solve some puzzles but not all of them
 
 ## 2026-12-15 19:53
 
-![一篇微博长文的截图，头像和名字打了码，写独自一人的日子，最后一句是“人各有各的归宿，而我对自己的人生实在另有企图”](/gallery/marginalia/2026/2026-12-15_1953.jpg)
+![一篇微博长文的截图，@豆进桶-，写独自一人的日子，最后一句是“人各有各的归宿，而我对自己的人生实在另有企图”](/gallery/marginalia/2026/2026-12-15_1953_w.jpg)
 
 ## 2026-12-15 20:28
 
@@ -6911,7 +6915,7 @@ science and progress can solve some puzzles but not all of them
 
 ## 2026-12-22 02:08
 
-![一条微博截图，头像和名字打了码：今年比较触动我的一个词是肉架子，用来形容人的……那我感觉什么喜怒哀乐都没意思了。](/gallery/marginalia/2026/2026-12-22_0208.jpg)
+![一条微博截图，@把子2025：今年比较触动我的一个词是肉架子，用来形容人的……那我感觉什么喜怒哀乐都没意思了。](/gallery/marginalia/2026/2026-12-22_0208_w.jpg)
 
 ## 2026-12-23 22:38
 

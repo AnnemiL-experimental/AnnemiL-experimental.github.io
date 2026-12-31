@@ -27,6 +27,8 @@
       img: IMG + 'k603HQRxzlSnYAtyz9wNZndaAzg.jpg', url: TMDB + '11553', poster: 'wSc6tOp1yoAFbZqxG5XVGHcFvRN.jpg', note: '配乐真牛逼啊' },
     { title: 'Elsinore', year: 2026, director: 'Simon Stone', seen: '2026-12-22', venue: 'Village East by Angelika',
       img: IMG + 'AlUUcnCiPbZUcAKoiS7GyXN7y6Z.jpg', url: TMDB + '1599230-elsinore', poster: 'kohUtEueIVyDXC30MaOdi36aAwn.jpg', note: 'Remember me. --Ian' },
+    { title: 'We Are Human Film Festival', year: 2026, seen: '2026-12-17', venue: 'Lycée Français de New York',
+      url: 'https://culturalcenter.lfny.org/event/we-are-human-festival/' },
     { title: 'A Clockwork Orange', year: 1971, director: 'Stanley Kubrick', seen: '2026-12-02', venue: 'Metrograph',
       img: IMG + '3hwKS7e21hzEnXZaOs2FE6e97bc.jpg', url: TMDB + '185-a-clockwork-orange', poster: '4sHeTAp65WrSSuc05nRBKddhBxO.jpg', note: 'Threesome还能这样拍？' },
     { title: '急に具合が悪くなる', year: 2026, director: 'Ryusuke Hamaguchi', seen: '2026-11-30', venue: 'Film at Lincoln Center',
