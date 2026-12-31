@@ -1994,10 +1994,10 @@ import oct26 as glow
 glow.bake(ART); items = season(2026, 'October'); rows = []; side = 0
 GLOW = '我们就是一个脑配一条脊髓，产生一些无意义的杂乱的聒噪的信号，像电视机的雪花点。我们都是宇宙诞生时的余晖。'
 HUTS = '可能我是这世界上仅剩的还会想念那几间茅草房子的人。'
-SUTRA = '观自在菩萨行深般若波罗蜜多时照见五蕴皆空度一切苦厄舍利子色不异空空不异色色即是空空即是色'
+SUTRA = '观自在菩萨行深般若波罗蜜多时照见五蕴皆空度一切苦厄舍利子色不异空空不异色色即是空空即是色受想行识亦复如是舍利子是诸法空相不生不灭不垢不净不增不减是故空中无色无受想行识无眼耳鼻舌身意无色声香味触法无眼界乃至无意识界无无明亦无无明尽乃至无老死亦无老死尽无苦集灭道无智亦无得以无所得故菩提萨埵依般若波罗蜜多故心无挂碍无挂碍故无有恐怖远离颠倒梦想究竟涅槃三世诸佛依般若波罗蜜多故得阿耨多罗三藐三菩提故知般若波罗蜜多是大神咒是大明咒是无上咒是无等等咒能除一切苦真实不虚故说般若波罗蜜多咒即说咒曰揭谛揭谛波罗揭谛波罗僧揭谛菩提萨婆诃'
 by_id = {p.id: p for p in items}
 assert GLOW in by_id['t1006-0644'].html and HUTS in by_id['t1003-0517'].html and '伊苏林迪竹节虫' in by_id['t1025-1145'].html and '刻着心经' in by_id['t1027-1109'].html
-SCENES15 = {'t1015-1543': f'<div class="band15 night15" data-vid="{v("glow/brains.mp4")}">{glow.desk(fox(1240, 372, .8))}</div>', 't1025-1145': f'<div class="band15 fen">{glow.reeds()}</div>', 't1027-1109': f'<div class="band15 ring15b"><canvas data-text="{SUTRA}" role="img" aria-label="A silver bangle with the Heart Sutra on it, turning."></canvas></div>'}
+SCENES15 = {'t1015-1543': f'<div class="band15 night15" data-vid="{v("glow/brains.mp4")}">{glow.desk(fox(1240, 372, .8))}</div>', 't1025-1145': f'<div class="band15 fen">{glow.reeds()}</div>', 't1027-1109': f'<div class="band15 ring15b"><canvas data-text="{SUTRA}" role="img" aria-label="A thin round silver bangle, the Heart Sutra cut round and round it in one slanting line, and a length of red cord wound on, turning."></canvas></div>'}
 leg = []
 for i, p in enumerate(items):
     n = len(b.plain(p.html)); bg, ink_, warm = glow.heat(i / (len(items) - 1)); shots = '<img' in p.html or '<video' in p.html

@@ -78,28 +78,59 @@ void main(){vec2 p=vec2(gl_FragCoord.x,S.y*D-gl_FragCoord.y)/D;
   const wake = () => { if (busy) return; busy = true; bug.classList.add('up'); const to = where > 40 ? where - 130 : where < -120 ? where + 150 : where + (Math.random() < .5 ? -130 : 120); setTimeout(() => { bug.classList.add('go'); wk.style.transform = `translateX(${to}px)`; where = to; }, 1500); setTimeout(() => bug.classList.remove('go'), 5600); setTimeout(() => { bug.classList.remove('up'); busy = false; }, 7000); };
   bug.addEventListener('click', wake); bug.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); wake(); } });
 
-  // ── the bangle: silver, the Heart Sutra going round ──
+  // ── the bangle: a thin round rod of silver, the whole Heart Sutra wound round it in one slanting line, a length of red cord wound on ──
   (() => {
-    const box = document.querySelector('.ring15b'), cv = box.querySelector('canvas'), T = [...cv.dataset.text], N = T.length; let g = cv.getContext('2d'), w, h, d, on = false, raf = 0, glyph = [], metalwork = null, turn = 0, at = 0, push = 0;
-    const size = () => {
-      d = DPR(); const r = box.getBoundingClientRect(); w = r.width; h = r.height; cv.width = w * d; cv.height = h * d; const s = Math.ceil(70 * d);
-      glyph = T.map((c) => [['rgba(28,20,30,.92)', 0], ['rgba(255,255,255,.75)', 1]].reduceRight((a, [f, o]) => { const x = a.getContext('2d'); x.font = `600 ${s * .84}px "Noto Serif SC", serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = f; x.fillText(c, s / 2 + o * d, s / 2 + o * d); return a; }, Object.assign(document.createElement('canvas'), { width: s, height: s }))); metalwork = null;
+    const box = document.querySelector('.ring15b'), cv = box.querySelector('canvas'), T = [...cv.dataset.text], g = cv.getContext('webgl2', { alpha: true, antialias: true }); if (!g) { box.hidden = true; return; }
+    const r = .044, U = 1800, V = 40, common = `#version 300 es
+precision highp float; uniform float turn; uniform mat4 M; const float TAU = 6.2831853, r = ${r};
+float cord(float s) { return smoothstep(.012, .02, s) * smoothstep(.605, .597, s); }
+float rho(float u, float v) { float s = mod(u + turn, TAU), k = cord(s); return r + k * (.004 + .0125 * sqrt(abs(cos((s / .029 * TAU + v) * .5)))); }
+vec3 at(float u, float v) { float q = rho(u, v); return vec3((1. + q * cos(v)) * cos(u), q * sin(v), (1. + q * cos(v)) * sin(u)); }`;
+    const make = (vs, fs) => { const p = g.createProgram(); for (const [t, q] of [[g.VERTEX_SHADER, vs], [g.FRAGMENT_SHADER, fs]]) { const o = g.createShader(t); g.shaderSource(o, q); g.compileShader(o); if (!g.getShaderParameter(o, g.COMPILE_STATUS)) console.error(g.getShaderInfoLog(o)); g.attachShader(p, o); } g.linkProgram(p); return p; };
+    const rod = make(common + `in vec2 a; out vec2 q; void main() { q = a; gl_Position = M * vec4(at(a.x, a.y), 1.); }`, common + `in vec2 q; out vec4 o; uniform sampler2D ink; uniform vec3 eye;
+vec3 room(vec3 d) { // the dark, a long pale window with a bar across it, a thin second light, the warm glow low on the right
+  float a = atan(d.x, d.z), h = d.y; vec3 c = mix(vec3(.12, .1, .14), vec3(.5, .5, .57), smoothstep(-.6, .95, h));
+  float win = smoothstep(-1.25, -1.05, a) * smoothstep(.12, -.08, a) * smoothstep(.16, .3, h) * smoothstep(.93, .8, h); win *= 1. - .75 * smoothstep(.035, .015, abs(a + .52));
+  c += vec3(1.02, 1.04, 1.1) * win; c += vec3(.5, .5, .56) * smoothstep(.16, .04, abs(a - .95)) * smoothstep(-.1, .3, h);
+  c += vec3(1.05, .46, .14) * exp(-pow((a - 1.5) / .55, 2.) - pow((h + .12) / .3, 2.)); c += vec3(.34, .15, .1) * exp(-pow((h + .55) / .2, 2.)); return c; }
+void main() {
+  float u = q.x, v = q.y, e = .0012; vec3 P = at(u, v), N = normalize(cross(at(u, v + e * 12.) - at(u, v - e * 12.), at(u + e, v) - at(u - e, v))), E = normalize(eye - P); if (dot(N, vec3(cos(v) * cos(u), sin(v), cos(v) * sin(u))) < 0.) N = -N;
+  float s = mod(u + turn, TAU), k = cord(s); vec3 c;
+  vec2 t = vec2(1. - s / TAU, .5 - v / TAU); vec2 gx = vec2(-dFdx(u), -dFdx(v)) / TAU, gy = vec2(-dFdy(u), -dFdy(v)) / TAU;
+  float cut = textureGrad(ink, t, gx, gy).r, lip = textureGrad(ink, t - vec2(.00018, .0032), gx, gy).r;
+  vec3 R = reflect(-E, N); float f = pow(1. - max(dot(N, E), 0.), 4.); c = room(R) * mix(vec3(.93, .93, .95), vec3(1.), f) + .05;
+  c += .035 * (fract(sin(floor(s * 900.) * 12.9898) * 43758.5) - .5) * (.4 + c);                  // years of wear
+  c = mix(c, c * .16 + vec3(.015, .01, .02), cut); c += vec3(.55, .54, .56) * clamp(lip - cut, 0., 1.) * (.25 + c);
+  float under = .55 + .45 * smoothstep(-1., .35, N.y); c *= under;
+  if (k > .5) { float w = s / .029 + v / TAU, fib = .5 + .5 * sin((w * 9. + v * 7.) * 2.2), l = .24 + .85 * max(dot(N, normalize(vec3(-.5, .75, .6))), 0.) + .35 * max(dot(N, normalize(vec3(.9, .1, .4))), 0.); float gap = pow(abs(cos(w * TAU * .5)), .7);
+    c = vec3(.72, .055, .075) * l * (.72 + .4 * fib) * (.25 + .85 * gap) + vec3(.1, .03, .03) * pow(1. - max(dot(N, E), 0.), 3.); }
+  else { float n = min(abs(s - .0), abs(s - .615)); c *= .55 + .45 * smoothstep(.0, .05, n); }
+  o = vec4(pow(clamp(c, 0., 1.), vec3(.9)), 1.); }`);
+    const floor = make(`#version 300 es
+precision highp float; uniform mat4 M; in vec2 a; out vec2 p; void main() { p = a; gl_Position = M * vec4(a.x, -.055, a.y, 1.); }`, `#version 300 es
+precision highp float; in vec2 p; out vec4 o; void main() { float d = length(p - vec2(-.02, .03)) - 1.; float k = .62 * exp(-d * d / .0045) + .22 * exp(-d * d / .05); vec2 q = p - vec2(1., .25); float w = .16 * exp(-dot(q, q) / .1); o = vec4(vec3(.85, .3, .1) * w, k * .9); }`);
+    const buf = (data, idx) => { const vao = g.createVertexArray(); g.bindVertexArray(vao); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, data, g.STATIC_DRAW); g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0); if (idx) { g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ELEMENT_ARRAY_BUFFER, idx, g.STATIC_DRAW); } return vao; };
+    for (const p of [rod, floor]) { g.bindAttribLocation(p, 0, 'a'); g.linkProgram(p); }
+    const pts = new Float32Array((U + 1) * (V + 1) * 2), ix = new Uint32Array(U * V * 6); let n = 0; for (let i = 0; i <= U; i++) for (let j = 0; j <= V; j++) { pts[n++] = i / U * Math.PI * 2; pts[n++] = j / V * Math.PI * 2 - Math.PI; } n = 0; for (let i = 0; i < U; i++) for (let j = 0; j < V; j++) { const a = i * (V + 1) + j; ix.set([a, a + 1, a + V + 1, a + 1, a + V + 2, a + V + 1], n); n += 6; }
+    const ring = buf(pts, ix), ground = buf(new Float32Array([-2, -2, 2, -2, -2, 2, 2, 2])), loc = (p, k) => g.getUniformLocation(p, k), u = { M: loc(rod, 'M'), turn: loc(rod, 'turn'), eye: loc(rod, 'eye'), M2: loc(floor, 'M') };
+    const engrave = () => { // the rod unrolled: the sutra is one line wound round and round it, outside, under, inside, over, so the two faces run into each other
+      const W = Math.min(8192, g.getParameter(g.MAX_TEXTURE_SIZE)), H = W / 16, c = Object.assign(document.createElement('canvas'), { width: W, height: H }), x = c.getContext('2d'), one = W / (Math.PI * 2), z = one * .054, girth = W * r, step = z * 1.07, run = W * .872;
+      let pitch = one * .12; for (let i = 0; i < 6; i++) pitch = run / (T.length * step / Math.hypot(girth, pitch)); const lean = Math.atan2(pitch, girth), along = step * Math.cos(lean); x.fillStyle = '#000'; x.fillRect(0, 0, W, H); x.fillStyle = '#fff'; x.font = `600 ${z}px "LXGW WenKai", "Kaiti SC", STKaiti, KaiTi, "Noto Serif SC", serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
+      T.forEach((ch, i) => { const y = (girth * .3 + along * i) % girth; for (const lap of [-girth, 0, girth]) { x.save(); x.scale(1, H / W / r); x.translate(W * .889 - run * i / T.length, y + lap); x.rotate(lean); x.fillText(ch, 0, 0); x.restore(); } });
+      g.bindTexture(g.TEXTURE_2D, g.createTexture()); g.texImage2D(g.TEXTURE_2D, 0, g.R8, g.RED, g.UNSIGNED_BYTE, c); g.generateMipmap(g.TEXTURE_2D); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.REPEAT); const an = g.getExtension('EXT_texture_filter_anisotropic'); if (an) g.texParameterf(g.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 8);
     };
-    // what the metal sees: the dark, one long pale window, and the warm light low on the right
-    const metal = (a, inn) => { const b = (c, k) => Math.exp(-((a - c) ** 2) / k), l = .16 + .78 * b(.95, .035) + .5 * b(1.35, .01) + .62 * b(2.25, .05) + .25 * b(1.75, .05), q = .9 * b(.42, .06) + .22 * b(2.8, .04), k = inn ? .5 : 1; return [(40 + 205 * l + 200 * q) * k, (40 + 208 * l + 96 * q) * k, (52 + 206 * l + 26 * q) * k].map((x) => Math.min(255, x) | 0); };
+    let w, h, on = false, raf = 0, turn = 4.1, at = 0, push = 0, ready = false, mat, eye;
+    const size = () => { const b = box.getBoundingClientRect(), d = DPR(); w = b.width; h = b.height; cv.width = w * d; cv.height = h * d; const el = .38, D = 5, fx = Math.min(w * .455, h * .98) * 2 / w * (D * .985), fy = fx * w / h, C = Math.cos(el), S = Math.sin(el), nr = 1, fr = 9; eye = [0, S * D, C * D];
+      // view: tilt by el, then stand back D; projection with fx, fy; the ring sits a little high to leave room for its shadow
+      const v = [[1, 0, 0, 0], [0, C, -S, .035], [0, S, C, -D]], p = [[fx, 0, 0, 0], [0, fy, 0, 0], [0, 0, (fr + nr) / (nr - fr), 2 * fr * nr / (nr - fr)], [0, 0, -1, 0]]; const R = p.map((q) => [0, 1, 2, 3].map((j) => q[0] * v[0][j] + q[1] * v[1][j] + q[2] * v[2][j] + (j === 3 ? q[3] : 0))); mat = new Float32Array([0, 1, 2, 3].flatMap((j) => R.map((q) => q[j]))); };
     const draw = (now) => {
-      raf = 0; const dt = at ? Math.min(.05, (now - at) / 1000) : 0; at = now; push *= Math.exp(-dt * 1.4); turn += dt * (.075 + push);
-      const Rx = Math.min(w * .43, h * 1.35), Ry = Rx * .27, H = Rx * .17, cx = w / 2, cy = h * .5 - H * .35, n = 900, X = (a) => cx - Math.cos(a) * Rx, Y = (a) => cy + Math.sin(a) * Ry;
-      if (!metalwork) { const c2 = Object.assign(document.createElement('canvas'), { width: cv.width, height: cv.height }), G = g; g = c2.getContext('2d'); g.scale(d, d); smith(); g = G; metalwork = c2; }
-      g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.drawImage(metalwork, 0, 0);
-      function smith() { g.fillStyle = 'rgba(0,0,0,.45)'; g.beginPath(); g.ellipse(cx, cy + H * 1.35 + Ry * .3, Rx * 1.03, Ry * 1.02, 0, 0, 7); g.fill();
-      const face = (a0, a1, inn) => { for (let i = 0; i < n; i++) { const a = a0 + (a1 - a0) * i / n, b = a0 + (a1 - a0) * (i + 1.35) / n, u = inn ? a - Math.PI : a, [r, k, l] = metal(inn ? Math.PI - u : u, inn), ya = Y(a), yb = Y(b), gr = g.createLinearGradient(0, ya, 0, ya + H); const c = (m) => `rgb(${r * m | 0},${k * m | 0},${l * m | 0})`; if (inn) { gr.addColorStop(0, c(1.1)); gr.addColorStop(1, c(.5)); } else { gr.addColorStop(0, c(1.35)); gr.addColorStop(.12, c(.72)); gr.addColorStop(.2, c(1.02)); gr.addColorStop(.8, c(.9)); gr.addColorStop(.88, c(.5)); gr.addColorStop(1, c(.95)); } g.fillStyle = gr; g.beginPath(); g.moveTo(X(a), ya); g.lineTo(X(b), yb); g.lineTo(X(b), yb + H); g.lineTo(X(a), ya + H); g.fill(); } };
-      face(Math.PI, Math.PI * 2, true); face(0, Math.PI, false);
-      const e = Rx * .014; g.lineWidth = e; g.strokeStyle = '#F6F1EC'; g.beginPath(); g.ellipse(cx, cy, Rx, Ry, 0, 0, Math.PI * 2); g.stroke(); g.lineWidth = e * .4; g.strokeStyle = 'rgba(60,46,60,.8)'; g.beginPath(); g.ellipse(cx, cy + e * .6, Rx - e * .5, Ry - e * .4, 0, 0, Math.PI * 2); g.stroke(); }
-      const z = H * .56; for (let i = 0; i < N; i++) { const a = ((i / N * Math.PI * 2 - turn) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2); if (a > .06 && a < Math.PI - .06) { const c = Math.sin(a), slope = Math.cos(a) * Ry / Rx; g.setTransform(d * c, d * slope, 0, d, d * X(a), d * (Y(a) + H * .5)); g.globalAlpha = Math.min(1, c * 2.4); g.drawImage(glyph[i], -z / 2, -z / 2, z, z); } } g.globalAlpha = 1;
+      raf = 0; if (!ready) return; const dt = at ? Math.min(.05, (now - at) / 1000) : 0; at = now; push *= Math.exp(-dt * 1.4); turn = (turn + dt * (.075 + push) + Math.PI * 2) % (Math.PI * 2);
+      g.viewport(0, 0, cv.width, cv.height); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT); g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); g.disable(g.DEPTH_TEST); g.useProgram(floor); g.uniformMatrix4fv(u.M2, false, mat); g.bindVertexArray(ground); g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
+      g.enable(g.DEPTH_TEST); g.useProgram(rod); g.uniformMatrix4fv(u.M, false, mat); g.uniform1f(u.turn, turn); g.uniform3fv(u.eye, eye); g.bindVertexArray(ring); g.drawElements(g.TRIANGLES, U * V * 6, g.UNSIGNED_INT, 0);
       if (on && !calm) raf = requestAnimationFrame(draw); else at = 0;
     };
-    const go = () => { if (!raf) raf = requestAnimationFrame(draw); }; document.fonts.load('600 40px "Noto Serif SC"', T.join('')).catch(() => 0).then(() => { size(); go(); });
+    const go = () => { if (!raf) raf = requestAnimationFrame(draw); }; 
+    document.fonts.load('600 40px "Noto Serif SC"', T.join('')).catch(() => 0).then(() => { engrave(); size(); ready = true; go(); });
     new ResizeObserver(() => { size(); go(); }).observe(box); seen(box, (y) => { on = y; if (y) go(); }); let px = null; box.addEventListener('pointermove', (e) => { if (px !== null) push = Math.max(-1.6, Math.min(1.6, push - (e.clientX - px) * .004)); px = e.clientX; }); box.addEventListener('pointerleave', () => px = null);
   })();
 
