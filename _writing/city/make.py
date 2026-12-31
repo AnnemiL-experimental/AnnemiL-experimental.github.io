@@ -62,7 +62,20 @@ def yard():                                                                     
     i = w.index('// ── he sits'); (d / 'p.metal').write_text(w[:i] + (HERE / 'pup.metal').read_text() + hold + lift + slip + bags + w[i:])
     sprites(d / 'p.metal', [dict(out=f'{ART}/gx-{n}.jpg', w=160, h=200, scene=1, kid=k, phase=0, cx=0, cy=.86, span=1.9, frames=f, cols=10) for k, n, f in ((0, 'holds', 20), (1, 'lifts', 10), (2, 'slips', 20), (3, 'bags', 20))])
 GY = 4.2; yard()
-STOPS = [('', '大学南路'), ('gaoxin/', '高新四路'), ('wangping/', '望平街'), ('linjiang/', '临江西路'), ('rooftop/', '八楼天台')]
+def river():                                                                          # 亮马河: four stretches in two seasons and their mask; me on skates, the bed, two others
+    st = (HERE / 'street.metal').read_text(); hd = (HERE.parent / 'issues/herd.metal').read_text(); boys = (HERE / 'boys.metal').read_text(); d = pathlib.Path(tempfile.mkdtemp()); i = hd.index('static float3 ry('); turns = hd[i:hd.index('static float3 rx(', i)].replace(' ry(', ' ry2(').replace(' rz(', ' rz2(')
+    (d / 'r.metal').write_text(st[:st.index('static float bloom(')] + turns + (HERE / 'river.metal').read_text())
+    sprites(d / 'r.metal', [dict(out=f'{ART}/lm-{n}{j}.jpg', w=1680 // k, h=1620 // k, scene=j, kid=3, phase=p, cx=0, cy=0, span=H, frames=0, cols=1) for p, n, k in ((0, 'ice', 1), (1, 'july', 1), (2, 'mask', 2)) for j in range(4)])
+    a = 'if (u.scene == 1) return person(p, u.phase);'; c = '  switch (int(m)) {'; e = 'float ya = u.scene == 4 ? .28 : .34; float pi = .07;'; f = 't > far) break; }'; assert all(hd.count(x) == 1 for x in (a, c, e))
+    w = hd.replace(a, 'if (u.scene == 1) { float4 a; if (u.kid == 0) { Pose s = stride(u.phase, a); return onice(p, s, a, u.phase * 12.566); } return u.kid == 1 ? twirl(p, u.phase) : u.kid == 2 ? onice(p, easy(u.phase), float4(0), u.phase * 6.283) : u.kid == 3 ? bed(p, u.phase) : u.kid == 4 ? oldhand(p, u.phase) : pulled(p, u.phase); }').replace(e, 'float ya = .12; float pi = .32;')
+    w = w.replace(c, c + ' case 90: return float3(.80, .79, .76); case 91: return float3(.50, .52, .55); case 92: return float3(.10, .13, .12); case 93: return float3(.55, .40, .14); case 94: return float3(.82, .80, .74); case 95: return mix(float3(.20, .33, .50), float3(.80, .78, .71), step(.5, fract((p.x + p.z * .05) / .22))); case 96: return float3(.16, .46, .44); case 97: return float3(.42, .26, .14) * (.75 + .5 * noise(p * float3(4, 30, 30))); case 98: return float3(.03, .008, .008); case 99: return float3(.62, .06, .05); case 100: return float3(.80, .78, .72); case 101: return float3(.045, .055, .085); case 102: return float3(.08, .20, .34); case 103: return float3(.55, .06, .06); case 104: return float3(.05, .05, .055); case 105: return float3(.10, .27, .20); case 106: return float3(.85, .82, .76); case 107: return float3(.86, .46, .06);')
+    cyl = st[st.index('static float cyl('):]; cyl = cyl[:cyl.index('\n') + 1]
+    coat = boys[boys.index('struct Pose'):boys.index('static float2 brink(')]; hem = 'smin(t, cone(p, q.hip + float3(0, .06, 0), mix(q.hip, (q.kl + q.kr) * .5, .85), .15, .20), .07)'; assert coat.count(hem) == 1
+    coat = coat.replace(hem, 'smin(t, max(cone(p, q.hip + float3(0, .06, 0), mix(q.hip, (q.kl + q.kr) * .5, 1.35), .172, .232), dot(p - mix(q.hip, (q.kl + q.kr) * .5, .92), normalize((q.kl + q.kr) * .5 - q.hip)) + .004 * sin(p.z * 60.)), .05)')
+    k = w.index('static float2 map('); q = boys.index('struct Pose'); w = w[:k] + ('' if 'static float cyl(' in hd else cyl) + coat + (HERE / 'skate.metal').read_text() + w[k:]; (d / 'p.metal').write_text(w)
+    sprites(d / 'p.metal', [dict(out=f'{ART}/lm-{n}.jpg', w=wd, h=ht, scene=1, kid=kd, phase=0, cx=x, cy=y, span=sp, frames=fr, cols=co) for kd, n, wd, ht, x, y, sp, fr, co in ((0, 'skate', 220, 200, -.05, .82, 2.0, 24, 8), (1, 'twirl', 200, 200, 0, .82, 2.0, 24, 8), (2, 'easy', 200, 200, 0, .82, 2.0, 8, 8), (3, 'bed', 420, 260, -.2, .55, 2.2, 5, 5), (4, 'old', 220, 200, -.05, .82, 2.0, 20, 10), (5, 'pull', 400, 200, 0, .82, 2.0, 20, 5))])
+river()
+STOPS = [('', '大学南路'), ('gaoxin/', '高新四路'), ('liangma/', '亮马河'), ('wangping/', '望平街'), ('linjiang/', '临江西路'), ('rooftop/', '八楼天台')]
 def stops(here): return '<nav class="stops"><a href="/marginalia/">Marginalia</a>' + ''.join(f'<a href="/city/{u}" lang="zh">{t}</a>' for u, t in STOPS if u != here) + '</nav>'
 def v(p): f = ROOT / p; return f'/{p}?v={hashlib.md5(f.read_bytes()).hexdigest()[:8]}'
 
@@ -186,3 +199,17 @@ spots = ''.join(f'<a class="notes {c}" href="/marginalia/{u}" aria-label="{t}" s
 <h1>高新四路</h1><p class="said" lang="zh">{TREE}</p>{stops("gaoxin/")}
 <main class="walk"><div class="view gaoxin"><div class="street" style="--n:5">{wall}</div><canvas aria-hidden="true"></canvas><div class="street links" style="--n:5">{spots}</div></div></main>
 <script>window.CITY = {json.dumps({"cy": GY, "cage": v("assets/city/gx-cage.jpg"), "desk": DESK, **{n: v(f"assets/city/gx-{n}.jpg") for n in ("holds", "lifts", "slips", "bags")}, "trot": v("assets/city/42-walks.jpg"), "sit": v("assets/city/42-sits.jpg")})}</script><script defer src="{v("assets/city/gaoxin.js")}"></script></body></html>''')
+
+# ─── the sixth stop ───
+ICE = '媽的半夜突然想回亮馬河滑冰'
+assert ICE in (ROOT / '_writing/old/wechat-2022.md').read_text()
+def lx(x, y, z): return f'left:{(x + 7) / 56 * 100:.3f}%;top:{(.5 - ((y - 3.56) * math.cos(.32) - z * math.sin(.32)) / H) * 100:.2f}%'
+marks = ''.join(f'<a class="notes {c}" href="/marginalia/{u}" aria-label="{t}" style="{lx(x, y, z)}"></a>' for x, y, z, u, t, c in [(1.0, .75, 1.8, '2022/#t0706-0124', '6 Jul 2022', 'first'), (19.0, 1.4, -9., '2022/#t1127-1152', '27 Nov 2022', 'frost'), (39.2, .75, 1.8, '2026/#t0328-2244', '28 Mar 2026', 'last')])
+(ROOT / 'city/liangma').mkdir(exist_ok=True)
+(ROOT / 'city/liangma/index.html').write_text(f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>亮马河 — Annemi Li</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="{v("assets/city/city.css")}"></head><body>
+<h1>亮马河</h1><p class="said" lang="zh">{ICE}</p>{stops("liangma/")}
+<main class="walk"><div class="view river"><canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas><div class="marks">{marks}</div></div></main>
+<script>window.CITY = {json.dumps({**{n: [v(f"assets/city/lm-{n}{j}.jpg") for j in range(4)] for n in ("ice", "july", "mask")}, **{n: v(f"assets/city/lm-{n}.jpg") for n in ("skate", "twirl", "easy", "bed", "old", "pull")}})}</script><script defer src="{v("assets/city/liangma.js")}"></script></body></html>''')
