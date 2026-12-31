@@ -2264,27 +2264,27 @@ for y in range(2021, open_year + 1):
     case += f'<li class="yr {"up" if y >= 2025 else "down"}{" fill" if y == open_year else ""}" style="--o:{open_year - y};--m:{max(1, sum(i[0] == y for i in DRAWN))}"><ol>{li}</ol><h2>{y}</h2></li>'
     if y == 2023: case += '<!--town-->'
     if y == 2024: case += '<!--hung-->'
-def town():                                                                      # the way into the city: the gate of 西工大 on the shelf, the number 10 going by
+def town():                                                                      # the way into the city: the gate of 西工大, the biggest picture on the board, the number 10 going by
     f = lambda n: f'/assets/city/{n}?v={hashlib.md5((b.ROOT / "assets/city" / n).read_bytes()).hexdigest()[:8]}'
     at = lambda y, z: 13.5 * (.5 - ((y - 4.95) * .98558 - (z - 4.4) * .16918) / 13.5)
     road = at(-.16, 7.3)
     wheel = lambda i, x: f'<g transform="translate({x} {road - .485:.3f})"><g class="roll"><g mask="url(#tw)"><image href="{f("wheel.jpg")}" x="-.53" y="-.53" width="1.06" height="2.12"/></g></g></g>'
     bus = (f'<g class="ten"><ellipse cx="0" cy="{road - .06:.3f}" rx="5" ry=".34" fill="#0A0C18" opacity=".5"/><g mask="url(#tb)"><image href="{f("bus.jpg")}" x="-5.2" y="{road + .374 - 3.9:.3f}" width="10.4" height="7.8"/></g>{wheel(0, -2.75)}{wheel(1, 2.55)}'
            f'<text x="-3.72" y="{road - 2.69:.3f}" font-size=".2" fill="#FF9A3D">10路</text></g>')
-    return (f'<li class="yr down town"><a href="/city/" aria-label="人间: 大学南路"><svg viewBox="38 0 18 13.5" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>'
+    return (f'<div class="shot south" style="left:{30 / 4.4:.2f}%;top:{44 / 9:.2f}%;width:{380 / 4.4:.2f}%;height:{262 / 9:.2f}%;--r:-.7deg;--x:50%;--c:#C8372D"><a href="/city/" title="大学南路" aria-label="大学南路"><svg viewBox="38 0 18 13.5" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>'
             f'<mask id="tb" maskUnits="userSpaceOnUse" x="-5.2" y="{road + .374 - 3.9:.3f}" width="10.4" height="3.9"><image href="{f("bus.jpg")}" x="-5.2" y="{road + .374 - 7.8:.3f}" width="10.4" height="7.8"/></mask>'
             f'<mask id="tw" maskUnits="userSpaceOnUse" x="-.53" y="-.53" width="1.06" height="1.06"><image href="{f("wheel.jpg")}" x="-.53" y="-1.59" width="1.06" height="2.12"/></mask></defs>'
             f'<image href="{f("stop.jpg")}" x="38" y="0" width="18" height="13.5"/><text class="gate" x="49.17" y="{at(5.30, 1.79) + .34:.3f}" font-size=".98">西北工业大学</text>'
-            f'<text x="39.4" y="{at(2.85, 3.16) + .09:.3f}" font-size=".26" fill="#fff">10路</text><text x="39.4" y="{at(2.5, 3.16) + .05:.3f}" font-size=".135" fill="#fff">西工大南门</text>{bus}</svg></a><h2 lang="zh">人间</h2></li>')
-# the other stops, photographs pinned to a cork board: name, page, left, top, width, height in a board of 492 by 415, how crooked it hangs, where the pin went in, the pin
-PINNED = [('实验室', 'lab', 208, 150, 90, 120, 1.8, 50, '#2F8A5B'), ('根河', 'genhe', 36, 22, 126, 146, -2.6, 47, '#E9E4D6'), ('临江西路', 'linjiang', 322, 24, 144, 113, 2.4, 54, '#2F6FB0'), ('涠洲岛', 'weizhou', 160, 28, 168, 120, 1.4, 50, '#C8372D'),
-          ('亮马河', 'liangma', 30, 178, 174, 95, 1.2, 46, '#C8372D'), ('望平街', 'wangping', 298, 152, 168, 111, -1.8, 52, '#E3B23A'),
-          ('高新四路', 'gaoxin', 30, 290, 140, 90, -1.6, 51, '#2F8A5B'), ('八楼天台', 'rooftop', 386, 270, 86, 112, 3, 45, '#C8372D'), ('Madison', 'madison', 272, 280, 110, 99, -.8, 49, '#E9E4D6'),
-          ('采寿里', 'caishouli', 176, 278, 90, 114, 1.6, 52, '#E3B23A')]
+            f'<text x="39.4" y="{at(2.85, 3.16) + .09:.3f}" font-size=".26" fill="#fff">10路</text><text x="39.4" y="{at(2.5, 3.16) + .05:.3f}" font-size=".135" fill="#fff">西工大南门</text>{bus}</svg><i></i></a></div>')
+# the city, all of it on one cork board two shelves high: name, page, left, top, width, height in a board of 440 by 900, how crooked it hangs, where the pin went in, the pin
+PINNED = [('采寿里', 'caishouli', 28, 326, 106, 134, -2.2, 52, '#E3B23A'), ('涠洲岛', 'weizhou', 146, 322, 180, 126, 1.4, 50, '#2F6FB0'), ('实验室', 'lab', 338, 328, 80, 108, 2.2, 50, '#2F8A5B'),
+          ('亮马河', 'liangma', 26, 474, 200, 108, 1.1, 46, '#C8372D'), ('临江西路', 'linjiang', 240, 458, 176, 132, -1.8, 54, '#E9E4D6'),
+          ('根河', 'genhe', 30, 598, 126, 146, -2.4, 47, '#E9E4D6'), ('望平街', 'wangping', 176, 606, 216, 138, 1.6, 52, '#E3B23A'),
+          ('高新四路', 'gaoxin', 26, 760, 164, 105, 1.3, 51, '#2F8A5B'), ('Madison', 'madison', 202, 756, 118, 106, -1.4, 49, '#2F6FB0'), ('八楼天台', 'rooftop', 332, 752, 84, 110, 2.6, 45, '#C8372D')]
 def pinned():
-    one = lambda t, p, x, y, w, h, r, n, c: (f'<div class="shot" style="left:{x / 4.92:.2f}%;top:{y / 4.15:.2f}%;width:{w / 4.92:.2f}%;height:{h / 4.15:.2f}%;--r:{r}deg;--x:{n}%;--c:{c}">'
+    one = lambda t, p, x, y, w, h, r, n, c: (f'<div class="shot" style="left:{x / 4.4:.2f}%;top:{y / 9:.2f}%;width:{w / 4.4:.2f}%;height:{h / 9:.2f}%;--r:{r}deg;--x:{n}%;--c:{c}">'
         f'<a href="/city/{p}/" title="{t}" aria-label="{t}"><img loading="lazy" decoding="async" alt="" src="/assets/city/frame-{p}.jpg?v={hashlib.md5((b.ROOT / "assets/city" / f"frame-{p}.jpg").read_bytes()).hexdigest()[:8]}"><i></i></a></div>')
-    return f'<li class="yr down pics"><ol><li class="cork"><b class="cast"></b><b class="side"></b><b class="face"></b>{"".join(one(*i) for i in PINNED)}</li></ol></li>'
+    return f'<li class="yr down pics"><ol><li class="cork"><b class="cast"></b><b class="side"></b><b class="face"></b>{town()}{"".join(one(*i) for i in PINNED)}</li></ol><h2 lang="zh">人间</h2></li>'
 nav = '<nav class="ways" aria-label="Marginalia">{}<a href="/marginalia/' + undated[0].slug + '/">Undated</a><a href="/marginalia/rss/">RSS</a><a href="/">annemi.studio</a></nav>'
 FACES = 'family=Bricolage+Grotesque:wght@400;600;800&family=Noto+Serif+SC:wght@200;400;600;900'
 import room
@@ -2294,7 +2294,7 @@ SPRAYED = next(p for p in everything if p.id == 't0715-0003' and p.date.year == 
 ASKED = next(p for p in everything if p.id == 't0214-1803' and p.date.year == 2022); assert '写这个世界会好吗' in ASKED.html
 page('index', 'Marginalia — Annemi Li', f"""<main><header class="top"><h1>Marginalia</h1>{nav.format('<a href="/marginalia/all/">Everything</a><a href="/city/" lang="zh">人间</a>')}</header>
 <div class="shelf"><div class="top-board">{room.TOP}<p class="word" lang="zh"><span><i>写下的每个字都是我的个人历史，</i><i>我的碑铭。</i></span><span><i>在我的身后，</i><i>所有人都逐渐忘记我，</i></span><span><i>但只要还有人<em>读到我的文字{under}</em>，</i><i>就是在与我相识。</i></span></p></div>
-<ol class="case">{case.replace("<!--town-->", town()).replace("<!--hung-->", pinned())}<li class="brk" aria-hidden="true"></li></ol>
+<ol class="case">{case.replace("<!--town-->", '<li class="yr down bare" aria-hidden="true"></li>').replace("<!--hung-->", pinned())}<li class="brk" aria-hidden="true"></li></ol>
 <div class="low-board">{room.LOW}</div>{room.CORDS}{room.BADGE}</div>
 <a class="nights" href="/marginalia/all/"><span class="sky">{sky()}</span><b>Everything</b><span>All {len(everything):,} pieces, by the day and the hour they were written</span></a>
 <section class="walk"><div class="street"><div class="road9"><a class="nite" href="{home_of(SPRAYED)}" aria-label="好好生活 我爱你" lang="zh">{street.wall()}</a><a class="noon" href="{home_of(ASKED)}" aria-label="这个世界会好吗？" lang="zh">{street.day()}<i></i></a></div></div></section></main>""",
