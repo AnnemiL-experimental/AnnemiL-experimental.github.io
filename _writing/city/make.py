@@ -86,7 +86,19 @@ def north():                                                                    
     k = w.index('static float2 map('); w = w[:k] + ('' if 'static float cyl(' in hd else cyl) + coat + (HERE / 'lies.metal').read_text() + (HERE / 'reindeer.metal').read_text() + w[k:]; (d / 'l.metal').write_text(w)
     sprites(d / 'l.metal', [dict(out=f'{ART}/gn-lies.jpg', w=280, h=200, scene=1, kid=0, phase=0, cx=0, cy=.8, span=2.0, frames=20, cols=5)] + [dict(out=f'{ART}/gn-{n}.jpg', w=352, h=272, scene=1, kid=k, phase=0, cx=.15, cy=1.16, span=2.72, frames=20, cols=5) for k, n in ((1, 'trots'), (2, 'grazes'))])
 north()
-STOPS = [('', '大学南路'), ('gaoxin/', '高新四路'), ('liangma/', '亮马河'), ('genhe/', '根河'), ('wangping/', '望平街'), ('linjiang/', '临江西路'), ('rooftop/', '八楼天台')]
+def isle():                                                                           # 涠洲岛: the shore, the room, the road, the beach by night and in the evening; the room shaking, the room with the sheet; all that they do
+    st = (HERE / 'street.metal').read_text(); hd = (HERE.parent / 'issues/herd.metal').read_text(); boys = (HERE / 'boys.metal').read_text(); d = pathlib.Path(tempfile.mkdtemp()); pose = boys[boys.index('struct Pose'):boys.index('static float2 figure(')]; folk = (HERE / 'folk.metal').read_text()
+    def cut(a, z): i = hd.index(a); return hd[i:hd.index(z, i)]
+    (d / 'w.metal').write_text(st[:st.index('static float bloom(')] + cut('static float3 ry(', 'static float3 rx(') + cut('static float2 fox(', 'static float2 person(') + pose + folk + (HERE / 'weizhou.metal').read_text())
+    sprites(d / 'w.metal', [dict(out=f'{ART}/wz-{n}{j}.jpg', w=1680 // k, h=1620 // k, scene=j, kid=3, phase=p, cx=0, cy=0, span=H, frames=0, cols=1) for p, n, k, js in ((0, 'night', 1, range(5)), (1, 'eve', 1, range(1, 5)), (2, 'mask', 2, range(5))) for j in js]
+        + [dict(out=f'{ART}/wz-{n}{i}.jpg', w=1400, h=786, scene=c, kid=3, phase=i / (z - 1), cx=14, cy=-2.7, span=4.4, frames=0, cols=1) for n, c, z in (('quake', 10, 9), ('sheet', 11, 11)) for i in range(z)])
+    a = 'if (u.scene == 1) return person(p, u.phase);'; c = '  switch (int(m)) {'; e = 'float ya = u.scene == 4 ? .28 : .34; float pi = .07;'; assert all(hd.count(x) == 1 for x in (a, c, e))
+    w = hd.replace(a, 'if (u.scene == 1) return moves(p, u.phase, u.kid);').replace(e, 'float ya = u.kid == 1 || u.kid == 2 || u.kid == 3 ? .22 : .12; float pi = .2;').replace(c, '  if (m > 59.5 && m < 82.) return wear(p, m); if (m > 13.5 && m < 14.5) return float3(1., .95, .8);' + c)
+    k = w.index('static float2 map('); w = w[:k] + pose + folk + (HERE / 'weizhou-moves.metal').read_text() + w[k:]; (d / 'm.metal').write_text(w)
+    big = {'ride': 1, 'hop': 2, 'parked': 3}; sprites(d / 'm.metal', [dict(out=f'{ART}/wz-{n}.jpg', w=338, h=260, scene=1, kid=k, phase=0, cx=-.25, cy=.80, span=2.0, frames=1 if k == 3 else 20, cols=1 if k == 3 else 5) for n, k in big.items()]
+        + [dict(out=f'{ART}/wz-{n}.jpg', w=260, h=260, scene=1, kid=k, phase=0, cx=0, cy=.80, span=2.0, frames=20, cols=5) for k, n in enumerate(['i', 'she', 'record', 'run', 'out', 'pair', 'he', 'bend', 'seek'], 4)])
+isle()
+STOPS = [('', '大学南路'), ('gaoxin/', '高新四路'), ('liangma/', '亮马河'), ('genhe/', '根河'), ('weizhou/', '涠洲岛'), ('wangping/', '望平街'), ('linjiang/', '临江西路'), ('rooftop/', '八楼天台')]
 def stops(here): return '<nav class="stops"><a href="/marginalia/">Marginalia</a>' + ''.join(f'<a href="/city/{u}" lang="zh">{t}</a>' for u, t in STOPS if u != here) + '</nav>'
 def v(p): f = ROOT / p; return f'/{p}?v={hashlib.md5(f.read_bytes()).hexdigest()[:8]}'
 
@@ -239,3 +251,17 @@ marks = ''.join(f'<a class="notes" href="/marginalia/{u}" aria-label="{t}" style
 <h1>根河</h1><p class="said" lang="zh">{SNOW}</p>{stops("genhe/")}
 <main class="walk"><div class="view north"><canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas><div class="marks">{"".join(f'<span class="sign neon" aria-hidden="true" lang="zh" style="{hx(43.2 + (i - 1.5) * .95, 7.25, -7.1)}">{c}</span>' for i, c in enumerate("河岸旅馆"))}{marks}</div></div></main>
 <script>window.CITY = {json.dumps({"night": [v(f"assets/city/gn-night{j}.jpg") for j in range(5)], "light": [None, None] + [v(f"assets/city/gn-light{j}.jpg") for j in range(2, 5)], "mask": [v(f"assets/city/gn-mask{j}.jpg") for j in range(5)], "empire": v("assets/city/gn-empire.jpg"), "lies": v("assets/city/gn-lies.jpg"), "room": v("assets/city/gn-room.jpg"), "trots": v("assets/city/gn-trots.jpg"), "grazes": v("assets/city/gn-grazes.jpg"), "me": v("assets/issues/herd/me.jpg")})}</script><script defer src="{v("assets/city/genhe.js")}"></script></body></html>''')
+
+# ─── the eighth stop ───
+AGAIN = '故地重游，發現我其實並沒有自以為的那樣釋然。'
+assert AGAIN in (ROOT / '_writing/old/wechat-2024.md').read_text()
+def wx(x, y, z): return f'left:{(x + 7) / 70 * 100:.3f}%;top:{(.5 - ((y - 4.9) * math.cos(.2) - z * math.sin(.2)) / H) * 100:.2f}%'
+marks = ''.join(f'<a class="notes" data-on="{o}" href="/marginalia/{u}" aria-label="{t}" style="{wx(x, y, z)}"></a>' for o, x, y, z, u, t in [('', .9, .5, -2.6, '2024/#t0105-0804', '5 Jan 2024'), ('quake', 14., 2.0, -2.4, '2024/#t1231-0541', '31 Dec 2024'), ('sheet', 13., 1.1, -1.6, '2024/#t1121-0138', '21 Nov 2024'), ('sea', 44.7, 1.5, -4.4, '2024/#t1223-0256', '23 Dec 2024'), ('eve', 57., 5.9, -13., '2024/#t0106-1746', '6 Jan 2024'), ('sand', 57.6, 0, 3.2, '2024/#t0107-0728', '7 Jan 2024')])
+(ROOT / 'city/weizhou').mkdir(exist_ok=True)
+(ROOT / 'city/weizhou/index.html').write_text(f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>涠洲岛 — Annemi Li</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="{v("assets/city/city.css")}"></head><body>
+<h1>涠洲岛</h1><p class="said" lang="zh">{AGAIN}</p>{stops("weizhou/")}
+<main class="walk"><div class="view isle"><canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas><div class="marks">{marks}</div></div></main>
+<script>window.CITY = {json.dumps(dict({"night": [v(f"assets/city/wz-night{j}.jpg") for j in range(5)], "eve": [None] + [v(f"assets/city/wz-eve{j}.jpg") for j in range(1, 5)], "mask": [v(f"assets/city/wz-mask{j}.jpg") for j in range(5)], "quake": [v(f"assets/city/wz-quake{j}.jpg") for j in range(9)], "sheet": [v(f"assets/city/wz-sheet{j}.jpg") for j in range(11)]}, folk=dict({n: v(f"assets/city/wz-{n}.jpg") for n in ("ride", "hop", "parked", "i", "she", "record", "run", "out", "pair", "he", "bend", "seek")}, me=v("assets/issues/herd/me.jpg"))))}</script><script defer src="{v("assets/city/weizhou.js")}"></script></body></html>''')
