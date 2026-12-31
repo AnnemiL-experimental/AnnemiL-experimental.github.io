@@ -2261,8 +2261,9 @@ for y in range(2021, open_year + 1):
     if y == open_year and gathering:
         li += (f'<li class="next"><a href="/marginalia/{last.date.year}/"><span>{open_season} {y}, <br>still being gathered</span>'
                f'<svg viewBox="-90 -90 210 312" role="img" aria-label="The little plush fox, keeping the place.">{fox(0, 0)}</svg></a></li>')
-    case += f'<li class="yr {"up" if y >= 2025 else "down"}{" fill" if y in (2024, open_year) else ""}" style="--o:{open_year - y};--m:{max(1, sum(i[0] == y for i in DRAWN))}"><ol>{li}</ol><h2>{y}</h2></li>'
+    case += f'<li class="yr {"up" if y >= 2025 else "down"}{" fill" if y == open_year else ""}" style="--o:{open_year - y};--m:{max(1, sum(i[0] == y for i in DRAWN))}"><ol>{li}</ol><h2>{y}</h2></li>'
     if y == 2023: case += '<!--town-->'
+    if y == 2024: case += '<!--hung-->'
 def town():                                                                      # the way into the city: the gate of 西工大 on the shelf, the number 10 going by
     f = lambda n: f'/assets/city/{n}?v={hashlib.md5((b.ROOT / "assets/city" / n).read_bytes()).hexdigest()[:8]}'
     at = lambda y, z: 13.5 * (.5 - ((y - 4.95) * .98558 - (z - 4.4) * .16918) / 13.5)
@@ -2275,6 +2276,14 @@ def town():                                                                     
             f'<mask id="tw" maskUnits="userSpaceOnUse" x="-.53" y="-.53" width="1.06" height="1.06"><image href="{f("wheel.jpg")}" x="-.53" y="-1.59" width="1.06" height="2.12"/></mask></defs>'
             f'<image href="{f("stop.jpg")}" x="38" y="0" width="18" height="13.5"/><text class="gate" x="49.17" y="{at(5.30, 1.79) + .34:.3f}" font-size=".98">西北工业大学</text>'
             f'<text x="39.4" y="{at(2.85, 3.16) + .09:.3f}" font-size=".26" fill="#fff">10路</text><text x="39.4" y="{at(2.5, 3.16) + .05:.3f}" font-size=".135" fill="#fff">西工大南门</text>{bus}</svg></a><h2 lang="zh">人间</h2></li>')
+# the other stops, photographs pinned to a cork board: name, page, left, top, width, height in a board of 492 by 415, how crooked it hangs, where the pin went in, the pin
+PINNED = [('根河', 'genhe', 36, 22, 126, 146, -2.6, 47, '#E9E4D6'), ('临江西路', 'linjiang', 322, 24, 144, 113, 2.4, 54, '#2F6FB0'), ('涠洲岛', 'weizhou', 160, 28, 168, 120, 1.4, 50, '#C8372D'),
+          ('亮马河', 'liangma', 34, 172, 212, 116, 1.2, 46, '#C8372D'), ('望平街', 'wangping', 254, 148, 196, 129, -1.8, 52, '#E3B23A'),
+          ('高新四路', 'gaoxin', 38, 284, 178, 114, -1.6, 51, '#2F8A5B'), ('八楼天台', 'rooftop', 374, 266, 94, 122, 3, 45, '#C8372D'), ('Madison', 'madison', 226, 274, 138, 124, -.8, 49, '#E9E4D6')]
+def pinned():
+    one = lambda t, p, x, y, w, h, r, n, c: (f'<div class="shot" style="left:{x / 4.92:.2f}%;top:{y / 4.15:.2f}%;width:{w / 4.92:.2f}%;height:{h / 4.15:.2f}%;--r:{r}deg;--x:{n}%;--c:{c}">'
+        f'<a href="/city/{p}/" title="{t}" aria-label="{t}"><img loading="lazy" decoding="async" alt="" src="/assets/city/frame-{p}.jpg?v={hashlib.md5((b.ROOT / "assets/city" / f"frame-{p}.jpg").read_bytes()).hexdigest()[:8]}"><i></i></a></div>')
+    return f'<li class="yr down pics"><ol><li class="cork"><b class="cast"></b><b class="side"></b><b class="face"></b>{"".join(one(*i) for i in PINNED)}</li></ol></li>'
 nav = '<nav class="ways" aria-label="Marginalia">{}<a href="/marginalia/' + undated[0].slug + '/">Undated</a><a href="/marginalia/rss/">RSS</a><a href="/">annemi.studio</a></nav>'
 FACES = 'family=Bricolage+Grotesque:wght@400;600;800&family=Noto+Serif+SC:wght@200;400;600;900'
 import room
@@ -2284,7 +2293,7 @@ SPRAYED = next(p for p in everything if p.id == 't0715-0003' and p.date.year == 
 ASKED = next(p for p in everything if p.id == 't0214-1803' and p.date.year == 2022); assert '写这个世界会好吗' in ASKED.html
 page('index', 'Marginalia — Annemi Li', f"""<main><header class="top"><h1>Marginalia</h1>{nav.format('<a href="/marginalia/all/">Everything</a><a href="/city/" lang="zh">人间</a>')}</header>
 <div class="shelf"><div class="top-board">{room.TOP}<p class="word" lang="zh"><span><i>写下的每个字都是我的个人历史，</i><i>我的碑铭。</i></span><span><i>在我的身后，</i><i>所有人都逐渐忘记我，</i></span><span><i>但只要还有人<em>读到我的文字{under}</em>，</i><i>就是在与我相识。</i></span></p></div>
-<ol class="case">{case.replace("<!--town-->", town())}<li class="brk" aria-hidden="true"></li></ol>
+<ol class="case">{case.replace("<!--town-->", town()).replace("<!--hung-->", pinned())}<li class="brk" aria-hidden="true"></li></ol>
 <div class="low-board">{room.LOW}</div>{room.CORDS}{room.BADGE}</div>
 <a class="nights" href="/marginalia/all/"><span class="sky">{sky()}</span><b>Everything</b><span>All {len(everything):,} pieces, by the day and the hour they were written</span></a>
 <section class="walk"><div class="street"><div class="road9"><a class="nite" href="{home_of(SPRAYED)}" aria-label="好好生活 我爱你" lang="zh">{street.wall()}</a><a class="noon" href="{home_of(ASKED)}" aria-label="这个世界会好吗？" lang="zh">{street.day()}<i></i></a></div></div></section></main>""",
