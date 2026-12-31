@@ -136,7 +136,13 @@ def rooms():                                                                    
     (d / 'w.metal').write_text(st[:st.index('static float bloom(')] + cut('static float3 ry(', 'static float3 rx(') + cut('static float2 fox(', 'static float2 person(') + (HERE / 'rooms.metal').read_text())
     sprites(d / 'w.metal', [dict(out=f'{ART}/nt-rooms.jpg', w=4096, h=2592, scene=0, kid=4, phase=0, cx=0, cy=0, span=1, frames=0, cols=1)])
 rooms()
-STOPS = [('', '大学南路'), ('gaoxin/', '高新四路'), ('liangma/', '亮马河'), ('genhe/', '根河'), ('weizhou/', '涠洲岛'), ('madison/', 'Madison'), ('lab/', '实验室'), ('caishouli/', '采寿里'), ('wangping/', '望平街'), ('linjiang/', '临江西路'), ('rooftop/', '八楼天台'), ('night/', '夜里')]
+APRIL = [('00', 0, 0), ('10', 1, 0), ('11', 1, 1), ('20', 2, 0), ('21', 2, 1), ('30', 3, 0), ('40', 4, 0), ('41', 4, 1), ('42', 4, 2), ('43', 4, 3), ('50', 5, 0), ('51', 5, 1), ('52', 5, 2), ('53', 5, 3), ('60', 6, 0), ('61', 6, 1), ('62', 6, 2), ('70', 7, 0), ('80', 8, 0), ('90', 9, 0), ('91', 9, 1), ('a0', 10, 0), ('a1', 10, 1), ('b0', 11, 0), ('b1', 11, 1), ('c0', 12, 0), ('c1', 12, 1), ('c2', 12, 2), ('c3', 12, 3)]
+def april():                                                                          # 四月: seeing 戴睿 off, thirteen places, everybody already in the picture
+    st = (HERE / 'street.metal').read_text(); hd = (HERE.parent / 'issues/herd.metal').read_text(); boys = (HERE / 'boys.metal').read_text(); d = pathlib.Path(tempfile.mkdtemp()); cut = lambda a, z: hd[hd.index(a):hd.index(z, hd.index(a))]
+    (d / 'w.metal').write_text(st[:st.index('static float bloom(')] + cut('static float3 ry(', 'static float3 rx(') + cut('static float2 fox(', 'static float2 person(') + boys[boys.index('struct Pose'):boys.index('static float2 figure(')] + (HERE / 'folk.metal').read_text() + (HERE / 'april.metal').read_text())
+    sprites(d / 'w.metal', [dict(out=f'{ART}/ap-{n}.jpg', w=1920, h=1280, scene=s, kid=4, phase=p, cx=0, cy=0, span=1, frames=0, cols=1) for n, s, p in APRIL])
+april()
+STOPS = [('', '大学南路'), ('gaoxin/', '高新四路'), ('liangma/', '亮马河'), ('genhe/', '根河'), ('weizhou/', '涠洲岛'), ('madison/', 'Madison'), ('lab/', '实验室'), ('caishouli/', '采寿里'), ('april/', '四月'), ('wangping/', '望平街'), ('linjiang/', '临江西路'), ('rooftop/', '八楼天台'), ('night/', '夜里')]
 def stops(here): return '<nav class="stops"><a href="/marginalia/">Marginalia</a>' + ''.join(f'<a href="/city/{u}" lang="zh">{t}</a>' for u, t in STOPS if u != here) + '</nav>'
 def v(p): f = ROOT / p; return f'/{p}?v={hashlib.md5(f.read_bytes()).hexdigest()[:8]}'
 
@@ -328,6 +334,16 @@ marks = ''.join(f'<a class="notes" data-on="{o}" href="/marginalia/{u}" aria-lab
 LONGT = [(0, 1, -4.15, 1.45, 0, 1.8, '2021/#t0515-1630', '15 May 2021', 0), (7, 7, -4.15, 1.45, 0, 1.8, '2021/#t0815-2302', '15 Aug 2021', 0), (10, 10, 2.8, 5.45, -24.3, 1.8, '2026/#t1204-0555', '4 Dec 2026', 1)]          # from which leg to which, where, how big
 for *_, u, t, _l in LONGT: assert (w := re.match(r'(\d{4})/#t(\d\d)(\d\d)-(\d\d)(\d\d)$', u)) and f'## {w[1]}-{w[2]}-{w[3]} {w[4]}:{w[5]}' in (ROOT / f'_writing/old/wechat-{w[1]}.md').read_text(), u
 marks = ''.join(f'<a class="notes" data-at="{i} {j} {x} {y} {z} {w}"{" data-lit=1" if l else ""} href="/marginalia/{u}" aria-label="{t}"></a>' for i, j, x, y, z, w, u, t, l in LONGT)
+(ROOT / 'city/april').mkdir(exist_ok=True)
+FLOWERS = [('00', '2023', 't0407-0542', '7 Apr 2023', (0, .0, 0)), ('11', '2023', 't0404-0616', '4 Apr 2023', (-.2, 1.0, -.8)), ('21', '2023', 't0404-1340', '4 Apr 2023', (.12, .62, -.4)), ('30', '2023', 't0405-1916', '5 Apr 2023', (.02, 1.17, -.62)), ('43', '2023', 't0408-1502', '8 Apr 2023', (0, .7, -1.2)), ('53', '2023', 't0410-0151', '10 Apr 2023', (.78, 1.0, -.7)), ('61', '2023', 't0407-1319', '7 Apr 2023', (.08, 0, 0)), ('70', '2023', 't0411-0925', '11 Apr 2023', (.42, .28, -.62)), ('90', '2024', 't0608-2123', '8 Jun 2024', (.31, 1.0, -1.1)), ('a1', '2023', 't0418-0729', '18 Apr 2023', (-.02, .5, -.42)), ('b0', '2023', 't0407-1319', '7 Apr 2023', (0, .9, .175)), ('c2', '2026', 't0401-0315', '1 Apr 2026', (.95, 1.0, 1.05)), ('c3', '2026', 't0403-0309', '3 Apr 2026', (.02, .55, .3))]
+for _, y, i, _, _ in FLOWERS: assert f'id="{i}"' in (ROOT / f'marginalia/{y}/index.html').read_text(), (y, i)
+(ROOT / 'city/april/index.html').write_text(f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>四月 — Annemi Li</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="{v("assets/city/city.css")}"></head><body>
+<h1 lang="zh">四月</h1>{stops("april/")}
+<main class="walk"><div class="view april"><canvas aria-hidden="true"></canvas><div class="marks">{"".join(f'<a class="notes" data-in="{n}" data-at="{" ".join(map(str, at))}" href="/marginalia/{y}/#{i}" aria-label="{t}"></a>' for n, y, i, t, at in FLOWERS)}</div></div></main>
+<script>window.CITY = {json.dumps({n: v(f"assets/city/ap-{n}.jpg") for n, _, _ in APRIL})}</script><script defer src="{v("assets/city/april.js")}"></script></body></html>''')
 (ROOT / 'city/caishouli').mkdir(exist_ok=True)
 (ROOT / 'city/caishouli/index.html').write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>采寿里 — Annemi Li</title>
