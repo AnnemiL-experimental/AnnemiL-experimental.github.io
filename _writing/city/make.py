@@ -140,18 +140,13 @@ def posts():
     return out
 P = posts(); print({k: len(x) for k, x in P.items()}); (ART / 'posts.json').write_text(json.dumps(P, ensure_ascii=False, separators=(',', ':')))
 
-SAID = '妈妈，我不想努力了，我想回西安，上午吃翔子米皮，中午吃川味大排档，晚上吃杨姐烤肉，从粉巷到南门再到曲江转上几个场子，再去桥梓口嘬碗何老二卤汁凉粉，然后回家睡觉睡到自然醒。'
-assert SAID in (ROOT / '_writing/old/wechat-2024.md').read_text()
 HER = 116.9                                                                           # the street taken as a year: the second week of September
-ROAD = [(-6.3, '妈妈，我不想努力了，我想回西安，上午吃翔子米皮，'), (22.4, '中午吃川味大排档，'), (107.2, '晚上吃杨姐烤肉，'), (119.6, '从粉巷到南门再到曲江转上几个场子，'), (134.2, '再去桥梓口嘬碗何老二卤汁凉粉，'), (148.4, '然后回家睡觉睡到自然醒。')]
-assert ''.join(x for _, x in ROAD) == SAID
 SIGN = 3.32, .36
 SIGNS = [(-1.2, *SIGN, .56, '翔子米皮', 'a'), (15.6, *SIGN, .52, '芝士炸鸡排', 'b'), (10.3, 2.57, 2.87, .24, '报刊亭', 'c'), (39.4, 2.85, 3.16, .26, '10路', 'd'), (39.4, 2.5, 3.16, .135, '西工大南门', 'd'), (28, *SIGN, .56, '川味大排档', 'a'), (100.4, 2.45, .56, .50, '西北大学', 'v'), (49, 5.30, 1.79, .98, '西北工业大学', 'g'), (70.15, 7.22, .4, .44, '陕西省人民医院', 'm'), (70.15, 6.28, .4, .86, '门诊部', 'm'), (65.9, .80, 2.26, .37, '陕西省人民医院', 'r'), (75.15, 2.83, 3.16, .23, '40路', 'd'), (75.15, 2.47, 3.16, .23, '616路', 'd'),
     (84, 5.06, 2.75, .52, '陕西省交通医院', 'h'), (112.4, *SIGN, .56, '杨姐烤肉', 'n'), (126.6, *SIGN, .50, '粉巷', 'p'), (139.5, *SIGN, .46, '何老二卤汁凉粉', 'e'), (152.8, *SIGN, .56, '翔子米皮', 'a z'), *[s for x, zh, en in ((5.9, '大学南路', 'DAXUE NANLU'), (61.2, '友谊西路', 'YOUYI XILU'), (92.3, '大学南路', 'DAXUE NANLU')) for s in ((x, 2.80, 3.95, .24, zh, 'u'), (x, 2.58, 3.95, .105, en, 'u'))]]
 def at(x): return f'{(x + 7) / LONG * 100:.3f}%'
 def em(m): return f'calc(var(--m) * {m})'
 signs = ''.join(f'<span class="sign {c}" lang="zh" style="left:{at(x)};top:{down(y, z) * 100:.2f}%;font-size:{em(s)}">{t}</span>' for x, y, z, s, t, c in SIGNS)
-road = ''.join(f'<span class="road" lang="zh" style="left:{at(x)}">{t}</span>' for x, t in ROAD)
 def win(k, x, f):
     n = name(k, x, f); y = 4.05 + (f + .5) * 2.95 + .1; s = f'left:{at(SEQ.index(k) * W + x)};top:{down(y, -.1) * 100:.2f}%;background-image:url({v(f"assets/city/w{n}.jpg")})'
     if k == 11: return f'<a class="win ward" href="/marginalia/2024/#t0212-0151" aria-label="12 Feb 2024" style="{s}"></a>'
@@ -168,15 +163,12 @@ notes += f'<a class="notes her" href="/marginalia/2022/#t0324-0256" aria-label="
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@400;700;900&family=Noto+Serif+SC:wght@700;900&family=Ma+Shan+Zheng&display=swap">
 <link rel="stylesheet" href="{v("assets/city/city.css")}"></head><body>
 <h1>大学南路</h1>{stops("")}
-<main class="walk"><div class="view"><div class="street" style="--n:{len(SEQ)}">{"".join(f'<img class="s" data-i="{j}" style="left:{j / len(SEQ) * 100:.4f}%" data-src="{v(f"assets/city/s{k}.jpg")}" alt="">' for j, k in enumerate(SEQ))}{"".join(f'<img class="s up" data-i="{SEQ.index(k)}" style="left:{SEQ.index(k) / len(SEQ) * 100:.4f}%" data-src="{v(f"assets/city/u{k}.jpg")}" alt="">' for k in (6, 7, 8))}{road}{signs}{"".join(win(*w) for w in WINDOWS)}{notes}<a class="ride" href="/city/wangping/" aria-label="10路: 望平街" tabindex="-1"></a></div><canvas aria-hidden="true"></canvas></div></main>
+<main class="walk"><div class="view"><div class="street" style="--n:{len(SEQ)}">{"".join(f'<img class="s" data-i="{j}" style="left:{j / len(SEQ) * 100:.4f}%" data-src="{v(f"assets/city/s{k}.jpg")}" alt="">' for j, k in enumerate(SEQ))}{"".join(f'<img class="s up" data-i="{SEQ.index(k)}" style="left:{SEQ.index(k) / len(SEQ) * 100:.4f}%" data-src="{v(f"assets/city/u{k}.jpg")}" alt="">' for k in (6, 7, 8))}{signs}{"".join(win(*w) for w in WINDOWS)}{notes}<a class="ride" href="/city/wangping/" aria-label="10路: 望平街" tabindex="-1"></a></div><canvas aria-hidden="true"></canvas></div></main>
 <aside class="note" hidden><p class="when"></p><p class="text" lang="zh"></p><a href="#">Open</a><button aria-label="Close">×</button></aside>
 <script>window.CITY = {json.dumps({"posts": v("assets/city/posts.json"), "me": v("assets/issues/herd/me.jpg"), "walk": v("assets/issues/herd/walk.jpg"), "calf": v("assets/issues/herd/calf.jpg"), "trot": v("assets/city/42-walks.jpg"), "sit": v("assets/city/42-sits.jpg"), "her": HER, "long": LONG, "bus": v("assets/city/bus.jpg"), "wheel": v("assets/city/wheel.jpg"), "cy": CY})}</script><script defer src="{v("assets/city/city.js")}"></script></body></html>''')
 
 # ─── the second stop ───
-WALK = '我们第一次见面就是喝茶，望平街吃了豆花出来往南走快到东门大桥，你不喜欢吃甜豆花，我摩挲着手上的镯子，送了你一张平克的无尽之河的碟片，你说等下我们回去望平街吃蹄花。'
-assert WALK in (ROOT / '_writing/old/wechat-2026.md').read_text()
-WORDS = [(-6.4, '我们第一次见面就是喝茶，', 0), (2.2, '望平街吃了豆花出来', 0), (9.6, '往南走快到东门大桥，', 0), (17.6, '你不喜欢吃甜豆花，', 0), (25.0, '我摩挲着手上的镯子，', 0), (33.4, '送了你一张平克的无尽之河的碟片，', 0), (15.6, '你说等下我们回去', 1), (-5.6, '望平街吃蹄花。', 1)]
-assert ''.join(w for _, w, _ in WORDS) == WALK
+WORDS = []                                                                            # they asked for the street without its sentences
 def low(y, z): return .5 - ((y - .8) * math.cos(.17) - (z - 4.4) * math.sin(.17)) / H
 def on(x, y, z): return f'left:{(x + 7) / 56 * 100:.3f}%;top:{low(y, z) * 100:.2f}%'
 BOARDS = [(-2.75, .60, '蹄花', 'hoof'), (3.4, .58, '豆花', 'curd'), (31.1, .56, '茶', 'tea')]
@@ -187,7 +179,7 @@ links = ''.join(f'<a class="notes {c}" href="/marginalia/{u}" aria-label="{t}" s
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>望平街 — Annemi Li</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@400;700;900&family=Noto+Serif+SC:wght@700;900&family=Ma+Shan+Zheng&display=swap">
 <link rel="stylesheet" href="{v("assets/city/city.css")}"></head><body>
-<h1>望平街</h1><p class="said" lang="zh">{WALK}</p>{stops("wangping/")}
+<h1>望平街</h1>{stops("wangping/")}
 <main class="walk"><div class="view"><canvas aria-hidden="true"></canvas><div class="marks">{boards}{links}</div><canvas aria-hidden="true"></canvas></div></main>
 <script>window.CITY = {json.dumps({"me": v("assets/issues/herd/me.jpg"), "cy": .8, "words": WORDS, **{n: [v(f"assets/city/wp-{n}{j}.jpg") for j in range(4)] for n in ("day", "night", "mask")}})}</script><script defer src="{v("assets/city/wangping.js")}"></script></body></html>''')
 
