@@ -3,7 +3,7 @@ using namespace metal;
 // 大学南路, modelled as distance fields. One picture is one stretch of 14 metres; the light goes from early morning to the small hours.
 struct U { int w, h, scene, kid; float phase, cx, cy, span; };
 constant float W = 14.;
-constant int N = 11, SEQ[11] = {0, 1, 2, 9, 10, 4, 3, 5, 6, 7, 8};                 // what stands where: home, news stand, 大排档, 西工大 ×2, hospital, 西大, 烤肉, 粉巷, 凉粉, home at night
+constant int N = 12, SEQ[12] = {0, 1, 2, 9, 10, 11, 4, 3, 5, 6, 7, 8};                 // what stands where: home, news stand, 大排档, 西工大 ×2, 省医院, 交通医院, 西大, 烤肉, 粉巷, 凉粉, home at night
 static int slot(float x) { return int(clamp(floor(x / W + .5), 0., N - 1.)); }
 static float smin(float a, float b, float k) { float h = max(k - abs(a - b), 0.) / k; return min(a, b) - h * h * k * .25; }
 static float ell(float3 p, float3 r) { float a = length(p / r), b = length(p / (r * r)); return a * (a - 1.) / b; }
@@ -71,13 +71,27 @@ static float2 npu(float3 p) {
   { float3 q = p - float3(10.3, 0, 2.2); r = un(r, float2(box(q - float3(0, .44, 0), float3(.95, .04, .22), .01), 9)); r = un(r, float2(min(box(q - float3(.75, .22, 0), float3(.04, .22, .18), 0.), box(q - float3(-.75, .22, 0), float3(.04, .22, .18), 0.)), 5)); for (int i = 0; i < 6; i++) { float3 b = q - float3(-.35 + .02 * sin(i * 5.), .505 + i * .052, .01 * cos(i * 7.)); float a = .10 * sin(i * 3.7); b.xz = float2(b.x * cos(a) - b.z * sin(a), b.x * sin(a) + b.z * cos(a)); r = un(r, float2(box(b, float3(.17, .024, .12), .004), i % 3 == 0 ? 42 : i % 3 == 1 ? 43 : 41)); } }
   return r;
 }
+static float2 shengyi(float3 p) {                                                // 陕西省人民医院, the old green 门诊部: a drum of green glass between two white tiled wings
+  float3 c = p - float3(-.2, 0, -4.2); float rr = length(c.xz); float2 r = float2(box(p - float3(0, 6.6, -6.2), float3(7.4, 6.6, 4.), .02), 54);
+  for (int s = -1; s < 2; s += 2) { float x = s < 0 ? -5.75 : 5.45; float fl = clamp(round((p.y - 5.6) / 2.95), 0., 2.); float3 q = p - float3(x, 5.6 + fl * 2.95, -2.2); r.x = max(r.x, -box(q, float3(.98, .78, .22), 0.)); r = un(r, float2(box(q - float3(0, 0, -.20), float3(1., .80, .02), 0.), 4)); r = un(r, float2(min(box(q - float3(0, 0, -.12), float3(.03, .78, .04), 0.), max(box(q - float3(0, 0, -.10), float3(1.02, .82, .06), 0.), -box(q, float3(.93, .73, .4), 0.))), 17)); r = un(r, float2(box(q - float3(0, -.86, .06), float3(1.12, .05, .12), .01), 10)); q = p - float3(x, 1.75, -2.2); r.x = max(r.x, -box(q, float3(.98, .80, .22), 0.)); r = un(r, float2(box(q - float3(0, 0, -.20), float3(1., .82, .02), 0.), 4)); r = un(r, float2(box(q - float3(0, 0, -.12), float3(.03, .80, .04), 0.), 17)); }
+  r.x = max(r.x, -max(rr - 4.3, abs(p.y - 1.7) - 1.7)); float drum = max(rr - 4.6, max(3.45 - p.y, p.y - 12.9)); r = un(r, float2(drum, 52));
+  float an = atan2(c.x, c.z), st = 4.6 * .2, ra = (an - round(an / .2) * .2) * rr; if (p.y > 3.2) { r = un(r, float2(max(length(float2(ra, rr - 4.6)) - .028, max(3.45 - p.y, p.y - 12.9)), 5)); float fy = (p.y - 3.45 - clamp(round((p.y - 3.45) / 1.475), 1., 6.) * 1.475); r = un(r, float2(length(float2(fy, rr - 4.6)) - .026, 5)); } st = 0;
+  r = un(r, float2(max(abs(rr - 4.62) - .09, abs(p.y - 3.50) - .10), 5)); r = un(r, float2(max(abs(rr - 4.50) - .10, abs(p.y - 3.12) - .27), 55));                       // the red strip of running letters over the doors
+  r = un(r, float2(max(abs(rr - 2.9) - .02, abs(p.y - 1.45) - 1.45), 4)); { float ab = (an - round(an / .42) * .42) * rr; r = un(r, float2(max(length(float2(ab, rr - 2.93)) - .035, abs(p.y - 1.45) - 1.45), 17)); r = un(r, float2(max(length(float2(p.y - 2.35, rr - 2.93)) - .035, 0.), 17)); }
+  for (int i = 0; i < 4; i++) { float a = -.93 + i * .62; r = un(r, float2(cyl(c - float3(sin(a) * 4.05, 1.5, cos(a) * 4.05), .17, 1.5), 10)); }
+  r = un(r, float2(max(rr - 5.0, abs(p.y - .07) - .07), 10)); r = un(r, float2(max(rr - 4.7, abs(p.y - .20) - .07), 10));
+  float3 q = p - float3(-4.35, 0, 2.05); r = un(r, float2(box(q - float3(0, .62, 0), float3(1.85, .62, .20), .02), 53)); r = un(r, float2(box(q - float3(0, .10, .12), float3(1.98, .10, .30), .02), 53)); r = un(r, float2(ell(q - float3(0, .30, .52), float3(1.8, .26, .17)) * .8 - .16 * (noise(p * 6.) - .5) - .07 * (noise(p * 15.) - .5), 8));       // the granite wall with its name
+  q = p - float3(2.45, 0, 1.35); r = un(r, float2(box(q - float3(0, .44, 0), float3(.85, .04, .21), .01), 9)); r = un(r, float2(min(box(q - float3(.65, .22, 0), float3(.04, .22, .17), 0.), box(q - float3(-.65, .22, 0), float3(.04, .22, .17), 0.)), 5));
+  q = p - float3(5.15, 0, 3.1); r = un(r, float2(cyl(q - float3(0, 1.55, 0), .04, 1.55), 5)); r = un(r, float2(box(q - float3(0, 2.55, .02), float3(.46, .62, .035), .02), 16));     // 40路, 616路
+  return r; }
 static float2 ginkgo(float3 c, float H, float sd) {                              // a ginkgo turned gold: straight trunk, limbs going up at a slant, tall narrow crown in tufts
   if (length(c.xz) > 3.) return float2(length(c.xz) - 2.3, 50); float2 r = float2(cone(c, float3(0), float3(.06, H * .9, 0), .15, .02), 48); float d = 1e9;
   for (int i = 0; i < 9; i++) { float a = i * 2.4 + sd * 1.7, u = i / 8., y = H * (.27 + .56 * u), R = 1.45 * (1. - .72 * u) * (.8 + .4 * hash(float3(i, sd, 4))); float3 o = float3(cos(a) * R, y + R * .75, sin(a) * R * .8); r.x = min(r.x, cone(c, float3(.03, y - .25, 0), o, .05, .018)); d = min(d, ell(c - o * float3(.82, 1, .82) - float3(0, .12, 0), float3(.95 - .40 * u, .62 - .12 * u, .85 - .35 * u))); }
   d = min(d, ell(c - float3(0, H * .93, 0), float3(.42, .95, .40))); if (d < .9) d -= .42 * (noise(c * 2.3 + sd * 5.) - .5) + .30 * (noise(c * 6.5 + sd) - .5) + .16 * (noise(c * 15.) - .5) + .07 * (noise(c * 34.) - .5);
   return un(r, float2(d * .45, 50)); }
 static float2 stretch(float3 p, int k) {
-  if (k > 8) return npu(float3(p.x + (k == 9 ? -7. : 7.), p.yz));
+  if ((k == 9 || k == 10)) return npu(float3(p.x + (k == 9 ? -7. : 7.), p.yz));
+  if (k == 11) return shengyi(p);
   float2 r = float2(1e9, 0); bool home = k == 0 || k == 8;
   if (k != 3) { r = flat(p, k, 0); float cut = 1e9; float cx = home ? -1.2 : k == 1 ? 1.6 : k == 2 ? 0 : k == 5 ? .4 : k == 6 ? .6 : -.5, hw = k == 6 ? 1.9 : k == 7 ? 2.2 : 2.9; if (k != 4) cut = box(p - float3(cx, 1.4, -1), float3(hw, 1.4, 1.6), 0.); r.x = max(r.x, -cut);
     if (k != 4) { r = un(r, shop(p, cx, hw, 11)); if (k == 8 || k == 7) r = un(r, shutter(p, cx, hw, 12)); } }
@@ -108,13 +122,14 @@ static float2 stretch(float3 p, int k) {
     r = un(r, float2(cyl(q - float3(.78, 1.10, 0), .22, .15), 5)); r = un(r, float2(cyl(q - float3(.78, 1.24, 0), .20, .02), 32)); r = un(r, float2(min(cyl(q - float3(-1.05, 1.75, -.35), .022, .82), cyl(q - float3(1.05, 1.75, -.35), .022, .82)), 5)); r = un(r, float2(box(q - float3(0, 2.6, .02), float3(1.35, .03, .62), .01), 42)); r = un(r, float2(length(q - float3(0, 2.28, .1)) - .07, 14)); r = un(r, float2(min(stool(p - float3(2.15, 0, 2.9)), stool(p - float3(-1.9, 0, 2.95))), 15)); }
   return r;
 }
-static float year(float x) { return clamp((x / W + .5) / float(N), 0., 1.); }                                 // spring at the first door, late autumn at the last
+static float old(float x) { return x < 4.5 * W ? x : max(4.5 * W, x - W); }                                   // 省医院 was built last: no time passes in front of it
+static float year(float x) { return clamp((old(x) / W + .5) / 11., 0., 1.); }                                 // spring at the first door, late autumn at the last
 // The planes of 友谊西路: no two trunks alike, forking low into long bent limbs, and one roof of leaves over all of them.
-constant int TREES = 29;
-constant float4 TREE[29] = {                                                     // x, lean at the fork, height of the fork, girth
+constant int TREES = 32;
+constant float4 TREE[32] = {                                                     // x, lean at the fork, height of the fork, girth
   float4(-7.2, .5, 3.5, .30), float4(3.1, -.35, 4.3, .22), float4(6.7, .45, 3.2, .33), float4(12.3, -.15, 4.5, .19), float4(19.9, -.5, 3.7, .20), float4(21.3, .30, 3.0, .35), float4(24.1, .25, 4.6, .18), float4(33.7, .35, 4.4, .21), float4(35.2, -.45, 3.3, .34),
-  float4(40.8, -.45, 3.6, .36), float4(57.3, .50, 3.9, .31), float4(63.1, -.30, 3.1, .34), float4(66.0, .3, 4.5, .19), float4(73.4, .4, 4.0, .25), float4(76.7, -.25, 3.3, .32), float4(80.1, .45, 4.5, .21), float4(89.9, .4, 4.2, .20), float4(91.3, -.40, 3.1, .35), float4(94.0, -.2, 4.6, .20),
-  float4(104.8, .40, 3.4, .33), float4(115.9, -.4, 4.4, .22), float4(117.9, .35, 3.7, .19), float4(119.2, -.2, 3.0, .35), float4(129.3, .35, 4.5, .20), float4(131.9, -.45, 4.0, .21), float4(133.3, .35, 3.2, .34), float4(143.1, -.30, 4.4, .22), float4(147.1, .4, 3.3, .32), float4(152., 0, 4., .25) };
+  float4(40.8, -.45, 3.6, .36), float4(57.3, .50, 3.9, .31), float4(63.1, -.30, 3.1, .34), float4(67.75, -.75, 4.5, .18), float4(74.2, -.15, 4.6, .20), float4(77.2, .35, 3.2, .33), float4(80., .3, 4.5, .19), float4(87.4, .4, 4.0, .25), float4(90.7, -.25, 3.3, .32), float4(94.1, .45, 4.5, .21), float4(103.9, .4, 4.2, .20), float4(105.3, -.40, 3.1, .35), float4(108., -.2, 4.6, .20),
+  float4(118.8, .40, 3.4, .33), float4(129.9, -.4, 4.4, .22), float4(131.9, .35, 3.7, .19), float4(133.2, -.2, 3.0, .35), float4(143.3, .35, 4.5, .20), float4(145.9, -.45, 4.0, .21), float4(147.3, .35, 3.2, .34), float4(157.1, -.30, 4.4, .22), float4(161.1, .4, 3.3, .32), float4(166., 0, 4., .25) };
 static float limbs(float3 p) {
   float d = 1e9; for (int i = 0; i < TREES; i++) { float4 T = TREE[i]; float3 q = p - float3(T.x, 0, 3.55 + .22 * sin(i * 2.3)); if (abs(q.x) > 5.6) continue; float g = T.w, R = g / .30; float3 f = float3(T.y, T.z, 0), k = float3(T.y * .25, T.z * .5, .05); float t = cone(q, float3(0), k, g * 1.12, g * .92); t = smin(t, cone(q, k, f, g * .92, g * .84), .12); t = smin(t, ell(q, float3(g * 1.5, .32, g * 1.4)), .15);
     int n = g > .28 ? 4 : 3; for (int a = 0; a < n; a++) { float h = hash(float3(i, a, 3)), e = hash(float3(a, i, 8)), sd = (a + .5) / n * 2. - 1.; sd += .35 * (h - .5); float w = g * (.62 - .10 * a / n) ; float3 A = f + float3(sd * (.55 + .5 * e), 1.35 + .5 * h, .5 * (e - .5)), B = A + float3(sd * (1.5 - .9 * h) * R + .5 * (e - .5), 1.5 + .7 * e, .9 * (h - .4)), C = B + float3(sd * (.5 + 1.5 * h) * R, 1.6 + 1.2 * h, 1.4 * (e - .5)), D = C + float3(sd * .9 - .8 * (h - .5), 2.0, .6 * (h - .5));
@@ -122,13 +137,13 @@ static float limbs(float3 p) {
     d = min(d, t); }
   if (d < .4) d -= .035 * (noise(p * float3(4., 1.6, 4.)) - .5) + .015 * noise(p * float3(11, 5, 11)); return d * .85; }
 static float roof(float3 p) {                                                    // the leaves: tufts of every size, hanging lower here and lifting there, with holes the sky and the limbs show through
-  if (p.y < 5.2) return 5.6 - p.y; float x = p.x, bot = 7.75 + 2.6 * (noise(float3(x * .31, 1.5, p.z * .22)) - .5) + 1.3 * (noise(float3(x * .9, 4., p.z * .5)) - .5), top = 12.7 + 2.0 * (noise(float3(x * .38, 8., 2.)) - .5);
+  if (p.y < 5.2) return 5.6 - p.y; float x = p.x, bot = 7.75 + 2.6 * (noise(float3(x * .31, 1.5, p.z * .22)) - .5) + 1.3 * (noise(float3(x * .9, 4., p.z * .5)) - .5) + 1.75 * exp(-pow((x - 71.) / 5.2, 4.)), top = 12.7 + 2.0 * (noise(float3(x * .38, 8., 2.)) - .5);
   float mid = .5 * (bot + top), hh = .5 * (top - bot); float3 q = float3(0, (p.y - mid) / hh, (p.z - 3.6) / 3.1); float l = length(q.yz); float d = (l - 1.) * min(hh, 3.1); if (d > 1.7) return d * .5;
   float lump = noise(p * float3(.85, 1.0, .85) + 3.), big = noise(float3(x * .60, p.y * .70, p.z * .16 + 6.)); d += 1.7 * (.52 - lump) + 1.9 * smoothstep(.46, .16, big + .22 * (noise(p * 1.9 + 9.) - .5) + .12 * (noise(p * 5.) - .5)); if (d < 1.3) d -= 1.25 * (noise(p * 2.2) - .5) + .80 * (noise(p * 4.9) - .5) + .42 * (noise(p * 10.5) - .5) + .17 * (noise(p * 22.) - .5); d += .30 * smoothstep(.72, 1., year(x)); return d * .36; }
 static float2 map(float3 p, constant U &u) {
   int j = slot(p.x), k = SEQ[j]; float k0 = j; float3 l = float3(p.x - k0 * W, p.yz);
   float2 r = stretch(l, k); 
-  float slab = .010 * step(.46, max(abs(fract(p.x / .6) - .5), abs(fract(p.z / .3) - .5))); if (k > 8) { float x = p.x - 3.5 * W; if (abs(x) < 3.3 + .1 * min(p.z, 0.) && p.z < 3.6) slab = 0; } float g = p.z < 4.4 ? p.y + slab : p.y + .16; g = min(g, box(p - float3(p.x, -.09, 4.4), float3(1, .10, .10), .02)); r = un(r, float2(g, p.z < 4.45 ? 1 : 2));
+  float slab = .010 * step(.46, max(abs(fract(p.x / .6) - .5), abs(fract(p.z / .3) - .5))); if ((k == 9 || k == 10)) { float x = p.x - 3.5 * W; if (abs(x) < 3.3 + .1 * min(p.z, 0.) && p.z < 3.6) slab = 0; } float g = p.z < 4.4 ? p.y + slab : p.y + .16; g = min(g, box(p - float3(p.x, -.09, 4.4), float3(1, .10, .10), .02)); r = un(r, float2(g, p.z < 4.45 ? 1 : 2));
   r = un(r, float2(limbs(p), 7)); r = un(r, float2(roof(p), 8));
   for (int i = 0; i < 6; i++) { float per = 14., f = fract(p.x / per + .5) * 2. - 1.; float y = 5.05 + i * .16 - (.35 + .10 * i) * (1. - f * f) + .04 * sin(p.x * 1.3 + i * 2.); r = un(r, float2((length(float3(max(0., min(p.x - 2.5 * W - 1.05, 4.5 * W + 1.05 - p.x)), p.y - y, p.z - 2.9 - .09 * (i % 3))) - .016) * .85, 20)); }
   { float n = round(p.x / W - .5); if (n == 3.) n = p.x > 4. * W ? 4. : 2.; float3 q = p - float3((n + .5) * W + 1.05, 0, 3.0); r = un(r, float2(cyl(q - float3(0, 3.1, 0), .11, 3.1), 33)); r = un(r, float2(box(q - float3(0, 5.4, 0), float3(.55, .05, .05), .01), 5)); }
@@ -137,17 +152,18 @@ static float2 map(float3 p, constant U &u) {
 }
 static float lim(float3 p) { float a = abs(p.x / W - floor(p.x / W + .5)) * W, b = W * .5 - a; return min(max(b, 0.) + .10, abs(b - 5.5) + .10); }
 // 0 morning … 1 the small hours
-static float hour(float x) { return clamp((x / W + .5) / float(N), 0., 1.); }
+static float hour(float x) { return clamp((old(x) / W + .5) / 11., 0., 1.); }
 static float3 ramp(float t, float3 a, float3 b, float3 c, float3 d, float3 e) { t *= 4.; return t < 1. ? mix(a, b, t) : t < 2. ? mix(b, c, t - 1.) : t < 3. ? mix(c, d, smoothstep(0., 1., t - 2.)) : mix(d, e, smoothstep(0., .6, t - 3.)); }
 static float dark(float x) { return smoothstep(.44, .66, hour(x)); }
 static float3 paint(float3 p, float3 n, float m) {
   int k = SEQ[slot(p.x)]; float f = fbm(p * 2.), g = noise(p * 26.); int i = int(m + .5);
-  if (k > 8 && i < 3) { float x = p.x - 3.5 * W; if (i == 1 && abs(x) < 3.3 + .1 * min(p.z, 0.) && p.z < 3.6) return float3(.15, .15, .155) * (.85 + .3 * f); if (i == 2 && abs(x) < 6.5 && p.z > 5.) { float a = abs(fract((x + (p.z - 5.) * .62) / 4.4) - .5) * 4.4, b = abs(fract((x - (p.z - 5.) * .62) / 4.4) - .5) * 4.4; if (min(a, b) < .075 || p.z < 5.2) return mix(float3(.105), float3(.42, .31, .07), .35 + .6 * smoothstep(.3, .6, noise(p * 7.))); } }
+  if ((k == 9 || k == 10) && i < 3) { float x = p.x - 3.5 * W; if (i == 1 && abs(x) < 3.3 + .1 * min(p.z, 0.) && p.z < 3.6) return float3(.15, .15, .155) * (.85 + .3 * f); if (i == 2 && abs(x) < 6.5 && p.z > 5.) { float a = abs(fract((x + (p.z - 5.) * .62) / 4.4) - .5) * 4.4, b = abs(fract((x - (p.z - 5.) * .62) / 4.4) - .5) * 4.4; if (min(a, b) < .075 || p.z < 5.2) return mix(float3(.105), float3(.42, .31, .07), .35 + .6 * smoothstep(.3, .6, noise(p * 7.))); } }
   if (i == 1) { float id = hash(float3(floor(p.x / .6), floor(p.z / .3), 2)); return mix(float3(.33, .31, .29), float3(.44, .40, .37), id) * (.8 + .4 * f); } if (i == 2) return float3(.105, .108, .115) * (.85 + .35 * g) * (.8 + .5 * f);
   if (i == 3) { float3 c = k == 0 || k == 8 ? float3(.47, .30, .22) : k == 1 ? float3(.56, .54, .49) : k == 2 ? float3(.50, .44, .36) : k == 5 ? float3(.42, .27, .21) : k == 6 ? float3(.38, .385, .39) : float3(.54, .50, .43); float stain = smoothstep(.45, .85, noise(float3(p.x * 5.2, p.y * .35, 4))); if (k == 0 || k == 8 || k == 5) { float ry = p.y / .075; float br = step(.12, fract(ry)) * step(.06, fract(p.x / .24 + .5 * fmod(floor(ry), 2.))); c = mix(float3(.42, .39, .35), c * (.8 + .4 * hash(float3(floor(p.x / .24 + .5 * fmod(floor(ry), 2.)), floor(ry), 1))), br); } else c *= .96 + .08 * step(.04, fract(p.x / .1)) * step(.08, fract(p.y / .05)); return c * (1. - .24 * stain) * (.85 + .3 * f); }
   if (i == 28) return float3(.62, .63, .60) * (1. - .3 * smoothstep(.4, .8, noise(float3(p.x * 2., p.y * .3, 4)))) * (.9 + .2 * f);
   if (i == 4) return float3(.10, .135, .15); if (i == 5) return float3(.50, .51, .52) * (.85 + .25 * f); if (i == 6) return p.y > 18. ? mix(float3(.03, .035, .06), float3(.16, .19, .27), smoothstep(.30, .12, abs(fract(p.x / .115) - .5))) : float3(.06); if (i == 7) { float b = noise(p * float3(5, 2.6, 5)); return b > .56 ? float3(.56, .54, .42) : b > .40 ? float3(.40, .40, .31) : float3(.25, .24, .19); }
   if (i == 8) { float Y = year(p.x) + .10 * (noise(p * .7) - .5), v = noise(p * 9.) * .7 + .3 * g; float3 spring = mix(float3(.040, .080, .016), float3(.190, .265, .058), v), summer = mix(float3(.026, .058, .020), float3(.095, .150, .042), v), fall = mix(float3(.085, .045, .012), float3(.360, .215, .045), v); float3 c = mix(mix(spring, summer, smoothstep(.42, .60, Y)), fall, .92 * smoothstep(.70, .90, Y + .16 * (noise(p * 2.6 + 3.) - .5))); return c * (k == 3 && p.z < -3. ? .6 : 1.); }
+  if (i == 52) { float3 c = float3(p.x - 5. * W + .2, p.y, p.z + 4.2); float id = hash(float3(floor(atan2(c.x, c.z) / .2 + .5), floor((p.y - 3.45) / 1.475), 6)); return mix(float3(.010, .105, .105), float3(.026, .190, .190), id); } if (i == 53) return mix(float3(.24, .235, .23), float3(.46, .445, .42), noise(p * 34.) * .6 + .4 * f); if (i == 54) { float t = step(.05, fract(p.x / .20)) * step(.09, fract(p.y / .10)); return mix(float3(.42, .42, .40), float3(.64, .65, .62), t) * (.88 + .18 * f) * (1. - .22 * smoothstep(.5, .9, noise(float3(p.x * 4., p.y * .3, 2)))); } if (i == 55) return float3(.10, .012, .010);
   if (i == 50) { float v = noise(p * 9.) * .6 + .4 * g; return mix(float3(.46, .25, .018), float3(.92, .62, .07), v); } if (i == 47) return mix(float3(.95, .93, .87), float3(.90, .66, .68), .55 * smoothstep(.45, .75, noise(p * 6.)) * smoothstep(.2, -.6, n.y)); if (i == 48) return float3(.17, .15, .13) * (.8 + .4 * f); if (i == 49) return float3(.24, .30, .09);
   if (i == 9) return float3(.36, .23, .13) * (.75 + .5 * noise(p * float3(4, 30, 30))); if (i == 10) return float3(.66, .60, .44) * (.85 + .25 * f) * (1. - .25 * step(.97, max(fract(p.y / 1.1), fract((p.x + .2) / 1.3)))); 
   if (i == 11) return k == 0 || k == 8 ? float3(.52, .045, .04) : k == 1 ? float3(.62, .36, .03) : k == 2 ? float3(.50, .035, .02) : k == 5 ? float3(.06, .055, .055) : k == 6 ? float3(.05, .09, .08) : float3(.07, .27, .14);
@@ -169,7 +185,7 @@ static int lamps(int j, thread Lamp *L) {
   float x = j * W; int k = SEQ[j]; switch (k) {
     case 0: L[0] = {float3(x - 1.2, 2.3, -.9), float3(1.6, 1.25, .85)}; L[1] = {float3(x + 4.35, 2.35, .4), float3(.0)}; return 2;
     case 1: L[0] = {float3(x + 1.6, 2.3, -.9), float3(1., .95, .85)}; return 1; case 9: L[0] = {float3(x + 7. - 10.3, 2.2, 1.3), float3(1.1, .8, .45)}; return 1; case 10: L[0] = {float3(x - 7. + 10.3, 2.2, 1.3), float3(1.1, .8, .45)}; return 1; case 2: L[0] = {float3(x, 2.3, -.9), float3(1.2, 1., .75)}; L[1] = {float3(x + 3.7, 1.2, 1.5), float3(1.2, .5, .12)}; return 2;
-    case 4: L[0] = {float3(x, 2.4, .5), float3(.95, 1.05, 1.1)}; return 1; case 5: L[0] = {float3(x + .4, 2.3, -.8), float3(3.2, 1.9, .85)}; L[1] = {float3(x - 1.6, 1.0, 2.3), float3(1.7, .42, .06)}; L[2] = {float3(x - 2.2, 2.75, 2.2), float3(2.5, 1.45, .6)}; L[3] = {float3(x + 2.4, 2.75, 2.2), float3(2.5, 1.45, .6)}; return 4;
+    case 4: L[0] = {float3(x, 2.4, .5), float3(.95, 1.05, 1.1)}; return 1; case 11: L[0] = {float3(x - .2, 2.5, -.6), float3(1.0, 1.15, 1.1)}; return 1; case 5: L[0] = {float3(x + .4, 2.3, -.8), float3(3.2, 1.9, .85)}; L[1] = {float3(x - 1.6, 1.0, 2.3), float3(1.7, .42, .06)}; L[2] = {float3(x - 2.2, 2.75, 2.2), float3(2.5, 1.45, .6)}; L[3] = {float3(x + 2.4, 2.75, 2.2), float3(2.5, 1.45, .6)}; return 4;
     case 6: L[0] = {float3(x + .6, 2.2, -.9), float3(3.2, 1.25, .45)}; L[1] = {float3(x - 1.7, 2.45, .7), float3(1.3, .7, .3)}; return 2; case 7: L[0] = {float3(x + .2, 2.2, 2.7), float3(3.1, 2.3, 1.35)}; return 1; case 8: L[0] = {float3(x + 4.35, 2.3, .5), float3(1.5, .95, .45)}; return 1; } return 0;
 }
 static float4 look(float2 px, constant U &u) {
@@ -189,7 +205,10 @@ static float4 look(float2 px, constant U &u) {
   float3 hv = normalize(key - rd); float sp = pow(max(dot(n, hv), 0.), 50.) * sh; c += kc * sp * (m == 4 ? .5 : m == 5 || m == 17 || m == 27 ? .18 : m == 15 || m == 16 ? .12 : .01); if (m == 4) c += mix(hor, zen, .5) * .30 * (.5 + .5 * noise(float3(p.x * .6, p.y * 1.4, 2)));
   if (u.phase > .5 && m == 4 && p.y > 4. && p.z < -.1 && k != 3 && k < 9) { float gx = floor((p.x - j * W) / 3.5), fl = floor((p.y - 4.05) / 2.95), id = hash(float3(gx + 3., fl, k + 1.)); float2 q = float2(p.x - j * W - (gx + .5) * 3.5, p.y - 4.05 - (fl + .5) * 2.95 - .1);
     float3 w = k == 4 ? float3(1.5, 1.7, 1.75) : id > .7 ? float3(1.35, 1.5, 1.45) : float3(2.3, 1.45, .62); float room = .62 + .5 * exp(-dot(q - float2(.1, .45), q - float2(.1, .45)) * 1.6); float cur = smoothstep(.62, .66, abs(q.x)) ; float3 cc = id > .5 ? float3(.95, .55, .40) : float3(.65, .75, .62); c = w * mix(float3(room), cc * (.52 + .12 * sin(q.x * 60.)), cur); float plant = smoothstep(.01, -.01, length((q - float2(.28, -.62)) * float2(1., .8)) - .17 - .05 * sin(atan2(q.y + .62, q.x - .28) * 7.)); if (id < .6 && k != 4) c *= 1. - .8 * plant; if ((k == 0 || k == 8) && gx == 1.) c = float3(1.9, 1.35, .72) * (.72 + .3 * smoothstep(.6, -.6, q.y)); }
-  if (m == 45) c += float3(.9, .62, .26) * .55; if (k > 8) c = mix(c, hor * .85, .30 * smoothstep(-5., -19., p.z));
+  if (m == 52) { float3 rf = reflect(rd, n); float tr = smoothstep(.36, .62, noise(float3(p.x * .55 + n.x * 3., p.y * .55, 3.)) * .7 + .3 * noise(p * 2.6)); float3 sk = mix(hor, zen, .55); c += float3(.36, .86, .88) * sk * mix(.16, .46, tr) * (.55 + .45 * smoothstep(-.9, .4, -n.x)) + .05 * max(rf.y, 0.); }
+  if (m == 55) { float2 q = float2(p.x, p.y - 3.12) / .085; float on = step(.46, hash(float3(floor(q.x), floor(q.y), 3))) * step(abs(floor(q.y) + .5), 2.) * step(.22, fract(q.x / 6. + .1)); c += float3(1.5, .10, .05) * on * smoothstep(.5, .2, length(fract(q) - .5)); }
+  if (u.phase > .5 && k == 11 && m == 4 && p.y > 4.) c = mix(float3(.10, .62, .78), float3(.50, 1.10, 1.22), smoothstep(-.9, .9, p.x - j * W - 5.45 + .7 * (p.y - 5.6))) * (.85 + .25 * noise(p * 2.));
+  if (m == 45) c += float3(.9, .62, .26) * .55; if ((k == 9 || k == 10)) c = mix(c, hor * .85, .30 * smoothstep(-5., -19., p.z));
   if (k == 3 && p.z < -3.) c = mix(c, hor * .75, m == 50 || m == 1 ? .05 : p.z < -9. ? .34 : .16);
   return float4(c, 1);
 }

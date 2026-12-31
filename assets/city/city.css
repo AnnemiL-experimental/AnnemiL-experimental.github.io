@@ -2,7 +2,7 @@
 h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .back { position: fixed; z-index: 5; left: 18px; top: 16px; padding: .42em .8em; background: #F6F1E6; color: #1c1a18; font-weight: 700; font-size: .95rem; text-decoration: none; border-radius: 3px; }
 .view { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; --m: calc(100svh / 13.5); }
-.street { position: absolute; left: 0; top: 0; height: 100%; width: calc(var(--m) * 154); will-change: transform; } .s { position: absolute; top: 0; height: 100%; width: calc(100% / 11 + 1px); display: block; }
+.street { position: absolute; left: 0; top: 0; height: 100%; width: calc(var(--m) * 14 * var(--n)); will-change: transform; } .s { position: absolute; top: 0; height: 100%; width: calc(100% / var(--n) + 1px); display: block; }
 .s.up { top: calc(-100% + 1px); }
 canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .sign { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; line-height: 1; font-weight: 900; font-family: 'Noto Sans SC', sans-serif; color: #F9F1DD; pointer-events: none; }
@@ -16,3 +16,4 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events
 .win:focus-visible { outline: 3px solid #FFE9A8; } button.win:hover, a.win:hover { opacity: 1; transition-duration: .2s; }
 .note { position: fixed; z-index: 6; left: 50%; bottom: 17svh; width: min(30rem, calc(100vw - 32px)); max-height: 60svh; overflow: auto; transform: translateX(-50%); background: #FBF7EC; padding: 1.3rem 3rem 1.2rem 1.5rem; border-radius: 3px; box-shadow: 0 12px 40px rgb(0 0 0 / .38); } .note[hidden] { display: none; }
 .when { font-size: .85rem; font-weight: 500; color: #6d655a; margin-bottom: .5rem; } .text { font: 500 1.12rem/1.8 'Noto Sans SC', sans-serif; white-space: pre-wrap; } .note a { display: inline-block; margin-top: .8rem; color: #8E1510; font-weight: 700; } .note button { position: absolute; right: .5rem; top: .4rem; width: 44px; height: 44px; border: 0; background: none; font-size: 1.6rem; color: #1c1a18; cursor: pointer; }
+.sign.m { font-family: 'Noto Serif SC', serif; color: #F2CF6B; letter-spacing: .16em; text-indent: .16em; text-shadow: .03em .05em 0 rgb(40 30 0 / .55); } .sign.r { font-family: 'Noto Serif SC', serif; color: #D9B04A; letter-spacing: .14em; text-indent: .14em; text-shadow: .03em .04em 0 rgb(20 14 0 / .6); }
