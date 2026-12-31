@@ -42,7 +42,27 @@ def roof():                                                                     
     i = w.index('// ── he sits'); cy = st.index('static float cyl('); (d / 'b.metal').write_text(w[:i] + st[cy:st.index('\n', cy) + 1] + boys + w[i:])
     sprites(d / 'b.metal', [dict(out=f'{ART}/{n}.jpg', w=128, h=160, scene=1, kid=k, phase=0, cx=0, cy=1.01 if k else .86, span=2.2 if k else 1.9, frames=20, cols=10) for k, n in ((0, 'nvshen'), (1, 'kongyang'), (2, 'homewards'))])
 roof()
-STOPS = [('', '大学南路'), ('wangping/', '望平街'), ('linjiang/', '临江西路'), ('rooftop/', '八楼天台')]
+def yard():                                                                           # 高新四路: the yard, the road, the shop, the desk; the rabbit turning round; four ways of walking
+    st = (HERE / 'street.metal').read_text(); hd = (HERE.parent / 'issues/herd.metal').read_text(); boys = (HERE / 'boys.metal').read_text(); d = pathlib.Path(tempfile.mkdtemp()); t = math.tan(.17)
+    def cut(a, z): i = hd.index(a); return hd[i:hd.index(z, i)]
+    (d / 'y.metal').write_text(st[:st.index('static float bloom(')] + cut('static float3 ry(', 'static float3 rx(') + cut('static float2 fox(', 'static float2 person(') + boys[boys.index('struct Pose'):boys.index('static float2 brink(')] + (HERE / 'yard.metal').read_text())
+    big = dict(kid=3, cx=0, frames=0, cols=1)
+    sprites(d / 'y.metal', [dict(big, out=f'{ART}/gx-{j}.jpg', w=1680, h=1620, scene=j, phase=0, cy=GY, span=H) for j in range(5)] + [dict(big, out=f'{ART}/gx-up.jpg', w=1680, h=1620, scene=4, phase=0, cy=GY + H / math.cos(.17), span=H)]
+        + [dict(big, out=f'{ART}/gx-{n}.jpg', w=1800, h=1000, scene=4, phase=p, cx=1, cy=20.2 + 3.6 * t, span=4.2) for n, p in (('dark', 0), ('lamp', 1), ('singe', 2))] + [dict(out=f'{ART}/gx-cage.jpg', w=240, h=240, scene=5, kid=3, phase=0, cx=12.55, cy=1.62 + 3.05 * t, span=1.7, frames=16, cols=8)])
+    me = cut('static float2 person(', '// ── he sits'); fox = 'float2 fx = fox(rz(p - float3(.24, 1.16, .02), -.2)); fx.x *= .9; return un(r, fx);'; shoe = 'min(cone(p, k, f, .058, .05), cone(p, f, f + float3(.13, -.02, 0), .05, .04))), 5));'; arms = me[me.index('  r = un(r, float2(min(cone(p, float3(0, 1.30, .18)'):me.index('  r = un(r, float2(smin(ell(p - float3(.01, 1.40, 0)')]
+    def swap(s, *ab):
+        for a, b in ab: assert s.count(a) == 1, a; s = s.replace(a, b)
+        return s
+    hold = swap(me, ('person(', 'holds('), (fox, 'float2 q = pup(rz(p - float3(.25, 1.17, .02), .15)); q.x *= .8; return un(r, q);'))
+    lift = swap(me, ('person(', 'lifts('), ('float w = ph * 2. * M_PI_F;', 'float up = min(ph * 10. / 9., 1.); ph = 0; float w = 0; float3 P = mix(float3(.25, 1.17, .02), float3(.47, 1.47, 0), up);'), ('S = .6;', 'S = .10;'), ('.13 * sin(v * M_PI_F)', '0.'), (fox, 'float2 q = pup(rz(p - P, .15 + .15 * up)); q.x *= .8; return un(r, q);'), (arms, '  for (int s = -1; s < 2; s += 2) { float3 a = float3(0, 1.30, .18 * s), h = P + float3(-.07, -.05, .07 * s), e = mix(a, h, .5) + float3(-.02, -.11 + .03 * up, .05 * s); r = un(r, float2(min(cone(p, a, e, .062, .054), cone(p, e, h, .052, .042)), 6)); r = un(r, float2(length(p - h - float3(.03, .01, 0)) - .036, 9)); }\n'))
+    slip = swap(me, ('person(', 'slips('), (shoe, 'cone(p, k, f + float3(0, .03, 0), .058, .046)), 5)); r = un(r, float2(cone(p, f + float3(0, -.01, 0), f + float3(.12, -.025, 0), .036, .030), 9)); float3 sl = p - f - float3(.05, -.052, 0); r = un(r, float2(ell(sl, float3(.125, .022, .052)), 83)); r = un(r, float2(max(abs(ell(sl - float3(.045, .01, 0), float3(.060, .064, .054))) - .008, -sl.y), 83));'))
+    bags = swap(slip, ('slips(', 'bags('), (fox, 'float3 b = p - float3(.12 - .12 * sin(w), .53, .235); float2 g = float2(smin(ell(b, float3(.125, .15, .062)), cone(b, float3(0, .1, 0), float3(0, .27, 0), .04, .014), .06) + .006 * sin(b.x * 60. + b.y * 30.), 84); for (int i = -1; i < 2; i++) g = un(g, float2(cone(b, float3(.055 * i, .04, .02), float3(.075 * i, .20, .02), .026, .014), 85)); g.x *= .8; r = un(r, g); ' + fox))
+    c = '  switch (int(m)) {'; a = 'if (u.scene == 1) return person(p, u.phase);'; assert hd.count(a) == 1 and hd.count(c) == 1
+    w = hd.replace(a, 'if (u.scene == 1) return u.kid == 0 ? holds(p, u.phase) : u.kid == 1 ? lifts(p, u.phase) : u.kid == 2 ? slips(p, u.phase) : bags(p, u.phase);').replace(c, c + ' case 80: return float3(.72, .42, .17); case 81: return float3(.02, .015, .012); case 82: return float3(.46, .21, .06); case 83: return float3(.16, .36, .50); case 84: return float3(.80, .80, .78); case 85: return float3(.05, .20, .08);')
+    i = w.index('// ── he sits'); (d / 'p.metal').write_text(w[:i] + (HERE / 'pup.metal').read_text() + hold + lift + slip + bags + w[i:])
+    sprites(d / 'p.metal', [dict(out=f'{ART}/gx-{n}.jpg', w=160, h=200, scene=1, kid=k, phase=0, cx=0, cy=.86, span=1.9, frames=f, cols=10) for k, n, f in ((0, 'holds', 20), (1, 'lifts', 10), (2, 'slips', 20), (3, 'bags', 20))])
+GY = 4.2; yard()
+STOPS = [('', '大学南路'), ('gaoxin/', '高新四路'), ('wangping/', '望平街'), ('linjiang/', '临江西路'), ('rooftop/', '八楼天台')]
 def stops(here): return '<nav class="stops"><a href="/marginalia/">Marginalia</a>' + ''.join(f'<a href="/city/{u}" lang="zh">{t}</a>' for u, t in STOPS if u != here) + '</nav>'
 def v(p): f = ROOT / p; return f'/{p}?v={hashlib.md5(f.read_bytes()).hexdigest()[:8]}'
 
@@ -147,3 +167,22 @@ up = ''.join(f'<a class="notes {c}" href="/marginalia/{u}" aria-label="{t}" styl
 <h1>八楼天台</h1><p class="said" lang="zh">{"".join(FOUND)}</p><p class="said" lang="zh">{PAST}</p>{stops("rooftop/")}
 <main class="walk"><div class="view roofs"><div class="street" style="--n:4">{tiles}</div><canvas aria-hidden="true"></canvas><div class="street links" style="--n:4">{up}</div></div></main>
 <script>window.CITY = {json.dumps({"both": v("assets/city/homewards.jpg"), "he": v("assets/city/nvshen.jpg"), "yang": v("assets/city/kongyang.jpg")})}</script><script defer src="{v("assets/city/rooftop.js")}"></script></body></html>''')
+
+# ─── the fifth stop ───
+TREE = '院子中间有棵大树，有阵子树上挂了个笼子，养着一只大白兔子，我抱着李42去逗兔子，被兔兔以腚回复。'
+assert TREE in (ROOT / '_writing/old/wechat-2022.md').read_text()
+def gt(c): return (.5 - (c - GY) * math.cos(.17) / H) * 100                            # where a picture centred at this height sits
+def gx(x, y, z): return f'left:{(x + 7) / 70 * 100:.3f}%;top:{(.5 - ((y - GY) * math.cos(.17) - (z - 4.4) * math.sin(.17)) / H) * 100:.2f}%'
+wall = ''.join(f'<img class="s" alt="" decoding="async" data-i="{j}" data-src="{v(f"assets/city/gx-{j}.jpg")}" style="left:{j * 20}%">' for j in range(5)) + f'<img class="s up" alt="" decoding="async" data-i="4" data-src="{v("assets/city/gx-up.jpg")}" style="left:80%">'
+DESK = 20.2 + 3.6 * math.tan(.17)
+wall += ''.join(f'<img class="desk {n}" alt="" decoding="async" data-src="{v(f"assets/city/gx-{n}.jpg")}" style="left:{(64 - 3.78) / 70 * 100:.4f}%;width:{7.56 / 70 * 100:.4f}%;top:{gt(DESK) - 4.2 / H * 50:.4f}%;height:{4.2 / H * 100:.4f}%">' for n in ('dark', 'singe', 'lamp'))
+wall += ''.join(f'<span class="sign {c}" lang="zh" style="{gx(x, y, z)};font-size:{em(k)}">{t}</span>' for x, y, z, k, t, c in [(37.45, 3.72, .60, .36, '九座花园', 'nine'), (44.35, 3.30, .52, .50, '便利店', 'shop'), (33.1, 2.79, 1.64, .25, '高新四路', 'blue'), (33.1, 2.57, 1.64, .105, 'GAOXIN SILU', 'blue')])
+spots = ''.join(f'<a class="notes {c}" href="/marginalia/{u}" aria-label="{t}" style="{gx(x, y, z)}"></a>' for x, y, z, u, t, c in [(15.6, .55, .75, '2022/#t0324-0256', '24 Mar 2022', ''), (34.2, .2, 4.05, '2021/#t0826-0329', '26 Aug 2021', ''), (54.85, 19.75, .1, '2026/#t0721-0211', '21 Jul 2026', 'late')])
+(ROOT / 'city/gaoxin').mkdir(exist_ok=True)
+(ROOT / 'city/gaoxin/index.html').write_text(f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>高新四路 — Annemi Li</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@400;700;900&family=Noto+Serif+SC:wght@700;900&display=swap">
+<link rel="stylesheet" href="{v("assets/city/city.css")}"></head><body>
+<h1>高新四路</h1><p class="said" lang="zh">{TREE}</p>{stops("gaoxin/")}
+<main class="walk"><div class="view gaoxin"><div class="street" style="--n:5">{wall}</div><canvas aria-hidden="true"></canvas><div class="street links" style="--n:5">{spots}</div></div></main>
+<script>window.CITY = {json.dumps({"cy": GY, "cage": v("assets/city/gx-cage.jpg"), "desk": DESK, **{n: v(f"assets/city/gx-{n}.jpg") for n in ("holds", "lifts", "slips", "bags")}, "trot": v("assets/city/42-walks.jpg"), "sit": v("assets/city/42-sits.jpg")})}</script><script defer src="{v("assets/city/gaoxin.js")}"></script></body></html>''')
