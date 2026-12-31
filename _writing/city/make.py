@@ -98,7 +98,18 @@ def isle():                                                                     
     big = {'ride': 1, 'hop': 2, 'parked': 3}; sprites(d / 'm.metal', [dict(out=f'{ART}/wz-{n}.jpg', w=338, h=260, scene=1, kid=k, phase=0, cx=-.25, cy=.80, span=2.0, frames=1 if k == 3 else 20, cols=1 if k == 3 else 5) for n, k in big.items()]
         + [dict(out=f'{ART}/wz-{n}.jpg', w=260, h=260, scene=1, kid=k, phase=0, cx=0, cy=.80, span=2.0, frames=20, cols=5) for k, n in enumerate(['i', 'she', 'record', 'run', 'out', 'pair', 'he', 'bend', 'seek'], 4)])
 isle()
-STOPS = [('', '大学南路'), ('gaoxin/', '高新四路'), ('liangma/', '亮马河'), ('genhe/', '根河'), ('weizhou/', '涠洲岛'), ('wangping/', '望平街'), ('linjiang/', '临江西路'), ('rooftop/', '八楼天台')]
+def lakeside():                                                                       # Madison: the kerb, the pier, the black water, two houses; the same with the cloud lit; the window close up; and all that they do there
+    st = (HERE / 'street.metal').read_text(); hd = (HERE.parent / 'issues/herd.metal').read_text(); boys = (HERE / 'boys.metal').read_text(); d = pathlib.Path(tempfile.mkdtemp()); pose = boys[boys.index('struct Pose'):boys.index('static float2 figure(')]; folk = (HERE / 'folk.metal').read_text()
+    def cut(a, z): i = hd.index(a); return hd[i:hd.index(z, i)]
+    (d / 'w.metal').write_text(st[:st.index('static float bloom(')] + cut('static float3 ry(', 'static float3 rx(') + cut('static float2 fox(', 'static float2 person(') + pose + folk + (HERE / 'madison.metal').read_text())
+    sprites(d / 'w.metal', [dict(out=f'{ART}/md-{n}{j}.jpg', w=1680 // k, h=1620 // k, scene=j, kid=3, phase=p, cx=0, cy=0, span=H, frames=0, cols=1) for p, n, k, js in ((0, 'night', 1, range(5)), (1, 'flash', 1, range(1, 5)), (2, 'mask', 2, range(5))) for j in js]
+        + [dict(out=f'{ART}/md-{n}.jpg', w=1400, h=1050, scene=c, kid=3, phase=p, cx=59.6, cy=-.36, span=2.7, frames=0, cols=1) for n, c, p in [(f'desk{i}', 10, i / 32) for i in range(4)] + [('storm', 10, 1), ('asleep', 11, 0), ('dawn', 11, 1)]])
+    a = 'if (u.scene == 1) return person(p, u.phase);'; c = '  switch (int(m)) {'; e = 'float ya = u.scene == 4 ? .28 : .34; float pi = .07;'; assert all(hd.count(x) == 1 for x in (a, c, e))
+    w = hd.replace(a, 'if (u.scene == 1) return moves(p, u.phase, u.kid);').replace(e, 'float ya = u.kid == 6 || u.kid == 8 ? 0. : .12; float pi = .2;').replace(c, '  if (m > 59.5 && m < 95.) return things(p, m); if (m > 13.5 && m < 14.5) return float3(1., .95, .8);' + c)
+    k = w.index('static float2 map('); w = w[:k] + pose + folk + (HERE / 'madison-moves.metal').read_text() + w[k:]; (d / 'm.metal').write_text(w)
+    sprites(d / 'm.metal', [dict(out=f'{ART}/md-{n}.jpg', w=x, h=y, scene=1, kid=k, phase=0, cx=0, cy=c, span=s, frames=f, cols=5 if f > 1 else 1) for n, k, x, y, c, s, f in (('pat', 1, 300, 300, .72, 2.0, 20), ('mine', 2, 260, 260, .80, 2.0, 20), ('his', 3, 260, 260, .80, 2.0, 20), ('drink', 4, 320, 280, .30, 1.6, 20), ('hem', 5, 320, 280, .30, 1.6, 20), ('boat', 6, 440, 200, .45, 2.1, 20), ('man', 7, 200, 200, .80, 2.0, 20), ('moored', 8, 440, 200, .45, 2.1, 1), ('wave', 9, 260, 260, .80, 2.0, 20), ('dash', 10, 260, 260, .80, 2.0, 20), ('leap', 11, 300, 300, .90, 2.4, 20), ('swim', 12, 340, 200, .10, 1.3, 20), ('wet', 13, 260, 260, .80, 2.0, 20))])
+lakeside()
+STOPS = [('', '大学南路'), ('gaoxin/', '高新四路'), ('liangma/', '亮马河'), ('genhe/', '根河'), ('weizhou/', '涠洲岛'), ('madison/', 'Madison'), ('wangping/', '望平街'), ('linjiang/', '临江西路'), ('rooftop/', '八楼天台')]
 def stops(here): return '<nav class="stops"><a href="/marginalia/">Marginalia</a>' + ''.join(f'<a href="/city/{u}" lang="zh">{t}</a>' for u, t in STOPS if u != here) + '</nav>'
 def v(p): f = ROOT / p; return f'/{p}?v={hashlib.md5(f.read_bytes()).hexdigest()[:8]}'
 
@@ -265,3 +276,16 @@ marks = ''.join(f'<a class="notes" data-on="{o}" href="/marginalia/{u}" aria-lab
 <h1>涠洲岛</h1><p class="said" lang="zh">{AGAIN}</p>{stops("weizhou/")}
 <main class="walk"><div class="view isle"><canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas><div class="marks">{marks}</div></div></main>
 <script>window.CITY = {json.dumps(dict({"night": [v(f"assets/city/wz-night{j}.jpg") for j in range(5)], "eve": [None] + [v(f"assets/city/wz-eve{j}.jpg") for j in range(1, 5)], "mask": [v(f"assets/city/wz-mask{j}.jpg") for j in range(5)], "quake": [v(f"assets/city/wz-quake{j}.jpg") for j in range(9)], "sheet": [v(f"assets/city/wz-sheet{j}.jpg") for j in range(11)]}, folk=dict({n: v(f"assets/city/wz-{n}.jpg") for n in ("ride", "hop", "parked", "i", "she", "record", "run", "out", "pair", "he", "bend", "seek")}, me=v("assets/issues/herd/me.jpg"))))}</script><script defer src="{v("assets/city/weizhou.js")}"></script></body></html>''')
+
+# ─── the ninth stop ───
+BOAT = '栈桥边停了一艘小船，船主人悄悄出现又慢慢悠悠把船开走，黑色的湖水和红色的左舷灯。'
+assert BOAT in (ROOT / '_writing/old/wechat-2025.md').read_text()
+marks = ''.join(f'<a class="notes{c}" data-on="{o}" href="{u}" aria-label="{t}" style="{wx(x, y, z)}"></a>' for o, x, y, z, u, t, c in [('kerb', 1.7, .22, 4.7, '/marginalia/2025/#t1018-2014', '18 Oct 2025', ''), ('beer', 28.0, .8, .1, '/marginalia/2025/#t1018-2014', '18 Oct 2025', ''), ('street', 29.6, 0, -9.5, '/city/wangping/', '望平街', ' door'), ('boat', 32.6, 0, -4., '/marginalia/2025/#t1019-0050', '19 Oct 2025', ''), ('cloud', 28.0, .8, .1, '/marginalia/2025/#t1019-0050', '19 Oct 2025', ''), ('code', 59.95, 3.75, -2.2, '/marginalia/2025/#t1019-0050', '19 Oct 2025', '')])
+(ROOT / 'city/madison').mkdir(exist_ok=True)
+(ROOT / 'city/madison/index.html').write_text(f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Madison — Annemi Li</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="{v("assets/city/city.css")}"></head><body>
+<h1>Madison</h1><p class="said" lang="zh">{BOAT}</p>{stops("madison/")}
+<main class="walk"><div class="view lake"><canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas><div class="marks">{marks}</div></div></main>
+<script>window.CITY = {json.dumps(dict({"night": [v(f"assets/city/md-night{j}.jpg") for j in range(5)], "flash": [None] + [v(f"assets/city/md-flash{j}.jpg") for j in range(1, 5)], "mask": [v(f"assets/city/md-mask{j}.jpg") for j in range(5)], "street": v("assets/city/wp-night1.jpg"), "desk": [v(f"assets/city/md-{n}.jpg") for n in ("desk0", "desk1", "desk2", "desk3", "storm", "asleep", "dawn")]}, folk={n: v(f"assets/city/md-{n}.jpg") for n in ("pat", "mine", "his", "drink", "hem", "boat", "man", "moored", "wave", "dash", "leap", "swim", "wet")}))}</script><script defer src="{v("assets/city/madison.js")}"></script></body></html>''')
