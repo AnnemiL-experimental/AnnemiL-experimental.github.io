@@ -131,10 +131,10 @@ def lilong():                                                                   
     sprites(d / 'm.metal', [dict(out=f'{ART}/cs-{n}.jpg', w=x, h=y, scene=1, kid=k, phase=0, cx=0, cy=c, span=s, frames=f, cols=5) for n, k, x, y, c, s, f in WHO])
 WHO = [('nine', 1, 360, 480, .82, 1.8, 20), ('looks', 2, 360, 480, .82, 1.8, 10), ('twelve', 3, 480, 600, 1.08, 2.4, 20), ('goes', 4, 440, 600, .86, 1.9, 20), ('sways', 5, 440, 600, .86, 1.9, 20), ('stands', 6, 440, 600, .86, 1.9, 10)]
 lilong()
-def rooms():                                                                          # 夜里的窗: sixteen rooms on one sheet
+def rooms():                                                                          # 夜里的窗: forty-one rooms on one sheet
     st = (HERE / 'street.metal').read_text(); hd = (HERE.parent / 'issues/herd.metal').read_text(); d = pathlib.Path(tempfile.mkdtemp()); cut = lambda a, z: hd[hd.index(a):hd.index(z, hd.index(a))]
     (d / 'w.metal').write_text(st[:st.index('static float bloom(')] + cut('static float3 ry(', 'static float3 rx(') + cut('static float2 fox(', 'static float2 person(') + (HERE / 'rooms.metal').read_text())
-    sprites(d / 'w.metal', [dict(out=f'{ART}/nt-rooms.jpg', w=2560, h=2160, scene=0, kid=4, phase=0, cx=0, cy=0, span=1, frames=0, cols=1)])
+    sprites(d / 'w.metal', [dict(out=f'{ART}/nt-rooms.jpg', w=4096, h=2592, scene=0, kid=4, phase=0, cx=0, cy=0, span=1, frames=0, cols=1)])
 rooms()
 STOPS = [('', '大学南路'), ('gaoxin/', '高新四路'), ('liangma/', '亮马河'), ('genhe/', '根河'), ('weizhou/', '涠洲岛'), ('madison/', 'Madison'), ('lab/', '实验室'), ('caishouli/', '采寿里'), ('wangping/', '望平街'), ('linjiang/', '临江西路'), ('rooftop/', '八楼天台'), ('night/', '夜里')]
 def stops(here): return '<nav class="stops"><a href="/marginalia/">Marginalia</a>' + ''.join(f'<a href="/city/{u}" lang="zh">{t}</a>' for u, t in STOPS if u != here) + '</nav>'
@@ -355,12 +355,13 @@ def seen(when, has, room=None, flag=0): SEEN[when] = (has, room, flag)
 for w in ('2025-10-15 16:33', '2025-07-26 00:47'): seen(w, '橘', 9)
 for w, has in (('2025-11-02 23:08', '劈裂'), ('2025-11-10 19:57', '没修窗户'), ('2025-11-10 21:27', '雷劈裂'), ('2025-12-14 22:07', '再不修窗户')): seen(w, has, 4, 2)
 seen('2026-05-07 19:44', '终于修好了', 4, 4); seen('2025-07-25 20:04', '海鸥桑', 0, 8); seen('2025-07-04 15:49', '绿绿的书架', 10); seen('2023-07-31 13:29', '八小时版的帝国大厦', 11); seen('2026-07-21 02:11', '坐在窗台弹吉他', 12); seen('2025-09-03 22:27', 'led灯带', 13); seen('2024-08-25 13:24', '遮光窗帘', 14); seen('2026-07-30 09:45', '有盏灯留畀我', 15, 1)
+for w, has, r in (('2026-10-06 06:44', '宇宙诞生时的余晖', 16), ('2025-11-17 10:05', '一片池塘', 17), ('2026-07-16 22:29', '人类周边', 18), ('2026-01-15 07:23', '猫像个雷一样', 19), ('2024-05-31 04:16', '有株葵花', 20), ('2026-10-03 05:17', '茅草房子', 20), ('2026-03-21 03:07', '小阁楼', 21), ('2021-07-23 04:26', '濕潤的彩虹', 22), ('2021-10-07 00:02', '火车开进', 23), ('2026-11-07 20:37', '下一宿棋', 24), ('2025-04-11 23:52', '踩着落叶', 25), ('2026-08-30 14:53', '獵戶座', 26), ('2025-07-03 18:13', '弹钢琴', 27), ('2026-06-03 12:59', '鬃獅蜥', 28), ('2025-11-28 08:19', '冰箱并不能静止时空', 29), ('2025-10-24 11:26', '等下雪了', 31), ('2024-07-19 07:19', '三个汽油桶', 36), ('2023-07-09 22:59', '病房里的奶奶', 32), ('2025-11-23 14:14', '门诊咨询师', 33), ('2024-04-27 02:31', '谁半夜站在厨房', 6), ('2026-12-28 08:35', '灶台前的背影', 6), ('2025-11-04 16:56', '一排酒', 34), ('2025-10-31 03:01', '把灯关了', 35), ('2026-07-15 14:10', '边浇水', 40), ('2025-07-02 14:23', '准备睡午觉', 37), ('2024-10-03 22:03', '好想你俩', 39)): seen(w, has, r)
 def windows():
     old = sorted((p for f in sorted((b.HERE / 'old').glob('*.md')) for p in b.read_old(f, False)), key=lambda p: (p.date, p.clock)); months, n, met = {}, {}, set()
     for p in old:
-        k = f'{p.date} {p.clock}'; n[k] = n.get(k, 0) + 1; r = int(hashlib.md5(f'{k}{n[k]}'.encode()).hexdigest()[:6], 16); room = {'poem': 8, 'essay': 1, 'travel': 2, 'note': (0, 1, 8)[r % 3]}.get(p.kind, 3 if p.images and r % 5 < 2 else (4, 5, 6, 7, 0, 4)[r // 7 % 6]); flag = 0
+        k = f'{p.date} {p.clock}'; n[k] = n.get(k, 0) + 1; r = int(hashlib.md5(f'{k}{n[k]}'.encode()).hexdigest()[:6], 16); room = {'poem': (8, 30, 17, 8, 26, 16, 31, 8)[r % 8], 'essay': (1, 27, 1, 0, 24, 1, 25)[r % 7], 'travel': (2, 23, 2, 20)[r % 4], 'note': (0, 1, 8, 27, 25, 30, 37, 0)[r % 8]}.get(p.kind, 3 if p.images and r % 5 < 2 else (4, 5, 6, 7, 0, 38, 21, 5, 25, 34, 17, 7, 39, 24, 37, 27, 4, 18, 29, 23, 35, 6, 38, 40, 16, 39, 26)[r // 7 % 27]); flag = 0
         if k in SEEN and k not in met: has, q, flag = SEEN[k]; assert has in p.html, k; room = room if q is None else q; met.add(k)
-        h, m = map(int, p.clock.split(':')); months.setdefault((p.date.year, p.date.month), []).append([p.date.day, h * 60 + m, room | flag << 4] + ([n[k]] if n[k] > 1 else []))
+        h, m = map(int, p.clock.split(':')); months.setdefault((p.date.year, p.date.month), []).append([p.date.day, h * 60 + m, room | flag << 6] + ([n[k]] if n[k] > 1 else []))
     for y in {y for y, _ in months}:                                                  # every window opens onto something
         ids = set(re.findall(r'<article[^>]* id="(t\d{4}-\d{4}(?:-\d+)?)"', (ROOT / f'marginalia/{y}/index.html').read_text())); want = {f't{m:02}{d:02}-{t // 60:02}{t % 60:02}' + (f'-{k[0]}' if k else '') for (yy, m), l in months.items() if yy == y for d, t, _, *k in l}; assert want <= ids, (y, sorted(want - ids)[:5])
     assert met == set(SEEN), set(SEEN) - met; return [[y, m, l] for (y, m), l in months.items()]
