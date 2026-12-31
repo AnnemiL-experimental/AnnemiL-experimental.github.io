@@ -191,7 +191,7 @@ ISSUES = [  # year, season, slug, theme, ground, ink, accent
     (2026, 'April', '2026-04', '差不多该结束了', '#DDD5C2', '#17191B', '#F0D21E'), (2026, 'May', '2026-05', '连续相', '#F6B9A6', '#23304E', '#1FA568'),
     (2026, 'June', '2026-06', '伸手就能抓到', '#122650', '#FFE9A8', '#E9762B'), (2026, 'July', '2026-07', '人类周边', '#C2925C', '#2A190C', '#1F5F8B'),
     (2026, 'August', '2026-08', '适合睡公园', '#A9CC74', '#1D3A1B', '#F7D51D'), (2026, 'September', '2026-09', '把它拧好', '#C6CDCA', '#1C2B4A', '#F08A1D'),
-    (2026, 'October', '2026-10', '宇宙诞生时的余晖', '#0B0910', '#FFB04A', '#DC4B1B'),
+    (2026, 'October', '2026-10', '宇宙诞生时的余晖', '#0B0910', '#FFB04A', '#DC4B1B'), (2026, 'November', '2026-11', '后现代玻璃花窗', '#0A0B14', '#F4F6FF', '#2B5BE0'),
 ]
 DRAWN = [i for i in ISSUES if i[2]]
 SPLIT = {'2021-winter': ('2021-02', {12: '2021-01', 1: '2021-01', 2: '2021-02'}), '2021-spring': ('2021-04', {3: '2021-03', 4: '2021-04', 5: '2021-04'}), '2021-summer': ('2021-08', {6: '2021-07', 7: '2021-07', 8: '2021-08'}), '2021-autumn': ('2021-11', {9: '2021-09', 10: '2021-10', 11: '2021-11'}), '2022-winter': ('2021-12', {12: '2021-12', 1: '2022-01', 2: '2022-01'}), '2022-spring': ('2022-03', {3: '2022-03', 4: '2022-03', 5: '2022-05'}), '2022-summer': ('2022-08', {6: '2022-06', 7: '2022-06', 8: '2022-08'}), '2022-autumn': ('2022-11', {9: '2022-09', 10: '2022-09', 11: '2022-11'}), '2023-winter': ('2023-01', {12: '2022-12', 1: '2023-01', 2: '2023-02'}), '2023-spring': ('2023-04', {3: '2023-04', 4: '2023-04', 5: '2023-05'}), '2023-summer': ('2023-07', {6: '2023-06', 7: '2023-07', 8: '2023-07'}), '2023-autumn': ('2023-10', {9: '2023-09', 10: '2023-10', 11: '2023-10'}), '2024-winter': ('2024-01', {12: '2023-12', 1: '2024-01', 2: '2024-02'}), '2024-spring': ('2024-03', {3: '2024-03', 4: '2024-04', 5: '2024-05'}), '2024-summer': ('2024-06', {6: '2024-06', 7: '2024-07', 8: '2024-08'}), '2024-autumn': ('2024-11', {9: '2024-09', 10: '2024-10', 11: '2024-11'}), '2025-winter': ('2025-02', {12: '2024-12', 1: '2025-01', 2: '2025-02'}), '2025-spring': ('2025-04', {3: '2025-03', 4: '2025-04', 5: '2025-05'}), '2025-summer': ('2025-07', {6: '2025-06', 7: '2025-07', 8: '2025-08'}), '2025-autumn': ('2025-10', {9: '2025-09', 10: '2025-10', 11: '2025-11'}), '2026-winter': ('2026-01', {12: '2025-12', 1: '2026-01', 2: '2026-02'}), '2026-spring': ('2026-03', {3: '2026-03', 4: '2026-04', 5: '2026-05'}), '2026-summer': ('2026-07', {6: '2026-06', 7: '2026-07', 8: '2026-08'})}  # seasons taken apart into months: where the old address leads
@@ -2013,6 +2013,40 @@ page('2026-10', '宇宙诞生时的余晖 — Marginalia', bar(2026, 'October') 
 {turn('2026-10')}
 </main><script defer src="{v('glow.js')}"></script>""", 'family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&family=Bricolage+Grotesque:wght@400;600;800', 'i-glow')
 
+# ─── November 2026: the building on Broadway, a post to a window ───
+import nov26 as pane; pane.bake(ART, '后现代玻璃花窗'); items = season(2026, 'November')
+LIVED = '二〇二六年十一月五日。真没想过我能活到今天……'
+HEALED = ('我突然又开始笃信我能熬到我们的技术可以使我彻底痊愈的那一天了。', '那时候我们不再需要刀片酒精mect，不再需要考虑药物带来的体重自杀率增幅，西西弗斯也不再需要担心石头再次落下来，我们可以看看太阳和心爱的人一起走在街上。')
+by_id = {p.id: p for p in items}
+assert LIVED in by_id['t1105-1146'].html and ''.join(HEALED) in by_id['t1125-0005'].html and '柱子歪了' in by_id['t1108-0204'].html and "Don't pull" in b.plain(by_id['t1124-0309'].html).replace('’', "'") and '李42' in by_id['t1124-1423'].html and '截鹤续凫' in by_id['t1125-2158'].html and '晚霞' in by_id['t1102-1713'].html
+def lit(k, name, about): return (k, f'<div class="pic16" role="img" aria-label="{about}" style="background-image:url({v(f"glass/{name}.jpg")})"></div>')
+WITH = {'t1104-1240': lit(3, 'swallows', 'Two blue swallows in stained glass.'), 't1124-1423': lit(4, 'li42', 'A golden retriever in stained glass, in mid-air, a bone in her mouth.'), 't1125-2158': lit(4, 'birds', 'Stained glass: a crane on short orange legs, looking at a duck on very long ones.'),
+        't1124-0309': (3, '<div class="wall16"><button type="button" class="alarm16" aria-label="Fire alarm"><svg viewBox="0 0 200 250" aria-hidden="true"><rect x="10" y="14" width="184" height="232" rx="12" fill="#05060B"/><rect x="6" y="6" width="184" height="232" rx="12" fill="#C9281F"/><rect x="6" y="6" width="184" height="232" rx="12" fill="none" stroke="#F0665A" stroke-width="3"/><rect x="28" y="66" width="140" height="150" rx="6" fill="#8F1712"/><circle cx="22" cy="22" r="4" fill="#7A120E"/><circle cx="174" cy="22" r="4" fill="#7A120E"/><text x="98" y="48" text-anchor="middle" font-size="25" font-weight="800" fill="#fff">Don’t pull</text><g class="pull16"><path d="M44 92H152V122Q152 130 144 130H120V176Q120 188 98 188T76 176V130H52Q44 130 44 122Z" fill="#F4F1EA"/><path d="M44 116H152V122Q152 130 144 130H120V176Q120 188 98 188T76 176V130H52Q44 130 44 122Z" fill="#CFC9BD"/></g></svg></button></div>')}
+cells = []
+for i, p in enumerate(items):
+    n, shots = len(b.plain(p.html)), p.html.count('<img') + p.html.count('<video')
+    k = pane.wants(n, shots)
+    if p.id in WITH: k = 6 - WITH[p.id][0]
+    cells.append((k, f'<article class="post k-{p.kind}{" big" if n < 40 and not shots else ""}{" long" if n > 700 else ""}" id="{p.id}"><div class="pane16"><p class="meta">{when(p)}</p><div class="said" lang="{p.lang}">{said(p)}</div></div></article>'))
+    if p.id in WITH: cells.append(WITH[p.id])
+    if p.id in ('t1102-1713', 't1108-0204'): cells.append((6, p.id))
+FULL16 = {'t1102-1713': f'<div class="road16" role="img" aria-label="Stained glass: a motorway at dusk, orange and crimson and violet, two cars ahead with their tail lights on."><img src="{v("glass/sunset.jpg")}" alt="" loading="lazy"></div>',
+          't1108-0204': '<div class="lean16" aria-hidden="true">' + ''.join(f'<i style="--n:{n}"></i>' + ('<button type="button" tabindex="-1"></button>' if n == 2 else '<b></b>' if n < 4 else '') for n in range(5)) + f'<svg class="sit16" viewBox="0 0 260 300">{fox(130, 80, .9)}</svg></div>'}
+storeys = []
+for i, row in enumerate(pane.floors(cells)):
+    if row[0][1] in FULL16: storeys.append(FULL16[row[0][1]]); continue
+    storeys.append(f'<div class="floor16">' + ''.join(f'<div class="bay16 w{k}{"" if html else " none"}" style="--p:{(i * 5 + j * 3) % 4};--q:{(i * 37 + j * 61) % 100}%">{html or ""}</div>' for j, (k, html) in enumerate(row)) + '</div>')
+title16 = ''.join(f'<i class="t16" style="--n:{i}">{c}</i>' for i, c in enumerate('后现代玻璃花窗'))
+page('2026-11', '后现代玻璃花窗 — Marginalia', bar(2026, 'November') + f"""
+<style>:root{{--panes:url({v("glass/panes.jpg")});--title:url({v("glass/title.jpg")})}}</style>
+<main>
+<section class="hero16"><div class="wall0">{"".join(f'<s style="--p:{(i * 7 + i // 9) % 4};--q:{i * 41 % 100}%;--d:{i * 29 % 17}"></s>' for i in range(29))}<h1 lang="zh" aria-label="后现代玻璃花窗">{title16}</h1></div>{pane.scaffold('h', cols=9, rows=4, c='wide16')}{pane.scaffold('n', cols=3, rows=6, c='thin16')}{pane.LAMP}<b class="sign16" lang="en">Broadway</b></section>
+<blockquote class="epi" lang="zh"><p>{LIVED}</p><a href="#t1105-1146">5 Nov 2026</a></blockquote>
+<section class="posts">{"".join(storeys)}</section>
+<section class="dawn16"><img src="{v("glass/dawn.jpg")}" alt="Stained glass, all of it: the sun at the end of a street, the scaffolding gone from the buildings, two people walking hand in hand." loading="lazy"><div class="spill16" aria-hidden="true"><img src="{v("glass/dawn.jpg")}" alt="" loading="lazy"></div><blockquote class="last16" lang="zh"><p>{HEALED[0]}</p><p>{HEALED[1]}</p><a href="#t1125-0005">25 Nov 2026</a></blockquote></section>
+{turn('2026-11')}
+</main><script defer src="{v('pane.js')}"></script>""", 'family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&family=Bricolage+Grotesque:wght@400;600;800', 'i-pane')
+
 # ─── December 2020 and January 2021: doors without locks ───
 import jan21 as ajar
 ajar.bake(ART)
@@ -2120,6 +2154,8 @@ def cover(i):
         pic = f'<div class="c-low">{june.cover()}</div><b class="c-grab" lang="zh">伸手<br>就能抓到</b>'
     elif slug == '2026-08':
         pic = f'<div class="c-lawn">{aug.cover()}</div><b class="c-nap" lang="zh"><i>适合</i><i><u>睡</u>公园</i></b>'
+    elif slug == '2026-11':
+        pic = f'<div class="c-low"><img src="{v("glass/cover.jpg")}" alt="" loading="lazy"></div>'
     elif slug == '2026-10':
         pic = f'<div class="c-low"><img src="{v("glow/cover.jpg")}" alt="" loading="lazy"></div><b class="c-glow" lang="zh"><i>宇宙诞生</i><i>时的余晖</i></b>'
     elif slug == '2026-09':
