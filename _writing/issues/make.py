@@ -2277,8 +2277,8 @@ def town():                                                                     
             f'<image href="{f("stop.jpg")}" x="38" y="0" width="18" height="13.5"/><text class="gate" x="49.17" y="{at(5.30, 1.79) + .34:.3f}" font-size=".98">西北工业大学</text>'
             f'<text x="39.4" y="{at(2.85, 3.16) + .09:.3f}" font-size=".26" fill="#fff">10路</text><text x="39.4" y="{at(2.5, 3.16) + .05:.3f}" font-size=".135" fill="#fff">西工大南门</text>{bus}</svg></a><h2 lang="zh">人间</h2></li>')
 # the other stops, photographs pinned to a cork board: name, page, left, top, width, height in a board of 492 by 415, how crooked it hangs, where the pin went in, the pin
-PINNED = [('根河', 'genhe', 36, 22, 126, 146, -2.6, 47, '#E9E4D6'), ('临江西路', 'linjiang', 322, 24, 144, 113, 2.4, 54, '#2F6FB0'), ('涠洲岛', 'weizhou', 160, 28, 168, 120, 1.4, 50, '#C8372D'),
-          ('亮马河', 'liangma', 34, 172, 212, 116, 1.2, 46, '#C8372D'), ('望平街', 'wangping', 254, 148, 196, 129, -1.8, 52, '#E3B23A'),
+PINNED = [('实验室', 'lab', 208, 150, 90, 120, 1.8, 50, '#2F8A5B'), ('根河', 'genhe', 36, 22, 126, 146, -2.6, 47, '#E9E4D6'), ('临江西路', 'linjiang', 322, 24, 144, 113, 2.4, 54, '#2F6FB0'), ('涠洲岛', 'weizhou', 160, 28, 168, 120, 1.4, 50, '#C8372D'),
+          ('亮马河', 'liangma', 30, 178, 174, 95, 1.2, 46, '#C8372D'), ('望平街', 'wangping', 298, 152, 168, 111, -1.8, 52, '#E3B23A'),
           ('高新四路', 'gaoxin', 38, 284, 178, 114, -1.6, 51, '#2F8A5B'), ('八楼天台', 'rooftop', 374, 266, 94, 122, 3, 45, '#C8372D'), ('Madison', 'madison', 226, 274, 138, 124, -.8, 49, '#E9E4D6')]
 def pinned():
     one = lambda t, p, x, y, w, h, r, n, c: (f'<div class="shot" style="left:{x / 4.92:.2f}%;top:{y / 4.15:.2f}%;width:{w / 4.92:.2f}%;height:{h / 4.15:.2f}%;--r:{r}deg;--x:{n}%;--c:{c}">'
