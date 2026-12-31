@@ -24,6 +24,16 @@ def sprites(src, jobs):
 bake()
 sprites('dog.metal', [dict(out=f'{ART}/{n}.jpg', w=240, h=160, scene=s, kid=0, phase=0, cx=-.05 - .05 * s, cy=.46, span=1.08, frames=f, cols=c) for n, s, f, c in (('42-walks', 0, 16, 4), ('42-sits', 1, 12, 4))])
 sprites('bus.metal', [dict(out=f'{ART}/bus.jpg', w=1200, h=450, scene=0, kid=0, phase=0, cx=0, cy=1.6, span=3.9, frames=1, cols=1), dict(out=f'{ART}/wheel.jpg', w=160, h=160, scene=1, kid=0, phase=0, cx=0, cy=0, span=1.06, frames=1, cols=1)])
+def river():                                                                          # 望平街: four stretches, by day and by night, and what stands in front of the walker
+    m = pathlib.Path(tempfile.mkdtemp()) / 'w.metal'; s = (HERE / 'street.metal').read_text(); m.write_text(s[:s.index('static float bloom(')] + (HERE / 'wangping.metal').read_text())
+    sprites(m, [dict(out=f'{ART}/wp-{n}{j}.jpg', w=1680 // d, h=1620 // d, scene=j, kid=3, phase=p, cx=0, cy=.8, span=H, frames=0, cols=1) for p, n, d in ((0, 'day', 1), (1, 'night', 1), (2, 'mask', 1)) for j in range(4)])
+river()
+def lane():                                                                           # 临江西路: three stretches, with the fire low and the fire high
+    m = pathlib.Path(tempfile.mkdtemp()) / 'l.metal'; s = (HERE / 'street.metal').read_text(); m.write_text(s[:s.index('static float bloom(')] + s[s.index('static float2 ginkgo('):s.index('static float2 stretch(')] + (HERE / 'linjiang.metal').read_text())
+    sprites(m, [dict(out=f'{ART}/lj-{n}{j}.jpg', w=1680, h=1620, scene=j, kid=3, phase=p, cx=0, cy=3.2, span=H, frames=0, cols=1) for p, n in ((0, 'day'), (1, 'night'), (2, 'mask')) for j in range(3)])
+lane()
+STOPS = [('', '大学南路'), ('wangping/', '望平街'), ('linjiang/', '临江西路')]
+def stops(here): return '<nav class="stops"><a href="/marginalia/">Marginalia</a>' + ''.join(f'<a href="/city/{u}" lang="zh">{t}</a>' for u, t in STOPS if u != here) + '</nav>'
 def v(p): f = ROOT / p; return f'/{p}?v={hashlib.md5(f.read_bytes()).hexdigest()[:8]}'
 
 # short posts of their own, by the hour they were written; whole or not at all
@@ -69,7 +79,45 @@ notes += f'<a class="notes her" href="/marginalia/2022/#t0324-0256" aria-label="
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>大学南路 — Annemi Li</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@400;700;900&family=Noto+Serif+SC:wght@700;900&family=Ma+Shan+Zheng&display=swap">
 <link rel="stylesheet" href="{v("assets/city/city.css")}"></head><body>
-<h1>大学南路</h1><a class="back" href="/marginalia/">Marginalia</a>
-<main class="walk"><div class="view"><div class="street" style="--n:{len(SEQ)}">{"".join(f'<img class="s" data-i="{j}" style="left:{j / len(SEQ) * 100:.4f}%" data-src="{v(f"assets/city/s{k}.jpg")}" alt="">' for j, k in enumerate(SEQ))}{"".join(f'<img class="s up" data-i="{SEQ.index(k)}" style="left:{SEQ.index(k) / len(SEQ) * 100:.4f}%" data-src="{v(f"assets/city/u{k}.jpg")}" alt="">' for k in (6, 7, 8))}{road}{signs}{"".join(win(*w) for w in WINDOWS)}{notes}</div><canvas aria-hidden="true"></canvas></div></main>
+<h1>大学南路</h1>{stops("")}
+<main class="walk"><div class="view"><div class="street" style="--n:{len(SEQ)}">{"".join(f'<img class="s" data-i="{j}" style="left:{j / len(SEQ) * 100:.4f}%" data-src="{v(f"assets/city/s{k}.jpg")}" alt="">' for j, k in enumerate(SEQ))}{"".join(f'<img class="s up" data-i="{SEQ.index(k)}" style="left:{SEQ.index(k) / len(SEQ) * 100:.4f}%" data-src="{v(f"assets/city/u{k}.jpg")}" alt="">' for k in (6, 7, 8))}{road}{signs}{"".join(win(*w) for w in WINDOWS)}{notes}<a class="ride" href="/city/wangping/" aria-label="10路: 望平街" tabindex="-1"></a></div><canvas aria-hidden="true"></canvas></div></main>
 <aside class="note" hidden><p class="when"></p><p class="text" lang="zh"></p><a href="#">Open</a><button aria-label="Close">×</button></aside>
 <script>window.CITY = {json.dumps({"posts": v("assets/city/posts.json"), "me": v("assets/issues/herd/me.jpg"), "walk": v("assets/issues/herd/walk.jpg"), "calf": v("assets/issues/herd/calf.jpg"), "trot": v("assets/city/42-walks.jpg"), "sit": v("assets/city/42-sits.jpg"), "her": HER, "long": LONG, "bus": v("assets/city/bus.jpg"), "wheel": v("assets/city/wheel.jpg"), "cy": CY})}</script><script defer src="{v("assets/city/city.js")}"></script></body></html>''')
+
+# ─── the second stop ───
+WALK = '我们第一次见面就是喝茶，望平街吃了豆花出来往南走快到东门大桥，你不喜欢吃甜豆花，我摩挲着手上的镯子，送了你一张平克的无尽之河的碟片，你说等下我们回去望平街吃蹄花。'
+assert WALK in (ROOT / '_writing/old/wechat-2026.md').read_text()
+WORDS = [(-6.4, '我们第一次见面就是喝茶，', 0), (2.2, '望平街吃了豆花出来', 0), (9.6, '往南走快到东门大桥，', 0), (17.6, '你不喜欢吃甜豆花，', 0), (25.0, '我摩挲着手上的镯子，', 0), (33.4, '送了你一张平克的无尽之河的碟片，', 0), (15.6, '你说等下我们回去', 1), (-5.6, '望平街吃蹄花。', 1)]
+assert ''.join(w for _, w, _ in WORDS) == WALK
+def low(y, z): return .5 - ((y - .8) * math.cos(.17) - (z - 4.4) * math.sin(.17)) / H
+def on(x, y, z): return f'left:{(x + 7) / 56 * 100:.3f}%;top:{low(y, z) * 100:.2f}%'
+BOARDS = [(-2.75, .60, '蹄花', 'hoof'), (3.4, .58, '豆花', 'curd'), (31.1, .56, '茶', 'tea')]
+boards = ''.join(f'<span class="sign {c}" lang="zh" style="{on(x, 3.32, .36)};font-size:{em(s)}">{t}</span>' for x, s, t, c in BOARDS)
+links = ''.join(f'<a class="notes {c}" href="/marginalia/{u}" aria-label="{t}" style="{on(x, y, z)}"></a>' for x, y, z, u, t, c in [(41.35, 1.2, 5.0, '2026/#t0729-1454', '29 Jul 2026', ''), (13.1, .75, 3.95, '2022/#t1127-1152', '27 Nov 2022', ''), (-1.9, .8, 1.35, '2024/#t0622-0153', '22 Jun 2024', 'late')])
+(ROOT / 'city/wangping').mkdir(exist_ok=True)
+(ROOT / 'city/wangping/index.html').write_text(f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>望平街 — Annemi Li</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@400;700;900&family=Noto+Serif+SC:wght@700;900&family=Ma+Shan+Zheng&display=swap">
+<link rel="stylesheet" href="{v("assets/city/city.css")}"></head><body>
+<h1>望平街</h1><p class="said" lang="zh">{WALK}</p>{stops("wangping/")}
+<main class="walk"><div class="view"><canvas aria-hidden="true"></canvas><div class="marks">{boards}{links}</div><canvas aria-hidden="true"></canvas></div></main>
+<script>window.CITY = {json.dumps({"me": v("assets/issues/herd/me.jpg"), "cy": .8, "words": WORDS, **{n: [v(f"assets/city/wp-{n}{j}.jpg") for j in range(4)] for n in ("day", "night", "mask")}})}</script><script defer src="{v("assets/city/wangping.js")}"></script></body></html>''')
+
+# ─── the third stop ───
+SELL = ['想去成都', '想去家吧门口买包子', '想去家吧门口卖油条抢卖包子的生意']
+assert ' '.join(SELL) in (ROOT / '_writing/old/wechat-2021.md').read_text()
+def lo(y, z): return .5 - ((y - 3.2) * math.cos(.17) - (z - 4.4) * math.sin(.17)) / H
+def ln(x, y, z): return f'left:{(x + 7) / 42 * 100:.3f}%;top:{lo(y, z) * 100:.2f}%'
+# the 家 of the signboard as it is painted there: a roof whose two sides come right down, and the old pig under it
+JIA = '<svg viewBox="0 0 60 80" role="img" aria-label="家"><path d="M30 3v8M7 74C5 50 6 30 9 14c14-4 29-4 43-1 3 18 3 38 2 58M17 25c8-1 17-2 26-1M33 25c-4 8-10 13-17 17M27 33c8 10 9 24 3 38-2 3-5 3-8 1M30 42c-4 6-9 10-15 13M32 53c-4 6-9 10-15 14M43 33c-3 5-6 8-10 10M34 45c4 9 8 16 14 21"/></svg>'
+LANE = [(13.75, 3.53, .22, .86, JIA, 'jia'), (3.92 + 14, 2.62, .02, .86, JIA, 'jia'), (4.9, 2.27, 2.75, .30, '包子', 'bun'), (9.3, 2.27, 3.0, .30, '油条', 'oil'), (11.70, 1.80, .24, .10, '平安与爱', 'poster'), (16.12, 1.80, .24, .11, '平安与爱', 'poster'), (32.15, 2.30, .1, 1.05, '莲', 'lian'), (27.1, 3.19, .24, .26, 'LOTUS', 'lotus')]
+hung = ''.join(f'<span class="sign {c}" lang="zh" style="{ln(x, y, z)};font-size:{em(s)}">{t}</span>' for x, y, z, s, t, c in LANE)
+hung += ''.join(f'<a class="notes" href="/marginalia/{u}" aria-label="{t}" style="{ln(x, y, z)}"></a>' for x, y, z, u, t in [(18.1, .75, 2.95, '2023/#t1226-0034', '26 Dec 2023'), (9.8, 1.25, 2.4, '2021/#t1111-2350', '11 Nov 2021')])
+(ROOT / 'city/linjiang').mkdir(exist_ok=True)
+(ROOT / 'city/linjiang/index.html').write_text(f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>临江西路 — Annemi Li</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@400;700;900&family=Noto+Serif+SC:wght@700;900&family=Ma+Shan+Zheng&display=swap">
+<link rel="stylesheet" href="{v("assets/city/city.css")}"></head><body>
+<h1>临江西路</h1><p class="said" lang="zh">{" ".join(SELL)}</p>{stops("linjiang/")}
+<main class="walk"><div class="view"><canvas aria-hidden="true"></canvas><div class="marks lane">{hung}</div><canvas aria-hidden="true"></canvas></div></main>
+<script>window.CITY = {json.dumps({"me": v("assets/issues/herd/me.jpg"), "cy": 3.2, "fire": 18.1, "home": 36.4, "words": [(-5.4, SELL[0], 0), (.4, SELL[1], 0), (9.0, SELL[2], 0)], **{n: [v(f"assets/city/lj-{n}{j}.jpg") for j in range(3)] for n in ("day", "night", "mask")}})}</script><script defer src="{v("assets/city/wangping.js")}"></script></body></html>''')
