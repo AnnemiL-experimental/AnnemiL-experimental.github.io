@@ -1,0 +1,73 @@
+"""大学南路: one street, one day, from the sentence of 2024. python3 -B _writing/city/make.py
+The street is modelled in street.metal and drawn by ../issues/herd.swift; delete a picture in assets/city/ to have it drawn again."""
+import hashlib, html, json, math, pathlib, re, subprocess, tempfile
+HERE = pathlib.Path(__file__).parent; ROOT = HERE.parent.parent; ART = ROOT / 'assets/city'; CY, H, W = 4.95, 13.5, 14.0
+SEQ = [0, 1, 2, 9, 10, 4, 3, 5, 6, 7, 8]; LONG = len(SEQ) * W                              # the same order as in street.metal
+ART.mkdir(exist_ok=True)
+def down(y, z): return .5 - ((y - CY) * math.cos(.17) - (z - 4.4) * math.sin(.17)) / H          # height on the picture, 0 at the top
+WINDOWS = [(k, x, f) for k in SEQ if k not in (3, 9, 10) for f in (0, 1) for x in (-1.75, 1.75)] + [(6, 1.75, 3), (6, -1.75, 4), (7, -1.75, 2), (7, 1.75, 3), (8, -1.75, 2), (8, 1.75, 3), (8, -1.75, 4), (8, 1.75, 5)] + [(8, 4.35, f) for f in range(6)]
+def name(k, x, f): return f'{k}{"l" if x < 0 else "s" if x > 4 else "r"}{f}'
+def bake():
+    jobs = [dict(out=f'{ART}/s{k}.jpg', w=1680, h=1620, scene=j, kid=3, phase=0, cx=0, cy=CY, span=H, frames=0, cols=1) for j, k in enumerate(SEQ)]
+    jobs += [dict(out=f'{ART}/u{k}.jpg', w=1680, h=1620, scene=SEQ.index(k), kid=3, phase=0, cx=0, cy=CY + H / math.cos(.17), span=H, frames=0, cols=1) for k in (6, 7, 8)]
+    for k, x, f in WINDOWS:
+        y = 4.05 + (f + .5) * 2.95 + .1; jobs.append(dict(out=f'{ART}/w{name(k, x, f)}.jpg', w=260, h=210, scene=SEQ.index(k), kid=3, phase=1, cx=x, cy=y - 4.64 * math.tan(.17) * -1 if 0 else y + (4.4 + .1) * math.tan(.17), span=1.75, frames=0, cols=1))
+    jobs = [j for j in jobs if not pathlib.Path(j['out']).exists()]
+    if not jobs: return
+    t = pathlib.Path(tempfile.mkdtemp()); (t / 'j.json').write_text(json.dumps(jobs)); subprocess.run(['swiftc', '-O', str(HERE.parent / 'issues/herd.swift'), '-o', str(t / 'draw')], check=True, capture_output=True)
+    subprocess.run([str(t / 'draw'), str(HERE / 'street.metal'), str(t / 'j.json')], check=True)
+def sprites(src, jobs):
+    jobs = [j for j in jobs if not pathlib.Path(j['out']).exists()]
+    if not jobs: return
+    t = pathlib.Path(tempfile.mkdtemp()); (t / 'j.json').write_text(json.dumps(jobs)); subprocess.run(['swiftc', '-O', str(HERE.parent / 'issues/herd.swift'), '-o', str(t / 'draw')], check=True, capture_output=True); subprocess.run([str(t / 'draw'), str(HERE / src), str(t / 'j.json')], check=True)
+bake()
+sprites('dog.metal', [dict(out=f'{ART}/{n}.jpg', w=240, h=160, scene=s, kid=0, phase=0, cx=-.05 - .05 * s, cy=.46, span=1.08, frames=f, cols=c) for n, s, f, c in (('42-walks', 0, 16, 4), ('42-sits', 1, 12, 4))])
+sprites('bus.metal', [dict(out=f'{ART}/bus.jpg', w=1200, h=450, scene=0, kid=0, phase=0, cx=0, cy=1.6, span=3.9, frames=1, cols=1), dict(out=f'{ART}/wheel.jpg', w=160, h=160, scene=1, kid=0, phase=0, cx=0, cy=0, span=1.06, frames=1, cols=1)])
+def v(p): f = ROOT / p; return f'/{p}?v={hashlib.md5(f.read_bytes()).hexdigest()[:8]}'
+
+# short posts of their own, by the hour they were written; whole or not at all
+HOURS = {0: (6, 10), 1: (10, 12), 2: (12, 14), 4: (17, 19), 5: (19, 22), 6: (22, 24), 7: (0, 3), 8: (3, 6)}
+def posts():
+    out = {k: [] for k in HOURS}
+    for y in range(2021, 2027):
+        t = (ROOT / f'_writing/old/wechat-{y}.md').read_text(); ids = set(re.findall(r'id="(t\d{4}-\d{4})"', (ROOT / f'marginalia/{y}/index.html').read_text()))
+        for h, body in re.findall(r'^## (.+)\n+((?:(?!^## ).*\n?)*)', t, re.M):
+            m = re.match(r'(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)', h); body = body.strip()
+            if not m or not 4 <= len(body) <= 90 or re.search(r'[!\[\]{}*_<>`]|^(朋友|我)：|——|[“”"「『]|http|\n\n', body, re.M): continue
+            i = f't{m[2]}{m[3]}-{m[4]}{m[5]}'
+            if i not in ids: continue
+            for k, (a, z) in HOURS.items():
+                if a <= int(m[4]) < z: out[k].append([f'{int(m[3])} {"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()[int(m[2]) - 1]} {m[1]} {m[4]}:{m[5]}', body, f'/marginalia/{m[1]}/#{i}'])
+    return out
+P = posts(); print({k: len(x) for k, x in P.items()}); (ART / 'posts.json').write_text(json.dumps(P, ensure_ascii=False, separators=(',', ':')))
+
+SAID = '妈妈，我不想努力了，我想回西安，上午吃翔子米皮，中午吃川味大排档，晚上吃杨姐烤肉，从粉巷到南门再到曲江转上几个场子，再去桥梓口嘬碗何老二卤汁凉粉，然后回家睡觉睡到自然醒。'
+assert SAID in (ROOT / '_writing/old/wechat-2024.md').read_text()
+HER = 102.9                                                                           # the street taken as a year: the second week of September
+ROAD = [(-6.3, '妈妈，我不想努力了，我想回西安，上午吃翔子米皮，'), (22.4, '中午吃川味大排档，'), (93.2, '晚上吃杨姐烤肉，'), (105.6, '从粉巷到南门再到曲江转上几个场子，'), (120.2, '再去桥梓口嘬碗何老二卤汁凉粉，'), (134.4, '然后回家睡觉睡到自然醒。')]
+assert ''.join(x for _, x in ROAD) == SAID
+SIGN = 3.32, .36
+SIGNS = [(-1.2, *SIGN, .56, '翔子米皮', 'a'), (15.6, *SIGN, .52, '芝士炸鸡排', 'b'), (10.3, 2.57, 2.87, .24, '报刊亭', 'c'), (39.4, 2.85, 3.16, .26, '10路', 'd'), (39.4, 2.5, 3.16, .135, '西工大南门', 'd'), (28, *SIGN, .56, '川味大排档', 'a'), (86.4, 2.45, .56, .50, '西北大学', 'v'), (49, 5.30, 1.79, .98, '西北工业大学', 'g'),
+    (70, 5.06, 2.75, .52, '陕西省交通医院', 'h'), (98.4, *SIGN, .56, '杨姐烤肉', 'n'), (112.6, *SIGN, .50, '粉巷', 'p'), (125.5, *SIGN, .46, '何老二卤汁凉粉', 'e'), (138.8, *SIGN, .56, '翔子米皮', 'a z'), *[s for x, zh, en in ((5.9, '大学南路', 'DAXUE NANLU'), (61.2, '友谊西路', 'YOUYI XILU'), (78.3, '大学南路', 'DAXUE NANLU')) for s in ((x, 2.80, 3.95, .24, zh, 'u'), (x, 2.58, 3.95, .105, en, 'u'))]]
+def at(x): return f'{(x + 7) / LONG * 100:.3f}%'
+def em(m): return f'calc(var(--m) * {m})'
+signs = ''.join(f'<span class="sign {c}" lang="zh" style="left:{at(x)};top:{down(y, z) * 100:.2f}%;font-size:{em(s)}">{t}</span>' for x, y, z, s, t, c in SIGNS)
+road = ''.join(f'<span class="road" lang="zh" style="left:{at(x)}">{t}</span>' for x, t in ROAD)
+def win(k, x, f):
+    n = name(k, x, f); y = 4.05 + (f + .5) * 2.95 + .1; s = f'left:{at(SEQ.index(k) * W + x)};top:{down(y, -.1) * 100:.2f}%;background-image:url({v(f"assets/city/w{n}.jpg")})'
+    if n[1] == 's': return f'<i class="win stair" style="{s}"></i>'
+    if n == '8r5': return f'<i class="win mine" style="{s}"></i>'
+    if n == '4l1': return f'<a class="win ward" href="/marginalia/2026/#t0719-1036" aria-label="19 Jul 2026" style="{s}"></a>'
+    if k == 4: return ''
+    return f'<button class="win" data-k="{k}" aria-label="A lit window" style="{s}"></button>'
+notes = f'<a class="notes" href="/marginalia/2026/#t0531-1828" aria-label="A stack of notebooks" style="left:{at(58.95)};top:{down(.62, 2.2) * 100:.2f}%"></a>'
+notes += f'<a class="notes her" href="/marginalia/2022/#t0324-0256" aria-label="李42" style="left:{at(HER)};top:{down(.30, 3.7) * 100:.2f}%"></a>'
+(ROOT / 'city').mkdir(exist_ok=True)
+(ROOT / 'city/index.html').write_text(f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>大学南路 — Annemi Li</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@400;700;900&family=Noto+Serif+SC:wght@700;900&family=Ma+Shan+Zheng&display=swap">
+<link rel="stylesheet" href="{v("assets/city/city.css")}"></head><body>
+<h1>大学南路</h1><a class="back" href="/marginalia/">Marginalia</a>
+<main class="walk"><div class="view"><div class="street">{"".join(f'<img class="s" data-i="{j}" style="left:{j / len(SEQ) * 100:.4f}%" data-src="{v(f"assets/city/s{k}.jpg")}" alt="">' for j, k in enumerate(SEQ))}{"".join(f'<img class="s up" data-i="{SEQ.index(k)}" style="left:{SEQ.index(k) / len(SEQ) * 100:.4f}%" data-src="{v(f"assets/city/u{k}.jpg")}" alt="">' for k in (6, 7, 8))}{road}{signs}{"".join(win(*w) for w in WINDOWS)}{notes}</div><canvas aria-hidden="true"></canvas></div></main>
+<aside class="note" hidden><p class="when"></p><p class="text" lang="zh"></p><a href="#">Open</a><button aria-label="Close">×</button></aside>
+<script>window.CITY = {json.dumps({"posts": v("assets/city/posts.json"), "me": v("assets/issues/herd/me.jpg"), "walk": v("assets/issues/herd/walk.jpg"), "calf": v("assets/issues/herd/calf.jpg"), "trot": v("assets/city/42-walks.jpg"), "sit": v("assets/city/42-sits.jpg"), "her": HER, "bus": v("assets/city/bus.jpg"), "wheel": v("assets/city/wheel.jpg"), "cy": CY})}</script><script defer src="{v("assets/city/city.js")}"></script></body></html>''')
