@@ -32,7 +32,17 @@ def lane():                                                                     
     m = pathlib.Path(tempfile.mkdtemp()) / 'l.metal'; s = (HERE / 'street.metal').read_text(); m.write_text(s[:s.index('static float bloom(')] + s[s.index('static float2 ginkgo('):s.index('static float2 stretch(')] + (HERE / 'linjiang.metal').read_text())
     sprites(m, [dict(out=f'{ART}/lj-{n}{j}.jpg', w=1680, h=1620, scene=j, kid=3, phase=p, cx=0, cy=3.2, span=H, frames=0, cols=1) for p, n in ((0, 'day'), (1, 'night'), (2, 'mask')) for j in range(3)])
 lane()
-STOPS = [('', '大学南路'), ('wangping/', '望平街'), ('linjiang/', '临江西路')]
+def roof():                                                                           # 八楼天台: three roofs by night and in the morning; the last stretch once for each thing that happens on it
+    st = (HERE / 'street.metal').read_text(); hd = (HERE.parent / 'issues/herd.metal').read_text(); boys = (HERE / 'boys.metal').read_text(); d = pathlib.Path(tempfile.mkdtemp())
+    def cut(a, z): i = hd.index(a); return hd[i:hd.index(z, i)]
+    (d / 'r.metal').write_text(st[:st.index('static float bloom(')] + cut('static float3 ry(', 'static float3 rx(') + cut('static float3 knee(', '\nstatic ') + '\n' + cut('static float2 fox(', '// ── he sits') + boys + (HERE / 'rooftop.metal').read_text())
+    sprites(d / 'r.metal', [dict(out=f'{ART}/rf-{n}.jpg', w=1680, h=1620, scene=j, kid=3, phase=p, cx=0, cy=2.0, span=H, frames=0, cols=1) for n, j, p in [('night0', 0, 0), ('night1', 1, 0), ('night2', 2, 0), ('alone', 3, 0), ('two', 3, 1), ('wait', 3, 7), ('climb', 3, 8), ('hold', 3, 9), ('carry', 3, 10), ('cry', 3, 3), ('gone', 3, 2), ('home', 3, 6), ('day0', 0, 4), ('day1', 1, 4), ('day2', 2, 4), ('day3', 3, 4)]])
+    a = 'if (u.scene == 1) return person(p, u.phase);'; c = '  switch (int(m)) {'; assert hd.count(a) == 1 and hd.count(c) == 1
+    w = hd.replace(a, 'if (u.scene == 1) return u.kid == 2 ? un(person(p - float3(.10, 0, .26), u.phase), boy(p - float3(-.02, 0, -.22), u.phase, 1, true)) : boy(p, u.phase, u.kid, false);').replace(c, c + ' case 21: case 27: return p.y > (u.kid ? 1.44 : 1.18) ? float3(.72, .73, .74) : float3(.05, .09, .24); case 22: return float3(.045, .07, .17); case 23: return float3(.70, .71, .72); case 24: return float3(.03, .024, .022); case 25: return float3(.02, .26, .78); case 26: return float3(.9, .8, .5);')
+    i = w.index('// ── he sits'); cy = st.index('static float cyl('); (d / 'b.metal').write_text(w[:i] + st[cy:st.index('\n', cy) + 1] + boys + w[i:])
+    sprites(d / 'b.metal', [dict(out=f'{ART}/{n}.jpg', w=128, h=160, scene=1, kid=k, phase=0, cx=0, cy=1.01 if k else .86, span=2.2 if k else 1.9, frames=20, cols=10) for k, n in ((0, 'nvshen'), (1, 'kongyang'), (2, 'homewards'))])
+roof()
+STOPS = [('', '大学南路'), ('wangping/', '望平街'), ('linjiang/', '临江西路'), ('rooftop/', '八楼天台')]
 def stops(here): return '<nav class="stops"><a href="/marginalia/">Marginalia</a>' + ''.join(f'<a href="/city/{u}" lang="zh">{t}</a>' for u, t in STOPS if u != here) + '</nav>'
 def v(p): f = ROOT / p; return f'/{p}?v={hashlib.md5(f.read_bytes()).hexdigest()[:8]}'
 
@@ -121,3 +131,19 @@ hung += ''.join(f'<a class="notes" href="/marginalia/{u}" aria-label="{t}" style
 <h1>临江西路</h1><p class="said" lang="zh">{" ".join(SELL)}</p>{stops("linjiang/")}
 <main class="walk"><div class="view"><canvas aria-hidden="true"></canvas><div class="marks lane">{hung}</div><canvas aria-hidden="true"></canvas></div></main>
 <script>window.CITY = {json.dumps({"me": v("assets/issues/herd/me.jpg"), "cy": 3.2, "fire": 18.1, "home": 36.4, "words": [(-5.4, SELL[0], 0), (.4, SELL[1], 0), (9.0, SELL[2], 0)], **{n: [v(f"assets/city/lj-{n}{j}.jpg") for j in range(3)] for n in ("day", "night", "mask")}})}</script><script defer src="{v("assets/city/wangping.js")}"></script></body></html>''')
+
+# ─── the fourth stop ───
+FOUND = ['那一天明明先是女神跑遍了财政局几乎所有楼顶才找到你的，', '女神并不强迫你下去，', '女神和你一起坐在天台上吹风喝屈臣氏苏打水，', '离开前还打了电话喊他过来。']; PAST = '没事，过去了。'
+assert ''.join(FOUND) in (ROOT / '_writing/old/wechat-2025.md').read_text() and f'“{PAST}”' in (ROOT / '_writing/old/wechat-2026.md').read_text()
+def at(x, y, z): return f'left:{(x + 7) / 56 * 100:.3f}%;top:{(.5 - ((y - 2) * math.cos(.17) - (z - 4.4) * math.sin(.17)) / H) * 100:.2f}%'
+def tile(n, j, c): return f'<img class="s {c}" alt="" decoding="async" data-src="{v(f"assets/city/rf-{n}.jpg")}" style="left:{j * 25}%">'
+tiles = ''.join(tile(f'night{j}', j, 'on') for j in range(3)) + tile('alone', 3, 'on') + ''.join(tile(n, 3, n) for n in ('two', 'wait', 'climb', 'hold', 'carry', 'cry', 'gone', 'home')) + ''.join(tile(f'day{j}', j, 'day') for j in range(4))
+up = ''.join(f'<a class="notes {c}" href="/marginalia/{u}" aria-label="{t}" style="{at(x, y, z)}"></a>' for x, y, z, u, t, c in [(39.4, .75, .8, '2025/#t0509-1803', '9 May 2025', 'q1'), (38.78, .50, .8, '2026/#t0626-0502', '26 Jun 2026', 'q3'), (41.6, -2.3, 4.4, '2026/#t0626-0502', '26 Jun 2026', 'q4')])
+(ROOT / 'city/rooftop').mkdir(exist_ok=True)
+(ROOT / 'city/rooftop/index.html').write_text(f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>八楼天台 — Annemi Li</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="{v("assets/city/city.css")}"></head><body>
+<h1>八楼天台</h1><p class="said" lang="zh">{"".join(FOUND)}</p><p class="said" lang="zh">{PAST}</p>{stops("rooftop/")}
+<main class="walk"><div class="view roofs"><div class="street" style="--n:4">{tiles}</div><canvas aria-hidden="true"></canvas><div class="street links" style="--n:4">{up}</div></div></main>
+<script>window.CITY = {json.dumps({"both": v("assets/city/homewards.jpg"), "he": v("assets/city/nvshen.jpg"), "yang": v("assets/city/kongyang.jpg")})}</script><script defer src="{v("assets/city/rooftop.js")}"></script></body></html>''')
