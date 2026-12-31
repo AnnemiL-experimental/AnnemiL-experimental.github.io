@@ -6846,10 +6846,6 @@ science and progress can solve some puzzles but not all of them
 
 我：她总让我想起美恐的至尊女巫
 我：持续的求知欲带来旺盛的生命力
-朋友：邪恶巴菲特
-我：哪里邪恶了！
-朋友：相对于善良巴菲特而言
-我：巴菲特哪里善良了
 
 ## 2026-12-16 19:56
 
