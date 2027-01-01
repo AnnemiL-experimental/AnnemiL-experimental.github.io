@@ -41,6 +41,7 @@ def within(p, year, name):
     """An issue holds a season (Winter begins with the December before it), one month ('June'), or a run of short ones ('April–May')."""
     if name in SEASON.values(): return SEASON[p.date.month] == name and p.date.year + (p.date.month == 12) == year
     run = [LONG.index(m) + 1 for m in name.split('–')]
+    if year == 2021 and p.date.year == 2020 and getattr(p, 'source', '') == 'Weibo': return False  # December 2020 on Weibo is not behind the doors
     if run[0] > run[-1]: return (p.date.year, p.date.month) in ((year - 1, run[0]), (year, run[-1]))
     return p.date.year == year and run[0] <= p.date.month <= run[-1]
 
@@ -2230,7 +2231,7 @@ def cover(i):
             f'<span class="cover c-{slug}" aria-hidden="true"><span class="c-mast">Marginalia</span><span class="c-date">{s} {y}</span>{tidy(pic)}<span class="c-n">{n} pieces</span></span></a></li>')
 
 # ─── every piece as a dot: the day it was written across, the hour down, from six in the morning round to six ───
-FROM = dt.date(2020, 12, 15)
+FROM = min(p.date for p in everything) - dt.timedelta(16)
 SPAN = (max(p.date for p in everything) - FROM).days + 16
 def spot(p):
     h, m = map(int, p.clock.split(':'))

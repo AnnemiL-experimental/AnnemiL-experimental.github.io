@@ -1,6 +1,7 @@
 """Posts sent one right after another and since put together under the first one. First post: the others.
 Their drawings come along, and links to the others still land in the right place."""
 JOINED = {
+    '2020-1231-0015': [],
     '2021-0217-0612': ['2021-0217-0617'],
     '2021-0420-1654': ['2021-0420-1654-2', '2021-0420-1655', '2021-0420-1655-2', '2021-0420-1655-3', '2021-0420-1656'],
     '2021-1002-0326': ['2021-1002-0339', '2021-1002-0350', '2021-1002-0358', '2021-1002-0407'],
