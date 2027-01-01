@@ -2280,7 +2280,7 @@ def town():                                                                     
 PINNED = [('采寿里', 'caishouli', 28, 280, 94, 120, -2.2, 52, '#E3B23A'), ('涠洲岛', 'weizhou', 134, 280, 170, 118, 1.4, 50, '#2F6FB0'), ('实验室', 'lab', 320, 284, 88, 118, 2.2, 50, '#2F8A5B'),
           ('亮马河', 'liangma', 26, 414, 196, 106, 1.1, 46, '#C8372D'), ('临江西路', 'linjiang', 238, 410, 178, 118, -1.8, 54, '#E9E4D6'),
           ('根河', 'genhe', 30, 534, 108, 124, -2.4, 47, '#E9E4D6'), ('望平街', 'wangping', 152, 540, 182, 116, 1.4, 52, '#E3B23A'), ('八楼天台', 'rooftop', 346, 540, 76, 100, 2.6, 45, '#C8372D'),
-          ('夜里', 'night', 24, 682, 204, 159, .9, 50, '#2F6FB0'), ('高新四路', 'gaoxin', 262, 662, 146, 93, -1.5, 51, '#2F8A5B'), ('四月', 'april', 238, 768, 78, 100, -1.6, 50, '#E9E4D6'), ('Madison', 'madison', 326, 772, 98, 88, 1.8, 49, '#C8372D')]
+          ('巴山', 'bashan', 28, 668, 79, 200, -1.2, 50, '#C8372D'), ('夜里', 'night', 250, 666, 172, 134, .9, 50, '#2F6FB0'), ('高新四路', 'gaoxin', 118, 664, 122, 78, -1.5, 51, '#2F8A5B'), ('四月', 'april', 124, 758, 84, 108, -1.6, 50, '#E9E4D6'), ('Madison', 'madison', 282, 802, 78, 70, 1.8, 49, '#C8372D')]
 def pinned():
     one = lambda t, p, x, y, w, h, r, n, c: (f'<div class="shot" style="left:{x / 4.4:.2f}%;top:{y / 9:.2f}%;width:{w / 4.4:.2f}%;height:{h / 9:.2f}%;--r:{r}deg;--x:{n}%;--c:{c}">'
         f'<a href="/city/{p}/" title="{t}" aria-label="{t}"><img loading="lazy" decoding="async" alt="" src="/assets/city/frame-{p}.jpg?v={hashlib.md5((b.ROOT / "assets/city" / f"frame-{p}.jpg").read_bytes()).hexdigest()[:8]}"><i></i></a></div>')

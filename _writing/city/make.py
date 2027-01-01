@@ -142,7 +142,14 @@ def april():                                                                    
     (d / 'w.metal').write_text(st[:st.index('static float bloom(')] + cut('static float3 ry(', 'static float3 rx(') + cut('static float2 fox(', 'static float2 person(') + boys[boys.index('struct Pose'):boys.index('static float2 figure(')] + (HERE / 'folk.metal').read_text() + (HERE / 'april.metal').read_text())
     sprites(d / 'w.metal', [dict(out=f'{ART}/ap-{n}.jpg', w=1920, h=1280, scene=s, kid=4, phase=p, cx=0, cy=0, span=1, frames=0, cols=1) for n, s, p in APRIL])
 april()
-STOPS = [('', '大学南路'), ('gaoxin/', '高新四路'), ('liangma/', '亮马河'), ('genhe/', '根河'), ('weizhou/', '涠洲岛'), ('madison/', 'Madison'), ('lab/', '实验室'), ('caishouli/', '采寿里'), ('april/', '四月'), ('wangping/', '望平街'), ('linjiang/', '临江西路'), ('rooftop/', '八楼天台'), ('night/', '夜里')]
+BASHAN = [('d', 0, range(6)), ('u', 1, range(6)), ('g', 2, range(2)), ('k', 3, range(2)), ('r', 4, range(2))]
+MOVES = [('walk', 10, 300, 320, .30, .36, 3.0, 20, 5), ('hurt', 17, 330, 250, .3, .25, 1.9, 10, 5), ('swim', 11, 420, 240, 0, .22, 2.3, 20, 5), ('chase', 12, 480, 300, .1, .85, 3.2, 16, 4), ('sorry', 13, 140, 180, 0, .36, 1.05, 8, 4), ('home', 14, 300, 350, 0, .27, 3.4, 20, 5), ('snake', 15, 900, 300, -5., -18.2, 3.0, 16, 4), ('hens', 18, 260, 150, 0, .18, 1.6, 24, 6), ('flame', 16, 256, 160, 0, 1.0, 2.2, 16, 4)]
+def bashan():                                                                         # 巴山: one mountain down to the river and up again, and who runs about on it
+    st = (HERE / 'street.metal').read_text(); hd = (HERE.parent / 'issues/herd.metal').read_text(); boys = (HERE / 'boys.metal').read_text(); d = pathlib.Path(tempfile.mkdtemp()); cut = lambda a, z: hd[hd.index(a):hd.index(z, hd.index(a))]
+    (d / 'w.metal').write_text(st[:st.index('static float bloom(')] + cut('static float3 ry(', 'static float3 rx(') + cut('static float2 fox(', 'static float2 person(') + boys[boys.index('struct Pose'):boys.index('static float2 figure(')] + (HERE / 'folk.metal').read_text() + (HERE / 'bashan.metal').read_text())
+    sprites(d / 'w.metal', [dict(out=f'{ART}/ba-{n}{i}.jpg', w=1920, h=1280, scene=i, kid=4, phase=p, cx=0, cy=0, span=1, frames=0, cols=1) for n, p, r in BASHAN for i in r] + [dict(out=f'{ART}/ba-{n}.jpg', w=w, h=h, scene=s, kid=3, phase=0, cx=x, cy=y, span=z, frames=f, cols=c) for n, s, w, h, x, y, z, f, c in MOVES])
+bashan()
+STOPS = [('', '大学南路'), ('gaoxin/', '高新四路'), ('liangma/', '亮马河'), ('genhe/', '根河'), ('weizhou/', '涠洲岛'), ('madison/', 'Madison'), ('lab/', '实验室'), ('caishouli/', '采寿里'), ('bashan/', '巴山'), ('april/', '四月'), ('wangping/', '望平街'), ('linjiang/', '临江西路'), ('rooftop/', '八楼天台'), ('night/', '夜里')]
 def stops(here): return '<nav class="stops"><a href="/marginalia/">Marginalia</a>' + ''.join(f'<a href="/city/{u}" lang="zh">{t}</a>' for u, t in STOPS if u != here) + '</nav>'
 def v(p): f = ROOT / p; return f'/{p}?v={hashlib.md5(f.read_bytes()).hexdigest()[:8]}'
 
@@ -344,6 +351,16 @@ for _, y, i, _, _ in FLOWERS: assert f'id="{i}"' in (ROOT / f'marginalia/{y}/ind
 <h1 lang="zh">四月</h1>{stops("april/")}
 <main class="walk"><div class="view april"><canvas aria-hidden="true"></canvas><div class="marks">{"".join(f'<a class="notes" data-in="{n}" data-at="{" ".join(map(str, at))}" href="/marginalia/{y}/#{i}" aria-label="{t}"></a>' for n, y, i, t, at in FLOWERS)}</div></div></main>
 <script>window.CITY = {json.dumps({n: v(f"assets/city/ap-{n}.jpg") for n, _, _ in APRIL})}</script><script defer src="{v("assets/city/april.js")}"></script></body></html>''')
+(ROOT / 'city/bashan').mkdir(exist_ok=True)
+HILL = [('d', '2024', 't0531-0416', '31 May 2024', (-3.5, -2.6)), ('d', '2026', 't0512-1602', '12 May 2026', (1.4, -42.6)), ('d', '2026', 't0512-2211', '12 May 2026', (-1.0, -56.0)), ('u', '2024', 't1006-0442', '6 Oct 2024', (1.2, -15.6)), ('u', '2026', 't1029-1435', '29 Oct 2026', (-2.6, 2.3)), ('g', '2026', 't1003-0517', '3 Oct 2026', (-3.75, 1.9)), ('k', '2026', 't1003-0517', '3 Oct 2026', (-2.6, 2.6)), ('r', '2026', 't1003-0517', '3 Oct 2026', (-2.6, 2.6))]
+for _, y, i, _, _ in HILL: assert f'id="{i}"' in (ROOT / f'marginalia/{y}/index.html').read_text(), (y, i)
+(ROOT / 'city/bashan/index.html').write_text(f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>巴山 — Annemi Li</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@400;700&display=swap">
+<link rel="stylesheet" href="{v("assets/city/city.css")}"></head><body>
+<h1 lang="zh">巴山</h1>{stops("bashan/")}
+<main class="walk"><div class="view april"><canvas aria-hidden="true"></canvas><div class="marks">{"".join(f'<a class="notes" data-in="{n}" data-at="{" ".join(map(str, at))}" href="/marginalia/{y}/#{i}" aria-label="{t}"></a>' for n, y, i, t, at in HILL)}</div></div></main>
+<script>window.CITY = {json.dumps(dict(hill={f"{n}{i}": v(f"assets/city/ba-{n}{i}.jpg") for n, _, r in BASHAN for i in r}, moves={n: [v(f"assets/city/ba-{n}.jpg"), w, h, x, y, z, f, c] for n, _, w, h, x, y, z, f, c in MOVES}))}</script><script defer src="{v("assets/city/bashan.js")}"></script></body></html>''')
 (ROOT / 'city/caishouli').mkdir(exist_ok=True)
 (ROOT / 'city/caishouli/index.html').write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>采寿里 — Annemi Li</title>
