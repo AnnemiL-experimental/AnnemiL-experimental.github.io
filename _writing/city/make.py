@@ -167,7 +167,15 @@ def gaosu():                                                                    
     jobs += [dict(out=f'{ART}/gs-{n}.jpg', w=round(h * a), h=h, scene=s, kid=4, phase=0, cx=x, cy=y, span=sp, frames=1, cols=1) for s, n, x, y, sp, a, h in GS] + [dict(out=f'{ART}/gs-boar{i}.jpg', w=340, h=260, scene=50 + i, kid=4, phase=0, cx=0, cy=.55, span=1.4, frames=12, cols=4) for i in range(3)]
     sprites(d / 'w.metal', jobs)
 gaosu()
-STOPS = [('', '大学南路'), ('gaoxin/', '高新四路'), ('liangma/', '亮马河'), ('genhe/', '根河'), ('weizhou/', '涠洲岛'), ('madison/', 'Madison'), ('lab/', '实验室'), ('caishouli/', '采寿里'), ('bashan/', '巴山'), ('wenyilu/', '文艺路'), ('gaosu/', '高速'), ('april/', '四月'), ('wangping/', '望平街'), ('linjiang/', '临江西路'), ('rooftop/', '八楼天台'), ('night/', '夜里')]
+AIR = [('walk', 10, 300, 400, 0, .02, .84, 2.0, 16, 8), ('fox', 11, 300, 400, 0, .02, .84, 2.0, 16, 8), ('ray', 12, 300, 400, 0, .02, .84, 2.0, 16, 8), ('sit', 13, 360, 440, 0, 0, .76, 1.9, 14, 7), ('him', 14, 360, 440, 0, 0, .76, 1.9, 8, 8), ('drink', 15, 360, 440, 0, .12, .90, 1.9, 16, 8), ('mech', 16, 300, 420, 0, -.05, 1.12, 2.55, 8, 8), ('gate', 40, 420, 620, 0, 0, 1.12, 2.6, 1, 1), ('arch', 41, 560, 680, 0, -.25, 1.28, 3.0, 1, 1), ('liner', 50, 420, 150, 0, 0, .45, 2.0, 16, 4)] + [(f'i{k}', 20 + k, 340, 300, 0, 0, .26, .9, 1, 1) for k in range(10)] + [(f'x{k}', 120 + k, 340, 300, 0, 0, .26, .9, 1, 1) for k in range(6)]
+def jichang():                                                                        # 机场: a handscroll of one terminal, what stands outside its glass, and everybody in it
+    st = (HERE / 'street.metal').read_text(); hd = (HERE.parent / 'issues/herd.metal').read_text(); boys = (HERE / 'boys.metal').read_text(); d = pathlib.Path(tempfile.mkdtemp()); cut = lambda a, z: hd[hd.index(a):hd.index(z, hd.index(a))]
+    (d / 'w.metal').write_text(st[:st.index('static float bloom(')] + cut('static float3 ry(', 'static float hash(') + cut('static float2 fox(', 'static float2 person(') + boys[boys.index('struct Pose'):boys.index('static float2 figure(')] + (HERE / 'folk.metal').read_text().replace('who > 4 ? 1.92', 'who > 4 ? .9') + (HERE / 'jichang.metal').read_text())
+    jobs = [dict(out=f'{ART}/jc-hall{i}.jpg', w=1200, h=1280, scene=0, kid=4, phase=0, cx=-3 + 6 * i, cy=0, span=6.4, frames=1, cols=1) for i in range(16)] + [dict(out=f'{ART}/jc-out{i}.jpg', w=1100, h=792, scene=1, kid=3, phase=0, cx=-15 + 10 * i, cy=0, span=7.2, frames=1, cols=1) for i in range(12)]
+    jobs += [dict(out=f'{ART}/jc-{n}.jpg', w=w, h=h, scene=s, kid=4, phase=f, cx=x, cy=y, span=sp, frames=fr, cols=c) for n, s, w, h, f, x, y, sp, fr, c in AIR]
+    sprites(d / 'w.metal', jobs)
+jichang()
+STOPS = [('', '大学南路'), ('gaoxin/', '高新四路'), ('liangma/', '亮马河'), ('genhe/', '根河'), ('weizhou/', '涠洲岛'), ('madison/', 'Madison'), ('lab/', '实验室'), ('caishouli/', '采寿里'), ('bashan/', '巴山'), ('wenyilu/', '文艺路'), ('gaosu/', '高速'), ('jichang/', '机场'), ('april/', '四月'), ('wangping/', '望平街'), ('linjiang/', '临江西路'), ('rooftop/', '八楼天台'), ('night/', '夜里')]
 def stops(here): return '<nav class="stops"><a href="/marginalia/">Marginalia</a>' + ''.join(f'<a href="/city/{u}" lang="zh">{t}</a>' for u, t in STOPS if u != here) + '</nav>'
 def v(p): f = ROOT / p; return f'/{p}?v={hashlib.md5(f.read_bytes()).hexdigest()[:8]}'
 
@@ -399,6 +407,16 @@ for _, y, i, _ in DRIVE: assert f'id="{i}"' in (ROOT / f'marginalia/{y}/index.ht
 <h1 lang="zh">高速</h1>{stops("gaosu/")}
 <main class="walk"><div class="view april"><canvas aria-hidden="true"></canvas><div class="marks">{"".join(f'<a class="notes" data-in="{n}" href="/marginalia/{y}/#{i}" aria-label="{t}"></a>' for n, y, i, t in DRIVE)}</div></div></main>
 <script>window.CITY = {json.dumps(dict(inside={n: v(f"assets/city/gs-{n}.jpg") for n in ("day", "night", "chen", "toy", "shelf", "truck", "back", "coach", "driven")}, go=v("assets/city/gs-go.jpg"), him=v("assets/city/gs-him.jpg"), by={n: [v(f"assets/city/gs-{n}.jpg"), x, y, sp, a] for _, n, x, y, sp, a, _ in GS}, boar=[v(f"assets/city/gs-boar{i}.jpg") for i in range(3)]))}</script><script defer src="{v("assets/city/gaosu.js")}"></script></body></html>''')
+(ROOT / 'city/jichang').mkdir(exist_ok=True)
+HALL = [('buns', '2024', 't0119-1250', '19 Jan 2024', 6.6, 1.2, -.9), ('closed', '2023', 't1213-1621', '13 Dec 2023', 18.35, 1.3, -1.5), ('board', '2026', 't0623-0554', '23 Jun 2026', 24.8, 3.45, -2.8), ('sleep', '2023', 't0418-0729', '18 Apr 2023', 28.0, .75, -1.7), ('awake', '2026', 't0130-0447', '30 Jan 2026', 30.2, .75, -1.7), ('fly', '2023', 't0603-1814', '3 Jun 2023', 33.7, 1.3, -2.8), ('mend', '2025', 't0802-1629', '2 Aug 2025', 0, 0, 0), ('queue', '2025', 't0803-0338', '3 Aug 2025', 51.0, 1.2, -2.4), ('bar', '2025', 't0419-0607', '19 Apr 2025', 59.4, 1.35, -1.1), ('lily', '2026', 't0115-0928', '15 Jan 2026', 0, 0, 0), ('wind', '2025', 't0303-0809', '3 Mar 2025', 78.9, 1.1, -1.3)]
+for _, y, i, *_ in HALL: assert f'id="{i}"' in (ROOT / f'marginalia/{y}/index.html').read_text(), (y, i)
+(ROOT / 'city/jichang/index.html').write_text(f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>机场 — Annemi Li</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@400;700&display=swap">
+<link rel="stylesheet" href="{v("assets/city/city.css")}"></head><body>
+<h1 lang="zh">机场</h1>{stops("jichang/")}
+<main class="walk"><div class="view april"><canvas aria-hidden="true"></canvas><div class="marks">{"".join(f'<a class="notes" data-in="{n}" data-at="{a},{b_},{c}" href="/marginalia/{y}/#{i}" aria-label="{t}"></a>' for n, y, i, t, a, b_, c in HALL)}</div></div></main>
+<script>window.CITY = {json.dumps(dict(hall=[v(f"assets/city/jc-hall{i}.jpg") for i in range(16)], out=[v(f"assets/city/jc-out{i}.jpg") for i in range(12)], s={n: [v(f"assets/city/jc-{n}.jpg"), w, h, x, y, sp, fr, c] for n, _, w, h, _, x, y, sp, fr, c in AIR}))}</script><script defer src="{v("assets/city/jichang.js")}"></script></body></html>''')
 (ROOT / 'city/caishouli').mkdir(exist_ok=True)
 (ROOT / 'city/caishouli/index.html').write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>采寿里 — Annemi Li</title>
