@@ -205,7 +205,16 @@ def zhenjiang():
     jobs += [dict(out=f'{ART}/zj-{n}.jpg', w=w, h=h, scene=s, kid=4, phase=f, cx=x, cy=y, span=sp, frames=fr, cols=c) for n, s, w, h, f, x, y, sp, fr, c in ROUNDS]
     sprites(d / 'w.metal', jobs)
 zhenjiang()
-STOPS = [('', '大学南路'), ('gaoxin/', '高新四路'), ('liangma/', '亮马河'), ('genhe/', '根河'), ('weizhou/', '涠洲岛'), ('madison/', 'Madison'), ('lab/', '实验室'), ('caishouli/', '采寿里'), ('bashan/', '巴山'), ('wenyilu/', '文艺路'), ('gaosu/', '高速'), ('jichang/', '机场'), ('huoche/', '火车'), ('niuyue/', '纽约'), ('zhenjiang/', '镇江'), ('april/', '四月'), ('wangping/', '望平街'), ('linjiang/', '临江西路'), ('rooftop/', '八楼天台'), ('night/', '夜里')]
+# 大岛: (name, scene, w, h, phase, cx, cy, span, frames, cols)
+ROUTE = [('isle', 0, 3584, 2240, 0, 0, 0, .66, 0, 1), ('dark', 0, 3584, 2240, 1, 0, 0, .66, 0, 1), ('sil', 1, 1920, 640, 0, 0, .05, .24, 1, 1), ('kit', 2, 2240, 1400, 0, 0, 0, .9, 0, 1), ('lot', 3, 2560, 1600, 0, 3.2, .6, 5.2, 0, 1), ('lawn', 4, 2240, 1400, 0, 0, 0, .9, 0, 1), ('hole', 5, 2560, 1600, 0, 0, 0, .9, 1, 1), ('lap', 6, 2240, 1400, 0, 0, 0, .9, 0, 1), ('tall', 6, 1120, 1750, 0, 0, .10, 1.125, 0, 1),
+    ('squat', 10, 380, 360, 0, .1, .50, 1.15, 12, 6), ('uhoh', 11, 300, 420, 0, 0, .90, 2.1, 1, 1), ('comes', 12, 300, 420, 0, .02, .90, 2.1, 16, 8), ('pats', 13, 380, 360, 0, .1, .55, 1.25, 12, 6), ('stand', 14, 340, 560, 0, 0, 1.0, 2.3, 12, 6), ('me', 15, 420, 420, 0, 0, .03, .30, 16, 8), ('walk', 16, 170, 170, 0, 0, .22, 1.1, 128, 16), ('sit', 17, 260, 260, 0, 0, .18, .62, 1, 1), ('auto', 18, 160, 140, 0, 0, .7, 5.2, 32, 8), ('car', 19, 1260, 560, 0, 0, .80, 2.55, 1, 1), ('post', 20, 260, 260, 0, 0, .50, 1.5, 24, 8), ('arm', 21, 700, 300, 0, -.62, .28, .62, 1, 1),
+    ('pine', 30, 520, 460, 0, -.21, -.03, .25, 1, 1), ('poke', 31, 460, 380, 0, -.15, -.10, .20, 1, 1), ('pick', 32, 520, 380, 0, .20, -.07, .20, 1, 1), ('ice', 33, 380, 380, 0, .11, -.08, .20, 1, 1), ('muff', 34, 520, 520, 0, -.01, -.02, .26, 1, 1), ('tuna', 35, 620, 300, 0, .02, -.15, .16, 1, 1), ('vine', 22, 728, 448, 0, -.05, .065, .51, 20, 4), ('slim', 23, 470, 540, 0, -.03, .085, .56, 20, 4)]
+def island():
+    rd = lambda n: (HERE / n).read_text(); st, boys, jc, hc, ny, gs = rd('street.metal'), rd('boys.metal'), rd('jichang.metal'), rd('huoche.metal'), rd('niuyue.metal'), rd('gaosu.metal'); hd = (HERE.parent / 'issues/herd.metal').read_text(); a, b = rd('island.metal').split('//==TONE\n'); d = pathlib.Path(tempfile.mkdtemp()); cut = lambda s, x, z: s[s.index(x):s.index(z, s.index(x))]
+    (d / 'w.metal').write_text(st[:st.index('static float bloom(')] + cut(hd, 'static float3 ry(', 'static float hash(') + cut(hd, 'static float2 fox(', 'static float2 person(') + cut(boys, 'struct Pose', 'static float2 figure(') + rd('folk.metal').replace('who > 4 ? 1.92', 'who > 4 ? .9') + jc[:jc.index('// ── furniture ──')] + cut(hc, 'static float rr2(', '// ── who is on it') + cut(ny, 'static float2 mane(', 'static float2 me(') + cut(ny, 'static float2 puss(', '// ── facades') + cut(gs, 'static float2 car(', 'static float2 lorry(') + cut(jc, 'static float ring(', 'static float2 carousel(') + a + cut(jc, 'static float march(', 'static float3 tone(') + cut(jc, 'static float3 tone(', 'struct Li').replace('static float3 tone(', 'static float3 tone0(') + b)
+    sprites(d / 'w.metal', [dict(out=f'{ART}/is-{n}.jpg', w=w, h=h, scene=s, kid=4, phase=f, cx=x, cy=y, span=sp, frames=fr, cols=c) for n, s, w, h, f, x, y, sp, fr, c in ROUTE])
+island()
+STOPS = [('', '大学南路'), ('gaoxin/', '高新四路'), ('liangma/', '亮马河'), ('genhe/', '根河'), ('weizhou/', '涠洲岛'), ('madison/', 'Madison'), ('lab/', '实验室'), ('caishouli/', '采寿里'), ('bashan/', '巴山'), ('wenyilu/', '文艺路'), ('gaosu/', '高速'), ('jichang/', '机场'), ('huoche/', '火车'), ('niuyue/', '纽约'), ('zhenjiang/', '镇江'), ('island/', '大岛'), ('april/', '四月'), ('wangping/', '望平街'), ('linjiang/', '临江西路'), ('rooftop/', '八楼天台'), ('night/', '夜里')]
 def stops(here): return '<nav class="stops"><a href="/marginalia/">Marginalia</a>' + ''.join(f'<a href="/city/{u}" lang="zh">{t}</a>' for u, t in STOPS if u != here) + '</nav>'
 def v(p): f = ROOT / p; return f'/{p}?v={hashlib.md5(f.read_bytes()).hexdigest()[:8]}'
 
@@ -477,6 +486,16 @@ for _, y, i, _ in SNOW: assert f'id="{i}"' in (ROOT / f'marginalia/{y}/index.htm
 <h1 lang="zh">镇江</h1>{stops("zhenjiang/")}
 <main class="walk"><div class="view april"><canvas aria-hidden="true"></canvas><div class="marks">{"".join(f'<a class="notes" data-in="{n}" href="/marginalia/{y}/#{i}" aria-label="{t}"></a>' for n, y, i, t in SNOW)}</div></div></main>
 <script>window.CITY = {json.dumps(dict(t=[v(f"assets/city/zj-t{i}.jpg") for i in range(3)], s={n: [v(f"assets/city/zj-{n}.jpg"), w, h, x, y, sp, fr, c] for n, _, w, h, _, x, y, sp, fr, c in ROUNDS}))}</script><script defer src="{v("assets/city/zhenjiang.js")}"></script></body></html>''')
+HEAT = [('line', 't0521-0429', '21 May 2026'), ('isle', 't0214-0051', '14 Feb 2026'), ('pine', 't0618-0128', '18 Jun 2026'), ('cold', 't0619-1508', '19 Jun 2026'), ('ice', 't0621-0332', '21 Jun 2026'), ('tuna', 't0622-0132', '22 Jun 2026'), ('south', 't0619-1633', '19 Jun 2026'), ('post', 't0620-2023', '20 Jun 2026'), ('cat', 't0621-0339', '21 Jun 2026'), ('spoon', 't0622-0209', '22 Jun 2026'), ('vine', 't0622-1603', '22 Jun 2026')]
+for _, i, _ in HEAT: assert f'id="{i}"' in (ROOT / 'marginalia/2026/index.html').read_text(), i
+(ROOT / 'city/island').mkdir(exist_ok=True)
+(ROOT / 'city/island/index.html').write_text(f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>大岛 — Annemi Li</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@400;700&display=swap">
+<link rel="stylesheet" href="{v("assets/city/city.css")}"></head><body>
+<h1 lang="zh">大岛</h1>{stops("island/")}
+<main class="walk"><div class="view april"><canvas aria-hidden="true"></canvas><div class="marks">{"".join(f'<a class="notes" data-in="{n}" href="/marginalia/2026/#{i}" aria-label="{t}"></a>' for n, i, t in HEAT)}</div></div></main>
+<script>window.CITY = {json.dumps(dict(s={n: [v(f"assets/city/is-{n}.jpg"), w, h, x, y, sp, fr, c] for n, _, w, h, _, x, y, sp, fr, c in ROUTE}))}</script><script defer src="{v("assets/city/island.js")}"></script></body></html>''')
 (ROOT / 'city/caishouli').mkdir(exist_ok=True)
 (ROOT / 'city/caishouli/index.html').write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>采寿里 — Annemi Li</title>
