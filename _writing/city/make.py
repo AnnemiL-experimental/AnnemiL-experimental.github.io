@@ -184,7 +184,18 @@ def huoche():                                                                   
     jobs += [dict(out=f'{ART}/hc-{n}.jpg', w=w, h=h, scene=s, kid=4, phase=f, cx=x, cy=y, span=sp, frames=fr, cols=c) for n, s, w, h, f, x, y, sp, fr, c in CREW]
     sprites(d / 'w.metal', jobs)
 huoche()
-STOPS = [('', '大学南路'), ('gaoxin/', '高新四路'), ('liangma/', '亮马河'), ('genhe/', '根河'), ('weizhou/', '涠洲岛'), ('madison/', 'Madison'), ('lab/', '实验室'), ('caishouli/', '采寿里'), ('bashan/', '巴山'), ('wenyilu/', '文艺路'), ('gaosu/', '高速'), ('jichang/', '机场'), ('huoche/', '火车'), ('april/', '四月'), ('wangping/', '望平街'), ('linjiang/', '临江西路'), ('rooftop/', '八楼天台'), ('night/', '夜里')]
+# 纽约: (name, scene, w, h, phase, cx, cy, span, frames, cols)
+CROWD = [('walk', 10, 300, 420, 0, .02, .90, 2.1, 16, 8), ('sit', 11, 380, 420, 0, .15, .85, 2.1, 18, 6), ('eat', 12, 420, 400, 0, .20, .40, 1.45, 24, 6), ('stand', 13, 300, 420, 0, .02, .90, 2.1, 1, 1), ('ride', 14, 300, 420, 0, .02, .90, 2.1, 1, 1), ('gaze', 15, 380, 400, 0, 0, .72, 1.8, 20, 5), ('p0', 16, 320, 420, 0, .15, .90, 2.1, 16, 8), ('p1', 17, 320, 420, 0, .15, .90, 2.1, 16, 8), ('p2', 18, 320, 420, 0, .15, .90, 2.1, 16, 8), ('p3', 19, 320, 420, 0, .15, .90, 2.1, 16, 8),
+    ('truck', 20, 1800, 700, 0, 0, 2.05, 5.6, 1, 1), ('cab', 21, 840, 360, 0, 0, .8, 2.4, 1, 1), ('suv', 22, 840, 360, 0, 0, .8, 2.4, 1, 1), ('van', 23, 840, 360, 0, 0, .8, 2.4, 1, 1), ('moon', 7, 420, 420, 0, 0, 0, 2.06, 1, 1), ('room', 0, 2400, 1350, 0, 0, .5, 4.2, 1, 1), ('sky', 4, 2400, 800, 0, 0, 3, 8, 1, 1), ('well', 1, 2240, 1840, 0, 0, .6, 2.3, 1, 1), ('water', 2, 2448, 1706, 0, 0, -.565, 2.37, 0, 1), ('pond', 6, 2700, 500, 0, 2.7, .5, 1, 0, 1)]
+BLOCKS = [(i, 0) for i in range(8)] + [(i, 1) for i in range(4, 9)]                   # the strip: eight across, then down
+def niuyue():
+    rd = lambda n: (HERE / n).read_text(); st, boys, jc, hc = rd('street.metal'), rd('boys.metal'), rd('jichang.metal'), rd('huoche.metal'); hd = (HERE.parent / 'issues/herd.metal').read_text(); a, b = rd('niuyue.metal').split('//==TONE\n'); d = pathlib.Path(tempfile.mkdtemp()); cut = lambda s, x, z: s[s.index(x):s.index(z, s.index(x))]
+    (d / 'w.metal').write_text(st[:st.index('static float bloom(')] + cut(hd, 'static float3 ry(', 'static float hash(') + cut(hd, 'static float2 fox(', 'static float2 person(') + cut(boys, 'struct Pose', 'static float2 figure(') + rd('folk.metal').replace('who > 4 ? 1.92', 'who > 4 ? .9') + jc[:jc.index('// ── furniture ──')] + cut(hc, 'static float rr2(', '// ── who is on it') + cut(jc, 'static float ring(', 'static float2 carousel(') + a + cut(jc, 'static float march(', 'static float3 tone(') + cut(jc, 'static float3 tone(', 'struct Li').replace('static float3 tone(', 'static float3 tone0(') + b)
+    jobs = [dict(out=f'{ART}/ny-t{r}{i}.jpg', w=1400, h=1628 if r == 0 else 1260, scene=3, kid=3, phase=0, cx=4 + 8 * i, cy=.9 if r == 0 else -7.35, span=9.3 if r == 0 else 7.2, frames=0, cols=1) for i, r in BLOCKS]
+    jobs += [dict(out=f'{ART}/ny-{n}.jpg', w=w, h=h, scene=s, kid=3 if s in (1, 2, 0) else 4, phase=f, cx=x, cy=y, span=sp, frames=fr, cols=c) for n, s, w, h, f, x, y, sp, fr, c in CROWD]
+    sprites(d / 'w.metal', jobs)
+niuyue()
+STOPS = [('', '大学南路'), ('gaoxin/', '高新四路'), ('liangma/', '亮马河'), ('genhe/', '根河'), ('weizhou/', '涠洲岛'), ('madison/', 'Madison'), ('lab/', '实验室'), ('caishouli/', '采寿里'), ('bashan/', '巴山'), ('wenyilu/', '文艺路'), ('gaosu/', '高速'), ('jichang/', '机场'), ('huoche/', '火车'), ('niuyue/', '纽约'), ('april/', '四月'), ('wangping/', '望平街'), ('linjiang/', '临江西路'), ('rooftop/', '八楼天台'), ('night/', '夜里')]
 def stops(here): return '<nav class="stops"><a href="/marginalia/">Marginalia</a>' + ''.join(f'<a href="/city/{u}" lang="zh">{t}</a>' for u, t in STOPS if u != here) + '</nav>'
 def v(p): f = ROOT / p; return f'/{p}?v={hashlib.md5(f.read_bytes()).hexdigest()[:8]}'
 
@@ -436,6 +447,16 @@ for _, y, i, *_ in SEATS: assert f'id="{i}"' in (ROOT / f'marginalia/{y}/index.h
 <h1 lang="zh">火车</h1>{stops("huoche/")}
 <main class="walk"><div class="view april"><canvas aria-hidden="true"></canvas><div class="marks">{"".join(f'<a class="notes" data-in="{n}" data-at="{a},{b_},{c}" href="/marginalia/{y}/#{i}" aria-label="{t}"></a>' for n, y, i, t, a, b_, c in SEATS)}</div></div></main>
 <script>window.CITY = {json.dumps(dict(car=[v(f"assets/city/hc-car{i}.jpg") for i in range(13)], far=[v(f"assets/city/hc-far{i}.jpg") for i in range(7)], near=[v(f"assets/city/hc-near{i}.jpg") for i in range(7)], track=v("assets/city/hc-track.jpg"), s={n: [v(f"assets/city/hc-{n}.jpg"), w, h, x, y, sp, fr, c] for n, _, w, h, _, x, y, sp, fr, c in CREW}))}</script><script defer src="{v("assets/city/huoche.js")}"></script></body></html>''')
+(ROOT / 'city/niuyue').mkdir(exist_ok=True)
+WELL = [('cats', '2026', 't0827-0158', '27 Aug 2026', 1.1, 1.25, -2.4), ('moon', '2026', 't0825-2022', '25 Aug 2026', 0, 0, 0), ('glass', '2026', 't1130-1940', '30 Nov 2026', .62, .22, 0), ('jam', '2024', 't0622-1800', '22 Jun 2024', -.62, -.12, 0), ('table', '2026', 't0811-1949', '11 Aug 2026', 9.5, 1.15, -3.9), ('pong', '2026', 't0818-0157', '18 Aug 2026', 17.9, 1.0, -2.5), ('mochi', '2026', 't1204-1708', '4 Dec 2026', 32.6, 1.35, -3.0), ('down', '2026', 't0819-1427', '19 Aug 2026', 48, -3.55, -.22), ('pond', '2025', 't0202-1735', '2 Feb 2025', 62.0, -6.7, -2.5), ('pond', '2026', 't0115-0928', '15 Jan 2026', 69.6, -7.3, -2.5), ('orion', '2026', 't0830-1453', '30 Aug 2026', -.085, -1.306, 0), ('card', '2024', 't0623-2118', '23 Jun 2024', .29, -.625, 0)]
+for _, y, i, *_ in WELL: assert f'id="{i}"' in (ROOT / f'marginalia/{y}/index.html').read_text(), (y, i)
+(ROOT / 'city/niuyue/index.html').write_text(f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>纽约 — Annemi Li</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@400;700&display=swap">
+<link rel="stylesheet" href="{v("assets/city/city.css")}"></head><body>
+<h1 lang="zh">纽约</h1>{stops("niuyue/")}
+<main class="walk"><div class="view april"><canvas aria-hidden="true"></canvas><div class="marks">{"".join(f'<a class="notes" data-in="{n}" data-at="{a},{b_},{c}" href="/marginalia/{y}/#{i}" aria-label="{t}"></a>' for n, y, i, t, a, b_, c in WELL)}</div></div></main>
+<script>window.CITY = {json.dumps(dict(t={f"{r}{i}": v(f"assets/city/ny-t{r}{i}.jpg") for i, r in BLOCKS}, s={n: [v(f"assets/city/ny-{n}.jpg"), w, h, x, y, sp, fr, c] for n, _, w, h, _, x, y, sp, fr, c in CROWD}))}</script><script defer src="{v("assets/city/niuyue.js")}"></script></body></html>''')
 (ROOT / 'city/caishouli').mkdir(exist_ok=True)
 (ROOT / 'city/caishouli/index.html').write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>采寿里 — Annemi Li</title>
