@@ -149,7 +149,17 @@ def bashan():                                                                   
     (d / 'w.metal').write_text(st[:st.index('static float bloom(')] + cut('static float3 ry(', 'static float3 rx(') + cut('static float2 fox(', 'static float2 person(') + boys[boys.index('struct Pose'):boys.index('static float2 figure(')] + (HERE / 'folk.metal').read_text() + (HERE / 'bashan.metal').read_text())
     sprites(d / 'w.metal', [dict(out=f'{ART}/ba-{n}{i}.jpg', w=1920, h=1280, scene=i, kid=4, phase=p, cx=0, cy=0, span=1, frames=0, cols=1) for n, p, r in BASHAN for i in r] + [dict(out=f'{ART}/ba-{n}.jpg', w=w, h=h, scene=s, kid=3, phase=0, cx=x, cy=y, span=z, frames=f, cols=c) for n, s, w, h, x, y, z, f, c in MOVES])
 bashan()
-STOPS = [('', '大学南路'), ('gaoxin/', '高新四路'), ('liangma/', '亮马河'), ('genhe/', '根河'), ('weizhou/', '涠洲岛'), ('madison/', 'Madison'), ('lab/', '实验室'), ('caishouli/', '采寿里'), ('bashan/', '巴山'), ('april/', '四月'), ('wangping/', '望平街'), ('linjiang/', '临江西路'), ('rooftop/', '八楼天台'), ('night/', '夜里')]
+WY = [(v, k) for v in range(3) for k in range(8) if v < 2 or k < 7]; AN, UP, EYE = math.pi / 4, 1.02, -.015                # 文艺路: an eighth of the circle, how much of up and down a picture holds, where its middle looks
+HANDS = [('00', 0, 0, -.03, -.065, .30, .30), ('10', 1, 0, -.03, -.10, .52, .26), ('01', 0, 1, .18, -.25, .18, .24), ('11', 1, 1, .14, -.185, .24, .25), ('02', 0, 2, 0, -.19, .32, .15), ('12', 1, 2, 0, -.17, .32, .19), ('03', 0, 3, .10, -.165, .30, .50), ('13', 1, 3, .10, -.165, .30, .50), ('05', 0, 5, .22, -.165, .20, .19), ('15', 1, 5, .22, -.165, .20, .19), ('06', 0, 6, .10, -.09, .27, .34), ('16', 1, 6, -.15, -.08, .22, .30), ('07', 0, 7, .09, -.17, .44, .46), ('17', 1, 7, .09, -.17, .44, .46)]   # what moves: year, place, where, how big
+def wenyi():                                                                          # 文艺路: 姥爷's inkstone, and a day of the holidays standing round its well
+    st = (HERE / 'street.metal').read_text(); hd = (HERE.parent / 'issues/herd.metal').read_text(); boys = (HERE / 'boys.metal').read_text(); d = pathlib.Path(tempfile.mkdtemp()); cut = lambda a, z: hd[hd.index(a):hd.index(z, hd.index(a))]
+    (d / 'w.metal').write_text(st[:st.index('static float bloom(')] + cut('static float3 ry(', 'static float3 rx(') + cut('static float2 fox(', 'static float2 person(') + boys[boys.index('struct Pose'):boys.index('static float2 figure(')] + (HERE / 'folk.metal').read_text() + (HERE / 'wenyi-lid.metal').read_text() + (HERE / 'wenyi.metal').read_text())
+    px = 1280 / UP; jobs = [dict(out=f'{ART}/wy-{v}{k}.jpg', w=round(AN * px), h=1280, scene=v, kid=4, phase=0, cx=k * AN, cy=EYE, span=UP, frames=0, cols=1) for v, k in WY]
+    jobs += [dict(out=f'{ART}/wy-h{n}.jpg', w=round(w * px), h=round(h * px), scene=v, kid=3, phase=0, cx=k * AN + x, cy=y, span=round(h * px) / px, frames=8, cols=4) for n, v, k, x, y, w, h in HANDS]
+    jobs += [dict(out=f'{ART}/wy-lid{i}.jpg', w=1620, h=1080, scene=40, kid=4, phase=i / 9, cx=0, cy=0, span=1, frames=0, cols=1) for i in range(10)] + [dict(out=f'{ART}/wy-{n}.jpg', w=1620, h=1080, scene=s, kid=4, phase=0, cx=0, cy=0, span=1, frames=0, cols=1) for n, s in (('wet', 41), ('me', 50))] + [dict(out=f'{ART}/wy-mine.jpg', w=340, h=340, scene=50, kid=3, phase=0, cx=-.49, cy=-.28, span=340 / 1080, frames=8, cols=4)]
+    sprites(d / 'w.metal', jobs)
+wenyi()
+STOPS = [('', '大学南路'), ('gaoxin/', '高新四路'), ('liangma/', '亮马河'), ('genhe/', '根河'), ('weizhou/', '涠洲岛'), ('madison/', 'Madison'), ('lab/', '实验室'), ('caishouli/', '采寿里'), ('bashan/', '巴山'), ('wenyilu/', '文艺路'), ('april/', '四月'), ('wangping/', '望平街'), ('linjiang/', '临江西路'), ('rooftop/', '八楼天台'), ('night/', '夜里')]
 def stops(here): return '<nav class="stops"><a href="/marginalia/">Marginalia</a>' + ''.join(f'<a href="/city/{u}" lang="zh">{t}</a>' for u, t in STOPS if u != here) + '</nav>'
 def v(p): f = ROOT / p; return f'/{p}?v={hashlib.md5(f.read_bytes()).hexdigest()[:8]}'
 
@@ -361,6 +371,16 @@ for _, y, i, _, _ in HILL: assert f'id="{i}"' in (ROOT / f'marginalia/{y}/index.
 <h1 lang="zh">巴山</h1>{stops("bashan/")}
 <main class="walk"><div class="view april"><canvas aria-hidden="true"></canvas><div class="marks">{"".join(f'<a class="notes" data-in="{n}" data-at="{" ".join(map(str, at))}" href="/marginalia/{y}/#{i}" aria-label="{t}"></a>' for n, y, i, t, at in HILL)}</div></div></main>
 <script>window.CITY = {json.dumps(dict(hill={f"{n}{i}": v(f"assets/city/ba-{n}{i}.jpg") for n, _, r in BASHAN for i in r}, moves={n: [v(f"assets/city/ba-{n}.jpg"), w, h, x, y, z, f, c] for n, _, w, h, x, y, z, f, c in MOVES}))}</script><script defer src="{v("assets/city/bashan.js")}"></script></body></html>''')
+(ROOT / 'city/wenyilu').mkdir(exist_ok=True)
+INK = [('lid', '2026', 't0311-2230', '11 Mar 2026', (0, 0)), ('0', '2026', 't0719-1036', '19 Jul 2026', (.02, -.14)), ('12', '2026', 't0821-2138', '21 Aug 2026', (.07, -.05)), ('21', '2026', 't0922-1929', '22 Sep 2026', (-.13, -.25)), ('me', '2026', 't0114-1355', '14 Jan 2026', (0, 0))]
+for _, y, i, _, _ in INK: assert f'id="{i}"' in (ROOT / f'marginalia/{y}/index.html').read_text(), (y, i)
+(ROOT / 'city/wenyilu/index.html').write_text(f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>文艺路 — Annemi Li</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@400;700&display=swap">
+<link rel="stylesheet" href="{v("assets/city/city.css")}"></head><body>
+<h1 lang="zh">文艺路</h1>{stops("wenyilu/")}
+<main class="walk"><div class="view april"><canvas aria-hidden="true"></canvas><div class="marks">{"".join(f'<a class="notes" data-in="{n}" data-at="{" ".join(map(str, at))}" href="/marginalia/{y}/#{i}" aria-label="{t}"></a>' for n, y, i, t, at in INK)}</div></div></main>
+<script>window.CITY = {json.dumps(dict(ring={f"{a}{b}": v(f"assets/city/wy-{a}{b}.jpg") for a, b in WY}, hands={n: [v(f"assets/city/wy-h{n}.jpg"), x, y, w, h] for n, _, _, x, y, w, h in HANDS}, lid=[v(f"assets/city/wy-lid{i}.jpg") for i in range(10)], wet=v("assets/city/wy-wet.jpg"), me=v("assets/city/wy-me.jpg"), mine=v("assets/city/wy-mine.jpg")))}</script><script defer src="{v("assets/city/wenyilu.js")}"></script></body></html>''')
 (ROOT / 'city/caishouli').mkdir(exist_ok=True)
 (ROOT / 'city/caishouli/index.html').write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>采寿里 — Annemi Li</title>
