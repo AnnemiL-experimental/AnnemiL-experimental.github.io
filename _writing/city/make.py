@@ -159,7 +159,15 @@ def wenyi():                                                                    
     jobs += [dict(out=f'{ART}/wy-lid{i}.jpg', w=1620, h=1080, scene=40, kid=4, phase=i / 9, cx=0, cy=0, span=1, frames=0, cols=1) for i in range(10)] + [dict(out=f'{ART}/wy-{n}.jpg', w=1620, h=1080, scene=s, kid=4, phase=0, cx=0, cy=0, span=1, frames=0, cols=1) for n, s in (('wet', 41), ('me', 50))] + [dict(out=f'{ART}/wy-mine.jpg', w=340, h=340, scene=50, kid=3, phase=0, cx=-.49, cy=-.28, span=340 / 1080, frames=8, cols=4)]
     sprites(d / 'w.metal', jobs)
 wenyi()
-STOPS = [('', '大学南路'), ('gaoxin/', '高新四路'), ('liangma/', '亮马河'), ('genhe/', '根河'), ('weizhou/', '涠洲岛'), ('madison/', 'Madison'), ('lab/', '实验室'), ('caishouli/', '采寿里'), ('bashan/', '巴山'), ('wenyilu/', '文艺路'), ('april/', '四月'), ('wangping/', '望平街'), ('linjiang/', '临江西路'), ('rooftop/', '八楼天台'), ('night/', '夜里')]
+GS = [(20, 'saloon', 0, .8, 1.9, 1.25, 300), (21, 'suv', 0, .9, 2.1, 1.1, 300), (22, 'lorry', 0, 2, 4.4, .75, 400), (25, 'saloon-on', 0, .8, 1.9, 1.25, 300), (26, 'suv-on', 0, .9, 2.1, 1.1, 300), (27, 'lorry-on', 0, 2, 4.4, .75, 400)] + [(30 + i, f'tree{i}', 0, 4.25, 9.5, 1., 460) for i in range(6)] + [(36, 'pole', 0, 4.2, 9.2, .34, 560), (37, 'bend', 0, 1.1, 2.5, .45, 240), (38, 'lamp', -1, 4.7, 10.2, .36, 560), (39, 'barrel', 0, .6, 1.4, .6, 180), (40, 'petrol', -.6, 2.6, 6.4, 2.6, 520)]   # what stands beside the road: number, name, middle, how high, how wide to that, pixels
+def gaosu():                                                                          # 高速: the inside of the car, and what is passed
+    st = (HERE / 'street.metal').read_text(); hd = (HERE.parent / 'issues/herd.metal').read_text(); boys = (HERE / 'boys.metal').read_text(); d = pathlib.Path(tempfile.mkdtemp()); cut = lambda a, z: hd[hd.index(a):hd.index(z, hd.index(a))]
+    (d / 'w.metal').write_text(st[:st.index('static float bloom(')] + cut('static float3 ry(', 'static float hash(') + cut('static float2 fox(', 'static float2 person(') + boys[boys.index('struct Pose'):boys.index('static float2 figure(')] + (HERE / 'folk.metal').read_text() + (HERE / 'gaosu-toy.metal').read_text() + (HERE / 'gaosu.metal').read_text())
+    jobs = [dict(out=f'{ART}/gs-{n}.jpg', w=1920, h=1200, scene=s, kid=4, phase=f, cx=0, cy=0, span=1, frames=1, cols=1) for s, n, f in ((0, 'day', 0), (1, 'night', 0), (0, 'chen', 1), (2, 'toy', 1), (3, 'shelf', 1), (3, 'truck', 0), (4, 'back', 0), (5, 'coach', 0), (6, 'driven', 0))] + [dict(out=f'{ART}/gs-go.jpg', w=1600, h=1000, scene=10, kid=4, phase=0, cx=0, cy=0, span=1, frames=0, cols=1), dict(out=f'{ART}/gs-him.jpg', w=600, h=392, scene=10, kid=3, phase=0, cx=.85, cy=-.17, span=.49, frames=18, cols=6)]
+    jobs += [dict(out=f'{ART}/gs-{n}.jpg', w=round(h * a), h=h, scene=s, kid=4, phase=0, cx=x, cy=y, span=sp, frames=1, cols=1) for s, n, x, y, sp, a, h in GS] + [dict(out=f'{ART}/gs-boar{i}.jpg', w=340, h=260, scene=50 + i, kid=4, phase=0, cx=0, cy=.55, span=1.4, frames=12, cols=4) for i in range(3)]
+    sprites(d / 'w.metal', jobs)
+gaosu()
+STOPS = [('', '大学南路'), ('gaoxin/', '高新四路'), ('liangma/', '亮马河'), ('genhe/', '根河'), ('weizhou/', '涠洲岛'), ('madison/', 'Madison'), ('lab/', '实验室'), ('caishouli/', '采寿里'), ('bashan/', '巴山'), ('wenyilu/', '文艺路'), ('gaosu/', '高速'), ('april/', '四月'), ('wangping/', '望平街'), ('linjiang/', '临江西路'), ('rooftop/', '八楼天台'), ('night/', '夜里')]
 def stops(here): return '<nav class="stops"><a href="/marginalia/">Marginalia</a>' + ''.join(f'<a href="/city/{u}" lang="zh">{t}</a>' for u, t in STOPS if u != here) + '</nav>'
 def v(p): f = ROOT / p; return f'/{p}?v={hashlib.md5(f.read_bytes()).hexdigest()[:8]}'
 
@@ -381,6 +389,16 @@ for _, y, i, _, _ in INK: assert f'id="{i}"' in (ROOT / f'marginalia/{y}/index.h
 <h1 lang="zh">文艺路</h1>{stops("wenyilu/")}
 <main class="walk"><div class="view april"><canvas aria-hidden="true"></canvas><div class="marks">{"".join(f'<a class="notes" data-in="{n}" data-at="{" ".join(map(str, at))}" href="/marginalia/{y}/#{i}" aria-label="{t}"></a>' for n, y, i, t, at in INK)}</div></div></main>
 <script>window.CITY = {json.dumps(dict(ring={f"{a}{b}": v(f"assets/city/wy-{a}{b}.jpg") for a, b in WY}, hands={n: [v(f"assets/city/wy-h{n}.jpg"), x, y, w, h] for n, _, _, x, y, w, h in HANDS}, lid=[v(f"assets/city/wy-lid{i}.jpg") for i in range(10)], wet=v("assets/city/wy-wet.jpg"), me=v("assets/city/wy-me.jpg"), mine=v("assets/city/wy-mine.jpg")))}</script><script defer src="{v("assets/city/wenyilu.js")}"></script></body></html>''')
+(ROOT / 'city/gaosu').mkdir(exist_ok=True)
+DRIVE = [('hill', '2026', 't0731-1846', '31 Jul 2026'), ('before', '2024', 't0624-1910', '24 Jun 2024'), ('toy', '2025', 't0526-2131', '26 May 2025'), ('birds', '2025', 't1126-1532', '26 Nov 2025'), ('moon', '2026', 't0731-2233', '31 Jul 2026'), ('fog', '2024', 't1226-0102', '26 Dec 2024'), ('flat', '2026', 't1102-1557', '2 Nov 2026'), ('dusk', '2026', 't1102-1713', '2 Nov 2026'), ('boar', '2024', 't1026-2314', '26 Oct 2024')]
+for _, y, i, _ in DRIVE: assert f'id="{i}"' in (ROOT / f'marginalia/{y}/index.html').read_text(), (y, i)
+(ROOT / 'city/gaosu/index.html').write_text(f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>高速 — Annemi Li</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@400;700&display=swap">
+<link rel="stylesheet" href="{v("assets/city/city.css")}"></head><body>
+<h1 lang="zh">高速</h1>{stops("gaosu/")}
+<main class="walk"><div class="view april"><canvas aria-hidden="true"></canvas><div class="marks">{"".join(f'<a class="notes" data-in="{n}" href="/marginalia/{y}/#{i}" aria-label="{t}"></a>' for n, y, i, t in DRIVE)}</div></div></main>
+<script>window.CITY = {json.dumps(dict(inside={n: v(f"assets/city/gs-{n}.jpg") for n in ("day", "night", "chen", "toy", "shelf", "truck", "back", "coach", "driven")}, go=v("assets/city/gs-go.jpg"), him=v("assets/city/gs-him.jpg"), by={n: [v(f"assets/city/gs-{n}.jpg"), x, y, sp, a] for _, n, x, y, sp, a, _ in GS}, boar=[v(f"assets/city/gs-boar{i}.jpg") for i in range(3)]))}</script><script defer src="{v("assets/city/gaosu.js")}"></script></body></html>''')
 (ROOT / 'city/caishouli').mkdir(exist_ok=True)
 (ROOT / 'city/caishouli/index.html').write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>采寿里 — Annemi Li</title>

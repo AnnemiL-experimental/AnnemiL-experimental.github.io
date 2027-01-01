@@ -2277,10 +2277,10 @@ def town():                                                                     
             f'<image href="{f("stop.jpg")}" x="38" y="0" width="18" height="13.5"/><text class="gate" x="49.17" y="{at(5.30, 1.79) + .34:.3f}" font-size=".98">西北工业大学</text>'
             f'<text x="39.4" y="{at(2.85, 3.16) + .09:.3f}" font-size=".26" fill="#fff">10路</text><text x="39.4" y="{at(2.5, 3.16) + .05:.3f}" font-size=".135" fill="#fff">西工大南门</text>{bus}</svg><i></i></a></div>')
 # the city, all of it on one cork board two shelves high: name, page, left, top, width, height in a board of 440 by 900, how crooked it hangs, where the pin went in, the pin
-PINNED = [('采寿里', 'caishouli', 28, 280, 94, 120, -2.2, 52, '#E3B23A'), ('涠洲岛', 'weizhou', 134, 280, 170, 118, 1.4, 50, '#2F6FB0'), ('实验室', 'lab', 320, 284, 88, 118, 2.2, 50, '#2F8A5B'),
-          ('亮马河', 'liangma', 26, 414, 196, 106, 1.1, 46, '#C8372D'), ('临江西路', 'linjiang', 238, 410, 178, 118, -1.8, 54, '#E9E4D6'),
-          ('根河', 'genhe', 30, 534, 108, 124, -2.4, 47, '#E9E4D6'), ('望平街', 'wangping', 152, 540, 182, 116, 1.4, 52, '#E3B23A'), ('八楼天台', 'rooftop', 346, 540, 76, 100, 2.6, 45, '#C8372D'),
-          ('巴山', 'bashan', 28, 668, 79, 200, -1.2, 50, '#C8372D'), ('夜里', 'night', 250, 666, 172, 134, .9, 50, '#2F6FB0'), ('高新四路', 'gaoxin', 118, 664, 122, 78, -1.5, 51, '#2F8A5B'), ('四月', 'april', 124, 758, 84, 108, -1.6, 50, '#E9E4D6'), ('Madison', 'madison', 216, 804, 78, 70, 1.8, 49, '#C8372D'), ('文艺路', 'wenyilu', 302, 802, 120, 82, -1.1, 50, '#E3B23A')]
+PINNED = [('采寿里', 'caishouli', 28, 280, 80, 102, -2.2, 52, '#E3B23A'), ('涠洲岛', 'weizhou', 118, 280, 138, 96, 1.4, 50, '#2F6FB0'), ('实验室', 'lab', 268, 282, 70, 94, 2.2, 50, '#2F8A5B'),
+          ('亮马河', 'liangma', 26, 394, 196, 106, 1.1, 46, '#C8372D'), ('临江西路', 'linjiang', 238, 390, 178, 118, -1.8, 54, '#E9E4D6'),
+          ('根河', 'genhe', 30, 518, 108, 124, -2.4, 47, '#E9E4D6'), ('望平街', 'wangping', 150, 522, 138, 88, 1.4, 52, '#E3B23A'), ('八楼天台', 'rooftop', 346, 284, 72, 95, 2.6, 45, '#C8372D'),
+          ('巴山', 'bashan', 28, 656, 79, 200, -1.2, 50, '#C8372D'), ('夜里', 'night', 250, 620, 172, 134, .9, 50, '#2F6FB0'), ('高新四路', 'gaoxin', 118, 650, 122, 78, -1.5, 51, '#2F8A5B'), ('四月', 'april', 122, 742, 84, 108, -1.6, 50, '#E9E4D6'), ('Madison', 'madison', 218, 774, 74, 66, 1.8, 49, '#C8372D'), ('高速', 'gaosu', 300, 526, 118, 73, 1.7, 48, '#E3B23A'), ('文艺路', 'wenyilu', 302, 772, 120, 82, -1.1, 50, '#E3B23A')]
 def pinned():
     one = lambda t, p, x, y, w, h, r, n, c: (f'<div class="shot" style="left:{x / 4.4:.2f}%;top:{y / 9:.2f}%;width:{w / 4.4:.2f}%;height:{h / 9:.2f}%;--r:{r}deg;--x:{n}%;--c:{c}">'
         f'<a href="/city/{p}/" title="{t}" aria-label="{t}"><img loading="lazy" decoding="async" alt="" src="/assets/city/frame-{p}.jpg?v={hashlib.md5((b.ROOT / "assets/city" / f"frame-{p}.jpg").read_bytes()).hexdigest()[:8]}"><i></i></a></div>')
