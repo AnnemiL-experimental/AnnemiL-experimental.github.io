@@ -106,6 +106,7 @@
     kunming:   { name: 'Kunming',   zh: '昆明', at: [25.04, 102.71] },
     genhe:     { name: 'Genhe',     zh: '根河', at: [50.78, 121.52] },
     mohe:      { name: 'Mohe',      zh: '漠河', at: [52.97, 122.54] },
+    kameoka:   { name: 'Kameoka',   at: [35.01, 135.58], label: 'left' },
     arashiyama: { name: 'Arashiyama', at: [35.02, 135.67], label: 'left' },
     beijing:   { name: 'Beijing',   zh: '北京', at: [39.90, 116.41], label: 'left' },
     weizhou:   { name: 'Weizhou Island', zh: '涠洲岛', at: [21.04, 109.12] },
@@ -122,18 +123,48 @@
 
   // Been there, but the dates are not written down anywhere: a pin on the map and a magnet, no page.
   // Once a date turns up, make a trip of it in TRIPS and take the name out of here.
-  const ELSEWHERE = ['arashiyama', 'osaka', 'nara', 'paris', 'moscow', 'xiahe', 'huaibei', 'hangzhou', 'qinghai', 'xining', 'yinchuan', 'lanzhou', 'dali', 'lijiang', 'kunming', 'genhe', 'mohe', 'changsha'];
+  const ELSEWHERE = ['arashiyama', 'osaka', 'paris', 'moscow', 'xiahe', 'huaibei', 'hangzhou', 'qinghai', 'xining', 'yinchuan', 'lanzhou', 'dali', 'kunming', 'genhe', 'mohe', 'changsha'];
 
   const TRIPS = [
     // 2019–2022: the dates are the nights I stayed there.
     { place: 'nanjing',
-      route: ['nanjing', 'zhenjiang', 'suzhou', 'xiamen'], by: '', from: '2019-01-06', to: '2019-01-18' },
+      route: ['nanjing', 'zhenjiang', 'suzhou', 'xiamen'], by: '', from: '2019-01-06', to: '2019-01-18',
+      shots: 'gallery/travels/2019-',
+      log: [
+        { at: 'Nanjing', pics: ['nanjing-01', 'nanjing-02', 'nanjing-03', 'nanjing-04', 'nanjing-05', 'nanjing-06', 'nanjing-07'] },
+        { at: 'Zhenjiang', pics: ['zhenjiang-01', 'zhenjiang-02', 'zhenjiang-03', 'zhenjiang-04', 'zhenjiang-05', 'zhenjiang-06', 'zhenjiang-07'] },
+        { at: 'Suzhou', pics: ['suzhou-01', 'suzhou-02', 'suzhou-03', 'suzhou-04', 'suzhou-05', 'suzhou-06', 'suzhou-07', 'suzhou-08', 'suzhou-09'] },
+        { at: 'Xiamen', pics: ['xiamen-01', 'xiamen-02', 'xiamen-03', 'xiamen-04', 'xiamen-05', 'xiamen-06', 'xiamen-07', 'xiamen-08', 'xiamen-09'] },
+      ] },
     { place: 'tokyo',
-      route: ['otaru', 'hakodate', 'tokyo', 'kyoto'], by: ['', 'rail', ''], from: '2019-05-02', to: '2019-05-14' },
-    { place: 'chongqing', from: '2019-07-04', to: '2019-07-06' },
+      route: ['otaru', 'hakodate', 'tokyo', 'kyoto', 'kameoka', 'nara'], by: ['', 'rail', '', 'rail', ''], from: '2019-05-02', to: '2019-05-14',
+      shots: 'gallery/travels/2019-',
+      log: [
+        { at: 'Otaru', pics: ['otaru-01', 'otaru-02', 'otaru-03', 'otaru-04', 'otaru-05', 'otaru-06'] },
+        { at: 'Hakodate', pics: ['hakodate-01', 'hakodate-02', 'hakodate-03', 'hakodate-04', 'hakodate-05', 'hakodate-06', 'hakodate-07', 'hakodate-08', 'hakodate-09'] },
+        { at: 'Tokyo', pics: ['tokyo-01', 'tokyo-02', 'tokyo-03', 'tokyo-04', 'tokyo-05', 'tokyo-06', 'tokyo-07', 'tokyo-08'] },
+        { at: 'Kyoto', pics: ['kyoto-01', 'kyoto-02', 'kyoto-03', 'kyoto-04', 'kyoto-05', 'kyoto-06'] },
+        { on: '12 May', at: 'Kameoka', pics: ['kameoka-01', 'kameoka-02', 'kameoka-03', 'kameoka-04', 'kameoka-05', 'kameoka-06', 'kameoka-07'] },
+        { at: 'Nara', pics: ['nara-01', 'nara-02', 'nara-03', 'nara-04', 'nara-05', 'nara-06'] },
+      ] },
+    { place: 'chongqing', from: '2019-07-04', to: '2019-07-06',
+      shots: 'gallery/travels/2019-',
+      log: [
+        { at: 'Chongqing', pics: ['chongqing-01', 'chongqing-02', 'chongqing-03', 'chongqing-04', 'chongqing-05', 'chongqing-06', 'chongqing-07', 'chongqing-08', 'chongqing-09'] },
+      ] },
+    // Some time in 2019; the month is not written down
+    { place: 'lijiang', from: '2019',
+      shots: 'gallery/travels/2019-',
+      log: [
+        { at: 'Lijiang', pics: ['lijiang-01', 'lijiang-02', 'lijiang-03', 'lijiang-04', 'lijiang-05', 'lijiang-06', 'lijiang-07'] },
+      ] },
     { place: 'qinhuangdao', from: '2019-07-23', to: '2019-07-25' },
     { place: 'shanghai', from: '2019-08-03', to: '2019-08-07' },
-    { place: 'azusa', from: '2019-11-22', to: '2019-11-26' },
+    { place: 'azusa', from: '2019-11-22', to: '2019-11-26',
+      shots: 'gallery/travels/2019-',
+      log: [
+        { at: 'Los Angeles', pics: ['losangeles-01', 'losangeles-02', 'losangeles-03', 'losangeles-04', 'losangeles-05', 'losangeles-06', 'losangeles-07', 'losangeles-08', 'losangeles-09'] },
+      ] },
     { place: 'chengdu', from: '2020-07-10', to: '2020-07-13' },
     { place: 'shanghai', from: '2020-09-03', to: '2020-09-10' },
     { place: 'guangzhou', from: '2020-11-07', to: '2020-11-08' },

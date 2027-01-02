@@ -14,3 +14,4 @@ body { background: #C6D0A8; color: #1C2416; font: 400 1rem/1.5 var(--ui); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .yrs a { text-decoration: none; color: inherit; } .yrs a:hover { text-decoration: underline; text-underline-offset: 3px; } .yrs span { font-weight: 400; } .i-all .yrs span { font-weight: 800; }
 @media (max-width: 700px) { .chart { grid-template-columns: 1fr; } .hours { display: none; } .yrs { grid-column: 1; font-size: .74rem; } .chart .sky { margin: 0 calc(-1 * clamp(1.25rem, 4.4vw, 4.5rem)); height: 58svh; } .yrs { margin: 0 calc(-1 * clamp(1.25rem, 4.4vw, 4.5rem)); } .yrs > * { padding-left: .25rem; } }
+.yrs i { font-style: normal; } @media (max-width: 700px) { .yrs i { display: none; } }

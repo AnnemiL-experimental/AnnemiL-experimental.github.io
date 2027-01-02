@@ -12,7 +12,9 @@
 .r-runway       { --wall: #0C1120; --on: #E6EAF2; }
 .r-veil         { --wall: #24391F; --on: #F6F5EE; }
 
-.room-list { list-style: none; display: grid; grid-template-columns: repeat(8, 1fr); border: var(--edge) solid var(--ink); }
+.r-jewelry      { --wall: #2E1F20; --on: #F0DDB8; }
+
+.room-list { list-style: none; display: grid; grid-template-columns: repeat(9, 1fr); border: var(--edge) solid var(--ink); }
 .room-list a {
   display: flex; align-items: flex-end; height: 6.4rem; padding: 0.7rem;
   background: var(--wall); color: var(--on); text-decoration: none;
@@ -116,10 +118,21 @@
   @keyframes veil-off { from { opacity: 1; } to { opacity: 0; } }
 }
 
+/* ─── Jewelry: laid out in rows on the painting they were photographed on ─── */
+.r-jewelry .hang { display: grid; gap: clamp(8px, 1.2vw, 16px); }
+.r-jewelry .row { display: flex; gap: clamp(8px, 1.2vw, 16px); }
+.r-jewelry figure { flex: var(--a) 1 0; min-width: 0; overflow: hidden; }
+.r-jewelry figcaption {
+  position: absolute; top: 0.9rem; right: 0.9rem; writing-mode: vertical-rl; pointer-events: none;
+  color: #FBEFD2; font-size: 1.15rem; line-height: 1; letter-spacing: 0.22em; text-shadow: 0 0 10px #2E1F20, 0 0 3px #2E1F20;
+}
+.r-jewelry figure img { transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1); }
+:root[data-motion="full"] .r-jewelry figure a:hover img { transform: scale(1.05); }
+
 .gallery-back { padding: 3.5rem 1.1rem; text-align: center; }
 
 @media (max-width: 1240px) { .gallery-head { padding-top: 7.6rem; } }
-@media (max-width: 900px) { .room-list { grid-template-columns: repeat(4, 1fr); } .room-list a { height: 4.8rem; } }
+@media (max-width: 900px) { .room-list { grid-template-columns: repeat(3, 1fr); } .room-list a { height: 4.8rem; } }
 @media (max-width: 720px) {
   .r-individuals .room-in { display: block; }
   .r-gray figure:nth-child(n) { grid-column: 1 / span 9; margin-top: 0; }
@@ -132,6 +145,11 @@
   .r-eclipse figure:nth-child(2), .r-eclipse figure:nth-child(4) { --dx: 6vw; }
   .r-eclipse figure:nth-child(3) { --dx: 16vw; }
   .r-antique-mall figcaption { right: 6px; min-width: 1.6rem; padding: 0.95rem 0.25rem 0.25rem; font-size: 0.62rem; background: radial-gradient(circle at 50% 0.5rem, #2B3626 2px, #B98A4B 2.5px 3.5px, transparent 4px), #E9D3A0; }
+  .r-jewelry .hang { grid-template-columns: 1fr 1fr; grid-auto-flow: dense; }
+  .r-jewelry .row { display: contents; }
+  .r-jewelry figure { grid-column: 1 / -1; }
+  .r-jewelry figure[style^="--a:0"] { grid-column: auto; }
+  .r-jewelry figure a, .r-jewelry figure img { height: 100%; object-fit: cover; }
   .r-veil .hang { grid-template-columns: 1fr 1fr; }
   .r-veil figure:nth-child(3) { grid-column: 1 / -1; }
 }

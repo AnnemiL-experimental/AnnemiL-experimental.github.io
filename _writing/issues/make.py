@@ -2243,7 +2243,7 @@ def sky(posts=None, start=FROM, span=SPAN):
             x, y = (p.date - start).days, spot(p)[1]; (day if y < 690 else night).append(f'M{x} {y}h0')
     return f'<svg class="dots" viewBox="0 0 {span} 1440" preserveAspectRatio="none" aria-hidden="true"><path class="day" d="{"".join(day)}"/><path class="night" d="{"".join(night)}"/></svg>'
 def years(tag='span'):
-    return ''.join(f'<{tag} style="left:{(max(dt.date(y, 1, 1), FROM) - FROM).days / SPAN * 100:.2f}%">{y}</{tag}>' for y in range(2021, everything[-1].date.year + 1))
+    return ''.join(f'<{tag} style="left:{(max(dt.date(y, 1, 1), FROM) - FROM).days / SPAN * 100:.2f}%"><i>20</i>{y % 100}</{tag}>' for y in range(everything[0].date.year, everything[-1].date.year + 1))
 
 def issue_of(p):
     return next((i for i in DRAWN if within(p, i[0], i[1])), None)
@@ -2324,7 +2324,7 @@ for y in range(down[0].date.year, down[-1].date.year - 1, -1):
         rows += f'<section class="y" data-y="{y}"><h2>{y}</h2><ol>{"".join(line(p, t) for p, t in here)}</ol></section>'
 count = lambda f: sum(map(f, everything))
 kinds = ''.join(f'<button type="button" data-kind="{key}" aria-pressed="false">{en}<small>{count(lambda p: p.kind == key)}</small></button>' for key, (_, en, _) in b.KINDS.items() if count(lambda p: p.kind == key))
-yrs = ''.join(f'<button type="button" data-year="{y}" aria-pressed="false">{y}<small>{count(lambda p: p.date.year == y)}</small></button>' for y in range(down[0].date.year, down[-1].date.year - 1, -1))
+yrs = ''.join(f'<button type="button" data-year="{y}" aria-pressed="false">{y}<small>{count(lambda p: p.date.year == y)}</small></button>' for y in sorted({p.date.year for p in down}, reverse=True))
 blob = json.dumps(texts, ensure_ascii=False, separators=(',', ':'))
 (OUT / 'all').mkdir(exist_ok=True)
 (OUT / 'all' / 'text.json').write_text(blob, encoding='utf-8')
@@ -2428,7 +2428,7 @@ for key in b.KINDS:
         page(key, 'Thoughts — Marginalia', f'<meta http-equiv="refresh" content="0;url=/marginalia/all/?kind=thought">{HEAD}<main><p class="moved"><a href="/marginalia/all/?kind=thought">All {len(mine):,} thoughts</a></p></main>', FACES, 'i-read', css='read', about='Annemi Li — Marginalia, thoughts.')
         continue
     ys = sorted({p.date.year for p in mine}, reverse=True)
-    axis = ''.join(f'<a href="#y{y}" style="left:{(max(dt.date(y, 1, 1), FROM) - FROM).days / SPAN * 100:.2f}%">{y}</a>' if y in ys else f'<span style="left:{(dt.date(y, 1, 1) - FROM).days / SPAN * 100:.2f}%">{y}</span>' for y in range(2021, everything[-1].date.year + 1))
+    axis = ''.join(f'<a href="#y{y}" style="left:{(max(dt.date(y, 1, 1), FROM) - FROM).days / SPAN * 100:.2f}%"><i>20</i>{y % 100}</a>' if y in ys else f'<span style="left:{(dt.date(y, 1, 1) - FROM).days / SPAN * 100:.2f}%"><i>20</i>{y % 100}</span>' for y in range(everything[0].date.year, everything[-1].date.year + 1))
     sheet(key, PLURAL[key], mine, FROM, SPAN, axis, [(f'y{y}', y, '', [p for p in mine[::-1] if p.date.year == y], False) for y in ys], f'Annemi Li — Marginalia, {PLURAL[key].lower()}.')
 
 line_up = sorted(essays, key=lambda p: (p.date, p.path.name))
