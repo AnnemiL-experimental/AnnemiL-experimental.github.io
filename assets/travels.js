@@ -152,8 +152,8 @@
       log: [
         { at: 'Chongqing', pics: ['chongqing-01', 'chongqing-02', 'chongqing-03', 'chongqing-04', 'chongqing-05', 'chongqing-06', 'chongqing-07', 'chongqing-08', 'chongqing-09'] },
       ] },
-    // Some time in 2019; the month is not written down
-    { place: 'lijiang', from: '2019',
+    // Summer 2019; the month is forgotten
+    { place: 'lijiang', from: '2019', season: 'Summer', sort: '2019-07-15',
       shots: 'gallery/travels/2019-',
       log: [
         { at: 'Lijiang', pics: ['lijiang-01', 'lijiang-02', 'lijiang-03', 'lijiang-04', 'lijiang-05', 'lijiang-06', 'lijiang-07'] },
@@ -444,12 +444,12 @@
   const dm = (p) => [p.d || '', p.m ? MONTHS[p.m - 1] : ''].filter(Boolean).join(' ');
   // The heading of a page is only the month: 'December 2024' · '2024'
   const MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  const roughly = (t) => { const a = parse(t.from); return a ? [a.m ? MONTH[a.m - 1] : '', a.y].filter(Boolean).join(' ') : ''; };
+  const roughly = (t) => { const a = parse(t.from); return a ? [a.m ? MONTH[a.m - 1] : t.season || '', a.y].filter(Boolean).join(' ') : ''; };
   // '16–19 JUL 2021' · '30 JUL – 2 AUG 2021' · 'MAR 2024' · '2024'
   function when(t) {
     const a = parse(t.from), b = parse(t.to);
     if (!a) return '';
-    const one = [dm(a), a.y].filter(Boolean).join(' ');
+    const one = [dm(a) || (t.season || '').toUpperCase(), a.y].filter(Boolean).join(' ');
     if (!b || t.to === t.from) return one;
     if (a.y !== b.y) return `${one} – ${[dm(b), b.y].filter(Boolean).join(' ')}`;
     if (a.m === b.m && a.d && b.d) return `${a.d}–${b.d} ${MONTHS[a.m - 1]} ${a.y}`;
@@ -543,7 +543,7 @@
   const trips = TRIPS
     .filter((t) => PLACES[t.place])
     .slice()
-    .sort((a, b) => (a.from || '').localeCompare(b.from || ''))      // oldest first, to number them
+    .sort((a, b) => (a.sort || a.from || '').localeCompare(b.sort || b.from || ''))      // oldest first, to number them
     .map((t, i) => {
       const keys = (t.route && t.route.length ? t.route : [t.place]).filter((k) => PLACES[k]);
       const legs = [];
@@ -568,7 +568,7 @@
   let uid = 0;
   function postmark(t) {
     const { MARKS, EDGES, TAILS } = window.POSTMARKS;
-    const n = ++uid, p = t.main, d = parse(t.from), day = d ? [dm(d), d.y].filter(Boolean).join(' ') : '';
+    const n = ++uid, p = t.main, d = parse(t.from), day = d ? [dm(d) || (t.season || '').toUpperCase(), d.y].filter(Boolean).join(' ') : '';
     const m = MARKS[`${t.place}@${t.from}`] || MARKS[t.place] || { edge: 'round', tail: 'sea', art: '' }, e = EDGES[m.edge];
     const name = p.name.toUpperCase(), han = p.zh || '';
     const svg = svgEl('svg', { viewBox: '0 0 210 140', class: 'postmark', 'aria-hidden': 'true', focusable: 'false' });
